@@ -11,7 +11,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
 ring = "0.17"
 base64 = "0.22"
-sha2 = "0.10"
+sha2 = "0.11"
 # Already in the workspace lock: the keyed pairwise ids of the A2A delegation assertion (contract 5).
 blake3 = "1"
 subtle = "2"

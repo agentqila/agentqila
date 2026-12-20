@@ -10,7 +10,7 @@ description = "Embedded SDK decisions for AgentQila: the principal-scoped policy
 blake3 = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
-sha2 = "0.10"
+sha2 = "0.11"
 uuid = { version = "1", features = ["v5"] }
 prost = { version = "=0.13.5", default-features = false, features = ["std", "derive"] }
 unicode-normalization-alignments = "0.1.12"
