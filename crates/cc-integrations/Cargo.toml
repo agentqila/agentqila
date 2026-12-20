@@ -13,4 +13,4 @@ cc-catalog = { path = "../cc-catalog" }
 cc-rules = { path = "../cc-rules" }
 cc-telemetry = { path = "../cc-telemetry" }
 cc-trust = { path = "../cc-trust" }
-sha2 = "0.10"
+sha2 = "0.11"
