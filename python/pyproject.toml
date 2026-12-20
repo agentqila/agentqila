@@ -64,7 +64,7 @@ embedded-openai-agents = ["openai-agents>=0.22.1"]
 embedded-claude-agent = ["claude-agent-sdk>=0.2.100"]
 embedded-strands = ["strands-agents[anthropic,openai]>=1.58.0"]
 embedded-crewai = ["crewai>=1.15.34,<1.16"]
-embedded-autogen = ["autogen-agentchat>=0.7.5", "autogen-ext[openai,anthropic]>=0.7.5", "anthropic>=0.48,<1"]
+embedded-autogen = ["autogen-agentchat>=0.7.5", "autogen-ext[openai,anthropic]>=0.7.5", "anthropic>=0.48,<3"]
 embedded-adk = ["google-adk>=2.13,<3"]
 embedded-semantic-kernel = ["semantic-kernel>=1.46.0", "openai>=1.98", "anthropic"]
 all = [
