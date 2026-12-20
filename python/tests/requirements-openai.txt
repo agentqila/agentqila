@@ -3,4 +3,4 @@
 # context-compiler. Install: python -m pip install -r python/tests/requirements-openai.txt
 # 3.37.0 is the release the tests were written on (docs/handoff/c3-r5-middleware/ledger.md) and passes in a
 # clean venv. Without it the SDK-dependent tests cannot run.
-openai==3.37.0
+openai==3.72.0
