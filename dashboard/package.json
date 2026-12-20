@@ -15,7 +15,7 @@
     "bench:explorer": "node scripts/bench-explorer.mjs"
   },
   "dependencies": {
-    "react": "^18.3.1",
+    "react": "^19.3.1",
     "react-dom": "^18.3.1",
     "react-grid-layout": "^2.2.4",
     "react-router-dom": "^7.18.5",
