@@ -1,0 +1,86 @@
+{
+ "name": "a group grant maps to the group's CC principal; a member's own SELECT does not borrow the group's USE",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "data-eng",
+      "privileges": [
+       "USE CATALOG"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "data-eng",
+      "privileges": [
+       "USE SCHEMA"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "data-eng",
+      "privileges": [
+       "SELECT"
+      ]
+     },
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.returns",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "grp_eng",
+    "full_name": "main.sales.orders",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

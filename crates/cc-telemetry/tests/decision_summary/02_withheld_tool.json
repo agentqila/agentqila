@@ -1,0 +1,63 @@
+{
+  "differs": true,
+  "name": "a withheld tool changes the summary",
+  "runs": [
+    {
+      "out": "{\"budget\":{\"action\":\"passed\",\"reason\":null},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"applied\",\"principal\":\"p_1\",\"project\":\"proj_1\",\"workspace\":\"ws_1\"},\"moderation\":null,\"tools\":{\"allowed\":[\"a\",\"b\"],\"withheld\":[{\"key\":\"mcp__x__rm\",\"reason\":\"not_granted\"}]}}",
+      "steps": [
+        {
+          "action": "applied",
+          "component": "identify",
+          "decision": "via user_token",
+          "detail": {
+            "chain": [],
+            "credential_id": "cr1",
+            "method": "user_token",
+            "principal": "p_1",
+            "project": "proj_1",
+            "request_id": "r1",
+            "workspace": "ws_1"
+          },
+          "duration_ms": 5
+        },
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [
+              "b",
+              "a"
+            ],
+            "withheld": [
+              {
+                "key": "mcp__x__rm",
+                "reason": "not_granted"
+              }
+            ]
+          },
+          "duration_ms": 5
+        },
+        {
+          "action": "passed",
+          "component": "budget",
+          "detail": {
+            "reason": null
+          },
+          "duration_ms": 5
+        },
+        {
+          "action": "passed",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        },
+        {
+          "action": "forwarded",
+          "component": "forward",
+          "duration_ms": 50
+        }
+      ]
+    }
+  ]
+}

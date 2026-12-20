@@ -1,0 +1,116 @@
+{
+ "name": "referenced tasks that are all the caller's are mapped to upstream ids",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "x"
+        }
+       ],
+       "referenceTaskIds": [
+        "a2at_T2bbbbbbbbbbbbbbbbbbbb",
+        "a2at_T3cccccccccccccccccccc"
+       ]
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup",
+    "need": {
+     "tasks": [],
+     "contexts": [],
+     "refs": [
+      "a2at_T2bbbbbbbbbbbbbbbbbbbb",
+      "a2at_T3cccccccccccccccccccc"
+     ]
+    }
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {
+     "tasks": {
+      "a2at_T2bbbbbbbbbbbbbbbbbbbb": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_alice",
+        "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-2"
+      },
+      "a2at_T3cccccccccccccccccccc": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_alice",
+        "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-3"
+      }
+     }
+    },
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "params": {
+      "message": {
+       "referenceTaskIds": [
+        "up-2",
+        "up-3"
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

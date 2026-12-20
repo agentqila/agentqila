@@ -1,0 +1,376 @@
+{
+  "schema": "cc.providers/1",
+  "retrieved": "2026-11-02",
+  "profiles": [
+    {
+      "id": "anthropic", "name": "Anthropic", "family": "anthropic",
+      "hosts": ["api.anthropic.com"], "base_path": "",
+      "auth": {"kind": "header", "header": "x-api-key"},
+      "usage": {"input": ["input_tokens"], "output": ["output_tokens"], "cache_read": ["cache_read_input_tokens"],
+                "cache_write": ["cache_creation_input_tokens"], "input_includes_cache": false},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "field"},
+      "models": [{"prefix": "claude-", "tier": "standard"}],
+      "verified": "verified", "checked": ["base_url", "auth", "usage"],
+      "deviations": ["requires the anthropic-version header", "cache writes are priced separately from input"],
+      "docs": ["https://docs.anthropic.com/en/api/messages"]
+    },
+    {
+      "id": "openai", "name": "OpenAI", "family": "openai_chat",
+      "hosts": ["api.openai.com"], "base_path": "/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens", "input_tokens"], "output": ["completion_tokens", "output_tokens"],
+                "cache_read": ["prompt_tokens_details.cached_tokens", "input_tokens_details.cached_tokens"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "gpt-", "tier": "standard"}, {"prefix": "o", "tier": "reasoning"}],
+      "verified": "verified", "checked": ["base_url", "auth", "usage"],
+      "deviations": ["the Responses API (/v1/responses) uses input_tokens and output_tokens"],
+      "docs": ["https://platform.openai.com/docs/api-reference/chat"]
+    },
+    {
+      "id": "chatgpt", "name": "ChatGPT account (Codex)", "family": "openai_responses",
+      "hosts": ["chatgpt.com"], "base_path": "/backend-api/codex",
+      "auth": {"kind": "passthrough"},
+      "paths": ["/v1/responses", "/v1/responses/compact", "/v1/alpha/search"],
+      "usage": {"input": ["input_tokens"], "output": ["output_tokens"],
+                "cache_read": ["input_tokens_details.cached_tokens"], "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "instructions"},
+      "verified": "claimed", "checked": [],
+      "deviations": ["the client's own ChatGPT sign-in (Authorization bearer, chatgpt-account-id) is the only credential: the proxy holds none",
+                     "reachable only as a routed upstream row (CC_UPSTREAMS_FILE); never as CC_UPSTREAM or from the embedded runtime",
+                     "plan usage, not API billing: calls are unpriced",
+                     "only the Responses create, compact and alpha search paths Codex calls are forwarded"],
+      "docs": ["docs/codex.md"]
+    },
+    {
+      "id": "azure_openai", "name": "Azure OpenAI", "family": "openai_chat",
+      "hosts": ["*.openai.azure.com", "*.cognitiveservices.azure.com", "*.services.ai.azure.com"], "base_path": "/openai",
+      "auth": {"kind": "header", "header": "api-key"},
+      "usage": {"input": ["prompt_tokens", "input_tokens"], "output": ["completion_tokens", "output_tokens"],
+                "cache_read": ["prompt_tokens_details.cached_tokens", "input_tokens_details.cached_tokens"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "verified": "claimed", "checked": ["auth", "base_url"],
+      "deviations": ["the model is the deployment name in the URL path (/openai/deployments/{name}/chat/completions) and the api-version query parameter is required",
+                     "Microsoft Entra tokens are sent as Authorization: Bearer instead of api-key",
+                     "replies carry content_filter_results; a filtered reply has finish_reason content_filter"],
+      "docs": ["https://learn.microsoft.com/en-us/azure/ai-foundry/openai/reference"]
+    },
+    {
+      "id": "xai", "name": "xAI Grok", "family": "openai_chat",
+      "hosts": ["api.x.ai"], "base_path": "/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens", "input_tokens"], "output": ["completion_tokens", "output_tokens"],
+                "cache_read": ["prompt_tokens_details.cached_tokens", "input_tokens_details.cached_tokens"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "grok-", "tier": "standard"}],
+      "verified": "claimed", "checked": ["base_url", "auth"],
+      "deviations": ["reasoning tokens are reported in output_tokens_details.reasoning_tokens (Responses shape)",
+                     "frequency_penalty and presence_penalty are not supported",
+                     "extra parameters: search_parameters, min_p, top_k"],
+      "docs": ["https://docs.x.ai/docs/api-reference"]
+    },
+    {
+      "id": "deepseek", "name": "DeepSeek", "family": "openai_chat",
+      "hosts": ["api.deepseek.com"], "base_path": "",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"],
+                "cache_read": ["prompt_cache_hit_tokens", "prompt_tokens_details.cached_tokens"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "deepseek-", "tier": "standard"}],
+      "verified": "claimed", "checked": ["usage"],
+      "deviations": ["message.reasoning_content (delta.reasoning_content when streaming) carries the reasoning before the answer",
+                     "usage reports prompt_cache_hit_tokens and prompt_cache_miss_tokens; prompt_tokens is their sum",
+                     "when streaming, usage arrives on the last content chunk",
+                     "required and named tool_choice return 400 in thinking mode",
+                     "stream_options without stream:true returns 400"],
+      "docs": ["https://api-docs.deepseek.com/api/create-chat-completion"]
+    },
+    {
+      "id": "mistral", "name": "Mistral", "family": "openai_chat",
+      "hosts": ["api.mistral.ai"], "base_path": "/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"],
+                "cache_read": ["prompt_tokens_details.cached_tokens"], "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "mistral-", "tier": "standard"}, {"prefix": "codestral", "tier": "standard"}],
+      "verified": "claimed", "checked": ["base_url", "auth"],
+      "deviations": ["safe_prompt injects a safety prompt before the conversation", "random_seed replaces seed",
+                     "tool_choice accepts any as well as required", "cached tokens are billed at 10 percent of input"],
+      "docs": ["https://docs.mistral.ai/api/"]
+    },
+    {
+      "id": "meta_llama", "name": "Meta Llama API", "family": "openai_chat",
+      "hosts": ["api.llama.com"], "base_path": "/compat/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"], "cache_read": [], "cache_write": [],
+                "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "Llama-", "tier": "standard"}],
+      "verified": "claimed", "checked": [],
+      "deviations": ["the documentation page could not be read in this environment; host, path and auth are from memory of the public compatibility guide"],
+      "docs": ["https://llama.developer.meta.com/docs/features/compatibility-with-openai"]
+    },
+    {
+      "id": "groq", "name": "Groq", "family": "openai_chat",
+      "hosts": ["api.groq.com"], "base_path": "/openai/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"], "cache_read": ["prompt_tokens_details.cached_tokens"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "verified": "claimed", "checked": ["base_url", "auth"],
+      "deviations": ["logprobs, logit_bias, top_logprobs and messages[].name return 400", "n must be 1",
+                     "temperature 0 is changed to 1e-8"],
+      "docs": ["https://console.groq.com/docs/openai"]
+    },
+    {
+      "id": "together", "name": "Together AI", "family": "openai_chat",
+      "hosts": ["api.together.ai", "us-api.together.ai", "api.together.xyz"], "base_path": "/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"],
+                "cache_read": ["prompt_tokens_details.cached_tokens", "cached_tokens"], "cache_write": [],
+                "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "verified": "verified", "checked": ["base_url", "auth", "usage"],
+      "deviations": ["cached_tokens sits in usage.prompt_tokens_details for reasoning models and at the top of usage for some others",
+                     "reasoning text is in message.reasoning or message.reasoning_content depending on the model",
+                     "model ids are namespaced (org/model)", "id and system_fingerprint use Together formats",
+                     "error type and code values are Together-specific; match on HTTP status"],
+      "docs": ["https://docs.together.ai/docs/openai-api-compatibility"]
+    },
+    {
+      "id": "fireworks", "name": "Fireworks AI", "family": "openai_chat",
+      "hosts": ["api.fireworks.ai"], "base_path": "/inference/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"], "cache_read": ["prompt_tokens_details.cached_tokens"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "accounts/", "tier": "standard"}],
+      "verified": "claimed", "checked": ["base_url", "auth"],
+      "deviations": ["max_tokens is lowered to fit the context window unless context_length_exceeded_behavior is error",
+                     "streaming usage arrives on the final chunk, the one with finish_reason",
+                     "the cached-token field name was not found in the documentation page read"],
+      "docs": ["https://docs.fireworks.ai/tools-sdks/openai-compatibility"]
+    },
+    {
+      "id": "perplexity", "name": "Perplexity", "family": "openai_chat",
+      "hosts": ["api.perplexity.ai"], "base_path": "",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"], "cache_read": [], "cache_write": [],
+                "input_includes_cache": true},
+      "capabilities": {"tools": false, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "sonar", "tier": "standard"}],
+      "verified": "claimed", "checked": ["base_url", "auth"],
+      "deviations": ["replies carry citations and search_results next to choices",
+                     "the newer Agent API uses input and output items, not messages and choices (not read by this family)",
+                     "the usage object was not shown on the documentation page read"],
+      "docs": ["https://docs.perplexity.ai/api-reference/chat-completions-post"]
+    },
+    {
+      "id": "qwen", "name": "Alibaba Qwen (DashScope compatible mode)", "family": "openai_chat",
+      "hosts": ["dashscope.aliyuncs.com", "dashscope-intl.aliyuncs.com", "dashscope-us.aliyuncs.com", "*.maas.aliyuncs.com"],
+      "base_path": "/compatible-mode/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"], "cache_read": ["prompt_tokens_details.cached_tokens"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "qwen", "tier": "standard"}],
+      "verified": "claimed", "checked": ["base_url", "auth"],
+      "deviations": ["keys are region-bound; a key from another region returns 401", "only messages[0] may be a system message",
+                     "system_fingerprint is returned empty", "streaming usage needs stream_options.include_usage",
+                     "the documentation lists regional workspace hosts and legacy dashscope hosts; the cached-token field was not found"],
+      "docs": ["https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope"]
+    },
+    {
+      "id": "openrouter", "name": "OpenRouter", "family": "openai_chat",
+      "hosts": ["openrouter.ai"], "base_path": "/api/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"],
+                "cache_read": ["prompt_tokens_details.cached_tokens"], "cache_write": ["prompt_tokens_details.cache_write_tokens"],
+                "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "verified": "verified", "checked": ["base_url", "auth", "usage"],
+      "deviations": ["finish_reason is normalized; the provider value is native_finish_reason",
+                     "the final streaming usage chunk has a non-empty choices array with a content-free delta",
+                     "usage also reports cost in credits, which is the provider-reported figure to reconcile against",
+                     "unsupported parameters are ignored, not rejected", "SSE comment lines may appear in the stream",
+                     "requests may fall back to another upstream provider, so the model that answered can differ from the one asked"],
+      "docs": ["https://openrouter.ai/docs/api-reference/overview"]
+    },
+    {
+      "id": "ollama", "name": "Ollama", "family": "openai_chat",
+      "hosts": ["localhost:11434", "127.0.0.1:11434", "ollama.com"], "base_path": "/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"], "cache_read": [], "cache_write": [],
+                "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "verified": "claimed", "checked": ["base_url", "auth"],
+      "deviations": ["the local server ignores the key; ollama.com (cloud) needs one", "tool_choice, logit_bias, user and n are not supported on chat",
+                     "streaming usage needs stream_options.include_usage"],
+      "docs": ["https://raw.githubusercontent.com/ollama/ollama/main/docs/api/openai-compatibility.mdx"]
+    },
+    {
+      "id": "vllm", "name": "vLLM server", "family": "openai_chat",
+      "hosts": ["localhost:8000", "127.0.0.1:8000"], "base_path": "/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["prompt_tokens"], "output": ["completion_tokens"], "cache_read": ["prompt_tokens_details.cached_tokens"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "verified": "claimed", "checked": [],
+      "deviations": ["self-hosted: add a profile with your own host when the server is not on localhost:8000",
+                     "the documentation page read did not state the port, the key flag or the usage fields"],
+      "docs": ["https://docs.vllm.ai/en/latest/serving/online_serving/"]
+    },
+    {
+      "id": "cohere", "name": "Cohere", "family": "cohere_chat",
+      "hosts": ["api.cohere.com"], "base_path": "/v2",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["billed_units.input_tokens", "tokens.input_tokens"], "output": ["billed_units.output_tokens", "tokens.output_tokens"],
+                "cache_read": [], "cache_write": [], "input_includes_cache": false},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "message"},
+      "models": [{"prefix": "command-", "tier": "standard"}, {"prefix": "c4ai-", "tier": "standard"}],
+      "verified": "verified", "checked": ["base_url", "auth", "usage"],
+      "deviations": ["usage is billed_units (what is charged), falling back to tokens; usage.cached_tokens is reported but not priced separately (no cache price is published)",
+                     "finish_reason is COMPLETE | STOP_SEQUENCE | MAX_TOKENS | TOOL_CALL | ERROR | TIMEOUT; the stream is typed events (message-start ... message-end), not OpenAI chunks",
+                     "tool_choice is REQUIRED or NONE (a mode, never a tool name); documents (RAG) and citations are read as text",
+                     "read against the public reference and the cohere / cohere-ai SDK types; never run against the live API"],
+      "docs": ["https://docs.cohere.com/reference/chat", "https://docs.cohere.com/reference/chat-stream"]
+    },
+    {
+          "id": "bedrock",
+          "name": "AWS Bedrock (Converse)",
+          "family": "bedrock_converse",
+          "hosts": [
+                "bedrock-runtime.us-east-2.amazonaws.com",
+                "bedrock-runtime.us-east-1.amazonaws.com",
+                "bedrock-runtime.us-west-2.amazonaws.com",
+                "bedrock-runtime.ap-south-2.amazonaws.com",
+                "bedrock-runtime.ap-south-1.amazonaws.com",
+                "bedrock-runtime.ap-northeast-3.amazonaws.com",
+                "bedrock-runtime.ap-northeast-2.amazonaws.com",
+                "bedrock-runtime.ap-southeast-1.amazonaws.com",
+                "bedrock-runtime.ap-southeast-2.amazonaws.com",
+                "bedrock-runtime.ap-northeast-1.amazonaws.com",
+                "bedrock-runtime.ca-central-1.amazonaws.com",
+                "bedrock-runtime.eu-central-1.amazonaws.com",
+                "bedrock-runtime.eu-west-1.amazonaws.com",
+                "bedrock-runtime.eu-west-2.amazonaws.com",
+                "bedrock-runtime.eu-south-1.amazonaws.com",
+                "bedrock-runtime.eu-west-3.amazonaws.com",
+                "bedrock-runtime.eu-south-2.amazonaws.com",
+                "bedrock-runtime.eu-north-1.amazonaws.com",
+                "bedrock-runtime.eu-central-2.amazonaws.com",
+                "bedrock-runtime.sa-east-1.amazonaws.com",
+                "bedrock-runtime.us-gov-east-1.amazonaws.com",
+                "bedrock-runtime.us-gov-west-1.amazonaws.com",
+                "bedrock-runtime-fips.us-east-2.amazonaws.com",
+                "bedrock-runtime-fips.us-east-1.amazonaws.com",
+                "bedrock-runtime-fips.us-west-2.amazonaws.com",
+                "bedrock-runtime-fips.ca-central-1.amazonaws.com",
+                "bedrock-runtime-fips.us-gov-east-1.amazonaws.com",
+                "bedrock-runtime-fips.us-gov-west-1.amazonaws.com"
+          ],
+          "base_path": "/model",
+          "auth": {
+                "kind": "sdk_signed"
+          },
+          "usage": {
+                "input": [
+                      "inputTokens"
+                ],
+                "output": [
+                      "outputTokens"
+                ],
+                "cache_read": [
+                      "cacheReadInputTokens"
+                ],
+                "cache_write": [
+                      "cacheWriteInputTokens"
+                ],
+                "input_includes_cache": false
+          },
+          "capabilities": {
+                "tools": true,
+                "streaming": true,
+                "system_prompt": "field"
+          },
+          "models": [
+                {
+                      "prefix": "anthropic.",
+                      "tier": "standard"
+                },
+                {
+                      "prefix": "us.anthropic.",
+                      "tier": "standard"
+                },
+                {
+                      "prefix": "amazon.",
+                      "tier": "standard"
+                },
+                {
+                      "prefix": "meta.",
+                      "tier": "standard"
+                },
+                {
+                      "prefix": "mistral.",
+                      "tier": "standard"
+                },
+                {
+                      "prefix": "cohere.",
+                      "tier": "standard"
+                }
+          ],
+          "verified": "claimed",
+          "checked": [
+                "base_url",
+                "usage"
+          ],
+          "deviations": [
+                "requests are SigV4-signed by the AWS SDK, so the call is governed at the SDK method (boto3 converse / converse_stream, the Node client's send of ConverseCommand / ConverseStreamCommand), never at the HTTP layer; the proxy cannot sign for the caller and refuses the route",
+                "the model id is in the URL path (/model/{modelId}/converse), not in the body",
+                "streams are the binary event-stream format, read by the SDK; the runtime sees each parsed event",
+                "other operations (InvokeModel, InvokeModelWithResponseStream, ApplyGuardrail, GetAsyncInvoke, ...) are refused unsupported_path",
+                "inputTokens is read as excluding cache reads and writes (the Anthropic reading); the documentation read does not state it",
+                "regions and FIPS endpoints are listed from the AWS endpoint table read 2026-11-02; a region not listed, a VPC endpoint or a custom endpoint needs your own profile row"
+          ],
+          "docs": [
+                "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html",
+                "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html",
+                "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+          ]
+    },
+    {
+      "id": "gemini", "name": "Google Gemini API", "family": "gemini",
+      "hosts": ["generativelanguage.googleapis.com"], "base_path": "/v1beta",
+      "auth": {"kind": "header", "header": "x-goog-api-key"},
+      "usage": {"input": ["promptTokenCount"], "output": ["candidatesTokenCount"], "cache_read": ["cachedContentTokenCount"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "field"},
+      "models": [{"prefix": "gemini-", "tier": "standard"}],
+      "verified": "claimed", "checked": ["auth", "usage"],
+      "deviations": ["the model is in the URL path (/v1beta/models/{model}:generateContent), not in the body",
+                     "streaming is :streamGenerateContent with alt=sse; each event is a whole GenerateContentResponse and usageMetadata is cumulative (the last one counts)",
+                     "promptTokenCount includes cachedContentTokenCount; billed input also includes toolUsePromptTokenCount; thoughtsTokenCount is billed as output and is not in candidatesTokenCount (the gemini family reader adds them, the profile mapping alone does not)",
+                     "errors are {error: {code, message, status}}",
+                     "the base host was read in the google-genai SDK source and the x-goog-api-key header in its request code; the documentation page read did not state either; no live call was made"],
+      "docs": ["https://aistudio.google.com/api-reference/generate-content", "https://github.com/googleapis/python-genai"]
+    },
+    {
+      "id": "vertex_gemini", "name": "Google Vertex AI (Gemini publisher models)", "family": "gemini",
+      "hosts": ["aiplatform.googleapis.com", "*-aiplatform.googleapis.com"], "base_path": "/v1",
+      "auth": {"kind": "bearer"},
+      "usage": {"input": ["promptTokenCount"], "output": ["candidatesTokenCount"], "cache_read": ["cachedContentTokenCount"],
+                "cache_write": [], "input_includes_cache": true},
+      "capabilities": {"tools": true, "streaming": true, "system_prompt": "field"},
+      "models": [{"prefix": "gemini-", "tier": "standard"}],
+      "verified": "claimed", "checked": ["usage"],
+      "deviations": ["path is /v1/projects/{p}/locations/{l}/publishers/google/models/{model}:generateContent (v1beta1 also); an API key in express mode is sent as x-goog-api-key",
+                     "regional hosts are {location}-aiplatform.googleapis.com, the global one aiplatform.googleapis.com; mTLS hosts (*.mtls.googleapis.com) are not listed",
+                     "Anthropic and Llama partner models on Vertex use other paths (rawPredict) and are refused unsupported_path",
+                     "the hosts were read in the google-genai SDK source; the documentation page read gave no REST path; no live call was made"],
+      "docs": ["https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference"]
+    }
+  ]
+}

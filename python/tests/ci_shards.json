@@ -1,0 +1,19 @@
+{
+  "total": 6,
+  "reserved": [
+    1
+  ],
+  "pins": {
+    "python/tests/test_c3_demos.py": 1,
+    "python/tests/test_console_walkthrough_browser.py": 2,
+    "python/tests/test_cost_browser.py": 3,
+    "python/tests/test_debugger_socket_browser.py": 2,
+    "python/tests/test_explorer_browser.py": 3,
+    "python/tests/test_guard_page_browser.py": 2,
+    "python/tests/test_shell_browser.py": 3,
+    "python/tests/test_tools_browser.py": 2,
+    "python/tests/test_top_fixes_browser.py": 3,
+    "python/tests/test_trace_graph_browser.py": 2,
+    "python/tests/test_workspace_browser.py": 3
+  }
+}

@@ -1,0 +1,101 @@
+{
+ "name": "empty-request",
+ "config": {
+  "max_conversations": 64,
+  "max_pieces": 50000,
+  "max_instances": 8,
+  "enabled": true
+ },
+ "requests": [
+  {
+   "conv": "c",
+   "pieces": [],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ],
+    [
+     "m0",
+     "fix the tests"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  }
+ ],
+ "out": [
+  {
+   "seen_before": [],
+   "decisions": [],
+   "new": 0,
+   "resent": 0,
+   "sizes": {
+    "c": 0
+   }
+  },
+  {
+   "seen_before": [
+    false
+   ],
+   "decisions": [
+    true
+   ],
+   "new": 1,
+   "resent": 0,
+   "sizes": {
+    "c": 1
+   }
+  },
+  {
+   "seen_before": [],
+   "decisions": [],
+   "new": 0,
+   "resent": 0,
+   "sizes": {
+    "c": 1
+   }
+  },
+  {
+   "seen_before": [
+    true,
+    false
+   ],
+   "decisions": [
+    false,
+    true
+   ],
+   "new": 1,
+   "resent": 1,
+   "sizes": {
+    "c": 2
+   }
+  }
+ ]
+}

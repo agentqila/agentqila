@@ -1,0 +1,46 @@
+{
+ "name": "anthropic: last user message is found past a trailing assistant",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": "b"
+    }
+   ]
+  },
+  "text": "[AgentQila: some content was redacted]"
+ },
+ "out": {
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "a"
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: some content was redacted]"
+     }
+    ]
+   },
+   {
+    "role": "assistant",
+    "content": "b"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "name": "the conversation key of a body with no messages is empty",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "cohere_chat",
+  "body": {}
+ },
+ "out": ""
+}

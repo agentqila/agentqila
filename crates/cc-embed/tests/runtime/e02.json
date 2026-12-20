@@ -1,0 +1,67 @@
+{
+ "id": "e02",
+ "name": "moderation floor block",
+ "family": "anthropic",
+ "route": "/v1/messages",
+ "headers": [
+  [
+   "anthropic-version",
+   "2023-06-01"
+  ]
+ ],
+ "request": {
+  "model": "claude-sonnet-4-5",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:e02] cc-golden-floor-marker"
+   }
+  ],
+  "max_tokens": 1024
+ },
+ "provider_reply": null,
+ "setup": {},
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 400,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "invalid_request_error",
+     "code": "content_moderation",
+     "message": "AgentQila: this request was blocked by content moderation (Sexual content involving minors). It cannot be sent; change the message. Rules: the dashboard's Safety page.",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "blocked"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"blocked\",\"rules\":[\"builtin.moderation.sexual_minors\"]},\"tools\":null}",
+  "refused": {
+   "status": 400,
+   "component": "content_moderation",
+   "code": null
+  }
+ }
+}

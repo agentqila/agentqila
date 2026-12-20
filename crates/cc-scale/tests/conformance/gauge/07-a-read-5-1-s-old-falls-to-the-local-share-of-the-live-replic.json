@@ -1,0 +1,73 @@
+{
+ "name": "a read 5.1 s old falls to the local share of the live replicas, self included",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 9,
+    "now": 100.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 100.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "b",
+      "c"
+     ],
+     "rows": [
+      {
+       "scope": "ws_streams",
+       "key": "w1",
+       "replica": "b",
+       "value": 2
+      }
+     ]
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 9,
+    "now": 105.1
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 9,
+    "now": 105.1,
+    "times": 3
+   },
+   {
+    "op": "status",
+    "now": 105.1
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "ok",
+   {
+    "count": 1,
+    "limit": 3,
+    "mode": "degraded"
+   },
+   {
+    "admitted": 2,
+    "refused": 1
+   },
+   {
+    "mode": "degraded",
+    "live": 3,
+    "level": 3
+   }
+  ]
+ }
+}

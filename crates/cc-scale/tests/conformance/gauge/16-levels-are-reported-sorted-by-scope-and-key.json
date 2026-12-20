@@ -1,0 +1,56 @@
+{
+ "name": "levels are reported sorted by scope and key",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w2",
+    "limit": null,
+    "now": 0.0
+   },
+   {
+    "op": "enter",
+    "scope": "guard_subagents",
+    "key": "w1",
+    "limit": null,
+    "now": 0.0
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": null,
+    "now": 0.0
+   },
+   {
+    "op": "current"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "admit",
+   "admit",
+   [
+    {
+     "scope": "guard_subagents",
+     "key": "w1",
+     "value": 1
+    },
+    {
+     "scope": "ws_streams",
+     "key": "w1",
+     "value": 1
+    },
+    {
+     "scope": "ws_streams",
+     "key": "w2",
+     "value": 1
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "name": "client-executed outputs are tool output (compress): shell, local shell and patch",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "local_shell_call_output",
+     "id": "lo1",
+     "output": "{\"stdout\":\"ok\"}"
+    },
+    {
+     "type": "shell_call_output",
+     "call_id": "s1",
+     "output": [
+      {
+       "stdout": "out",
+       "stderr": "err",
+       "outcome": {
+        "type": "exit",
+        "exit_code": 0
+       }
+      }
+     ]
+    },
+    {
+     "type": "apply_patch_call_output",
+     "call_id": "p1",
+     "status": "completed",
+     "output": "Updated a.py"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "{\"stdout\":\"ok\"}"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "output",
+    0,
+    "stdout"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "out"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "output",
+    0,
+    "stderr"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "err"
+  },
+  {
+   "path": [
+    "input",
+    2,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "Updated a.py"
+  }
+ ]
+}

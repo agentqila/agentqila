@@ -1,0 +1,96 @@
+# Block a pull request that makes your prompt, model or agent worse (docs/eval.md "Regression gate", docs/ci.md).
+#
+# What it does: runs the golden dataset against the candidate in this pull request, gates the result against the baseline
+# pinned in evals/baseline-pin.json (committed to the repository, so CI needs no database), uploads the JSON, JUnit and
+# markdown reports, and comments the verdict on the pull request. The job fails with the gate's exit code:
+# 0 pass, 1 regressed, 2 invalid input or not comparable, 3 a run was capped, 4 a required metric had too few items.
+#
+# Keys: none are needed for mechanical metrics. A judge key is read from the environment variable NAMED by
+# --judge-key-env (set JUDGE_API_KEY as a repository secret); it is never printed, and the gate output contains ids,
+# metric names and numbers only.
+#
+# Pin a baseline once, from a run you trust on the main branch:
+#   agentqila eval run --dataset evals/golden.jsonl --target evals.target:answer --report-json main-report.json
+#   agentqila eval baseline pin --dataset golden --report main-report.json --baseline-file evals/baseline-pin.json
+name: eval-gate
+
+on:
+  pull_request:
+    paths: ["prompts/**", "agents/**", "evals/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install agentqila pyyaml
+      - name: Run the golden dataset against the candidate
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          # JUDGE_API_KEY: ${{ secrets.JUDGE_API_KEY }}   # only for judged metrics, named by --judge-key-env
+        run: |
+          agentqila eval run \
+            --dataset evals/golden.jsonl \
+            --target evals.target:answer \
+            --target-label "${{ github.head_ref || github.ref_name }}@${{ github.sha }}" \
+            --metrics tool_call_correctness,trajectory_match,step_efficiency \
+            --report-json eval-report.json
+          # judged metrics instead (the same judge and rubric on both sides, or the gate says not comparable):
+          #   --metrics answer_correctness --judge anthropic:your-judge-model --judge-base-url https://proxy.example.internal \
+          #   --judge-key-env JUDGE_API_KEY --judge-price-in 1.0 --judge-price-out 5.0 --budget-usd 2 --judge-content on
+      - name: Gate against the pinned baseline
+        id: gate
+        run: |
+          set +e
+          agentqila eval gate \
+            --dataset golden \
+            --baseline pinned \
+            --baseline-file evals/baseline-pin.json \
+            --candidate eval-report.json \
+            --policy evals/gate-policy.yml \
+            --out-json eval-gate.json \
+            --out-junit eval-gate-junit.xml \
+            --out-markdown eval-gate.md
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-gate-reports
+          path: |
+            eval-report.json
+            eval-gate.json
+            eval-gate-junit.xml
+            eval-gate.md
+      - name: Show the verdict in the job summary
+        if: always()
+        run: |
+          if [ -f eval-gate.md ]; then cat eval-gate.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('eval-gate.md')) return;
+            const marker = '<!-- eval-gate -->';
+            const body = marker + '\n' + fs.readFileSync('eval-gate.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const existing = (await github.rest.issues.listComments({ owner, repo, issue_number })).data.find(c => c.body && c.body.startsWith(marker));
+            if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+      - name: Fail the job when the gate failed
+        if: steps.gate.outputs.code != '0'
+        run: exit ${{ steps.gate.outputs.code }}

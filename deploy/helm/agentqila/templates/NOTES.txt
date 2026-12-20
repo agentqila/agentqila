@@ -1,0 +1,23 @@
+AgentQila {{ .Chart.AppVersion }} (chart {{ .Chart.Version }}) in namespace {{ .Release.Namespace }}.
+
+Proxy:     http://{{ include "aq.fullname" . }}-proxy.{{ .Release.Namespace }}:{{ .Values.proxy.port }}  (point ANTHROPIC_BASE_URL here, or at your ingress)
+Dashboard: {{ .Values.config.dashboardPublicUrl }}
+
+Check:   kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/instance={{ .Release.Name }}
+{{- if .Values.demoPostgres.enabled }}
+
+WARNING: demoPostgres is enabled. It keeps data on an emptyDir and is NOT FOR PRODUCTION.
+{{- end }}
+{{- if lt (int .Values.config.drainInflightSeconds) 600 }}
+
+WARNING: config.drainInflightSeconds is {{ .Values.config.drainInflightSeconds }}. On every rollout and scale-down, a proxy
+pod serves {{ .Values.config.drainSeconds }} s more, waits {{ .Values.config.drainInflightSeconds }} s for in-flight requests, then ends every
+stream still open with a `proxy_shutting_down` error event. Agent streams longer than about
+{{ add .Values.config.drainSeconds .Values.config.drainInflightSeconds }} s are cut. Raise it (up to 3600) if your clients hold long streams.
+{{- end }}
+{{- if not .Values.persistence.enabled }}
+
+WARNING: persistence is off: key files and the dashboard users file are lost when a pod is replaced.
+{{- end }}
+
+Upgrades: upgrade every proxy replica before enabling act-as-the-caller (OBO); see docs/deployment/kubernetes.md.

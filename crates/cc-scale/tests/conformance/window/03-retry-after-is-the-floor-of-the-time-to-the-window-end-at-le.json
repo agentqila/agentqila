@@ -1,0 +1,62 @@
+{
+ "name": "retry-after is the floor of the time to the window end, at least 1",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 0,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 0,
+    "now": 0.5
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 0,
+    "now": 59.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 0,
+    "now": 59.999
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 0,
+    "now": 3600.25
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 59
+   },
+   {
+    "retry_after": 1
+   },
+   {
+    "retry_after": 1
+   },
+   {
+    "retry_after": 59
+   }
+  ]
+ }
+}

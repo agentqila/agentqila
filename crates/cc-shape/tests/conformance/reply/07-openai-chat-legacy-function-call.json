@@ -1,0 +1,40 @@
+{
+ "name": "openai chat: legacy function_call",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_chat",
+  "reply": {
+   "choices": [
+    {
+     "message": {
+      "content": null,
+      "function_call": {
+       "name": "f",
+       "arguments": "{\"q\":\"x\"}"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "choices",
+    0,
+    "message",
+    "function_call",
+    "arguments"
+   ],
+   "inner": [
+    "q"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "x"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{"name": "add_note appends to the last user message only; cap_max_tokens lowers max_tokens",
+ "rules": [{"id": "short", "on": "before_request", "scope": "request",
+            "when": {"all": [{"metric": "request.max_tokens", "op": ">", "value": 1000}]},
+            "then": [{"action": "add_note", "text": "Keep answers short."}, {"action": "cap_max_tokens", "max": 1000}]}],
+ "steps": [
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-e", "root_run_id": "run-e", "turn_seq": 2, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r1", "now": 1791779400, "starts_turn": true},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 4096, "messages": [{"role": "user", "content": "first"}, {"role": "assistant", "content": "ok"}, {"role": "user", "content": "second"}]}},
+   "expect": {"block": null,
+              "request": {"model": "claude-sonnet-5-5", "max_tokens": 1000,
+                          "messages": [{"role": "user", "content": "first"}, {"role": "assistant", "content": "ok"},
+                                       {"role": "user", "content": [{"type": "text", "text": "second"}, {"type": "text", "text": "[AgentQila] Keep answers short."}]}]}}}
+ ]}

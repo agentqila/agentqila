@@ -1,0 +1,60 @@
+{
+ "name": "the highest role any group maps to",
+ "request": {
+  "v": 1,
+  "op": "org_role",
+  "groups": [
+   "grp-all",
+   "grp-ops",
+   "grp-admins"
+  ],
+  "role_mappings": [
+   {
+    "group": "grp-ops",
+    "role": "operator"
+   },
+   {
+    "group": "grp-admins",
+    "role": "admin"
+   },
+   {
+    "group": "grp-all",
+    "role": "viewer"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "role": "admin"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "org_role",
+    "groups": [
+     "grp-all",
+     "grp-ops"
+    ],
+    "role_mappings": [
+     {
+      "group": "grp-ops",
+      "role": "operator"
+     },
+     {
+      "group": "grp-admins",
+      "role": "admin"
+     },
+     {
+      "group": "grp-all",
+      "role": "viewer"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "role": "operator"
+   }
+  }
+ ]
+}

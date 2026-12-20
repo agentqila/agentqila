@@ -1,0 +1,108 @@
+{
+ "name": "IP literals of any spelling are refused",
+ "request": {
+  "v": 1,
+  "op": "push_url",
+  "url": "https://[::1]/cb",
+  "allowed_hosts": [
+   ".hooks.example.com",
+   "push.example.org"
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "push_url_ip_literal"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://169.254.169.254/latest",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_ip_literal"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://2130706433/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_ip_literal"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://0x7f000001/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_ip_literal"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://127.1/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_ip_literal"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a.hooks.example.com.0x7f/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_ip_literal"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://10.0.0.1:8443/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_ip_literal"
+   }
+  }
+ ]
+}

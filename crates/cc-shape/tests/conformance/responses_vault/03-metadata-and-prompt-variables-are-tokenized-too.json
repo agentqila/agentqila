@@ -1,0 +1,46 @@
+{
+ "name": "metadata and prompt variables are tokenized too",
+ "op": "vault_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "metadata": {
+    "a": "m"
+   },
+   "prompt": {
+    "variables": {
+     "v": "p"
+    }
+   }
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "prompt",
+    "variables",
+    "v"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "p"
+  },
+  {
+   "path": [
+    "metadata",
+    "a"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "m"
+  }
+ ]
+}

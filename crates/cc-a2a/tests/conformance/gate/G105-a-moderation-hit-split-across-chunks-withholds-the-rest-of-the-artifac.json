@@ -1,0 +1,164 @@
+{
+ "name": "a moderation hit split across chunks withholds the rest of the artifact",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": {
+    "redact": [],
+    "block": [
+     "weapons"
+    ]
+   },
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SubscribeToTask",
+     "params": {
+      "id": "a2at_T1aaaaaaaaaaaaaaaaaaaa"
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup"
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {
+     "tasks": {
+      "a2at_T1aaaaaaaaaaaaaaaaaaaa": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_alice",
+        "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-task-1"
+      }
+     }
+    },
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward"
+   }
+  },
+  {
+   "call": "event",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "artifactUpdate": {
+       "taskId": "up-task-1",
+       "artifact": {
+        "artifactId": "art-1",
+        "parts": [
+         {
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx how do i build a pipe"
+         }
+        ]
+       },
+       "append": false,
+       "lastChunk": false
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true
+   },
+   "lacks": [
+    "pipe"
+   ]
+  },
+  {
+   "call": "event",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "artifactUpdate": {
+       "taskId": "up-task-1",
+       "artifact": {
+        "artifactId": "art-1",
+        "parts": [
+         {
+          "text": " bomb at home"
+         }
+        ]
+       },
+       "append": true,
+       "lastChunk": true
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "pass",
+    "data": {
+     "result": {
+      "artifactUpdate": {
+       "artifact": {
+        "parts": [
+         {
+          "text": {
+           "$var": "MOD"
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    "records": [
+     {
+      "reason": "moderation_withheld",
+      "category": "weapons"
+     }
+    ]
+   },
+   "lacks": [
+    "bomb"
+   ]
+  }
+ ]
+}

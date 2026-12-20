@@ -1,0 +1,92 @@
+{
+ "name": "a request ending with a user text starts a turn",
+ "op": "starts_turn",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "systemInstruction": {
+    "parts": [
+     {
+      "text": "You answer briefly."
+     }
+    ]
+   },
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "What is the weather in Oslo?"
+      },
+      {
+       "inlineData": {
+        "mimeType": "image/png",
+        "data": "AAAA"
+       }
+      }
+     ]
+    },
+    {
+     "role": "model",
+     "parts": [
+      {
+       "text": "Let me look."
+      },
+      {
+       "functionCall": {
+        "id": "c1",
+        "name": "get_weather",
+        "args": {
+         "city": "Oslo",
+         "units": "metric",
+         "n": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "functionResponse": {
+        "id": "c1",
+        "name": "get_weather",
+        "response": {
+         "output": "12 degrees and cloudy"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "model",
+     "parts": [
+      {
+       "text": "It is 12 degrees."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "thanks, and tomorrow?"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "functionDeclarations": [
+      {
+       "name": "get_weather",
+       "description": "Weather for a city."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": true
+}

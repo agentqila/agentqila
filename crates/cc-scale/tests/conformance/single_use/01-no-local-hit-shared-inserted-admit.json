@@ -1,0 +1,11 @@
+{
+ "name": "no local hit, shared inserted: admit",
+ "op": "single_use",
+ "in": {
+  "local_hit": false,
+  "shared": "inserted"
+ },
+ "out": {
+  "outcome": "admit"
+ }
+}

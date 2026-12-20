@@ -1,0 +1,34 @@
+{
+ "name": "an entry without a limit is always counted",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": null,
+    "now": 0.0,
+    "times": 5
+   },
+   {
+    "op": "current"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "admitted": 5,
+    "refused": 0
+   },
+   [
+    {
+     "scope": "ws_streams",
+     "key": "w1",
+     "value": 5
+    }
+   ]
+  ]
+ }
+}

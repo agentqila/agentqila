@@ -1,0 +1,42 @@
+{
+ "name": "admit-warning",
+ "why": "crossing warn_pct warns once, as the proxy does",
+ "op": "lease_admit",
+ "in": {
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 1000000,
+   "spent_snapshot_micros": 7400000,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "block",
+   "exhausted": false
+  },
+  "debits": [
+   {
+    "micros": 200000
+   }
+  ],
+  "now": 1792756800.0
+ },
+ "out": {
+  "ok": true,
+  "verdict": {
+   "action": "warn",
+   "reason": "budget_warning",
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "spent_micros": 7600000,
+   "limit_micros": 10000000,
+   "pct": 76.0,
+   "resets_at_s": 1793491200.0,
+   "stale_s": 0.0,
+   "first": true
+  },
+  "debited_micros": 200000,
+  "remaining_micros": 800000,
+  "refresh": false
+ },
+ "exact": true
+}

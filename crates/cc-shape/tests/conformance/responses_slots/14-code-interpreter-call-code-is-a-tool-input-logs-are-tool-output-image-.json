@@ -1,0 +1,59 @@
+{
+ "name": "code_interpreter_call: code is a tool input; logs are tool output; image outputs are not text",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "code_interpreter_call",
+     "id": "ci_1",
+     "container_id": "cntr_1",
+     "code": "print(1)",
+     "outputs": [
+      {
+       "type": "logs",
+       "logs": "1\n"
+      },
+      {
+       "type": "image",
+       "url": "https://x/p.png"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "code"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "print(1)"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "outputs",
+    0,
+    "logs"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "1\n"
+  }
+ ]
+}

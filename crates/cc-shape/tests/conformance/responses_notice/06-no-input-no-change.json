@@ -1,0 +1,14 @@
+{
+ "name": "no input, no change",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "m"
+  },
+  "text": "[notice]"
+ },
+ "out": {
+  "model": "m"
+ }
+}

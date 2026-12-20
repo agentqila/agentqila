@@ -1,0 +1,160 @@
+{
+ "name": "Responses reply: client-run built-in calls (computer_call, local_shell_call, shell_call) decided by their request tool's type and replaced when withheld",
+ "shape": "openai_responses",
+ "verdicts": {
+  "computer_use_preview": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_cu",
+   "chain_failed": 0
+  },
+  "local_shell": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_ls",
+   "chain_failed": 0
+  },
+  "shell": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  }
+ },
+ "reply": {
+  "body": {
+   "id": "r",
+   "object": "response",
+   "status": "completed",
+   "output": [
+    {
+     "type": "message",
+     "id": "m_1",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "working",
+       "annotations": []
+      }
+     ]
+    },
+    {
+     "type": "computer_call",
+     "id": "cu_1",
+     "call_id": "call_1",
+     "action": {
+      "type": "type",
+      "text": "SECRET"
+     },
+     "pending_safety_checks": [],
+     "status": "completed"
+    },
+    {
+     "type": "local_shell_call",
+     "id": "ls_1",
+     "call_id": "call_2",
+     "action": {
+      "type": "exec",
+      "command": [
+       "cat",
+       "SECRET"
+      ],
+      "env": {}
+     },
+     "status": "completed"
+    },
+    {
+     "type": "shell_call",
+     "id": "sh_1",
+     "call_id": "call_3",
+     "action": {
+      "commands": [
+       "ls"
+      ]
+     },
+     "status": "completed"
+    },
+    {
+     "type": "function_call",
+     "id": "fc_1",
+     "call_id": "call_4",
+     "name": "get_weather",
+     "arguments": "{}"
+    }
+   ]
+  },
+  "expect": {
+   "ok": true,
+   "changed": true,
+   "body": {
+    "output": [
+     {
+      "type": "message",
+      "content": [
+       {
+        "text": "working"
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "[AgentQila: the call to tool \"computer_use_preview\" was withheld: it is not permitted in this workspace (no_grant)]",
+        "annotations": []
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "[AgentQila: the call to tool \"local_shell\" was withheld: it is not permitted in this workspace (no_grant)]",
+        "annotations": []
+       }
+      ]
+     },
+     {
+      "type": "shell_call",
+      "call_id": "call_3"
+     },
+     {
+      "type": "function_call",
+      "name": "get_weather"
+     }
+    ]
+   },
+   "withheld": [
+    {
+     "key": "computer_use_preview",
+     "reason": "no_grant",
+     "asset_id": "asset_cu"
+    },
+    {
+     "key": "local_shell",
+     "reason": "no_grant",
+     "asset_id": "asset_ls"
+    }
+   ]
+  }
+ },
+ "finish": {
+  "replaced": 2,
+  "withheld": [
+   {
+    "key": "computer_use_preview"
+   },
+   {
+    "key": "local_shell"
+   }
+  ]
+ }
+}

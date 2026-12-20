@@ -1,0 +1,68 @@
+{
+ "name": "a replace without a path sets each attribute of its value object",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "User",
+  "current": {
+   "userName": "alice@example.com",
+   "externalId": "oid-alice",
+   "displayName": "Alice Example",
+   "email": "alice@example.com",
+   "active": true
+  },
+  "operations": [
+   {
+    "op": "Replace",
+    "value": {
+     "active": false
+    }
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "next": {
+   "userName": "alice@example.com",
+   "externalId": "oid-alice",
+   "displayName": "Alice Example",
+   "email": "alice@example.com",
+   "active": false
+  }
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "alice@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice Example",
+     "email": "alice@example.com",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "value": {
+       "userName": "alice2@example.com",
+       "emails[type eq \"work\"].value": "alice2@example.com"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "next": {
+     "userName": "alice2@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice Example",
+     "email": "alice2@example.com",
+     "active": true
+    }
+   }
+  }
+ ]
+}

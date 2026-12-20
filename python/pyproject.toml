@@ -1,0 +1,117 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "agentqila"
+description = "Govern, compress and evaluate every LLM call your agents make — one control plane, on-premise."
+requires-python = ">=3.9"
+license = {text = "MIT OR Apache-2.0"}
+# Copies of the repository-root licence texts (PEP 639 paths cannot leave this directory); they land in the
+# wheel's .dist-info/licenses/ and in the sdist. Keep them identical to ../LICENSE-MIT and ../LICENSE-APACHE.
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+readme = "README.md"
+keywords = ["llm", "compression", "context", "agents", "pii", "guardrails", "observability", "governance", "mcp", "audit", "claude-code"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
+]
+dynamic = ["version"]
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.30"]
+langchain = ["langchain-core>=0.2"]
+strands = ["strands-agents>=0.1"]
+langgraph = ["langgraph>=0.2", "langchain-core>=0.2"]
+crewai = ["crewai>=0.60"]
+autogen = ["pyautogen>=0.2"]
+llamaindex = ["llama-index-core>=0.10"]
+postgres = ["psycopg[binary]>=3.2", "psycopg_pool>=3.1"]
+# everything `aq quickstart` / `aq up` need on a bare machine: the dashboard's web stack and an embedded Postgres (no Docker
+# needed). Deliberately without the Anthropic SDK (about 40 MB installed): quickstart proves governance against a scripted
+# provider, and only the embedded `aq demo` imports it (it says `pip install anthropic` when missing).
+local = ["fastapi>=0.100", "uvicorn>=0.20", "psycopg[binary]>=3.2", "psycopg_pool>=3.1", "pgserver>=0.1.4"]
+dashboard = ["fastapi>=0.100", "uvicorn>=0.20", "psycopg[binary]>=3.2", "psycopg_pool>=3.1"]
+mcp = ["mcp>=1.0"]
+aws = ["boto3>=1.28"]
+google = ["google-genai>=1.0"]
+bedrock = ["boto3>=1.28"]
+kms-aws = ["boto3>=1.28"]
+kms-azure = ["azure-keyvault-keys>=4.8", "azure-identity>=1.15"]
+kms-gcp = ["google-cloud-kms>=2.19"]
+vertex = ["google-genai>=1.0", "google-cloud-aiplatform>=1.38"]
+semantic-kernel = ["semantic-kernel>=1.0"]
+salesforce = []
+sap = []
+oracle = ["oci>=2.100"]
+palantir = []
+snowflake = ["snowflake-ml-python>=1.5"]
+prompt-scoring = ["httpx>=0.27", "psycopg[binary]>=3.2", "psycopg_pool>=3.1"]
+otel = ["opentelemetry-api>=1.27,<2", "opentelemetry-sdk>=1.27,<2", "opentelemetry-exporter-otlp-proto-http>=1.27,<2"]
+otel-grpc = ["agentqila[otel]", "opentelemetry-exporter-otlp-proto-grpc>=1.27,<2"]
+embedded-langchain = ["langchain>=1.4.4", "langchain-core>=1.6.9", "langgraph>=1.2.14", "langgraph-prebuilt>=1.1.0", "langchain-anthropic>=1.7.5", "langchain-openai>=1.7.0"]
+embedded-openai-agents = ["openai-agents>=0.22.1"]
+embedded-claude-agent = ["claude-agent-sdk>=0.2.100"]
+embedded-strands = ["strands-agents[anthropic,openai]>=1.58.0"]
+embedded-crewai = ["crewai>=1.15.34,<1.16"]
+embedded-autogen = ["autogen-agentchat>=0.7.5", "autogen-ext[openai,anthropic]>=0.7.5", "anthropic>=0.48,<1"]
+embedded-adk = ["google-adk>=2.13,<3"]
+embedded-semantic-kernel = ["semantic-kernel>=1.46.0", "openai>=1.98", "anthropic"]
+all = [
+    "agentqila[openai,anthropic,langchain,langgraph,strands,crewai,autogen,llamaindex,postgres,dashboard,mcp,aws,google,vertex,semantic-kernel,oracle,snowflake,prompt-scoring,otel]",
+]
+
+[project.urls]
+Homepage = "https://github.com/agentqila/agentqila"
+Repository = "https://github.com/agentqila/agentqila"
+Documentation = "https://agentqila.github.io/agentqila"
+"Bug Tracker" = "https://github.com/agentqila/agentqila/issues"
+
+[project.scripts]
+cc-dashboard = "context_compiler.dashboard:main"
+cc-workbench = "context_compiler.workbench:main"
+agentqila = "context_compiler.cli:main"
+aq = "context_compiler.cli:main"
+# deprecated aliases, kept so existing installs and scripts keep working; use `agentqila` / `aq`
+context-compiler = "context_compiler.cli:main"
+cc = "context_compiler.cli:main"
+
+[project.entry-points.pytest11]
+agentqila = "agentqila_pytest"
+
+[tool.maturin]
+manifest-path = "../crates/cc-python/Cargo.toml"
+python-source = "."
+module-name = "context_compiler._core"
+features = ["pyo3/extension-module"]
+# the proxy (copied here by python/build_wheel.py; git-ignored, so it must be forced in): into the wheel, and into the
+# sdist so that a wheel built from the sdist carries it too
+include = [
+    { path = "context_compiler/py.typed", format = "wheel" },
+    { path = "context_compiler/py.typed", format = "sdist" },
+    # the pytest entry point: a light top-level shim that must not live inside the package (importing the package loads the native core)
+    { path = "agentqila_pytest.py", format = "wheel" },
+    { path = "agentqila_pytest.py", format = "sdist" },
+    { path = "context_compiler/_proxy/*.py", format = "wheel" },
+    { path = "context_compiler/_proxy/*.py", format = "sdist" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "ollama: needs a live local Ollama judge (auto-skipped when it is not reachable)",
+    "perf: timing benchmark with a latency budget; left out of the default run (run with -m perf)",
+    "browser: drives the built dashboard in headless Chromium (Playwright); skipped when Playwright is not installed",
+    "slow: minutes-long end-to-end measure (real proxy subprocesses); runs in the default run (deselect with -m 'not slow')",
+    "sandbox_e2e: real proxy + dashboard + throwaway Postgres (scripts/sandbox_e2e); needs Docker and CC_SANDBOX_E2E=1",
+]

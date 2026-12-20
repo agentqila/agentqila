@@ -1,0 +1,9 @@
+{
+ "name": "a query string and a fragment are dropped",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/responses?api-version=1#x"
+ },
+ "out": "create"
+}

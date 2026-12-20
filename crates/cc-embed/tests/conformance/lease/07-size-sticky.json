@@ -1,0 +1,30 @@
+{
+ "name": "size-sticky",
+ "why": "a period known exhausted stays exhausted even if the ledger reads lower",
+ "op": "lease_size",
+ "in": {
+  "workspace": "ws_a",
+  "period": "2026-10",
+  "limit_micros": 10000000,
+  "warn_pct": 75,
+  "enforce": "block",
+  "spent_micros": 0,
+  "reserved_micros": 0,
+  "exhausted": true
+ },
+ "out": {
+  "ok": true,
+  "reason": "budget_exhausted",
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 0,
+   "spent_snapshot_micros": 0,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "block",
+   "exhausted": true
+  }
+ },
+ "exact": true
+}

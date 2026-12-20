@@ -1,0 +1,11 @@
+{
+ "name": "the conversation key of a body with no contents is empty",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "model": "x"
+  }
+ },
+ "out": ""
+}

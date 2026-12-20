@@ -1,0 +1,40 @@
+{
+ "name": "a configuration_update next to a user message only yields the message slot",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "q"
+    },
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "effort": "high"
+     }
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "slots": [
+   {
+    "path": [
+     "input",
+     0,
+     "content"
+    ],
+    "inner": null,
+    "role": "user",
+    "source": "llm_call",
+    "typed": true,
+    "tool_input": false,
+    "mode": "compress",
+    "text": "q"
+   }
+  ]
+ }
+}

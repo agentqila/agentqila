@@ -1,0 +1,82 @@
+{
+ "name": "reasoning: summary and content text; the encrypted content is never read",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "reasoning",
+     "id": "rs_1",
+     "encrypted_content": "gAAAAB-secret-looking",
+     "summary": [
+      {
+       "type": "summary_text",
+       "text": "s1"
+      },
+      {
+       "type": "summary_text",
+       "text": "s2"
+      }
+     ],
+     "content": [
+      {
+       "type": "reasoning_text",
+       "text": "c1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "summary",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "s1"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "summary",
+    1,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "s2"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "c1"
+  }
+ ]
+}

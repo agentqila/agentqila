@@ -1,0 +1,56 @@
+{
+ "name": "a lease is signed the same way under kind lease",
+ "op": "runtime_sign",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "kid": "rk_56475aa75463474c",
+  "kind": "lease",
+  "payload": {
+   "lease_id": "ls_01",
+   "iss": "inst_main",
+   "aud": [
+    "sp_app"
+   ],
+   "workspace": "ws_eng",
+   "micros": 2000000,
+   "spent_snapshot_micros": 150000,
+   "limit_micros": 50000000,
+   "warn_pct": 80,
+   "enforce": true,
+   "iat": 1700000000,
+   "ttl_s": 60
+  }
+ },
+ "out": {
+  "ok": true,
+  "token": "ccrt1.lease.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIl0sImVuZm9yY2UiOnRydWUsImlhdCI6MTcwMDAwMDAwMCwiaXNzIjoiaW5zdF9tYWluIiwibGVhc2VfaWQiOiJsc18wMSIsImxpbWl0X21pY3JvcyI6NTAwMDAwMDAsIm1pY3JvcyI6MjAwMDAwMCwic3BlbnRfc25hcHNob3RfbWljcm9zIjoxNTAwMDAsInR0bF9zIjo2MCwid2Fybl9wY3QiOjgwLCJ3b3Jrc3BhY2UiOiJ3c19lbmcifQ.alKcspwMJF6-NthkOXxT5AOnNCaYloUlxkEryZloirXJYXh8S999o7ZgJ9AVqmPNqXCSMADZelllQXwENhv5Cw"
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+    "kid": "rk_fe812c12f3ab4ce6",
+    "kind": "lease",
+    "payload": {
+     "lease_id": "ls_01",
+     "iss": "inst_main",
+     "aud": [
+      "sp_app"
+     ],
+     "workspace": "ws_eng",
+     "micros": 2000000,
+     "spent_snapshot_micros": 150000,
+     "limit_micros": 50000000,
+     "warn_pct": 80,
+     "enforce": true,
+     "iat": 1700000000,
+     "ttl_s": 60
+    }
+   },
+   "out": {
+    "ok": true,
+    "token": "ccrt1.lease.rk_fe812c12f3ab4ce6.eyJhdWQiOlsic3BfYXBwIl0sImVuZm9yY2UiOnRydWUsImlhdCI6MTcwMDAwMDAwMCwiaXNzIjoiaW5zdF9tYWluIiwibGVhc2VfaWQiOiJsc18wMSIsImxpbWl0X21pY3JvcyI6NTAwMDAwMDAsIm1pY3JvcyI6MjAwMDAwMCwic3BlbnRfc25hcHNob3RfbWljcm9zIjoxNTAwMDAsInR0bF9zIjo2MCwid2Fybl9wY3QiOjgwLCJ3b3Jrc3BhY2UiOiJ3c19lbmcifQ.cnyLjLBZLa1SDTUyFY9POz-u1NnXH4hMnm7SkK6ETGhTiQWZhJXVkUjXrh_oeHdq0NDEPmAqF6Pnothjr0_4BA"
+   }
+  }
+ ]
+}

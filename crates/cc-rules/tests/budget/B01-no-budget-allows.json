@@ -1,0 +1,37 @@
+{
+ "name": "no budget allows",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": []
+ },
+ "steps": [
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_x",
+    "now": 1791779400
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "no_budget",
+    "workspace": "ws_x",
+    "period": "2026-10",
+    "limit_micros": 0,
+    "first": false
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_x",
+    "now": 1791779400
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "no_budget",
+    "first": false
+   }
+  }
+ ]
+}

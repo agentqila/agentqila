@@ -1,0 +1,215 @@
+{
+ "name": "a time that is not a finite number never fails open: check and status answer the fail mode or a known exhaustion, charge and set_shared refuse it",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 1000000
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": "NaN"
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "budget_unknown",
+    "period": "2026-10",
+    "spent_micros": 1000000,
+    "stale_s": {
+     "$absent": true
+    },
+    "first": true
+   }
+  },
+  {
+   "call": "status",
+   "args": {
+    "workspace": "ws_support",
+    "now": "Infinity"
+   },
+   "expect": {
+    "reason": "budget_unknown",
+    "forecast_micros": {
+     "$absent": true
+    },
+    "first": false
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_other",
+    "now": "-Infinity"
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "no_budget"
+   }
+  },
+  {
+   "call": "charge",
+   "args": {
+    "workspace": "ws_support",
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input_tokens": 1000000,
+     "output_tokens": 0
+    },
+    "now": "NaN"
+   },
+   "expect_error": true
+  },
+  {
+   "call": "take_deltas",
+   "args": {},
+   "expect": []
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": []
+    },
+    "now": "NaN"
+   },
+   "expect_error": true
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 10000000
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": "NaN"
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "period": "2026-10",
+    "spent_micros": 10000000,
+    "resets_at_s": 1793491200
+   }
+  },
+  {
+   "call": "status",
+   "args": {
+    "workspace": "ws_support",
+    "now": "Infinity"
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "forecast_micros": 10000000
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779401
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "stale_s": 1.0
+   }
+  },
+  {
+   "call": "forecast_of",
+   "args": {
+    "spent_micros": 1000000,
+    "now": "NaN"
+   },
+   "expect_error": true
+  },
+  {
+   "call": "status_of",
+   "args": {
+    "def": {
+     "workspace": "ws_support",
+     "limit_usd": "10.00",
+     "warn_pct": 80,
+     "enforce": "block"
+    },
+    "spent_micros": 20000000,
+    "now": "NaN",
+    "fail": "open",
+    "stale": false
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "forecast_micros": 20000000
+   }
+  },
+  {
+   "call": "status_of",
+   "args": {
+    "def": {
+     "workspace": "ws_support",
+     "limit_usd": "10.00",
+     "warn_pct": 80,
+     "enforce": "block"
+    },
+    "spent_micros": 0,
+    "now": "Infinity",
+    "fail": "closed",
+    "stale": false
+   },
+   "expect": {
+    "action": "unavailable",
+    "reason": "budget_unavailable",
+    "period": "",
+    "forecast_micros": {
+     "$absent": true
+    }
+   }
+  }
+ ]
+}

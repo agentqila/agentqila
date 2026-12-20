@@ -1,0 +1,119 @@
+{
+ "name": "openai chat: n choices, refusal and tool_calls arguments",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_chat",
+  "reply": {
+   "object": "chat.completion",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Option A"
+     },
+     "finish_reason": "stop"
+    },
+    {
+     "index": 1,
+     "message": {
+      "role": "assistant",
+      "content": null,
+      "refusal": "I can't do that."
+     },
+     "finish_reason": "stop"
+    },
+    {
+     "index": 2,
+     "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "call_z",
+        "type": "function",
+        "function": {
+         "name": "send",
+         "arguments": "{\"to\":\"bob\",\"body\":\"hi bob\"}"
+        }
+       }
+      ]
+     },
+     "finish_reason": "tool_calls"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "choices",
+    0,
+    "message",
+    "content"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Option A"
+  },
+  {
+   "path": [
+    "choices",
+    1,
+    "message",
+    "refusal"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "I can't do that."
+  },
+  {
+   "path": [
+    "choices",
+    2,
+    "message",
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [
+    "to"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "bob"
+  },
+  {
+   "path": [
+    "choices",
+    2,
+    "message",
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [
+    "body"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "hi bob"
+  }
+ ]
+}

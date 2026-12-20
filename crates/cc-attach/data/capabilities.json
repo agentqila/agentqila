@@ -1,0 +1,105 @@
+{
+  "schema": "cc.attach.capabilities/1",
+  "version": "2026-10-17.1",
+  "retrieved": "2026-10-17",
+  "methods": {
+    "anthropic.image.patch28": {
+      "status": "implemented",
+      "summary": "One visual token per 28x28 patch: ceil(w/28) * ceil(h/28), after the image is downscaled so that neither side exceeds the tier's edge limit and the token count does not exceed the tier's visual-token limit (short edge rounded half to even).",
+      "tiers": {
+        "standard": {"max_edge_px": 1568, "max_visual_tokens": 1568},
+        "high": {"max_edge_px": 2576, "max_visual_tokens": 4784}
+      },
+      "sources": [
+        "https://platform.claude.com/docs/en/build-with-claude/vision",
+        "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
+      ]
+    },
+    "anthropic.pdf.text_and_page_images": {
+      "status": "unavailable",
+      "summary": "Each page is converted to an image and its text is extracted and provided alongside; both count. Text typically 1,500-3,000 tokens per page; pages are rasterized server-side at dimensions the caller does not control, so no per-page constant exists.",
+      "sources": ["https://platform.claude.com/docs/en/build-with-claude/pdf-support"]
+    },
+    "anthropic.document.text": {
+      "status": "unavailable",
+      "summary": "Plain-text and custom-content documents are model input text: their cost is the model tokenizer's count, which the proxy does not compute on the request path.",
+      "sources": ["https://platform.claude.com/docs/en/build-with-claude/citations"]
+    },
+    "anthropic.container_upload": {
+      "status": "not_applicable",
+      "summary": "The file is placed in the code execution container; it reaches the model only through tool results.",
+      "sources": ["https://platform.claude.com/docs/en/build-with-claude/files"]
+    },
+    "openai.image.patch32": {
+      "status": "documented",
+      "summary": "32x32 patches with a per-model patch budget, pixel limit per detail level and multiplier (1.2 for gpt-5.x and gpt-6-astra). Documented, not implemented here.",
+      "sources": ["https://developers.openai.com/api/docs/guides/images-vision"]
+    },
+    "openai.image.tile512": {
+      "status": "documented",
+      "summary": "Base tokens plus tile tokens per 512px square after fitting 2048x2048 and scaling the short side to 768px (gpt-4o, gpt-4.1: 85 + 170; low detail: base only). Documented, not implemented here.",
+      "sources": ["https://developers.openai.com/api/docs/guides/images-vision"]
+    },
+    "openai.pdf.text_and_page_images": {
+      "status": "unavailable",
+      "summary": "Vision-capable models get extracted text and page images; the Responses API detail setting (auto/low/high) changes page-image tokens only.",
+      "sources": ["https://developers.openai.com/api/docs/guides/pdf-files"]
+    },
+    "openai.document.text_extraction": {
+      "status": "unavailable",
+      "summary": "Non-PDF documents (.docx, .pptx, text and code): text only, no embedded images or charts.",
+      "sources": ["https://developers.openai.com/api/docs/guides/pdf-files"]
+    },
+    "openai.spreadsheet.augmentation": {
+      "status": "unavailable",
+      "summary": "Spreadsheets: up to the first 1,000 rows per sheet plus model-generated summary and header metadata; local extraction is not the provider's representation.",
+      "sources": ["https://developers.openai.com/api/docs/guides/pdf-files"]
+    },
+    "gemini.document.native": {
+      "status": "unavailable",
+      "summary": "Native document vision. The guide states 258 tokens per page without naming a model; Gemini 3 and 4 use media_resolution (PDF default 560, low 280 / medium 560 / high 1120 plus native text, while also stating native text is not charged). No single page constant.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/document-processing",
+        "https://ai.google.dev/gemini-api/docs/media-resolution"
+      ]
+    }
+  },
+  "image_tiers": [
+    {"provider": "anthropic", "model": "claude-opus-4-7", "match": "prefix", "tier": "high"},
+    {"provider": "anthropic", "model": "claude-opus-4-8", "match": "prefix", "tier": "high"},
+    {"provider": "anthropic", "model": "claude-opus-5", "match": "prefix", "tier": "high"},
+    {"provider": "anthropic", "model": "claude-sonnet-5", "match": "prefix", "tier": "high"},
+    {"provider": "anthropic", "model": "claude-fable-5", "match": "prefix", "tier": "high"},
+    {"provider": "anthropic", "model": "claude-mythos-5", "match": "prefix", "tier": "high"},
+    {"provider": "anthropic", "model": "claude-haiku-5", "match": "prefix", "tier": "high"},
+    {"provider": "anthropic", "model": "claude-opus-4-6", "match": "prefix", "tier": "standard"},
+    {"provider": "anthropic", "model": "claude-sonnet-4-6", "match": "prefix", "tier": "standard"},
+    {"provider": "anthropic", "model": "claude-opus-4-5", "match": "prefix", "tier": "standard"},
+    {"provider": "anthropic", "model": "claude-sonnet-4-5", "match": "prefix", "tier": "standard"},
+    {"provider": "anthropic", "model": "claude-haiku-4-5", "match": "prefix", "tier": "standard"},
+    {"provider": "anthropic", "model": "claude-opus-4-1", "match": "prefix", "tier": "standard"},
+    {"provider": "anthropic", "model": "claude-opus-4", "match": "dated", "tier": "standard"},
+    {"provider": "anthropic", "model": "claude-sonnet-4", "match": "dated", "tier": "standard"}
+  ],
+  "formats": [
+    {"provider": "anthropic", "block": "image", "media_types": ["image/jpeg", "image/png", "image/gif", "image/webp"], "mode": "visual", "method": "anthropic.image.patch28"},
+    {"provider": "anthropic", "block": "document", "media_types": ["application/pdf"], "mode": "text_and_page_images", "method": "anthropic.pdf.text_and_page_images"},
+    {"provider": "anthropic", "block": "document", "media_types": ["text/plain"], "mode": "text", "method": "anthropic.document.text"},
+    {"provider": "anthropic", "block": "container_upload", "media_types": [], "mode": "tool_container", "method": "anthropic.container_upload"},
+    {"provider": "openai", "block": "image_url", "media_types": ["image/jpeg", "image/png", "image/gif", "image/webp"], "mode": "visual", "method": "openai.image.patch32"},
+    {"provider": "openai", "block": "input_image", "media_types": ["image/jpeg", "image/png", "image/gif", "image/webp"], "mode": "visual", "method": "openai.image.patch32"},
+    {"provider": "openai", "block": "file", "media_types": ["application/pdf"], "mode": "text_and_page_images", "method": "openai.pdf.text_and_page_images"},
+    {"provider": "openai", "block": "input_file", "media_types": ["application/pdf"], "mode": "text_and_page_images", "method": "openai.pdf.text_and_page_images"},
+    {"provider": "openai", "block": "input_file", "media_types": ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel", "text/csv", "text/tab-separated-values"], "mode": "spreadsheet_augmentation", "method": "openai.spreadsheet.augmentation"},
+    {"provider": "openai", "block": "input_file", "media_types": ["*"], "mode": "text_extraction", "method": "openai.document.text_extraction"},
+    {"provider": "gemini", "block": "document", "media_types": ["application/pdf"], "mode": "native_document", "method": "gemini.document.native"}
+  ],
+  "accounting": [
+    {"provider": "anthropic", "category": "inference", "status": "documented", "note": "Image and PDF content is billed as input tokens at the model's input price.", "sources": ["https://platform.claude.com/docs/en/build-with-claude/pdf-support"]},
+    {"provider": "anthropic", "category": "file_storage", "status": "documented", "note": "Files API operations are free; 500 MB per file, 1 TB per organization; files are workspace-scoped.", "sources": ["https://platform.claude.com/docs/en/build-with-claude/files"]},
+    {"provider": "anthropic", "category": "upload_bandwidth", "status": "documented", "note": "No upload charge; the cost is request size (32 MB request limit) and latency.", "sources": ["https://platform.claude.com/docs/en/build-with-claude/files"]},
+    {"provider": "openai", "category": "inference", "status": "documented", "note": "Image and PDF page-image tokens are billed as input tokens.", "sources": ["https://developers.openai.com/api/docs/guides/images-vision"]},
+    {"provider": "openai", "category": "file_storage", "status": "unavailable", "note": "Not verified for this registry version.", "sources": []},
+    {"provider": "gemini", "category": "file_storage", "status": "documented", "note": "The Files API is available at no cost; uploaded files are stored for 48 hours.", "sources": ["https://ai.google.dev/gemini-api/docs/document-processing"]}
+  ]
+}

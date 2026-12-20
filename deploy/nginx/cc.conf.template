@@ -1,0 +1,99 @@
+# nginx in front of the dashboard replicas and the proxy replicas (docker-compose.prod.yml). The official image fills
+# ${CC_*} variables from the environment at start (NGINX_ENVSUBST_FILTER=^CC_). Docker's DNS (127.0.0.11) answers a
+# service name with every replica's address; a variable in proxy_pass makes nginx ask again (valid=5s) instead of
+# resolving once at start, so a scaled or restarted replica is picked up without reloading nginx. (The dashboard works
+# that way; the proxy uses an upstream block, below.)
+
+resolver 127.0.0.11 valid=5s ipv6=off;
+
+# The proxy gets an upstream block so nginx keeps connections to it open between requests (the proxy location below
+# names the group, `proxy_pass http://cc_proxy;`, and clears the Connection header; a proxy_pass with a variable would
+# bypass the group and open a connection per request). The proxy answers HTTP/1.1 keep-alive
+# (docs/proxy-connections.md). Trade-off: a
+# server name in an upstream block is resolved when nginx starts (every address Docker's DNS returns becomes a server),
+# not every 5 s, so after scaling the proxy or recreating a replica run `docker compose exec nginx nginx -s reload`.
+# Until then nginx retries another replica on a refused connection (proxy_next_upstream below).
+# keepalive_timeout stays below the proxy's CC_PROXY_KEEPALIVE_IDLE_S (30 s) and keepalive_requests below its
+# CC_PROXY_KEEPALIVE_MAX_REQUESTS (1000), so nginx closes a connection before the proxy does, never the reverse.
+upstream cc_proxy {
+    server proxy:8760;
+    keepalive 32;
+    keepalive_timeout 25s;
+    keepalive_requests 900;
+}
+
+map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+
+server {
+    listen 80;
+    server_name ${CC_DASHBOARD_HOSTNAME} ${CC_PROXY_HOSTNAME};
+    location / { return 301 https://$host$request_uri; }
+}
+
+# ---- the dashboard (browsers) ----
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${CC_DASHBOARD_HOSTNAME};
+    ssl_certificate     /run/secrets/tls_cert;
+    ssl_certificate_key /run/secrets/tls_key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    # The dashboard checks Host against CC_DASHBOARD_ALLOWED_HOSTS: pass the browser's own.
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_http_version 1.1;
+    proxy_next_upstream error timeout http_503;
+
+    set $dash        http://dashboard:8741;
+    set $dash_live   http://dashboard-live:8741;
+
+    # In-memory, single-process state (docs/deployment/dashboard-replicas.md): the live stream, the breakpoint
+    # WebSocket and the event push from the proxies all go to the one "live" replica.
+    location /api/events {
+        proxy_pass $dash_live;
+        proxy_buffering off;
+        proxy_read_timeout 1h;
+    }
+    location /api/breakpoints/ {
+        proxy_pass $dash_live;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_read_timeout 1h;
+    }
+    # Single sign-on: the one-time exchange code is held in the memory of the replica that served the callback, so the
+    # callback and the exchange must land on the same replica: the live one.
+    location /auth/oidc/ { proxy_pass $dash_live; }
+    location /api/auth/oidc/ { proxy_pass $dash_live; }
+
+    location / {
+        proxy_pass $dash;
+        client_max_body_size 10m;
+    }
+}
+
+# ---- the proxy (agents and Claude Code clients: ANTHROPIC_BASE_URL=https://${CC_PROXY_HOSTNAME}) ----
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${CC_PROXY_HOSTNAME};
+    ssl_certificate     /run/secrets/tls_cert;
+    ssl_certificate_key /run/secrets/tls_key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location / {
+        proxy_pass http://cc_proxy;           # the upstream group above: pooled keep-alive connections
+        proxy_set_header Connection "";       # upstream keep-alive needs it empty (nginx would send close)
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_http_version 1.1;
+        proxy_buffering off;                  # streamed responses
+        proxy_read_timeout 600s;
+        client_max_body_size 64m;
+        # a replica that is not ready answers 503 replica_not_ready: try another
+        proxy_next_upstream error timeout http_503;
+        proxy_next_upstream_tries 3;
+    }
+}

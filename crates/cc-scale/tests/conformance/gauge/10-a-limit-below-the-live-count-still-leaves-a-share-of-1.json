@@ -1,0 +1,38 @@
+{
+ "name": "a limit below the live count still leaves a share of 1",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "a",
+      "b",
+      "c"
+     ],
+     "rows": []
+    }
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 10.0,
+    "times": 2
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "ok",
+   {
+    "admitted": 1,
+    "refused": 1
+   }
+  ]
+ }
+}

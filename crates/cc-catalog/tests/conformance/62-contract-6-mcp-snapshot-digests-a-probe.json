@@ -1,0 +1,100 @@
+{
+ "name": "contract 6: mcp_snapshot canonicalises a probe and digests it (key order and _meta never count)",
+ "request": {
+  "v": 6,
+  "op": "mcp_snapshot",
+  "instructions": "Read-only docs.",
+  "tools": [
+   {
+    "name": "search",
+    "description": "Search.",
+    "inputSchema": {
+     "type": "object"
+    },
+    "_meta": {
+     "x": 1
+    }
+   },
+   {
+    "name": "fetch",
+    "description": "Fetch.",
+    "inputSchema": {
+     "type": "object"
+    }
+   }
+  ],
+  "prompts": []
+ },
+ "expect": {
+  "ok": true,
+  "digest": "4de5284c2e7d366ed4afef5b6255a97bdc0c8505ab169a63f93aae39e35732ad",
+  "snapshot": {
+   "instructions": "Read-only docs.",
+   "prompts": [],
+   "tools": [
+    {
+     "name": "fetch",
+     "description": "Fetch.",
+     "inputSchema": {
+      "type": "object"
+     }
+    },
+    {
+     "name": "search",
+     "description": "Search.",
+     "inputSchema": {
+      "type": "object"
+     }
+    }
+   ]
+  },
+  "tools": [
+   "fetch",
+   "search"
+  ],
+  "prompts": []
+ },
+ "also": [
+  {
+   "request": {
+    "v": 6,
+    "op": "mcp_snapshot",
+    "tools": [
+     {
+      "name": "a"
+     },
+     {
+      "name": "a"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_snapshot"
+   }
+  },
+  {
+   "request": {
+    "v": 6,
+    "op": "mcp_snapshot",
+    "tools": [],
+    "secret": "x"
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 9,
+    "op": "mcp_snapshot",
+    "tools": []
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

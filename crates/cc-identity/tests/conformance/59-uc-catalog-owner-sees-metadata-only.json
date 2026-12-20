@@ -1,0 +1,90 @@
+{
+ "name": "a catalog owner (or MANAGE holder) without SELECT gets nothing above browse, on the catalog or its tables",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": "alice@x.com",
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE CATALOG",
+       "USE SCHEMA"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "MANAGE",
+       "USE CATALOG",
+       "USE SCHEMA"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": "alice@x.com",
+    "grants": []
+   },
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": "alice@x.com",
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.sales",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.orders",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.sales.orders",
+    "privilege": "browse"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

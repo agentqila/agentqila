@@ -1,0 +1,132 @@
+{
+ "name": "rows only in desired are added, in a deterministic order",
+ "request": {
+  "v": 2,
+  "op": "mirror_diff",
+  "current": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "desired": {
+   "nodes": [
+    {
+     "source_full_name": "main.sales.orders",
+     "source_type": "table",
+     "owner": "alice@x.com",
+     "comment": null
+    },
+    {
+     "source_full_name": "main",
+     "source_type": "catalog",
+     "owner": "alice@x.com",
+     "comment": null
+    },
+    {
+     "source_full_name": "main.sales",
+     "source_type": "schema",
+     "owner": "alice@x.com",
+     "comment": null
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_bob",
+     "full_name": "main.sales.orders",
+     "privilege": "read"
+    },
+    {
+     "principal": "usr_alice",
+     "full_name": "main.sales.orders",
+     "privilege": "browse"
+    },
+    {
+     "principal": "usr_alice",
+     "full_name": "main",
+     "privilege": "manage"
+    }
+   ],
+   "labels": [
+    {
+     "full_name": "main.sales.orders",
+     "label": "pii"
+    },
+    {
+     "full_name": "main",
+     "label": "confidential"
+    },
+    {
+     "full_name": "main.sales.orders",
+     "label": "gold"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "ok": true,
+  "withdraw": false,
+  "change": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "remove": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "add": {
+   "nodes": [
+    {
+     "source_full_name": "main",
+     "source_type": "catalog",
+     "owner": "alice@x.com",
+     "comment": null
+    },
+    {
+     "source_full_name": "main.sales",
+     "source_type": "schema",
+     "owner": "alice@x.com",
+     "comment": null
+    },
+    {
+     "source_full_name": "main.sales.orders",
+     "source_type": "table",
+     "owner": "alice@x.com",
+     "comment": null
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_alice",
+     "full_name": "main",
+     "privilege": "manage"
+    },
+    {
+     "principal": "usr_alice",
+     "full_name": "main.sales.orders",
+     "privilege": "browse"
+    },
+    {
+     "principal": "usr_bob",
+     "full_name": "main.sales.orders",
+     "privilege": "read"
+    }
+   ],
+   "labels": [
+    {
+     "full_name": "main",
+     "label": "confidential"
+    },
+    {
+     "full_name": "main.sales.orders",
+     "label": "gold"
+    },
+    {
+     "full_name": "main.sales.orders",
+     "label": "pii"
+    }
+   ]
+  }
+ }
+}

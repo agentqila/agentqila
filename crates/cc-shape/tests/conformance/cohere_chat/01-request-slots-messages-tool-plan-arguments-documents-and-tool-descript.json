@@ -1,0 +1,316 @@
+{
+ "name": "request slots: messages, tool plan, arguments, documents and tool descriptions",
+ "op": "slots",
+ "in": {
+  "family": "cohere_chat",
+  "body": {
+   "model": "command-a-03-2025",
+   "stream": false,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer from the documents."
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "What is the weather in Oslo?"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,AAAA"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "tool_plan": "I will look the weather up.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\", \"units\": \"metric\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "12 degrees and cloudy"
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "It is cloudy."
+      },
+      {
+       "type": "text",
+       "text": "It is 12 degrees and cloudy."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": "thanks, and tomorrow?"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "The city."
+        }
+       }
+      }
+     }
+    }
+   ],
+   "documents": [
+    "Oslo is the capital of Norway.",
+    {
+     "id": "d2",
+     "data": {
+      "title": "Climate",
+      "text": "Mild summers."
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "You answer from the documents."
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "What is the weather in Oslo?"
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "tool_plan"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "I will look the weather up."
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [
+    "city"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "Oslo"
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [
+    "units"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "metric"
+  },
+  {
+   "path": [
+    "messages",
+    3,
+    "content"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "12 degrees and cloudy"
+  },
+  {
+   "path": [
+    "messages",
+    4,
+    "content",
+    0,
+    "thinking"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "It is cloudy."
+  },
+  {
+   "path": [
+    "messages",
+    4,
+    "content",
+    1,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "It is 12 degrees and cloudy."
+  },
+  {
+   "path": [
+    "messages",
+    5,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "thanks, and tomorrow?"
+  },
+  {
+   "path": [
+    "documents",
+    0
+   ],
+   "inner": null,
+   "role": "",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Oslo is the capital of Norway."
+  },
+  {
+   "path": [
+    "documents",
+    1,
+    "data",
+    "text"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Mild summers."
+  },
+  {
+   "path": [
+    "documents",
+    1,
+    "data",
+    "title"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Climate"
+  },
+  {
+   "path": [
+    "tools",
+    0,
+    "function",
+    "description"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Weather for a city."
+  },
+  {
+   "path": [
+    "tools",
+    0,
+    "function",
+    "parameters",
+    "properties",
+    "city",
+    "description"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "The city."
+  }
+ ]
+}

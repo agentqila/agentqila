@@ -1,0 +1,37 @@
+{
+ "name": "custom tool calls: the input text; the output is a result",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "custom_tool_call",
+     "call_id": "k",
+     "name": "apply",
+     "input": "patch"
+    },
+    {
+     "type": "custom_tool_call_output",
+     "call_id": "k",
+     "output": "done"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 0,
+   "id": "k",
+   "name": "apply",
+   "input": "patch"
+  },
+  {
+   "kind": "result",
+   "message": 1,
+   "id": "k",
+   "is_error": false
+  }
+ ]
+}

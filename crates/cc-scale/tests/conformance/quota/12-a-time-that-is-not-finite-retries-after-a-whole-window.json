@@ -1,0 +1,20 @@
+{
+ "name": "a time that is not finite retries after a whole window",
+ "op": "quota_check",
+ "in": {
+  "facts": {
+   "workspace_requests_per_min": 60,
+   "workspace_active_streams": 0
+  },
+  "limits": {
+   "rpm": 60
+  },
+  "streaming": true,
+  "now": "nan"
+ },
+ "out": {
+  "decision": "over",
+  "quota": "rpm",
+  "retry_after": 60
+ }
+}

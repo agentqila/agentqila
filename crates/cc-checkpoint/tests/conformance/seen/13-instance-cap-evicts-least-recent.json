@@ -1,0 +1,180 @@
+{
+ "name": "instance-cap-evicts-least-recent",
+ "config": {
+  "max_conversations": 64,
+  "max_pieces": 50000,
+  "max_instances": 2,
+  "enabled": true
+ },
+ "requests": [
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1",
+     "a"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1",
+     "b"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1",
+     "c"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1",
+     "a"
+    ],
+    [
+     "m2",
+     "z"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1",
+     "c"
+    ],
+    [
+     "m2",
+     "z"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  }
+ ],
+ "out": [
+  {
+   "seen_before": [
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "c": 2
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "c": 4
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "c": 4
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true
+   ],
+   "new": 3,
+   "resent": 0,
+   "sizes": {
+    "c": 5
+   }
+  },
+  {
+   "seen_before": [
+    true,
+    false,
+    true
+   ],
+   "decisions": [
+    false,
+    true,
+    false
+   ],
+   "new": 1,
+   "resent": 2,
+   "sizes": {
+    "c": 6
+   }
+  }
+ ]
+}

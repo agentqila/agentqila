@@ -1,0 +1,120 @@
+{
+ "name": "a full name that is not catalog[.schema[.name]] with non-empty parts of at most 255 bytes gives nothing",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "MANAGE"
+      ]
+     }
+    ],
+    "tags": [
+     {
+      "key": "pii"
+     }
+    ]
+   },
+   {
+    "full_name": "main..orders",
+    "type": "table",
+    "owner": "alice@x.com",
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "MANAGE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "a.b.c.d",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "MANAGE"
+      ]
+     }
+    ],
+    "tags": [
+     {
+      "key": "pii"
+     }
+    ]
+   },
+   {
+    "full_name": "main.",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "MANAGE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ],
+    "tags": [
+     {
+      "key": "pii"
+     }
+    ]
+   },
+   {
+    "full_name": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "type": "catalog",
+    "owner": "alice@x.com",
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ],
+    "tags": [
+     {
+      "key": "pii"
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [],
+  "labels": [],
+  "unmatched": []
+ }
+}

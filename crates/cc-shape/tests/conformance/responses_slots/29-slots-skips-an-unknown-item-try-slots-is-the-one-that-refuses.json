@@ -1,0 +1,35 @@
+{
+ "name": "slots skips an unknown item (try_slots is the one that refuses)",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "hologram",
+     "text": "x"
+    },
+    {
+     "role": "user",
+     "content": "kept"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    1,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "kept"
+  }
+ ]
+}

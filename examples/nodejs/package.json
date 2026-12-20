@@ -1,0 +1,10 @@
+{
+  "name": "context-compiler-node-demo",
+  "private": true,
+  "description": "The OpenAI Node client governed by the Context Compiler embedded runtime",
+  "scripts": { "demo": "node demo.js" },
+  "dependencies": {
+    "context-compiler": "file:../../sdk/nodejs",
+    "openai": "^4.80.0"
+  }
+}

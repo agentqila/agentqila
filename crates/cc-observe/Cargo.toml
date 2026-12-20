@@ -1,0 +1,21 @@
+[package]
+name = "cc-observe"
+version.workspace = true
+edition = "2021"
+license.workspace = true
+description = "Observability and evaluation for AgentQila"
+
+[dependencies]
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cc-manifest = { path = "../cc-manifest" }
+cc-mir = { path = "../cc-mir" }
+cc-middleend = { path = "../cc-middleend" }
+cc-safety = { path = "../cc-safety" }
+blake3 = "1"
+cc-hir = { path = "../cc-hir" }
+cc-runs = { path = "../cc-runs" }
+uuid = { version = "1", features = ["v5"] }
+
+[dev-dependencies]

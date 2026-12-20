@@ -1,0 +1,18 @@
+{
+ "name": "item digest binds the scope (workspace 1 vs 2)",
+ "op": "item_digest",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "text": "hello world",
+  "source_type": "tool",
+  "source_name": "Read",
+  "dict": true,
+  "shorthand": true,
+  "safety": true,
+  "pii": false,
+  "scope_id": "c38fc43f5d007cbea8cc9583bffa82dd"
+ },
+ "out": {
+  "digest": "16930bf63bd680d35ed7e86fbc3f207d"
+ }
+}

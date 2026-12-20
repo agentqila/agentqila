@@ -1,0 +1,72 @@
+{
+ "name": "document order: instructions, input, prompt.variables, metadata",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "metadata": {
+    "m": "meta"
+   },
+   "prompt": {
+    "variables": {
+     "v": "var"
+    }
+   },
+   "input": "in",
+   "instructions": "ins"
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "instructions"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "ins"
+  },
+  {
+   "path": [
+    "input"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "in"
+  },
+  {
+   "path": [
+    "prompt",
+    "variables",
+    "v"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "var"
+  },
+  {
+   "path": [
+    "metadata",
+    "m"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "meta"
+  }
+ ]
+}

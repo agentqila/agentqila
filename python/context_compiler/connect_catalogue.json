@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "doc": "The one source of the Connect page's snippets (dashboard 'Connect an agent', docs, CI). A template holds {{NAME}} placeholders, filled by python/context_compiler/connect.py (fill) and dashboard/src/ds/connect.js (fill): PROXY_URL (the address agents use for the proxy, no trailing slash, no /v1), DASHBOARD_URL (the control plane for the embedded SDK, https), WORKSPACE_TOKEN (always the literal placeholder text, never a real token). python/tests/test_connect_snippets.py parses every snippet, builds the real SDK clients against a fake provider and checks every module, name and keyword argument exists in this repository.",
+  "placeholders": {
+    "PROXY_URL": "http://127.0.0.1:8760",
+    "DASHBOARD_URL": "https://dashboard.example.com",
+    "WORKSPACE_TOKEN": "<your-workspace-token>"
+  },
+  "paths": [
+    {"id": "base_url", "title": "Base URL", "line": "Point any client at the proxy. Works for every language and framework that lets you set a base URL; the proxy holds the provider key.", "badge": "proxy"},
+    {"id": "sdk", "title": "Embedded SDK", "line": "Run the same decisions inside your own Python or Node process, with a one-call setup for the common agent frameworks. The application keeps its own provider key.", "badge": "embedded"},
+    {"id": "headers", "title": "Run and conversation headers", "line": "Optional headers on proxy requests that say which conversation and project a call belongs to.", "badge": "proxy"}
+  ],
+  "tested_with": {
+    "recorded": "2026-11-05",
+    "python": {"anthropic": ">=0.86", "openai": ">=2.5"},
+    "note": "CI builds the anthropic and openai Python clients from these snippets against a fake provider through a live proxy; the framework snippets are syntax and import-path checked, and run against the real framework only where it is installed."
+  },
+  "not_covered": [
+    {"path": "base_url", "text": "Provider SDKs that sign their own requests (AWS Bedrock, Vertex AI) cannot be pointed at the proxy by URL alone; they are not covered by this path."},
+    {"path": "base_url", "text": "Gemini wire-API routes are refused by the proxy (unsupported_path); use the embedded SDK for the Gemini client."},
+    {"path": "base_url", "text": "A client that keeps its own provider key and talks to the provider directly is not seen at all. Give agents only a workspace token."},
+    {"path": "sdk", "text": "Stale truncation, the cache-miss guard, the quality monitor and the canary arm run in the proxy only; the embedded SDK does not apply them (it shows them as not applied)."},
+    {"path": "sdk", "text": "Gateway routing and fallback run in the proxy only; embedded calls go straight to the provider."},
+    {"path": "sdk", "text": "Strands: only AnthropicModel and OpenAIModel are governed. BedrockModel (the Strands default), LiteLLMModel and Ollama are refused (unsupported_client)."},
+    {"path": "sdk", "text": "OpenAI Agents: only chat completions are governed; call agents.set_default_openai_api(\"chat_completions\") first. Responses-API models are refused."},
+    {"path": "sdk", "text": "An application that owns its process can skip the SDK: embedded does not enforce rules against its owner. Use the proxy path for that."},
+    {"path": "headers", "text": "The model path infers runs from the conversation; there is no explicit run start or end header on it. X-CC-Run is read only by the A2A gateway, to link a task to a caller's run."}
+  ],
+  "snippets": [
+    {
+      "id": "env_anthropic", "path": "base_url", "group": "Environment", "title": "Anthropic clients and Claude Code (environment)",
+      "language": "shell", "requires": [],
+      "template": "export ANTHROPIC_BASE_URL=\"{{PROXY_URL}}\"\nexport ANTHROPIC_API_KEY=\"{{WORKSPACE_TOKEN}}\""
+    },
+    {
+      "id": "env_openai", "path": "base_url", "group": "Environment", "title": "OpenAI clients (environment)",
+      "language": "shell", "requires": [],
+      "template": "export OPENAI_BASE_URL=\"{{PROXY_URL}}/v1\"\nexport OPENAI_API_KEY=\"{{WORKSPACE_TOKEN}}\""
+    },
+    {
+      "id": "claude_code_settings", "path": "base_url", "group": "Claude Code", "title": "Claude Code (settings.json)",
+      "language": "json", "requires": [],
+      "template": "{\n  \"env\": {\n    \"ANTHROPIC_BASE_URL\": \"{{PROXY_URL}}\",\n    \"ANTHROPIC_API_KEY\": \"{{WORKSPACE_TOKEN}}\"\n  }\n}"
+    },
+    {
+      "id": "claude_code_subscription", "path": "base_url", "group": "Claude Code", "title": "Claude Code, subscription login (settings.json)",
+      "language": "json", "requires": [],
+      "template": "{\n  \"env\": {\n    \"ANTHROPIC_BASE_URL\": \"{{PROXY_URL}}\",\n    \"ANTHROPIC_CUSTOM_HEADERS\": \"X-CC-Token: {{WORKSPACE_TOKEN}}\"\n  }\n}"
+    },
+    {
+      "id": "codex_launcher", "path": "base_url", "group": "Codex", "title": "Codex launcher (API key or ChatGPT sign-in)",
+      "language": "shell", "requires": [],
+      "template": "# Launcher in this repo (scripts/codex_monitored.py); it does not touch ~/.codex/config.toml.\n# API-key mode: Codex reads OPENAI_API_KEY, so give it the workspace token.\nexport OPENAI_API_KEY=\"{{WORKSPACE_TOKEN}}\"\npython scripts/codex_monitored.py --api-key\n\n# ChatGPT sign-in: needs an enabled ChatGPT account upstream in AgentQila (Sources), otherwise it will not route.\npython scripts/codex_monitored.py\n\n# The launcher points Codex at http://127.0.0.1:8760/v1 by default; pass --proxy-port N for another local port.\n# A Codex session that is already running keeps its old URL until restarted."
+    },
+    {
+      "id": "codex_config_openai_base_url", "path": "base_url", "group": "Codex", "title": "Codex config.toml, openai_base_url (not recommended)",
+      "language": "toml", "requires": [],
+      "template": "# NOT recommended: with the top-level openai_base_url Codex talks to the proxy over a Responses WebSocket,\n# which the proxy refuses (unsupported_transport), and it sends no proxy token (401).\n# Use the custom provider block (the next snippet) instead. Shown only so you can recognise and remove it.\n# openai_base_url = \"{{PROXY_URL}}/v1\""
+    },
+    {
+      "id": "codex_config_provider", "path": "base_url", "group": "Codex", "title": "Codex config.toml, custom provider (recommended)",
+      "language": "toml", "requires": [],
+      "template": "# ~/.codex/config.toml: a custom provider (recommended; what `aq init --proxy` writes).\nmodel_provider = \"agentqila\"\n\n[model_providers.agentqila]\nname = \"AgentQila\"\nbase_url = \"{{PROXY_URL}}/v1\"\nwire_api = \"responses\"\nhttp_headers = { \"X-CC-Token\" = \"{{WORKSPACE_TOKEN}}\" }\n\n# ChatGPT sign-in: needs an enabled ChatGPT account upstream in AgentQila (Sources), otherwise it will not route.\n# Changing this file does not reroute a Codex session that is already running; restart it."
+    },
+    {
+      "id": "anthropic_py", "path": "base_url", "group": "Python", "title": "Anthropic Python client",
+      "language": "python", "requires": ["pip install anthropic"], "client": "anthropic",
+      "template": "import anthropic\n\nclient = anthropic.Anthropic(base_url=\"{{PROXY_URL}}\", api_key=\"{{WORKSPACE_TOKEN}}\")\nreply = client.messages.create(\n    model=\"claude-haiku-4-5\",\n    max_tokens=16,\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)"
+    },
+    {
+      "id": "openai_py", "path": "base_url", "group": "Python", "title": "OpenAI Python client",
+      "language": "python", "requires": ["pip install openai"], "client": "openai",
+      "template": "import openai\n\nclient = openai.OpenAI(base_url=\"{{PROXY_URL}}/v1\", api_key=\"{{WORKSPACE_TOKEN}}\")\nreply = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    max_tokens=16,\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)"
+    },
+    {
+      "id": "anthropic_node", "path": "base_url", "group": "Node", "title": "Anthropic Node client",
+      "language": "node", "requires": ["npm install @anthropic-ai/sdk"],
+      "template": "const Anthropic = require('@anthropic-ai/sdk')\n\nconst client = new Anthropic({ baseURL: '{{PROXY_URL}}', apiKey: '{{WORKSPACE_TOKEN}}' })\n\nasync function main() {\n  const reply = await client.messages.create({\n    model: 'claude-haiku-4-5',\n    max_tokens: 16,\n    messages: [{ role: 'user', content: 'Hello' }],\n  })\n  console.log(reply.content)\n}\nmain()"
+    },
+    {
+      "id": "openai_node", "path": "base_url", "group": "Node", "title": "OpenAI Node client",
+      "language": "node", "requires": ["npm install openai"],
+      "template": "const OpenAI = require('openai')\n\nconst client = new OpenAI({ baseURL: '{{PROXY_URL}}/v1', apiKey: '{{WORKSPACE_TOKEN}}' })\n\nasync function main() {\n  const reply = await client.chat.completions.create({\n    model: 'gpt-4o-mini',\n    max_tokens: 16,\n    messages: [{ role: 'user', content: 'Hello' }],\n  })\n  console.log(reply.choices[0].message)\n}\nmain()"
+    },
+    {
+      "id": "langchain_base_url", "path": "base_url", "group": "Frameworks", "title": "LangChain / LangGraph agent (ChatAnthropic)",
+      "language": "python", "requires": ["pip install langchain langchain-anthropic"],
+      "template": "from langchain.agents import create_agent\nfrom langchain_anthropic import ChatAnthropic\n\nmodel = ChatAnthropic(model=\"claude-haiku-4-5\", base_url=\"{{PROXY_URL}}\", api_key=\"{{WORKSPACE_TOKEN}}\")\nagent = create_agent(model, tools=[])\nresult = agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]})"
+    },
+    {
+      "id": "strands_base_url", "path": "base_url", "group": "Frameworks", "title": "Strands (AnthropicModel client_args)",
+      "language": "python", "requires": ["pip install strands-agents"],
+      "template": "from strands import Agent\nfrom strands.models.anthropic import AnthropicModel\n\nmodel = AnthropicModel(\n    client_args={\"base_url\": \"{{PROXY_URL}}\", \"api_key\": \"{{WORKSPACE_TOKEN}}\"},\n    model_id=\"claude-haiku-4-5\",\n    max_tokens=1024,\n)\nagent = Agent(model=model)\nresult = agent(\"Hello\")"
+    },
+    {
+      "id": "header_curl", "path": "headers", "group": "Headers", "title": "Name the conversation and project (curl)",
+      "language": "shell", "requires": [],
+      "template": "curl -s \"{{PROXY_URL}}/v1/messages\" \\\n  -H \"content-type: application/json\" \\\n  -H \"anthropic-version: 2023-06-01\" \\\n  -H \"X-CC-Token: {{WORKSPACE_TOKEN}}\" \\\n  -H \"X-CC-Conversation: support-chat-42\" \\\n  -H \"X-CC-Project: <project-id>\" \\\n  -d '{\"model\": \"claude-haiku-4-5\", \"max_tokens\": 16, \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'"
+    },
+    {
+      "id": "header_anthropic_py", "path": "headers", "group": "Headers", "title": "Conversation header from the Anthropic Python client",
+      "language": "python", "requires": ["pip install anthropic"], "client": "anthropic_headers",
+      "template": "import anthropic\n\nclient = anthropic.Anthropic(\n    base_url=\"{{PROXY_URL}}\",\n    api_key=\"{{WORKSPACE_TOKEN}}\",\n    default_headers={\"X-CC-Conversation\": \"support-chat-42\"},\n)\nreply = client.messages.create(\n    model=\"claude-haiku-4-5\",\n    max_tokens=16,\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)"
+    },
+    {
+      "id": "header_a2a_run", "path": "headers", "group": "Headers", "title": "Link an A2A task to the caller's run (X-CC-Run)",
+      "language": "shell", "requires": [],
+      "template": "# Only on the A2A gateway; the value is the run id the proxy returned in x-cc-run-id.\ncurl -s -X POST \"{{PROXY_URL}}/a2a/<workspace-id>/<agent-name>\" \\\n  -H \"X-CC-Token: {{WORKSPACE_TOKEN}}\" \\\n  -H \"X-CC-Run: <caller-run-id>\" \\\n  -H \"content-type: application/json\" -d '{}'"
+    },
+    {
+      "id": "sdk_env", "path": "sdk", "group": "Setup", "title": "Environment for the embedded SDK",
+      "language": "shell", "requires": [],
+      "template": "export CC_URL=\"{{DASHBOARD_URL}}\"      # the control plane, https\nexport CC_TOKEN=\"{{WORKSPACE_TOKEN}}\"\n# the provider key stays the application's own:\nexport ANTHROPIC_API_KEY=\"<your-provider-key>\""
+    },
+    {
+      "id": "sdk_py", "path": "sdk", "group": "Python", "title": "Embedded SDK, Python",
+      "language": "python", "requires": ["pip install agentqila anthropic"],
+      "template": "import anthropic\nfrom context_compiler.embedded import Runtime\n\nrt = Runtime.from_env()                  # CC_URL + CC_TOKEN (None in local mode)\nclient = rt.wrap(anthropic.Anthropic())  # also openai.OpenAI, AsyncAnthropic, AsyncOpenAI\nreply = client.messages.create(\n    model=\"claude-haiku-4-5\",\n    max_tokens=16,\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)\nrt.close()"
+    },
+    {
+      "id": "sdk_node", "path": "sdk", "group": "Node", "title": "Embedded SDK, Node",
+      "language": "node", "requires": ["npm install context-compiler @anthropic-ai/sdk"],
+      "template": "const Anthropic = require('@anthropic-ai/sdk')\nconst { Runtime } = require('context-compiler/embedded')\n\nasync function main() {\n  const rt = await Runtime.fromEnv()       // CC_URL + CC_TOKEN (null in local mode)\n  const client = rt.wrap(new Anthropic())  // also new OpenAI()\n  await client.messages.create({\n    model: 'claude-haiku-4-5',\n    max_tokens: 16,\n    messages: [{ role: 'user', content: 'Hello' }],\n  })\n  await rt.close()\n}\nmain()"
+    },
+    {
+      "id": "sdk_langchain_py", "path": "sdk", "group": "Frameworks", "title": "LangGraph / LangChain, one call (Python)",
+      "language": "python", "requires": ["pip install \"agentqila[embedded-langchain]\""],
+      "template": "from langchain.agents import create_agent\nfrom langchain_anthropic import ChatAnthropic\nfrom context_compiler.embedded import Runtime\nfrom context_compiler.embedded_langchain import GovernedMiddleware, govern_chat_model\n\nrt = Runtime.from_env()\nmodel = govern_chat_model(rt, ChatAnthropic(model=\"claude-haiku-4-5\"))\nagent = create_agent(model, tools=[], middleware=[GovernedMiddleware(rt)])  # GovernedMiddleware goes last\nagent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]})"
+    },
+    {
+      "id": "sdk_langchain_node", "path": "sdk", "group": "Frameworks", "title": "LangChain.js, one call (Node)",
+      "language": "node", "requires": ["npm install context-compiler langchain @langchain/anthropic"],
+      "template": "const { createAgent } = require('langchain')\nconst { ChatAnthropic } = require('@langchain/anthropic')\nconst { Runtime } = require('context-compiler/embedded')\nconst { governChatModel, governedMiddleware } = require('context-compiler/embedded/langchain')\n\nasync function main() {\n  const rt = await Runtime.fromEnv()\n  const model = governChatModel(rt, new ChatAnthropic({ model: 'claude-haiku-4-5' }))\n  const agent = createAgent({ model, tools: [], middleware: [governedMiddleware(rt, {})] })\n  await agent.invoke({ messages: [{ role: 'user', content: 'Hello' }] })\n}\nmain()"
+    },
+    {
+      "id": "sdk_strands_py", "path": "sdk", "group": "Frameworks", "title": "Strands, one call (Python)",
+      "language": "python", "requires": ["pip install \"agentqila[embedded-strands]\""],
+      "template": "from strands import Agent\nfrom strands.models.anthropic import AnthropicModel\nfrom context_compiler.embedded import Runtime\nfrom context_compiler.embedded_strands import govern_agent\n\nrt = Runtime.from_env()\nagent = govern_agent(rt, Agent(model=AnthropicModel(model_id=\"claude-haiku-4-5\", max_tokens=1024), tools=[]))\nresult = agent(\"Hello\")"
+    },
+    {
+      "id": "sdk_openai_agents_py", "path": "sdk", "group": "Frameworks", "title": "OpenAI Agents SDK, one call (Python)",
+      "language": "python", "requires": ["pip install \"agentqila[embedded-openai-agents]\""],
+      "template": "import agents\nfrom agents import Agent\nfrom context_compiler.embedded import Runtime\nfrom context_compiler.embedded_openai_agents import cc_runner, govern_agent\n\nagents.set_default_openai_api(\"chat_completions\")  # required: the SDK's own default is the Responses API\nrt = Runtime.from_env()\nagent = govern_agent(rt, Agent(name=\"assistant\", model=\"gpt-4o\", tools=[]))\nresult = cc_runner.run_sync(rt, agent, \"Hello\")"
+    },
+    {
+      "id": "sdk_openai_agents_node", "path": "sdk", "group": "Frameworks", "title": "OpenAI Agents SDK, one call (Node)",
+      "language": "node", "requires": ["npm install context-compiler @openai/agents"],
+      "template": "const { Agent } = require('@openai/agents')\nconst { Runtime } = require('context-compiler/embedded')\nconst { governAgent, ccRunner } = require('context-compiler/embedded/openai-agents')\n\nasync function main() {\n  const rt = await Runtime.fromEnv()\n  const agent = governAgent(rt, new Agent({ name: 'assistant', model: 'gpt-4o', tools: [] }))\n  const result = await ccRunner.run(rt, agent, 'Hello', {})\n  console.log(result.finalOutput)\n}\nmain()"
+    },
+    {
+      "id": "sdk_claude_agent_py", "path": "sdk", "group": "Frameworks", "title": "Claude Agent SDK, one call (Python)",
+      "language": "python", "requires": ["pip install \"agentqila[embedded-claude-agent]\""],
+      "template": "import asyncio\n\nfrom claude_agent_sdk import ClaudeAgentOptions\nfrom context_compiler.embedded import Runtime\nfrom context_compiler.embedded_claude_agent import governed_query\n\n\nasync def main():\n    rt = Runtime.from_env()\n    async for message in governed_query(rt, prompt=\"Hello\", options=ClaudeAgentOptions()):\n        print(message)\n\n\nasyncio.run(main())"
+    },
+    {
+      "id": "sdk_claude_agent_node", "path": "sdk", "group": "Frameworks", "title": "Claude Agent SDK, one call (Node)",
+      "language": "node", "requires": ["npm install context-compiler @anthropic-ai/claude-agent-sdk"],
+      "template": "const { Runtime } = require('context-compiler/embedded')\nconst { governedQuery } = require('context-compiler/embedded/claude-agent')\n\nasync function main() {\n  const rt = await Runtime.fromEnv()\n  for await (const message of governedQuery(rt, { prompt: 'Hello', options: {} })) {\n    console.log(message)\n  }\n}\nmain()"
+    }
+  ]
+}

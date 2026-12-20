@@ -1,0 +1,26 @@
+{
+  "id": "claude-code",
+  "mode": "proxy",
+  "edits": [
+    {
+      "target": "claude_code_settings",
+      "key_path": [
+        "env",
+        "ANTHROPIC_BASE_URL"
+      ],
+      "value": "http://127.0.0.1:8760"
+    },
+    {
+      "target": "claude_code_settings",
+      "key_path": [
+        "env",
+        "ANTHROPIC_CUSTOM_HEADERS"
+      ],
+      "source": "proxy_token",
+      "template": "X-CC-Token: {}",
+      "secret": true
+    }
+  ],
+  "code_line": null,
+  "notes": []
+}

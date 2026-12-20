@@ -1,0 +1,55 @@
+{
+ "name": "Anthropic: a withheld tool leaves tools[]; permitted entries keep their bytes and order",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "request": {
+  "fields": "{\"tools\": [{\"name\": \"lookup_order\", \"input_schema\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}}}, \"description\": \"Look up\"}, {\"name\": \"refund_payment\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"get_weather\", \"description\": \"w\", \"input_schema\": {\"type\": \"object\"}}], \"tool_choice\": {\"type\": \"auto\"}}",
+  "raw_contains": "[{\"name\": \"lookup_order\", \"input_schema\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}}}, \"description\": \"Look up\"},{\"name\": \"get_weather\", \"description\": \"w\", \"input_schema\": {\"type\": \"object\"}}]",
+  "expect": {
+   "ok": true,
+   "changed": true,
+   "refuse": null,
+   "remove": [],
+   "set": {
+    "tools": [
+     {
+      "name": "lookup_order"
+     },
+     {
+      "name": "get_weather"
+     }
+    ]
+   },
+   "report": {
+    "allowed": 2,
+    "withheld": [
+     {
+      "key": "refund_payment",
+      "reason": "no_grant",
+      "asset_id": "asset_01",
+      "chain_failed": 0
+     }
+    ],
+    "unregistered": [
+     "get_weather"
+    ]
+   }
+  }
+ }
+}

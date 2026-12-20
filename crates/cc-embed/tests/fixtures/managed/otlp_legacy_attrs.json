@@ -1,0 +1,15 @@
+{"resourceSpans": [{
+  "resource": {"attributes": [{"key": "service.name", "value": {"stringValue": "legacy-app"}}]},
+  "scopeSpans": [{"spans": [
+    {"traceId": "11111111111111111111111111111111", "spanId": "2222222222222222", "name": "root",
+     "startTimeUnixNano": "1764720000000000000", "endTimeUnixNano": "1764720003000000000",
+     "attributes": [{"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}}]},
+    {"traceId": "11111111111111111111111111111111", "spanId": "3333333333333333", "parentSpanId": "2222222222222222", "name": "completion",
+     "startTimeUnixNano": "1764720000500000000", "endTimeUnixNano": "1764720002000000000",
+     "attributes": [
+       {"key": "gen_ai.operation.name", "value": {"stringValue": "text_completion"}},
+       {"key": "gen_ai.system", "value": {"stringValue": "openai"}},
+       {"key": "gen_ai.request.model", "value": {"stringValue": "gpt-4o"}},
+       {"key": "gen_ai.usage.prompt_tokens", "value": {"intValue": "300"}},
+       {"key": "gen_ai.usage.completion_tokens", "value": {"intValue": "30"}}]}
+  ]}]}]}

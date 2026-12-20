@@ -1,0 +1,292 @@
+{
+ "name": "an asset grant held through a group counts",
+ "request": {
+  "v": 5,
+  "op": "asset_decide",
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "ns_ap",
+    "parent": "cat_finance",
+    "name": "Accounts payable"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance",
+    "status": "active"
+   },
+   {
+    "id": "ws_sup",
+    "name": "Support",
+    "status": "active"
+   },
+   {
+    "id": "ws_old",
+    "name": "Old finance",
+    "status": "archived"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_legacy",
+    "access": "read_only"
+   },
+   {
+    "workspace": "ws_sup",
+    "catalog": "cat_support",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_old",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   }
+  ],
+  "assets": [
+   {
+    "id": "asset_00000000000000a1",
+    "namespace": "ns_payroll"
+   },
+   {
+    "id": "asset_00000000000000a2",
+    "namespace": "ns_payroll"
+   },
+   {
+    "id": "asset_00000000000000d1",
+    "namespace": "ns_ap"
+   },
+   {
+    "id": "asset_00000000000000b1",
+    "namespace": "ns_tier1"
+   },
+   {
+    "id": "asset_00000000000000c1",
+    "namespace": "ns_unassigned"
+   }
+  ],
+  "principal": {
+   "sub": "asset-reader",
+   "kind": "user",
+   "role": "operator",
+   "groups": [
+    "grp_0123456789abcdef"
+   ],
+   "grants": [
+    {
+     "scope": "asset_00000000000000a1",
+     "privilege": "read",
+     "via": "grp_0123456789abcdef"
+    }
+   ],
+   "memberships": [
+    {
+     "workspace": "ws_fin",
+     "ws_role": "user",
+     "via": "grp_0123456789abcdef"
+    }
+   ]
+  },
+  "workspace": "ws_fin",
+  "asset": "asset_00000000000000a1",
+  "need": "read"
+ },
+ "expect": {
+  "ok": true,
+  "allowed": true,
+  "reason": "grant",
+  "effective": {
+   "privilege": "read",
+   "source": {
+    "kind": "grant",
+    "on": "asset_00000000000000a1",
+    "granted": "read"
+   },
+   "capped": false
+  },
+  "chain_failed": null
+ },
+ "also": [
+  {
+   "request": {
+    "v": 5,
+    "op": "asset_decide",
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_legacy",
+      "parent": "org_default",
+      "name": "Legacy"
+     },
+     {
+      "id": "ns_unassigned",
+      "parent": "cat_legacy",
+      "name": "Unassigned"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_finance",
+      "name": "Accounts payable"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance",
+      "status": "active"
+     },
+     {
+      "id": "ws_sup",
+      "name": "Support",
+      "status": "active"
+     },
+     {
+      "id": "ws_old",
+      "name": "Old finance",
+      "status": "archived"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_legacy",
+      "access": "read_only"
+     },
+     {
+      "workspace": "ws_sup",
+      "catalog": "cat_support",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_old",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     }
+    ],
+    "assets": [
+     {
+      "id": "asset_00000000000000a1",
+      "namespace": "ns_payroll"
+     },
+     {
+      "id": "asset_00000000000000a2",
+      "namespace": "ns_payroll"
+     },
+     {
+      "id": "asset_00000000000000d1",
+      "namespace": "ns_ap"
+     },
+     {
+      "id": "asset_00000000000000b1",
+      "namespace": "ns_tier1"
+     },
+     {
+      "id": "asset_00000000000000c1",
+      "namespace": "ns_unassigned"
+     }
+    ],
+    "principal": {
+     "sub": "asset-reader",
+     "kind": "user",
+     "role": "operator",
+     "groups": [
+      "grp_0123456789abcdef"
+     ],
+     "grants": [
+      {
+       "scope": "asset_00000000000000a1",
+       "privilege": "read",
+       "via": "grp_0123456789abcdef"
+      }
+     ],
+     "memberships": [
+      {
+       "workspace": "ws_fin",
+       "ws_role": "user",
+       "via": "grp_0123456789abcdef"
+      }
+     ]
+    },
+    "workspace": "ws_fin",
+    "asset": "asset_00000000000000a2",
+    "need": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "no_grant",
+    "chain_failed": 0
+   }
+  }
+ ]
+}

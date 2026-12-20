@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {"name": "openai_chat reasoning exact", "family": "openai_chat", "usage_json": "{\"prompt_tokens\":10,\"completion_tokens\":500,\"completion_tokens_details\":{\"reasoning_tokens\":320}}", "blocks": {"thinking": 0, "text": 3000, "tool": 1000, "thinking_seen": false}, "expect": {"thinking_tokens": 320, "text_tokens": 135, "tool_tokens": 45, "output_split_basis": "reported"}},
+    {"name": "responses reasoning exact", "family": "openai_responses", "usage_json": "{\"input_tokens\":10,\"output_tokens\":400,\"output_tokens_details\":{\"reasoning_tokens\":250}}", "blocks": {"thinking": 0, "text": 100, "tool": 0, "thinking_seen": false}, "expect": {"thinking_tokens": 250, "text_tokens": 150, "tool_tokens": 0, "output_split_basis": "reported"}},
+    {"name": "gemini usageMetadata", "family": "gemini", "usage_json": "{\"usageMetadata\":{\"promptTokenCount\":10,\"candidatesTokenCount\":200,\"thoughtsTokenCount\":300}}", "blocks": {"thinking": 0, "text": 0, "tool": 0, "thinking_seen": false}, "expect": {"thinking_tokens": 300, "text_tokens": 200, "tool_tokens": 0, "output_split_basis": "reported"}},
+    {"name": "gemini flat", "family": "gemini", "usage_json": "{\"promptTokenCount\":10,\"candidatesTokenCount\":200,\"thoughtsTokenCount\":300}", "blocks": {"thinking": 0, "text": 0, "tool": 0, "thinking_seen": false}, "expect": {"thinking_tokens": 300, "text_tokens": 200, "tool_tokens": 0, "output_split_basis": "reported"}},
+    {"name": "anthropic residual", "family": "anthropic", "usage_json": "{\"input_tokens\":5,\"output_tokens\":1000}", "blocks": {"thinking": 0, "text": 2000, "tool": 400, "thinking_seen": true}, "expect": {"thinking_tokens": 400, "text_tokens": 500, "tool_tokens": 100, "output_split_basis": "estimated"}},
+    {"name": "anthropic no thinking block", "family": "anthropic", "usage_json": "{\"output_tokens\":1000}", "blocks": {"thinking": 0, "text": 2000, "tool": 400, "thinking_seen": false}, "expect": {"thinking_tokens": 0, "text_tokens": 833, "tool_tokens": 167, "output_split_basis": "estimated"}},
+    {"name": "pure thinking", "family": "anthropic", "usage_json": "{\"output_tokens\":800}", "blocks": {"thinking": 0, "text": 0, "tool": 0, "thinking_seen": true}, "expect": {"thinking_tokens": 800, "text_tokens": 0, "tool_tokens": 0, "output_split_basis": "estimated"}},
+    {"name": "estimate over output scales down", "family": "anthropic", "usage_json": "{\"output_tokens\":100}", "blocks": {"thinking": 0, "text": 400, "tool": 400, "thinking_seen": true}, "expect": {"thinking_tokens": 0, "text_tokens": 50, "tool_tokens": 50, "output_split_basis": "estimated"}},
+    {"name": "empty usage", "family": "anthropic", "usage_json": "", "blocks": {"thinking": 0, "text": 40, "tool": 0, "thinking_seen": true}, "expect": {"thinking_tokens": 0, "text_tokens": 0, "tool_tokens": 0, "output_split_basis": "none"}},
+    {"name": "unparseable usage", "family": "anthropic", "usage_json": "not json", "blocks": {"thinking": 0, "text": 40, "tool": 0, "thinking_seen": true}, "expect": {"thinking_tokens": 0, "text_tokens": 0, "tool_tokens": 0, "output_split_basis": "none"}},
+    {"name": "empty object usage", "family": "anthropic", "usage_json": "{}", "blocks": {"thinking": 0, "text": 40, "tool": 0, "thinking_seen": true}, "expect": {"thinking_tokens": 0, "text_tokens": 0, "tool_tokens": 0, "output_split_basis": "none"}},
+    {"name": "array usage", "family": "anthropic", "usage_json": "[]", "blocks": {"thinking": 0, "text": 40, "tool": 0, "thinking_seen": true}, "expect": {"thinking_tokens": 0, "text_tokens": 0, "tool_tokens": 0, "output_split_basis": "none"}}
+  ],
+  "harness": [
+    {"ua": "claude-cli/2.1.0 (external, cli)", "label": "claude-code"},
+    {"ua": "Claude-Code/1.0", "label": "claude-code"},
+    {"ua": "codex_cli_rs/0.4 (Windows 11)", "label": "codex"},
+    {"ua": "Cursor/0.45", "label": "cursor"},
+    {"ua": "aider/0.6", "label": "aider"},
+    {"ua": "OpenAI/Python 1.50", "label": "sdk"},
+    {"ua": "decline", "label": "other"},
+    {"ua": "barcodex", "label": "other"},
+    {"ua": "Cline/3.0", "label": "cline"},
+    {"ua": "Mozilla/5.0", "label": "other"},
+    {"ua": "", "label": "other"}
+  ]
+}

@@ -1,0 +1,1370 @@
+{
+  "dashboard|{\"mode\":\"local\",\"role\":\"admin\"}": [
+    {
+      "section": "Observe",
+      "id": "observe",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "overview",
+          "to": "/",
+          "label": "Overview",
+          "icon": "OV",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "connect",
+          "to": "/connect",
+          "label": "Connect an agent",
+          "icon": "CA",
+          "disabled": false
+        },
+        {
+          "key": "runs",
+          "to": "/runs",
+          "label": "Runs",
+          "icon": "RU",
+          "debugHeld": true,
+          "disabled": false
+        },
+        {
+          "key": "incidents",
+          "to": "/incidents",
+          "label": "Incidents",
+          "icon": "IC",
+          "orgWide": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Evaluate",
+      "id": "evaluate",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "quality",
+          "to": "/quality",
+          "label": "Quality",
+          "icon": "EV",
+          "orgWide": true,
+          "title": "Quality observed in live traffic: scored runs, reliability, judge calibration, production quality",
+          "disabled": false
+        },
+        {
+          "key": "offline-eval",
+          "to": "/offline-eval",
+          "label": "Offline evaluation",
+          "icon": "OE",
+          "orgWide": true,
+          "title": "Offline evaluation: datasets, safety probes, review, and comparing setups or runs before you ship a change",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Govern",
+      "id": "govern",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "guard",
+          "to": "/guard",
+          "label": "Safety",
+          "icon": "GD",
+          "disabled": false
+        },
+        {
+          "key": "cost",
+          "to": "/cost",
+          "label": "Cost and savings",
+          "icon": "CP",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "audit",
+          "to": "/settings/audit",
+          "label": "Audit",
+          "icon": "AU",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "coverage",
+          "to": "/governance/coverage",
+          "label": "Enforcement coverage",
+          "icon": "EC",
+          "disabled": false
+        },
+        {
+          "key": "debug",
+          "to": "/debug",
+          "label": "Debug",
+          "icon": "DG",
+          "toWhenOff": "/debug/setup",
+          "debugHeld": true,
+          "title": "Debug mode: held requests when it is on, how to switch it on when it is off",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Context catalog",
+      "id": "context-catalog",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "explore",
+          "to": "/context-catalog",
+          "label": "Browse",
+          "icon": "EX",
+          "title": "Browse what the catalog governs: agents, tools, MCP servers, skills, datasets, prompts and policies, by organization, catalog and namespace",
+          "disabled": false
+        },
+        {
+          "key": "control-tower",
+          "to": "/control-tower",
+          "label": "Actions",
+          "icon": "TW",
+          "localOnly": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Admin",
+      "id": "admin",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "settings",
+          "to": "/settings",
+          "label": "Workspace settings",
+          "icon": "ST",
+          "orgWide": true,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "dashboard|{\"mode\":\"local\",\"role\":\"viewer\"}": [
+    {
+      "section": "Observe",
+      "id": "observe",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "overview",
+          "to": "/",
+          "label": "Overview",
+          "icon": "OV",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "connect",
+          "to": "/connect",
+          "label": "Connect an agent",
+          "icon": "CA",
+          "disabled": false
+        },
+        {
+          "key": "runs",
+          "to": "/runs",
+          "label": "Runs",
+          "icon": "RU",
+          "debugHeld": true,
+          "disabled": false
+        },
+        {
+          "key": "incidents",
+          "to": "/incidents",
+          "label": "Incidents",
+          "icon": "IC",
+          "orgWide": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Evaluate",
+      "id": "evaluate",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "quality",
+          "to": "/quality",
+          "label": "Quality",
+          "icon": "EV",
+          "orgWide": true,
+          "title": "Quality observed in live traffic: scored runs, reliability, judge calibration, production quality",
+          "disabled": false
+        },
+        {
+          "key": "offline-eval",
+          "to": "/offline-eval",
+          "label": "Offline evaluation",
+          "icon": "OE",
+          "orgWide": true,
+          "title": "Offline evaluation: datasets, safety probes, review, and comparing setups or runs before you ship a change",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Govern",
+      "id": "govern",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "guard",
+          "to": "/guard",
+          "label": "Safety",
+          "icon": "GD",
+          "disabled": false
+        },
+        {
+          "key": "cost",
+          "to": "/cost",
+          "label": "Cost and savings",
+          "icon": "CP",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "audit",
+          "to": "/settings/audit",
+          "label": "Audit",
+          "icon": "AU",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "coverage",
+          "to": "/governance/coverage",
+          "label": "Enforcement coverage",
+          "icon": "EC",
+          "disabled": false
+        },
+        {
+          "key": "debug",
+          "to": "/debug",
+          "label": "Debug",
+          "icon": "DG",
+          "toWhenOff": "/debug/setup",
+          "debugHeld": true,
+          "title": "Debug mode: held requests when it is on, how to switch it on when it is off",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Context catalog",
+      "id": "context-catalog",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "explore",
+          "to": "/context-catalog",
+          "label": "Browse",
+          "icon": "EX",
+          "title": "Browse what the catalog governs: agents, tools, MCP servers, skills, datasets, prompts and policies, by organization, catalog and namespace",
+          "disabled": false
+        },
+        {
+          "key": "control-tower",
+          "to": "/control-tower",
+          "label": "Actions",
+          "icon": "TW",
+          "localOnly": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Admin",
+      "id": "admin",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "settings",
+          "to": "/settings",
+          "label": "Workspace settings",
+          "icon": "ST",
+          "orgWide": true,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "dashboard|{\"mode\":\"local\"}": [
+    {
+      "section": "Observe",
+      "id": "observe",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "overview",
+          "to": "/",
+          "label": "Overview",
+          "icon": "OV",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "connect",
+          "to": "/connect",
+          "label": "Connect an agent",
+          "icon": "CA",
+          "disabled": false
+        },
+        {
+          "key": "runs",
+          "to": "/runs",
+          "label": "Runs",
+          "icon": "RU",
+          "debugHeld": true,
+          "disabled": false
+        },
+        {
+          "key": "incidents",
+          "to": "/incidents",
+          "label": "Incidents",
+          "icon": "IC",
+          "orgWide": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Evaluate",
+      "id": "evaluate",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "quality",
+          "to": "/quality",
+          "label": "Quality",
+          "icon": "EV",
+          "orgWide": true,
+          "title": "Quality observed in live traffic: scored runs, reliability, judge calibration, production quality",
+          "disabled": false
+        },
+        {
+          "key": "offline-eval",
+          "to": "/offline-eval",
+          "label": "Offline evaluation",
+          "icon": "OE",
+          "orgWide": true,
+          "title": "Offline evaluation: datasets, safety probes, review, and comparing setups or runs before you ship a change",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Govern",
+      "id": "govern",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "guard",
+          "to": "/guard",
+          "label": "Safety",
+          "icon": "GD",
+          "disabled": false
+        },
+        {
+          "key": "cost",
+          "to": "/cost",
+          "label": "Cost and savings",
+          "icon": "CP",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "audit",
+          "to": "/settings/audit",
+          "label": "Audit",
+          "icon": "AU",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "coverage",
+          "to": "/governance/coverage",
+          "label": "Enforcement coverage",
+          "icon": "EC",
+          "disabled": false
+        },
+        {
+          "key": "debug",
+          "to": "/debug",
+          "label": "Debug",
+          "icon": "DG",
+          "toWhenOff": "/debug/setup",
+          "debugHeld": true,
+          "title": "Debug mode: held requests when it is on, how to switch it on when it is off",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Context catalog",
+      "id": "context-catalog",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "explore",
+          "to": "/context-catalog",
+          "label": "Browse",
+          "icon": "EX",
+          "title": "Browse what the catalog governs: agents, tools, MCP servers, skills, datasets, prompts and policies, by organization, catalog and namespace",
+          "disabled": false
+        },
+        {
+          "key": "control-tower",
+          "to": "/control-tower",
+          "label": "Actions",
+          "icon": "TW",
+          "localOnly": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Admin",
+      "id": "admin",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "settings",
+          "to": "/settings",
+          "label": "Workspace settings",
+          "icon": "ST",
+          "orgWide": true,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "dashboard|null": [
+    {
+      "section": "Observe",
+      "id": "observe",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "overview",
+          "to": "/",
+          "label": "Overview",
+          "icon": "OV",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "connect",
+          "to": "/connect",
+          "label": "Connect an agent",
+          "icon": "CA",
+          "disabled": false
+        },
+        {
+          "key": "runs",
+          "to": "/runs",
+          "label": "Runs",
+          "icon": "RU",
+          "debugHeld": true,
+          "disabled": false
+        },
+        {
+          "key": "incidents",
+          "to": "/incidents",
+          "label": "Incidents",
+          "icon": "IC",
+          "orgWide": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Evaluate",
+      "id": "evaluate",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "quality",
+          "to": "/quality",
+          "label": "Quality",
+          "icon": "EV",
+          "orgWide": true,
+          "title": "Quality observed in live traffic: scored runs, reliability, judge calibration, production quality",
+          "disabled": false
+        },
+        {
+          "key": "offline-eval",
+          "to": "/offline-eval",
+          "label": "Offline evaluation",
+          "icon": "OE",
+          "orgWide": true,
+          "title": "Offline evaluation: datasets, safety probes, review, and comparing setups or runs before you ship a change",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Govern",
+      "id": "govern",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "guard",
+          "to": "/guard",
+          "label": "Safety",
+          "icon": "GD",
+          "disabled": false
+        },
+        {
+          "key": "cost",
+          "to": "/cost",
+          "label": "Cost and savings",
+          "icon": "CP",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "audit",
+          "to": "/settings/audit",
+          "label": "Audit",
+          "icon": "AU",
+          "orgWide": true,
+          "disabled": false
+        },
+        {
+          "key": "coverage",
+          "to": "/governance/coverage",
+          "label": "Enforcement coverage",
+          "icon": "EC",
+          "disabled": false
+        },
+        {
+          "key": "debug",
+          "to": "/debug",
+          "label": "Debug",
+          "icon": "DG",
+          "toWhenOff": "/debug/setup",
+          "debugHeld": true,
+          "title": "Debug mode: held requests when it is on, how to switch it on when it is off",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Context catalog",
+      "id": "context-catalog",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "explore",
+          "to": "/context-catalog",
+          "label": "Browse",
+          "icon": "EX",
+          "title": "Browse what the catalog governs: agents, tools, MCP servers, skills, datasets, prompts and policies, by organization, catalog and namespace",
+          "disabled": false
+        },
+        {
+          "key": "control-tower",
+          "to": "/control-tower",
+          "label": "Actions",
+          "icon": "TW",
+          "localOnly": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Admin",
+      "id": "admin",
+      "collapsible": true,
+      "remember": true,
+      "defaultOpen": true,
+      "items": [
+        {
+          "key": "settings",
+          "to": "/settings",
+          "label": "Workspace settings",
+          "icon": "ST",
+          "orgWide": true,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "catalog|{\"mode\":\"local\",\"role\":\"admin\"}": [
+    {
+      "section": "Context catalog",
+      "items": [
+        {
+          "to": "/context-catalog",
+          "label": "Browse",
+          "icon": "EX",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "catalog|{\"mode\":\"local\",\"role\":\"viewer\"}": [
+    {
+      "section": "Context catalog",
+      "items": [
+        {
+          "to": "/context-catalog",
+          "label": "Browse",
+          "icon": "EX",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "catalog|{\"mode\":\"local\"}": [
+    {
+      "section": "Context catalog",
+      "items": [
+        {
+          "to": "/context-catalog",
+          "label": "Browse",
+          "icon": "EX",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "catalog|null": [
+    {
+      "section": "Context catalog",
+      "items": [
+        {
+          "to": "/context-catalog",
+          "label": "Browse",
+          "icon": "EX",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "admin|{\"mode\":\"local\",\"role\":\"admin\"}": [
+    {
+      "section": "People and access",
+      "id": "people",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "users",
+          "to": "/admin/users",
+          "label": "Users",
+          "icon": "US",
+          "scope": "Organization",
+          "title": "Accounts, their roles and status. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "grants",
+          "to": "/admin/grants",
+          "label": "Grants",
+          "icon": "GT",
+          "scope": "Organization",
+          "title": "Who may do what on a node of the data tree. Scope: Organization.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Connections",
+      "id": "connections",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "workspace-applications",
+          "to": "/connect/applications",
+          "label": "Applications",
+          "icon": "AP",
+          "scope": "Workspace",
+          "title": "The applications that call the proxy: who owns them, their policy and their runs. Scope: Workspace.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Directories and policy",
+      "id": "directories",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "namespaces",
+          "to": "/admin/namespaces",
+          "label": "Namespaces",
+          "icon": "NS",
+          "scope": "Organization",
+          "title": "Team areas inside a catalog. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "budgets",
+          "to": "/admin/budgets",
+          "label": "Budgets",
+          "icon": "BU",
+          "scope": "Organization",
+          "title": "Spend limits per namespace. Scope: Organization.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Platform settings",
+      "id": "platform",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "incident-detector",
+          "to": "/settings/incident-detector",
+          "label": "Incident detector",
+          "icon": "IT",
+          "scope": "Instance",
+          "title": "Turn the incident detector on, how often it checks, and where it sends an alert. Scope: Instance.",
+          "disabled": false
+        },
+        {
+          "key": "configuration",
+          "to": "/settings/configuration",
+          "label": "Instance settings",
+          "icon": "CF",
+          "scope": "Instance",
+          "title": "Configuration, evaluation settings, telemetry export and schema, content privacy and re-identification, as tabs of one page. Scope: Instance.",
+          "tabs": [
+            {
+              "key": "configuration",
+              "label": "Configuration",
+              "to": "/settings/configuration"
+            },
+            {
+              "key": "telemetry",
+              "label": "Telemetry export",
+              "to": "/settings/telemetry"
+            },
+            {
+              "key": "telemetry-schema",
+              "label": "Telemetry schema",
+              "to": "/settings/telemetry/schema"
+            },
+            {
+              "key": "telemetry-me",
+              "label": "My telemetry",
+              "to": "/settings/telemetry/me"
+            },
+            {
+              "key": "privacy",
+              "label": "Content privacy",
+              "to": "/settings/privacy"
+            },
+            {
+              "key": "evaluation-settings",
+              "label": "Evaluation settings",
+              "to": "/settings/evaluation"
+            },
+            {
+              "key": "custody",
+              "label": "Re-identification",
+              "to": "/settings/privacy/custody"
+            }
+          ],
+          "disabled": false
+        },
+        {
+          "key": "debug-setup",
+          "to": "/debug/setup",
+          "label": "Debug setup",
+          "icon": "DG",
+          "scope": "Instance",
+          "title": "What debug mode does to live requests, who may use it, and how to switch it on. Scope: Instance.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Security, data and compliance",
+      "id": "security",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "admin-audit",
+          "to": "/admin/audit",
+          "label": "Admin activity",
+          "icon": "AU",
+          "scope": "Organization",
+          "title": "Everything admins changed. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "dictionary",
+          "to": "/settings/dictionary",
+          "label": "Dictionary",
+          "icon": "DI",
+          "scope": "Workspace",
+          "title": "The data dictionary of a workspace (opens in the workspace). Scope: Workspace.",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "admin|{\"mode\":\"local\",\"role\":\"viewer\"}": [
+    {
+      "section": "People and access",
+      "id": "people",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "users",
+          "to": "/admin/users",
+          "label": "Users",
+          "icon": "US",
+          "scope": "Organization",
+          "title": "Accounts, their roles and status. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "grants",
+          "to": "/admin/grants",
+          "label": "Grants",
+          "icon": "GT",
+          "scope": "Organization",
+          "title": "Who may do what on a node of the data tree. Scope: Organization.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Connections",
+      "id": "connections",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "workspace-applications",
+          "to": "/connect/applications",
+          "label": "Applications",
+          "icon": "AP",
+          "scope": "Workspace",
+          "title": "The applications that call the proxy: who owns them, their policy and their runs. Scope: Workspace.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Directories and policy",
+      "id": "directories",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "namespaces",
+          "to": "/admin/namespaces",
+          "label": "Namespaces",
+          "icon": "NS",
+          "scope": "Organization",
+          "title": "Team areas inside a catalog. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "budgets",
+          "to": "/admin/budgets",
+          "label": "Budgets",
+          "icon": "BU",
+          "scope": "Organization",
+          "title": "Spend limits per namespace. Scope: Organization.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Platform settings",
+      "id": "platform",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "incident-detector",
+          "to": "/settings/incident-detector",
+          "label": "Incident detector",
+          "icon": "IT",
+          "scope": "Instance",
+          "title": "Turn the incident detector on, how often it checks, and where it sends an alert. Scope: Instance.",
+          "disabled": false
+        },
+        {
+          "key": "configuration",
+          "to": "/settings/configuration",
+          "label": "Instance settings",
+          "icon": "CF",
+          "scope": "Instance",
+          "title": "Configuration, evaluation settings, telemetry export and schema, content privacy and re-identification, as tabs of one page. Scope: Instance.",
+          "tabs": [
+            {
+              "key": "configuration",
+              "label": "Configuration",
+              "to": "/settings/configuration"
+            },
+            {
+              "key": "telemetry",
+              "label": "Telemetry export",
+              "to": "/settings/telemetry"
+            },
+            {
+              "key": "telemetry-schema",
+              "label": "Telemetry schema",
+              "to": "/settings/telemetry/schema"
+            },
+            {
+              "key": "telemetry-me",
+              "label": "My telemetry",
+              "to": "/settings/telemetry/me"
+            },
+            {
+              "key": "privacy",
+              "label": "Content privacy",
+              "to": "/settings/privacy"
+            },
+            {
+              "key": "evaluation-settings",
+              "label": "Evaluation settings",
+              "to": "/settings/evaluation"
+            },
+            {
+              "key": "custody",
+              "label": "Re-identification",
+              "to": "/settings/privacy/custody"
+            }
+          ],
+          "disabled": false
+        },
+        {
+          "key": "debug-setup",
+          "to": "/debug/setup",
+          "label": "Debug setup",
+          "icon": "DG",
+          "scope": "Instance",
+          "title": "What debug mode does to live requests, who may use it, and how to switch it on. Scope: Instance.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Security, data and compliance",
+      "id": "security",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "admin-audit",
+          "to": "/admin/audit",
+          "label": "Admin activity",
+          "icon": "AU",
+          "scope": "Organization",
+          "title": "Everything admins changed. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "dictionary",
+          "to": "/settings/dictionary",
+          "label": "Dictionary",
+          "icon": "DI",
+          "scope": "Workspace",
+          "title": "The data dictionary of a workspace (opens in the workspace). Scope: Workspace.",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "admin|{\"mode\":\"local\"}": [
+    {
+      "section": "People and access",
+      "id": "people",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "users",
+          "to": "/admin/users",
+          "label": "Users",
+          "icon": "US",
+          "scope": "Organization",
+          "title": "Accounts, their roles and status. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "grants",
+          "to": "/admin/grants",
+          "label": "Grants",
+          "icon": "GT",
+          "scope": "Organization",
+          "title": "Who may do what on a node of the data tree. Scope: Organization.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Connections",
+      "id": "connections",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "workspace-applications",
+          "to": "/connect/applications",
+          "label": "Applications",
+          "icon": "AP",
+          "scope": "Workspace",
+          "title": "The applications that call the proxy: who owns them, their policy and their runs. Scope: Workspace.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Directories and policy",
+      "id": "directories",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "namespaces",
+          "to": "/admin/namespaces",
+          "label": "Namespaces",
+          "icon": "NS",
+          "scope": "Organization",
+          "title": "Team areas inside a catalog. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "budgets",
+          "to": "/admin/budgets",
+          "label": "Budgets",
+          "icon": "BU",
+          "scope": "Organization",
+          "title": "Spend limits per namespace. Scope: Organization.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Platform settings",
+      "id": "platform",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "incident-detector",
+          "to": "/settings/incident-detector",
+          "label": "Incident detector",
+          "icon": "IT",
+          "scope": "Instance",
+          "title": "Turn the incident detector on, how often it checks, and where it sends an alert. Scope: Instance.",
+          "disabled": false
+        },
+        {
+          "key": "configuration",
+          "to": "/settings/configuration",
+          "label": "Instance settings",
+          "icon": "CF",
+          "scope": "Instance",
+          "title": "Configuration, evaluation settings, telemetry export and schema, content privacy and re-identification, as tabs of one page. Scope: Instance.",
+          "tabs": [
+            {
+              "key": "configuration",
+              "label": "Configuration",
+              "to": "/settings/configuration"
+            },
+            {
+              "key": "telemetry",
+              "label": "Telemetry export",
+              "to": "/settings/telemetry"
+            },
+            {
+              "key": "telemetry-schema",
+              "label": "Telemetry schema",
+              "to": "/settings/telemetry/schema"
+            },
+            {
+              "key": "telemetry-me",
+              "label": "My telemetry",
+              "to": "/settings/telemetry/me"
+            },
+            {
+              "key": "privacy",
+              "label": "Content privacy",
+              "to": "/settings/privacy"
+            },
+            {
+              "key": "evaluation-settings",
+              "label": "Evaluation settings",
+              "to": "/settings/evaluation"
+            },
+            {
+              "key": "custody",
+              "label": "Re-identification",
+              "to": "/settings/privacy/custody"
+            }
+          ],
+          "disabled": false
+        },
+        {
+          "key": "debug-setup",
+          "to": "/debug/setup",
+          "label": "Debug setup",
+          "icon": "DG",
+          "scope": "Instance",
+          "title": "What debug mode does to live requests, who may use it, and how to switch it on. Scope: Instance.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Security, data and compliance",
+      "id": "security",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "admin-audit",
+          "to": "/admin/audit",
+          "label": "Admin activity",
+          "icon": "AU",
+          "scope": "Organization",
+          "title": "Everything admins changed. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "dictionary",
+          "to": "/settings/dictionary",
+          "label": "Dictionary",
+          "icon": "DI",
+          "scope": "Workspace",
+          "title": "The data dictionary of a workspace (opens in the workspace). Scope: Workspace.",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "admin|null": [
+    {
+      "section": "People and access",
+      "id": "people",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "users",
+          "to": "/admin/users",
+          "label": "Users",
+          "icon": "US",
+          "scope": "Organization",
+          "title": "Accounts, their roles and status. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "grants",
+          "to": "/admin/grants",
+          "label": "Grants",
+          "icon": "GT",
+          "scope": "Organization",
+          "title": "Who may do what on a node of the data tree. Scope: Organization.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Connections",
+      "id": "connections",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "workspace-applications",
+          "to": "/connect/applications",
+          "label": "Applications",
+          "icon": "AP",
+          "scope": "Workspace",
+          "title": "The applications that call the proxy: who owns them, their policy and their runs. Scope: Workspace.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Directories and policy",
+      "id": "directories",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "namespaces",
+          "to": "/admin/namespaces",
+          "label": "Namespaces",
+          "icon": "NS",
+          "scope": "Organization",
+          "title": "Team areas inside a catalog. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "budgets",
+          "to": "/admin/budgets",
+          "label": "Budgets",
+          "icon": "BU",
+          "scope": "Organization",
+          "title": "Spend limits per namespace. Scope: Organization.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Platform settings",
+      "id": "platform",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "incident-detector",
+          "to": "/settings/incident-detector",
+          "label": "Incident detector",
+          "icon": "IT",
+          "scope": "Instance",
+          "title": "Turn the incident detector on, how often it checks, and where it sends an alert. Scope: Instance.",
+          "disabled": false
+        },
+        {
+          "key": "configuration",
+          "to": "/settings/configuration",
+          "label": "Instance settings",
+          "icon": "CF",
+          "scope": "Instance",
+          "title": "Configuration, evaluation settings, telemetry export and schema, content privacy and re-identification, as tabs of one page. Scope: Instance.",
+          "tabs": [
+            {
+              "key": "configuration",
+              "label": "Configuration",
+              "to": "/settings/configuration"
+            },
+            {
+              "key": "telemetry",
+              "label": "Telemetry export",
+              "to": "/settings/telemetry"
+            },
+            {
+              "key": "telemetry-schema",
+              "label": "Telemetry schema",
+              "to": "/settings/telemetry/schema"
+            },
+            {
+              "key": "telemetry-me",
+              "label": "My telemetry",
+              "to": "/settings/telemetry/me"
+            },
+            {
+              "key": "privacy",
+              "label": "Content privacy",
+              "to": "/settings/privacy"
+            },
+            {
+              "key": "evaluation-settings",
+              "label": "Evaluation settings",
+              "to": "/settings/evaluation"
+            },
+            {
+              "key": "custody",
+              "label": "Re-identification",
+              "to": "/settings/privacy/custody"
+            }
+          ],
+          "disabled": false
+        },
+        {
+          "key": "debug-setup",
+          "to": "/debug/setup",
+          "label": "Debug setup",
+          "icon": "DG",
+          "scope": "Instance",
+          "title": "What debug mode does to live requests, who may use it, and how to switch it on. Scope: Instance.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "section": "Security, data and compliance",
+      "id": "security",
+      "collapsible": true,
+      "remember": true,
+      "items": [
+        {
+          "key": "admin-audit",
+          "to": "/admin/audit",
+          "label": "Admin activity",
+          "icon": "AU",
+          "scope": "Organization",
+          "title": "Everything admins changed. Scope: Organization.",
+          "disabled": false
+        },
+        {
+          "key": "dictionary",
+          "to": "/settings/dictionary",
+          "label": "Dictionary",
+          "icon": "DI",
+          "scope": "Workspace",
+          "title": "The data dictionary of a workspace (opens in the workspace). Scope: Workspace.",
+          "disabled": false
+        }
+      ]
+    }
+  ]
+}

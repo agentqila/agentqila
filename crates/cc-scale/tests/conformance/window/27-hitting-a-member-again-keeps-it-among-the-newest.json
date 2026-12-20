@@ -1,0 +1,626 @@
+{
+ "name": "hitting a member again keeps it among the newest",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "a",
+    "limit": 5,
+    "now": 0.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m0",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m1",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m2",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m3",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m4",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m5",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m6",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m7",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m8",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m9",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m10",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m11",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m12",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m13",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m14",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m15",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m16",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m17",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m18",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m19",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m20",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m21",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m22",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m23",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m24",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m25",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m26",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m27",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m28",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m29",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m30",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m31",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m32",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m33",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m34",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m35",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m36",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m37",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m38",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m39",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m40",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m41",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m42",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m43",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m44",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m45",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m46",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m47",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m48",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m49",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m50",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m51",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m52",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m53",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m54",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m55",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m56",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m57",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m58",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m59",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m60",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m61",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "m62",
+    "limit": 5,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "a",
+    "limit": 5,
+    "now": 2.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "new",
+    "limit": 5,
+    "now": 3.0
+   },
+   {
+    "op": "view",
+    "scope": "rt_route",
+    "key": "g|a",
+    "limit": 5,
+    "now": 3.0
+   },
+   {
+    "op": "view",
+    "scope": "rt_route",
+    "key": "g|m0",
+    "limit": 5,
+    "now": 3.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   {
+    "count": 2
+   },
+   {
+    "count": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "name": "OpenAI chat: tools[] and legacy functions[] are filtered",
+ "shape": "openai_chat",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "request": {
+  "fields": {
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "refund_payment",
+      "parameters": {}
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup_order",
+      "parameters": {}
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "functions": [
+    {
+     "name": "refund_payment"
+    },
+    {
+     "name": "get_weather"
+    }
+   ],
+   "function_call": "auto"
+  },
+  "expect": {
+   "changed": true,
+   "refuse": null,
+   "remove": [],
+   "set": {
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_order"
+      }
+     }
+    ],
+    "functions": [
+     {
+      "name": "get_weather"
+     }
+    ]
+   },
+   "report": {
+    "allowed": 2,
+    "withheld": [
+     {
+      "key": "refund_payment"
+     }
+    ],
+    "unregistered": [
+     "get_weather"
+    ]
+   }
+  }
+ }
+}

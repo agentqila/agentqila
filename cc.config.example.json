@@ -1,0 +1,8 @@
+{
+  "metrics_dsn": "postgresql://user:password@localhost:5432/ccdb",
+  "dashboard_port": 8741,
+  "encryption_key": "",
+  "dashboard_secret_key": "",
+  "admin_password": "change-me",
+  "log_level": "INFO"
+}

@@ -1,0 +1,15 @@
+{
+ "name": "other-key",
+ "why": "another install's key gives another id for the same thread",
+ "op": "conversation_id",
+ "in": {
+  "key": "0707070707070707070707070707070707070707070707070707070707070707",
+  "framework": "langgraph",
+  "thread": "thread-1"
+ },
+ "out": {
+  "ok": true,
+  "conversation": "fw10e14656fbc96a13ab63c4ec761233"
+ },
+ "exact": true
+}

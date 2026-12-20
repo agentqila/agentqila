@@ -1,0 +1,60 @@
+{
+ "name": "NFC non-ASCII, escapes and 64-bit integers survive sign and verify",
+ "op": "runtime_verify",
+ "in": {
+  "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsibWF4IjoxODQ0Njc0NDA3MzcwOTU1MTYxNSwibWluIjotOTIyMzM3MjAzNjg1NDc3NTgwOCwibmVzdGVkIjpbW1tdXSx7fSxbbnVsbCx0cnVlLGZhbHNlXV0sInMiOiJ0YWJcdGhlcmUgXCJxXCIgXFwgLyBcdTAwMDEgfyDDqSDkuK0g8J-YgCJ9LCJjaGFpbiI6WyJzcF9hcHAiXSwiaWF0IjoxNzAwMDAwMDAwLCJpc3MiOiJpbnN0X21haW4iLCJvcmciOiJvcmdfYWNtZSIsInBvbGljeV92ZXJzaW9uIjo3LCJzdWIiOiJzcF9hcHAiLCJ0dGxfcyI6MTIwLCJ2IjoxLCJ3b3Jrc3BhY2UiOiJ3c19lbmcifQ.FqRy7gq25jSteStD4WhjXZGai6a2rUMV9-p3MTdb1a2UMyCQJ6jAlsMnSs0PksCNkVoRqL_bg5qszLjQYFQDAQ",
+  "keys": [
+   {
+    "kid": "rk_56475aa75463474c",
+    "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+   }
+  ],
+  "expect": {
+   "kind": "bundle",
+   "iss": "inst_main",
+   "aud": [
+    "tok_alice",
+    "sp_app"
+   ],
+   "now_server": 1700000005
+  }
+ },
+ "out": {
+  "ok": true,
+  "ttl_s": 115,
+  "payload": {
+   "v": 1,
+   "iss": "inst_main",
+   "aud": [
+    "sp_app",
+    "tok_alice"
+   ],
+   "sub": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "org": "org_acme",
+   "workspace": "ws_eng",
+   "policy_version": 7,
+   "auth_epoch": 3,
+   "iat": 1700000000,
+   "ttl_s": 120,
+   "body": {
+    "s": "tab\there \"q\" \\ / \u0001  é 中 😀",
+    "max": 18446744073709551615,
+    "min": -9223372036854775808,
+    "nested": [
+     [
+      []
+     ],
+     {},
+     [
+      null,
+      true,
+      false
+     ]
+    ]
+   }
+  }
+ }
+}

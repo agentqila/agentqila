@@ -1,0 +1,45 @@
+# Gate a pytest eval suite in CI (docs/eval-pytest.md).
+#
+# Tests call `assert_eval(...)` from the agentqila pytest plugin. `--aq-report` records every scored case, `--aq-gate`
+# compares this run with the baseline report committed at evals/pytest-baseline.json, and the job fails (exit 1) when a
+# metric regressed or the baseline is missing (--aq-baseline PATH that does not exist, or --aq-require-baseline with none). Keys: none for mechanical metrics; a judge key (JUDGE_API_KEY) only for judged ones.
+#
+# Make or refresh the baseline from a run you trust on main:
+#   pytest tests/evals --aq-report evals/pytest-baseline.json
+# The same run, with a failing gate, still uploads its JUnit report (the upload step runs `if: always()`).
+name: pytest-eval
+
+on:
+  pull_request:
+    paths: ["prompts/**", "agents/**", "evals/**", "tests/evals/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "agentqila==0.2.0a1" "pytest>=8,<10"   # pin the versions you validated
+      - name: Run the eval tests and gate them against the committed baseline
+        env:
+          # JUDGE_API_KEY: ${{ secrets.JUDGE_API_KEY }}   # only for judged metrics (AQ_EVAL_JUDGE=openai:... etc.)
+          AQ_EVAL_JUDGE: ""
+        run: |
+          pytest tests/evals \
+            --aq-gate default \
+            --aq-baseline evals/pytest-baseline.json \
+            --aq-require-baseline \
+            --aq-report pytest-eval-junit.xml
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-eval-report
+          path: pytest-eval-junit.xml

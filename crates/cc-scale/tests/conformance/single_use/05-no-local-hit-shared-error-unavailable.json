@@ -1,0 +1,11 @@
+{
+ "name": "no local hit, shared error: unavailable",
+ "op": "single_use",
+ "in": {
+  "local_hit": false,
+  "shared": "error"
+ },
+ "out": {
+  "outcome": "unavailable"
+ }
+}

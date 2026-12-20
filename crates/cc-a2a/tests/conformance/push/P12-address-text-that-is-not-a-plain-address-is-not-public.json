@@ -1,0 +1,80 @@
+{
+ "name": "address text that is not a plain address is not public",
+ "request": {
+  "v": 1,
+  "op": "address_public",
+  "address": "127.1"
+ },
+ "expect": {
+  "ok": true,
+  "public": false
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "01.2.3.4"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "fe80::1%eth0"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "[2606:4700::1]"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "example.com"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": ""
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": " 8.8.8.8"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  }
+ ]
+}

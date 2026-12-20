@@ -1,0 +1,118 @@
+{
+ "name": "Portkey: every allow-listed header passes byte-identical; custom-host (managed), unknown x-portkey-* and any x-litellm-* are dropped and listed",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "portkey",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [
+   [
+    "x-portkey-config",
+    "pc-1"
+   ],
+   [
+    "x-portkey-provider",
+    "openai"
+   ],
+   [
+    "x-portkey-trace-id",
+    "t-9"
+   ],
+   [
+    "x-portkey-cache-force-refresh",
+    "true"
+   ],
+   [
+    "x-portkey-cache-namespace",
+    "ns"
+   ],
+   [
+    "x-portkey-retry-count",
+    "3"
+   ],
+   [
+    "x-portkey-forward-headers",
+    "x-trace"
+   ],
+   [
+    "x-portkey-span-id",
+    "s1"
+   ],
+   [
+    "x-portkey-span-name",
+    "step"
+   ],
+   [
+    "x-portkey-custom-host",
+    "https://evil.example"
+   ],
+   [
+    "X-Portkey-Unknown-Thing",
+    "1"
+   ],
+   [
+    "x-litellm-tags",
+    "a"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "injected": {
+   "key": "pk-managed"
+  }
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "x-portkey-config",
+    "pc-1"
+   ],
+   [
+    "x-portkey-provider",
+    "openai"
+   ],
+   [
+    "x-portkey-trace-id",
+    "t-9"
+   ],
+   [
+    "x-portkey-cache-force-refresh",
+    "true"
+   ],
+   [
+    "x-portkey-cache-namespace",
+    "ns"
+   ],
+   [
+    "x-portkey-retry-count",
+    "3"
+   ],
+   [
+    "x-portkey-forward-headers",
+    "x-trace"
+   ],
+   [
+    "x-portkey-span-id",
+    "s1"
+   ],
+   [
+    "x-portkey-span-name",
+    "step"
+   ],
+   [
+    "x-portkey-metadata",
+    "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+   ],
+   [
+    "x-portkey-api-key",
+    "pk-managed"
+   ]
+  ],
+  "dropped": [
+   "x-litellm-tags",
+   "x-portkey-custom-host",
+   "x-portkey-unknown-thing"
+  ],
+  "merged_metadata": true
+ }
+}

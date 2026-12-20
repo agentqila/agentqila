@@ -1,0 +1,21 @@
+apiVersion: 1
+
+datasources:
+  - name: AgentQila
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    database: cc_metrics
+    # Grafana expands these from its own environment when it loads this file; there is no default.
+    user: ${CC_GRAFANA_PG_USER}
+    secureJsonData:
+      password: ${CC_GRAFANA_PG_PASSWORD}
+    jsonData:
+      sslmode: disable
+      maxOpenConns: 10
+      maxIdleConns: 5
+      connMaxLifetime: 14400
+      postgresVersion: 1600
+      timescaledb: false
+    isDefault: true
+    editable: true

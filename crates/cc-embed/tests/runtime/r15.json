@@ -1,0 +1,61 @@
+{
+ "id": "r15",
+ "name": "responses server history refused",
+ "family": "openai_responses",
+ "route": "/v1/responses",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "previous_response_id": "resp_golden_r15",
+  "input": "[corpus:r15] And the migration guide?"
+ },
+ "provider_reply": null,
+ "setup": {
+  "responses": {
+   "v": 1,
+   "server_history": "refuse"
+  }
+ },
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 400,
+   "body": {
+    "error": {
+     "type": "invalid_request_error",
+     "code": "responses_server_history_refused",
+     "message": "AgentQila: this workspace does not allow history held by the provider (previous_response_id, conversation, item_reference or a stored prompt); send the history in the request",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "provider_policy",
+    "blocked"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}",
+  "refused": {
+   "status": 400,
+   "component": "provider_policy",
+   "code": "responses_server_history_refused"
+  }
+ }
+}

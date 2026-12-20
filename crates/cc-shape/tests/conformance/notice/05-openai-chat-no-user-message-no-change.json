@@ -1,0 +1,24 @@
+{
+ "name": "openai chat: no user message, no change",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "s"
+    }
+   ]
+  },
+  "text": "[AgentQila: some content was redacted]"
+ },
+ "out": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "s"
+   }
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "name": "litellm reply stream and bad values",
+ "steps": [
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-litellm-call-id",
+      "c-3"
+     ],
+     [
+      "content-type",
+      "text/event-stream"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": "c-3",
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-litellm-response-cost",
+      "NaN"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-litellm-response-cost",
+      "-1"
+     ],
+     [
+      "x-litellm-response-cost-original",
+      "0.002"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-litellm-call-id",
+      "a"
+     ],
+     [
+      "X-LITELLM-CALL-ID",
+      "b"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-litellm-call-id",
+      "has space"
+     ],
+     [
+      "x-litellm-response-cost",
+      "abc"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-portkey-trace-id",
+      "t"
+     ],
+     [
+      "x-portkey-cache-status",
+      "HIT"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  }
+ ]
+}

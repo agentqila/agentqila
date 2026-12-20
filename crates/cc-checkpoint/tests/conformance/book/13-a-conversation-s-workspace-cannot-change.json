@@ -1,0 +1,79 @@
+{
+ "name": "a conversation's workspace cannot change",
+ "op": "book",
+ "in": {
+  "config": {},
+  "steps": [
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "ws_1",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "ws_2",
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "ws_2",
+    "pin": {
+     "item": "a1",
+     "level": 0,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "bad\nws",
+    "pin": {
+     "item": "a1",
+     "level": 0,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "ws_1",
+    "pin": {
+     "item": "a1",
+     "level": 9,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "new": true
+   },
+   {
+    "error": "bad_workspace"
+   },
+   {
+    "error": "bad_workspace"
+   },
+   {
+    "error": "bad_workspace"
+   },
+   {
+    "error": "bad_level"
+   }
+  ]
+ }
+}

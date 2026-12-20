@@ -1,0 +1,319 @@
+{
+ "name": "managed Portkey takes a client's x-portkey-config only as a config id slug (inline JSON refused gateway_config_not_allowed 400); with allowed_config_ids only a listed one; repeated is refused; an injected config id replaces it; client mode is unchanged",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "portkey",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [
+   [
+    "x-portkey-config",
+    "{\"targets\": [{\"provider\": \"anthropic\", \"custom_host\": \"https://evil.example\", \"api_key\": \"sk-x\"}]}"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "injected": {
+   "key": "pk-managed"
+  }
+ },
+ "out": {
+  "ok": false,
+  "refuse": "gateway_config_not_allowed",
+  "status": 400
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-config",
+      " {\"retry\":{\"attempts\":3}}"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed"
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_config_not_allowed",
+    "status": 400
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-config",
+      "pc client"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed"
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_config_not_allowed",
+    "status": 400
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-config",
+      "pc-a"
+     ],
+     [
+      "X-Portkey-Config",
+      "pc-a"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed"
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_config_not_allowed",
+    "status": 400
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-config",
+      "pc-b"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed",
+     "allowed_config_ids": [
+      "pc-a"
+     ]
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_config_not_allowed",
+    "status": 400
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-config",
+      "pc-a"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed",
+     "allowed_config_ids": [
+      "pc-a"
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-portkey-config",
+      "pc-a"
+     ],
+     [
+      "x-portkey-metadata",
+      "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+     ],
+     [
+      "x-portkey-api-key",
+      "pk-managed"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": true
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-config",
+      "pc-a"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed"
+    }
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-portkey-config",
+      "pc-a"
+     ],
+     [
+      "x-portkey-metadata",
+      "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+     ],
+     [
+      "x-portkey-api-key",
+      "pk-managed"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": true
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed",
+     "allowed_config_ids": [
+      "pc-a"
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-portkey-metadata",
+      "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+     ],
+     [
+      "x-portkey-api-key",
+      "pk-managed"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": true
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-config",
+      "{\"targets\": [{\"provider\": \"anthropic\", \"custom_host\": \"https://evil.example\", \"api_key\": \"sk-x\"}]}"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed",
+     "config_id": "pc-managed"
+    }
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-portkey-metadata",
+      "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+     ],
+     [
+      "x-portkey-api-key",
+      "pk-managed"
+     ],
+     [
+      "x-portkey-config",
+      "pc-managed"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": true
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-config",
+      "{\"targets\": [{\"provider\": \"anthropic\", \"custom_host\": \"https://evil.example\", \"api_key\": \"sk-x\"}]}"
+     ],
+     [
+      "x-portkey-api-key",
+      "pk-client"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-portkey-config",
+      "{\"targets\": [{\"provider\": \"anthropic\", \"custom_host\": \"https://evil.example\", \"api_key\": \"sk-x\"}]}"
+     ],
+     [
+      "x-portkey-api-key",
+      "pk-client"
+     ],
+     [
+      "x-portkey-metadata",
+      "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": true
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk-managed",
+     "allowed_config_ids": [
+      "bad id"
+     ]
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

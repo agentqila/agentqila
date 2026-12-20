@@ -1,0 +1,12 @@
+{"name": "an invalid rule set is refused whole and the previous rules keep running",
+ "rules": [{"id": "always-warn", "on": "before_request", "scope": "session",
+            "when": {"all": [{"metric": "request.model", "op": "starts_with", "value": "claude"}]}, "then": [{"action": "warn"}]}],
+ "steps": [
+  {"call": "load_rules",
+   "args": {"rules": [{"id": "bad", "on": "tick", "scope": "session", "when": {"all": [{"metric": "nope", "op": ">", "value": 1}]}, "then": [{"action": "warn"}]}]},
+   "expect_error": true},
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-h", "root_run_id": "run-h", "turn_seq": 1, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r1", "now": 1791779400, "starts_turn": true},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 100, "messages": [{"role": "user", "content": "hi"}]}},
+   "expect": {"firings": {"$contains": {"rule_id": "always-warn", "outcome": "done"}}}}
+ ]}

@@ -1,0 +1,91 @@
+{
+ "name": "ALL PRIVILEGES on the catalog is read on each leaf under it and satisfies USE for its subtree; schemas get nothing",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "ALL PRIVILEGES"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "ALL PRIVILEGES"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.files",
+    "type": "volume",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "ALL PRIVILEGES"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.files",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.orders",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

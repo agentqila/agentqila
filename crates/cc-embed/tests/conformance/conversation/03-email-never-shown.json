@@ -1,0 +1,19 @@
+{
+ "name": "email-never-shown",
+ "why": "a thread id that is an email: only the digest leaves",
+ "op": "conversation_id",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "framework": "openai_agents",
+  "thread": "dana.smith@example.com"
+ },
+ "out": {
+  "ok": true,
+  "conversation": "fw7e7efa7414cf7c620332739c020510"
+ },
+ "exact": true,
+ "absent": [
+  "otnj.fsnje",
+  "kbgwrco.cch"
+ ]
+}

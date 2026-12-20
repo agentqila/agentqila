@@ -1,0 +1,76 @@
+site_name: AgentQila
+site_description: See, govern and evaluate every LLM call your AI agents make.
+repo_url: https://github.com/agentqila/agentqila
+docs_dir: docs-site/docs
+site_dir: docs-site/site
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+nav:
+  - Home: index.md
+  - Getting started:
+      - Install: getting-started/install.md
+      - Quick start: getting-started/quick-start.md
+      - Choose a mode: getting-started/modes.md
+      - First run: getting-started/first-run.md
+  - Concepts:
+      - How it fits together: concepts/how-it-fits-together.md
+      - Hierarchy: concepts/hierarchy.md
+      - Runs: concepts/runs.md
+      - Guard rules: concepts/guard-rules.md
+      - Budgets: concepts/budgets.md
+      - Model connections: concepts/model-connections.md
+      - Privacy modes: concepts/privacy-modes.md
+      - Local and shared mode: concepts/install-modes.md
+      - Connectors: concepts/connectors.md
+      - How we count: concepts/how-we-count.md
+      - Extensions and safety: concepts/extensions-and-safety.md
+  - Guides:
+      - Claude Code: guides/claude-code.md
+      - Codex: guides/codex.md
+      - Python SDK: guides/python-sdk.md
+      - Agent frameworks: guides/frameworks.md
+      - Demos: guides/demos.md
+      - Docker: guides/docker.md
+      - Deploy for your organization: guides/deploy-for-your-organization.md
+      - Dashboard tour: guides/dashboard-tour.md
+      - Judges and rules: guides/judges-and-rules.md
+      - Enforcement coverage: guides/enforcement-coverage.md
+      - Turning features on and off: guides/turning-features-on-and-off.md
+      - Configurable judges: guides/configurable-judges.md
+      - Judges for your organization: guides/judges-for-your-organization.md
+      - Roles: guides/roles.md
+      - Build on AgentQila: guides/build-on-context-compiler.md
+      - Build an extension: guides/build-an-extension.md
+      - Build a connector: guides/build-a-connector.md
+  - Recipes:
+      - Splunk: recipes/splunk.md
+      - Elastic: recipes/elastic.md
+      - Datadog: recipes/datadog.md
+      - Grafana: recipes/grafana.md
+      - OpenTelemetry Collector: recipes/otel-collector.md
+      - Microsoft Sentinel: recipes/sentinel.md
+  - Reference:
+      - Settings: reference/settings.md
+      - Feature map: reference/features.md
+      - Environment variables: reference/env-vars.md
+      - API routes: reference/api.md
+      - Command line: reference/cli.md
+  - Security:
+      - Security model: security/model.md
+      - What embedded uploads contain: security/embedded-uploads.md
+      - How secrets are handled: security/secrets.md
+  - Troubleshooting: troubleshooting.md
+  - FAQ: faq.md
+  - Contributing: contributing.md

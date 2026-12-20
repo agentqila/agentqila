@@ -1,0 +1,54 @@
+{
+ "name": "set_slots: missing paths and non-string targets are skipped",
+ "op": "set_slots",
+ "in": {
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": 5
+    }
+   ]
+  },
+  "edits": [
+   {
+    "path": [
+     "messages",
+     0,
+     "content"
+    ],
+    "text": "a"
+   },
+   {
+    "path": [
+     "messages",
+     3,
+     "content"
+    ],
+    "text": "b"
+   },
+   {
+    "path": [
+     "messages",
+     0,
+     "content"
+    ],
+    "inner": [
+     "k"
+    ],
+    "text": "c"
+   }
+  ]
+ },
+ "out": {
+  "changed": 0,
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": 5
+    }
+   ]
+  }
+ }
+}

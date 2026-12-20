@@ -1,0 +1,210 @@
+{
+ "name": "a response to a request the gate forwarded passes unchanged (once); any other response is dropped",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "content": []
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "unknown_response"
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "method": "tools/call",
+     "params": {
+      "name": "create_issue",
+      "arguments": {}
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "method": "tools/call",
+     "params": {
+      "name": "create_issue",
+      "arguments": {}
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "tools/call",
+    "records": [],
+    "allowed": [
+     "mcp__github__create_issue"
+    ]
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": "7",
+     "result": {
+      "content": []
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "unknown_response"
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "ok"
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "content": [
+       {
+        "type": "text",
+        "text": "ok"
+       }
+      ]
+     }
+    },
+    "reprobe": false,
+    "reason": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "content": []
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "unknown_response"
+   }
+  },
+  {
+   "in": {
+    "server": "not json"
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "invalid_message"
+   }
+  },
+  {
+   "in": {
+    "server": [
+     {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "result": {}
+     }
+    ]
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "invalid_message"
+   }
+  }
+ ]
+}

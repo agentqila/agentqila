@@ -1,0 +1,561 @@
+# Every suite on every push and pull request (programme spec 16.18, "Release pipeline" and "Python / Node parity").
+# release.yml runs this same workflow (workflow_call) on a tag before it builds anything.
+name: CI
+
+on:
+  push:
+    branches: ["**"] # tags run through release.yml, which calls this workflow
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled] # labeled: the `full-ci` label asks for the full suite
+  schedule:
+    - cron: "17 2 * * *" # nightly: the full suite
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # One toolchain everywhere: clippy's lint set moves with the toolchain, so CI pins the one the tree is clean on.
+  RUST_TOOLCHAIN: "1.97.0"
+  PYTHON_VERSION: "3.13"
+  # The lowest version python/pyproject.toml claims (requires-python); the `python-min` job builds and imports on it.
+  PYTHON_MIN_VERSION: "3.9"
+  NODE_VERSION: "22"
+  WASM_PACK_VERSION: "0.15.0"
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  # Tiered CI (docs/ci.md). A pull request or branch push runs a SELECTED subset of the Python suite (scripts/ci_select.py
+  # over python/tests/ci_map.json). The FULL suite runs on every push to main, nightly, on workflow_dispatch, on a tag, and
+  # on a pull request that carries the `full-ci` label. A changed path the map does not know selects everything.
+  select:
+    name: Select tests (tiered CI)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      full: ${{ steps.pick.outputs.full }}
+      files: ${{ steps.pick.outputs.files }}
+      shards: ${{ steps.pick.outputs.shards }}
+      scaling: ${{ steps.pick.outputs.scaling }}
+      demos: ${{ steps.pick.outputs.demos }}
+      native: ${{ steps.pick.outputs.native }}
+      quality_gate: ${{ steps.pick.outputs.quality_gate }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Pick the tests
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          FULL_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'full-ci') }}
+        run: |
+          full=""
+          case "$EVENT" in
+            schedule|workflow_dispatch) full="--full" ;;
+            push)
+              case "$REF" in refs/heads/main|refs/tags/*) full="--full" ;; esac ;;
+            pull_request) [ "$FULL_LABEL" = "true" ] && full="--full" ;;
+            *) full="--full" ;; # workflow_call (release.yml) and anything unforeseen
+          esac
+          base="$BASE_SHA"
+          if [ -z "$base" ] && [ -z "$full" ]; then
+            # A branch push: everything the branch has over main (not just the last push), so no earlier commit is skipped.
+            if git fetch --no-tags origin main; then base=$(git merge-base HEAD FETCH_HEAD); else full="--full"; fi
+          fi
+          python scripts/ci_select.py select ${base:+--base "$base"} --head HEAD $full --human
+          python scripts/ci_select.py select ${base:+--base "$base"} --head HEAD $full >> "$GITHUB_OUTPUT"
+
+  checks:
+    name: Version drift and Python / Node parity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: One application version everywhere
+        run: python scripts/check_versions.py
+      - name: Every conformance contract runs on Rust, Python and Node; every binding op exists in Node
+        run: python scripts/check_parity.py
+
+  # Supply-chain gate (F-11 of the security review). Runs on every event, not only when native code changed: advisories
+  # land daily, so the nightly run also catches a dependency that became vulnerable without a commit. Vulnerabilities
+  # block (cargo / pip: any; npm: high and critical); unmaintained / yanked crates are reported, not blocking.
+  # Tolerated advisories live in security/audit-ignore.toml, each with a reason and an expiry (scripts/audit_deps.py).
+  audit:
+    name: Dependency audit (cargo, npm, pip)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - name: Audit tools (pinned)
+        run: |
+          command -v cargo-audit >/dev/null || cargo install cargo-audit --locked --version 0.22.2
+          python -m pip install --disable-pip-version-check pip-audit==2.10.1
+      - name: The ignore list is well formed and nothing in it has expired
+        run: python scripts/audit_deps.py validate
+      - name: cargo audit, workspace lockfile
+        run: python scripts/audit_deps.py cargo Cargo.lock
+      - name: cargo audit, cc-server lockfile
+        run: python scripts/audit_deps.py cargo crates/cc-server/Cargo.lock
+      - name: npm audit, dashboard (runtime dependencies)
+        run: python scripts/audit_deps.py npm dashboard
+      - name: npm audit, Node SDK (runtime dependencies)
+        run: python scripts/audit_deps.py npm sdk/nodejs
+      - name: pip-audit, the hashed lock the Docker image installs
+        run: python scripts/audit_deps.py pip requirements-lock.txt
+
+  # Secret scan over the whole history. .gitleaks.toml keeps the default rules and allowlists known test fixtures only.
+  # The binary is pinned by version and checked against its published SHA-256 before it runs.
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb" # gitleaks_8.30.1_linux_x64.tar.gz
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/gitleaks.tgz"             "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan the history and the tree (secrets are redacted in the log)
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --config .gitleaks.toml --redact --no-banner --verbose .
+
+  rust:
+    name: Rust (clippy, tests)
+    needs: select
+    if: needs.select.outputs.native == 'true' # a docs-only change builds nothing (a skipped job passes its required check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          shared-key: rust-debug
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Tests
+        run: cargo test --workspace --locked
+
+  # The Python suite is split by file into parallel shards (scripts/ci_shard.py, python/tests/ci_shards.json), each with
+  # its own Postgres service container so the scratch databases and roles the tests create cannot collide. The job
+  # named "Python (pytest, browser tests, C3 demos)" below is the required check: it aggregates the shards.
+  python-shard:
+    name: Python (shard ${{ matrix.shard }}/6)
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: cc_throwaway
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Tests and demos create (and drop) their own scratch databases on this server; never one named ccdb.
+      CC_TEST_POSTGRES_DSN: postgresql://postgres:cc_throwaway@localhost:5432/postgres
+      CC_SELECTED_FILES: ${{ needs.select.outputs.files }}
+      # A shard with no selected test file only reports success (it still starts, so the matrix and the aggregate stay fixed).
+      ACTIVE: ${{ contains(fromJSON(needs.select.outputs.shards), matrix.shard) }}
+    steps:
+      - name: Skipped by selection
+        if: env.ACTIVE != 'true'
+        run: echo "skipped by selection (no selected test file lives in shard ${{ matrix.shard }})"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.ACTIVE == 'true'
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        if: env.ACTIVE == 'true'
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        if: env.ACTIVE == 'true'
+        with:
+          shared-key: python-core-release
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        if: env.ACTIVE == 'true'
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            python/pyproject.toml
+            .github/workflows/ci.yml
+      - name: Python dependencies
+        if: env.ACTIVE == 'true'
+        run: >-
+          python -m pip install
+          "maturin>=1.0,<2.0" pytest "pyyaml>=6.0"
+          "psycopg[binary]>=3.2" "psycopg_pool>=3.1"
+          fastapi uvicorn httpx python-multipart cryptography mcp opentelemetry-api openai
+          playwright
+      - name: Playwright Chromium
+        # shard 1 is test_c3_demos.py alone (no browser)
+        if: env.ACTIVE == 'true' && matrix.shard != 1
+        run: python -m playwright install --with-deps chromium
+      - name: Build the core (_core next to the package; tests import the source tree)
+        if: env.ACTIVE == 'true'
+        run: python python/dev_build_core.py
+      - name: pytest (this shard's files)
+        if: env.ACTIVE == 'true'
+        env:
+          SCALING: ${{ needs.select.outputs.scaling }}
+        run: |
+          files=$(python scripts/ci_select.py shard ${{ matrix.shard }} 6)
+          # The scaling demo (about 22 minutes, 3 replicas) runs only for scale-related changes, main pushes, nightly and `full-ci`.
+          args=()
+          [ "$SCALING" = "true" ] || args=(-k "not test_scaling_demo_passes")
+          python -m pytest $files "${args[@]}" -q -rfE
+      - name: "C3 demo 1: department isolation"
+        if: env.ACTIVE == 'true' && matrix.shard == 1 && needs.select.outputs.demos == 'true'
+        run: python demo/c3/department_isolation.py
+      - name: "C3 R2 demo: workspace isolation"
+        if: env.ACTIVE == 'true' && matrix.shard == 1 && needs.select.outputs.demos == 'true'
+        run: python demo/c3/workspace_isolation.py
+      - name: "C3 demo 7: attachment reuse"
+        if: env.ACTIVE == 'true' && matrix.shard == 1 && needs.select.outputs.demos == 'true'
+        run: python demo/c3/attachment_reuse.py
+      - name: "C3 R2 demo: tool filtering"
+        if: env.ACTIVE == 'true' && matrix.shard == 1 && needs.select.outputs.demos == 'true'
+        run: python demo/c3/tool_filtering.py
+      - name: "C3 R2 pilot demo"
+        if: env.ACTIVE == 'true' && matrix.shard == 1 && needs.select.outputs.demos == 'true'
+        run: python demo/c3/pilot.py
+
+  python:
+    name: Python (pytest, browser tests, C3 demos)
+    needs: python-shard
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every shard succeeded (failed, cancelled and skipped shards fail this check)
+        run: |
+          result="${{ needs.python-shard.result }}"
+          echo "python-shard: $result"
+          [ "$result" = "success" ]
+
+  # The package claims Python 3.9+ (python/pyproject.toml) and every other job runs 3.13. This is a smoke check on the
+  # lowest claimed version, not the suite: build the core, import the package, run the packaging tests (no database, no
+  # browser), then byte-compile every module. It runs beside the shards, so it adds runner time but no wall-clock time.
+  # Not blocking yet (continue-on-error): python/context_compiler/privacy_migrate.py uses an f-string form that only
+  # Python 3.12+ parses, so the byte-compile step fails today. Remove continue-on-error once this job is green.
+  python-min:
+    name: Python (lowest claimed version, smoke)
+    needs: select
+    if: needs.select.outputs.native == 'true'
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          shared-key: python-core-release
+          save-if: false # the shards own this cache; only the Python-version-specific crates rebuild here
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_MIN_VERSION }}
+      - name: Python dependencies (what the packaging tests and the test setup import)
+        run: >-
+          python -m pip install
+          "maturin>=1.0,<2.0" pytest "pyyaml>=6.0"
+          "psycopg[binary]>=3.2" "psycopg_pool>=3.1"
+          fastapi uvicorn httpx python-multipart cryptography
+      - name: Build the core
+        run: python python/dev_build_core.py
+      - name: The package, the CLI and the proxy launcher import
+        working-directory: python
+        run: python -c "import context_compiler; from context_compiler import _core, cli, proxy_main; print(_core.__version__)"
+      - name: Packaging tests
+        if: ${{ !cancelled() }}
+        run: python -m pytest python/tests/test_packaging.py -q -rfE
+      - name: Every module and the proxy byte-compile on this Python
+        if: ${{ !cancelled() }}
+        run: python -m compileall -q python/context_compiler proxy/cc_proxy.py proxy/cc_runs.py
+
+  # Compression-quality gate (docs/superpowers/plans/2026-11-04-compression-quality-ab-harness.md, slice 6). Runs the
+  # offline synthetic golden set (180 hash-pinned tasks, stub model: no network, no spend) through the real compressor at
+  # O1 and O2 and fails when a level's mean quality change exceeds the 2-point tolerance. Selected by scripts/ci_select.py
+  # (python/tests/ci_map.json "quality_gate"): a compressor / classifier crate or the harness changed, and on every full run.
+  quality-gate:
+    name: Compression quality gate (offline)
+    needs: select
+    if: needs.select.outputs.quality_gate == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          shared-key: python-core-release
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Build the core
+        run: |
+          python -m pip install "maturin>=1.0,<2.0"
+          python python/dev_build_core.py
+      - name: The golden set verifies against its hashes
+        run: python -m context_compiler.quality_goldens verify
+        working-directory: python
+      - name: Offline gate (exit 1 on a quality loss beyond tolerance)
+        run: python -m context_compiler.quality_ab gate --levels O1,O2
+        working-directory: python
+      - name: Nightly quality run, offline parts only (no key here; the real run is scheduled on a trusted host, docs/ci.md)
+        if: github.event_name == 'schedule'
+        run: python scripts/quality_nightly.py "$RUNNER_TEMP/quality-history.jsonl"
+      - name: Keep the counts-only history line
+        if: always() && github.event_name == 'schedule'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-nightly-history
+          path: ${{ runner.temp }}/quality-history.jsonl
+          if-no-files-found: ignore
+
+  node:
+    name: Node binding and WASM (conformance runs)
+    needs: select
+    if: needs.select.outputs.native == 'true' # a docs-only change builds nothing (a skipped job passes its required check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: sdk/nodejs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain (with the WASM target)
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          shared-key: node-addon-release
+      - name: wasm-pack
+        run: command -v wasm-pack >/dev/null || cargo install wasm-pack --locked --version "$WASM_PACK_VERSION"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: sdk/nodejs/package-lock.json
+      - run: npm ci
+      - name: Build the addon (crates/cc-node)
+        run: npm run build:native
+      - name: Build the rules-only WASM for Node (crates/cc-wasm/pkg-node; the RuleHost tests load it too)
+        working-directory: .
+        run: >-
+          wasm-pack build crates/cc-wasm --target nodejs --out-dir pkg-node --out-name cc_wasm
+          -- --no-default-features --features rules
+      - name: Node SDK tests, the shared cc-rules conformance cases included
+        run: npm test
+      - name: Type declarations
+        run: npm run typecheck
+      - name: WASM tests, the shared cc-rules conformance cases included
+        working-directory: .
+        run: node --test crates/cc-wasm/tests/*.mjs
+
+  dashboard:
+    name: Dashboard (tests, build, committed bundle)
+    needs: select
+    if: needs.select.outputs.native == 'true' # a docs-only change builds nothing (a skipped job passes its required check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain (with the WASM target)
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          shared-key: dashboard-wasm
+      - name: wasm-pack
+        run: command -v wasm-pack >/dev/null || cargo install wasm-pack --locked --version "$WASM_PACK_VERSION"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: npm ci
+        working-directory: dashboard
+      - name: Tests (build the WASM for Node and for the web first)
+        run: npm test
+        working-directory: dashboard
+      - name: Build the bundle
+        run: npx vite build --outDir "$RUNNER_TEMP/dashboard-bundle" --emptyOutDir
+        working-directory: dashboard
+      - name: The committed bundle matches the build
+        # JS, CSS and HTML must match byte for byte once Vite's content hashes are masked; the WASM bytes are not
+        # compared because rustc embeds the builder's paths in them (see the script's docstring).
+        run: python scripts/check_dashboard_bundle.py "$RUNNER_TEMP/dashboard-bundle"
+
+  docker:
+    name: Docker image (build, start, shared mode, restart with data)
+    needs: select
+    if: needs.select.outputs.native == 'true' # a docs-only change builds nothing (a skipped job passes its required check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: cc
+          POSTGRES_USER: cc
+          POSTGRES_DB: ccdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cc"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the dashboard image
+        run: docker build -f Dockerfile.dashboard -t cc-dashboard:ci .
+      # Built only, never pushed. Its builder stage is the dashboard image's, so the Rust build above is reused from
+      # the layer cache; what this adds is the runtime stage (the hashed lock, the wheel, the proxy script).
+      - name: Build the proxy image
+        run: docker build -f Dockerfile.proxy -t cc-proxy:ci .
+      - name: The proxy image has the package, the core and its locked dependencies
+        run: >-
+          docker run --rm --entrypoint python cc-proxy:ci -c
+          "import context_compiler, context_compiler._core, psycopg, psycopg_pool, yaml, os;
+          assert os.path.isfile('/app/proxy/cc_proxy.py') and os.path.isfile('/app/proxy/cc_runs.py')"
+      - name: Start it in shared mode, against the service Postgres
+        run: |
+          docker run -d --name cc-dashboard-ci --network host \
+            -e CC_METRICS_DSN=postgresql://cc:cc@127.0.0.1:5432/ccdb \
+            -e CC_INSTALL_MODE=shared \
+            -e CC_SECRET_KEY="$(openssl rand -hex 32)" \
+            -e CC_ADMIN_PASSWORD="ci-throwaway-$(openssl rand -hex 8)" \
+            -e CC_DASHBOARD_ALLOWED_HOSTS=localhost,127.0.0.1 \
+            cc-dashboard:ci --host 0.0.0.0 --port 8741
+      - name: It serves a request (not just "the container is running")
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8741/ || true)
+            [ "$code" = "200" ] && exit 0
+            sleep 1
+          done
+          echo "dashboard never answered 200; logs:"
+          docker logs cc-dashboard-ci
+          exit 1
+      - name: Logs (always, for a look even on success)
+        if: always()
+        run: docker logs cc-dashboard-ci
+      - name: psql (to seed the schema and write/re-check a row directly; no tagged release exists yet to build an older image from)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+      - name: Seed the schema (the proxy does this on first connect in real use; the dashboard alone does not)
+        run: psql "postgresql://cc:cc@127.0.0.1:5432/ccdb" -f python/context_compiler/metrics/schema.sql
+      - name: Write a row, note the table count, as this "pilot's" pre-upgrade state
+        run: |
+          psql "postgresql://cc:cc@127.0.0.1:5432/ccdb" -c \
+            "INSERT INTO cc_runs (run_id, title) VALUES ('11111111-1111-1111-1111-111111111111', 'pre-upgrade run')"
+          psql "postgresql://cc:cc@127.0.0.1:5432/ccdb" -tAc \
+            "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'" > /tmp/table_count_before
+      - name: "Upgrade: stop the container, start a fresh one from the same image against the same database"
+        run: |
+          docker stop cc-dashboard-ci && docker rm cc-dashboard-ci
+          docker run -d --name cc-dashboard-ci-v2 --network host \
+            -e CC_METRICS_DSN=postgresql://cc:cc@127.0.0.1:5432/ccdb \
+            -e CC_INSTALL_MODE=shared \
+            -e CC_SECRET_KEY="$(openssl rand -hex 32)" \
+            -e CC_ADMIN_PASSWORD="ci-throwaway-$(openssl rand -hex 8)" \
+            -e CC_DASHBOARD_ALLOWED_HOSTS=localhost,127.0.0.1 \
+            cc-dashboard:ci --host 0.0.0.0 --port 8741
+      - name: It serves a request again, on the pre-existing database
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8741/ || true)
+            [ "$code" = "200" ] && exit 0
+            sleep 1
+          done
+          echo "dashboard never answered 200 after the restart; logs:"
+          docker logs cc-dashboard-ci-v2
+          exit 1
+      - name: Schema is unchanged (additive only) and the pre-upgrade row is still there
+        run: |
+          after=$(psql "postgresql://cc:cc@127.0.0.1:5432/ccdb" -tAc \
+            "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")
+          before=$(cat /tmp/table_count_before)
+          [ "$after" -ge "$before" ] || { echo "table count shrank: $before -> $after"; exit 1; }
+          row=$(psql "postgresql://cc:cc@127.0.0.1:5432/ccdb" -tAc \
+            "SELECT title FROM cc_runs WHERE run_id = '11111111-1111-1111-1111-111111111111'")
+          [ "$row" = "pre-upgrade run" ] || { echo "pre-upgrade row missing or changed: '$row'"; exit 1; }
+      - name: Logs from the restarted container (always)
+        if: always()
+        run: docker logs cc-dashboard-ci-v2 || true

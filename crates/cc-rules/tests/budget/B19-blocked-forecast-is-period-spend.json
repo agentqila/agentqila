@@ -1,0 +1,125 @@
+{
+ "name": "a blocked workspace forecasts its period spend; a warn budget past its limit keeps the run-rate",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 3100000
+      }
+     ]
+    },
+    "now": 1791676800
+   }
+  },
+  {
+   "call": "status",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791676800
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within",
+    "forecast_micros": 9610000
+   }
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 12000000
+      }
+     ]
+    },
+    "now": 1791676800
+   }
+  },
+  {
+   "call": "status",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791676800
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "spent_micros": 12000000,
+    "forecast_micros": 12000000
+   }
+  },
+  {
+   "call": "forecast_of",
+   "args": {
+    "spent_micros": 12000000,
+    "now": 1791676800
+   },
+   "expect": 37200000
+  },
+  {
+   "call": "status_of",
+   "args": {
+    "def": {
+     "workspace": "ws_support",
+     "limit_usd": "10.00",
+     "warn_pct": 80,
+     "enforce": "block"
+    },
+    "spent_micros": 12000000,
+    "now": 1791676800,
+    "fail": "open",
+    "stale": false
+   },
+   "expect": {
+    "action": "block",
+    "forecast_micros": 12000000
+   }
+  },
+  {
+   "call": "status_of",
+   "args": {
+    "def": {
+     "workspace": "ws_support",
+     "limit_usd": "10.00",
+     "warn_pct": 80,
+     "enforce": "warn"
+    },
+    "spent_micros": 12000000,
+    "now": 1791676800,
+    "fail": "open",
+    "stale": false
+   },
+   "expect": {
+    "action": "warn",
+    "reason": "budget_exceeded",
+    "forecast_micros": 37200000
+   }
+  }
+ ]
+}

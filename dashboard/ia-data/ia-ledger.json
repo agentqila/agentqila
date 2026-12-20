@@ -1,0 +1,2820 @@
+{
+  "about": "Ledger of docs/superpowers/plans/2026-11-06-page-consolidation.md section 5. rows: the plan's 39 rows (`must` = elements the row names, checked at the row's pages). pages: every baseline page -> its row, planned location (`to`) and where it is served NOW (`at`; a step that moves a page edits `at`). Steps 2-8 moved Anomalies, Rogue, Debugger (Incidents, Debug), Evaluation, Reliability, A/B Tests, A/B Compare, Datasets (Quality) and Security, Alerts, Tool decisions, Attachments (Safety, served at /guard), Change log and Compliance (Audit, /settings/audit), Insights (Overview > Suggestions) and Compression, Budget, Agent analytics, FinSecOps (Cost, /cost), Topology and Lineage (Runs tabs), Playground (Connect), Dictionary (Settings) and the Sources panel (Connect > Sources): their `at` is the new tab route; the rest are still at the old path.",
+  "rows": [
+    {
+      "row": 1,
+      "destination": "Overview > Today (T, unchanged)",
+      "must": [
+        "Trends",
+        "Most expensive runs · lifetime cost"
+      ]
+    },
+    {
+      "row": 2,
+      "destination": "Overview header (i)",
+      "must": []
+    },
+    {
+      "row": 3,
+      "destination": "Overview > Suggestions (T)",
+      "must": [
+        "insights-page",
+        "insights-models",
+        "insights-runs-behind",
+        "insights-setup",
+        "insights-weekly",
+        "insights-scope-error",
+        "Weekly report preview"
+      ]
+    },
+    {
+      "row": 4,
+      "destination": "Cost > Savings (T)",
+      "must": [
+        "comp-pct",
+        "comp-bands",
+        "comp-agents",
+        "comp-idle",
+        "comp-quality",
+        "Did compression hurt quality?",
+        "comp-reach",
+        "What compression could touch",
+        "comp-shadow",
+        "What compression would save",
+        "Where nothing was eligible",
+        "Dictionary and budget (as today)",
+        "comp-open-run"
+      ]
+    },
+    {
+      "row": 5,
+      "destination": "Cost > Limits (T)",
+      "must": [
+        "Budget Monitor",
+        "Global Token Budget",
+        "Per-Span Token Timeline",
+        "budget-scoped",
+        "budget-runs-behind"
+      ]
+    },
+    {
+      "row": 6,
+      "destination": "Cost > By agent (T)",
+      "must": [
+        "Agent Runs",
+        "Doing work right now",
+        "Delete Agent Run"
+      ]
+    },
+    {
+      "row": 7,
+      "destination": "Cost > Combined view (T, unchanged)",
+      "must": [
+        "finsecops-scoped",
+        "fso-cost",
+        "fso-sec",
+        "fso-ops"
+      ]
+    },
+    {
+      "row": 8,
+      "destination": "Runs > List (T)",
+      "must": [
+        "runs-path-filter",
+        "run-path",
+        "What warned, and where",
+        "eta-chip"
+      ]
+    },
+    {
+      "row": 9,
+      "destination": "Runs > Heatmap (T)",
+      "must": [
+        "heat-panel",
+        "compare-panel",
+        "compare-grid",
+        "compare-controls",
+        "compare-detail",
+        "diff-panel",
+        "a2a-panel",
+        "Level, by delegations",
+        "cell-topology-link",
+        "heat-topology-link"
+      ]
+    },
+    {
+      "row": 10,
+      "destination": "Runs > Topology (T)",
+      "must": [
+        "topology-graph",
+        "topology-key",
+        "topology-trust",
+        "Cross-org edges and trust",
+        "topology-source",
+        "topology-status",
+        "topology-runs-used",
+        "topology-to-search"
+      ]
+    },
+    {
+      "row": 11,
+      "destination": "Runs > Lineage (T)",
+      "must": [
+        "lineage-kpis",
+        "lineage-flow",
+        "lineage-classes",
+        "lineage-sources",
+        "lineage-detail",
+        "Trace this value",
+        "lineage-important",
+        "lineage-legend",
+        "lineage-pick",
+        "lineage-embedded"
+      ]
+    },
+    {
+      "row": 12,
+      "destination": "stay as routes; opened from the run page Views row (Trace, Agents and handoffs, Context, with the classic version) and Runs > Explore (L)",
+      "must": [
+        "Agent Mission Control",
+        "Execution Trace"
+      ]
+    },
+    {
+      "row": 13,
+      "destination": "Safety > Guard (T, unchanged)",
+      "must": [
+        "cache-misses",
+        "guard-stops",
+        "firing-analytics",
+        "Firings over time"
+      ]
+    },
+    {
+      "row": 14,
+      "destination": "Safety > Security (T)",
+      "must": [
+        "PII Detection by Type",
+        "Safety Score Over Time",
+        "Content Moderation",
+        "Guardrail Events",
+        "Audit Log",
+        "security-scoped"
+      ]
+    },
+    {
+      "row": 15,
+      "destination": "Safety > Alerts (T)",
+      "must": [
+        "alerts-channels",
+        "alerts-routes",
+        "alerts-log",
+        "Channels",
+        "Routing rules",
+        "Delivery log",
+        "Where each Needs attention item would be sent",
+        "alerts-items"
+      ]
+    },
+    {
+      "row": 16,
+      "destination": "Safety > Tool decisions (T)",
+      "must": [
+        "By outcome",
+        "By tool",
+        "tool-decisions-page",
+        "tool-decisions-empty",
+        "tool-decisions-error"
+      ]
+    },
+    {
+      "row": 17,
+      "destination": "Safety > Attachments (T)",
+      "must": [
+        "Where files were included",
+        "Token estimate",
+        "attachments-blocks",
+        "attachments-empty"
+      ]
+    },
+    {
+      "row": 18,
+      "destination": "Incidents > Feed (T)",
+      "must": [
+        "anomalies-headline",
+        "anomaly-list",
+        "anomaly-card",
+        "anomaly-ladder",
+        "First-level response, by criticality",
+        "Anomalies over time",
+        "Flagged agents",
+        "Candidate signals from existing run facts",
+        "anomalies-to-incidents"
+      ]
+    },
+    {
+      "row": 19,
+      "destination": "Incidents > Open (T); detail route unchanged",
+      "must": []
+    },
+    {
+      "row": 20,
+      "destination": "Incidents > Flagged agent (T)",
+      "must": [
+        "Run with a flagged agent",
+        "Agent state",
+        "Agents in this run",
+        "Namespace kill switch",
+        "rogue-enforcement"
+      ]
+    },
+    {
+      "row": 21,
+      "destination": "Quality > Results (T)",
+      "must": [
+        "Score by agent",
+        "eval-distribution",
+        "Average quality over time",
+        "Drift alerts",
+        "Planning efficiency",
+        "eval-rules",
+        "eval-shadow",
+        "A/B Tests (experiments)",
+        "Datasets",
+        "From a runtime problem to a rule",
+        "eval-actions"
+      ]
+    },
+    {
+      "row": 22,
+      "destination": "Quality > Checks (T)",
+      "must": [
+        "quality-honesty-tip",
+        "quality-runs-behind",
+        "quality-no-packets"
+      ]
+    },
+    {
+      "row": 23,
+      "destination": "Quality > Reliability (T)",
+      "must": [
+        "Availability SLO and error budget",
+        "By provider",
+        "AgentQila overhead over time",
+        "Provider status markers",
+        "Reliability incidents",
+        "rel-error-chart",
+        "rel-latency-chart"
+      ]
+    },
+    {
+      "row": 24,
+      "destination": "Quality > Compare setups (T; harness once)",
+      "must": [
+        "Test Results",
+        "Live A/B Comparison",
+        "quality-harness",
+        "Run a quality check",
+        "Review answers",
+        "quality-agreement",
+        "quality-budget",
+        "quality-cap"
+      ]
+    },
+    {
+      "row": 25,
+      "destination": "Quality > Compare runs (T) + S under Compare setups",
+      "must": [
+        "Per-Source Comparison",
+        "Token Comparison by Source"
+      ]
+    },
+    {
+      "row": 26,
+      "destination": "Quality > Datasets (T)",
+      "must": [
+        "Dataset Management",
+        "Upload Rows",
+        "Batch Run",
+        "Run Comparison"
+      ]
+    },
+    {
+      "row": 27,
+      "destination": "Debug > Setup (T)",
+      "must": [
+        "Debug or Debugger?",
+        "Switch it on, step by step",
+        "setup-steps",
+        "cmd-start",
+        "cmd-status"
+      ]
+    },
+    {
+      "row": 28,
+      "destination": "Debug > Held requests (T; debugOnly)",
+      "must": [
+        "held-groups",
+        "breakpoint-groups",
+        "debug-off",
+        "debug-denied",
+        "debug-readonly",
+        "debug-summary"
+      ]
+    },
+    {
+      "row": 29,
+      "destination": "Debug > Step through (T)",
+      "must": [
+        "Add Breakpoint Condition",
+        "Breakpoint Hit",
+        "Event Log"
+      ]
+    },
+    {
+      "row": 30,
+      "destination": "Settings > Audit tabs (T); Admin audit also stays in Admin",
+      "must": [
+        "cmp-proofs",
+        "change-cards",
+        "change-diff",
+        "Change log",
+        "Compliance"
+      ]
+    },
+    {
+      "row": 31,
+      "destination": "Connect > Connect (T)",
+      "must": [
+        "connect-paths",
+        "connect-proxy-input",
+        "connect-start",
+        "connect-test",
+        "connect-check",
+        "connect-received",
+        "connect-status",
+        "connect-dashboard-url",
+        "connect-not-covered"
+      ]
+    },
+    {
+      "row": 32,
+      "destination": "Connect > Sources (T); Settings keeps a moved link and the chip",
+      "check": [
+        "/connect/sources"
+      ],
+      "must": [
+        "sources-panel",
+        "sources-chip"
+      ]
+    },
+    {
+      "row": 33,
+      "destination": "Connect > Playground (T)",
+      "must": [
+        "Templates",
+        "Input",
+        "A/B Comparison",
+        "Decompressed (Restored)",
+        "B: Original (passthrough)"
+      ]
+    },
+    {
+      "row": 34,
+      "destination": "Settings > General (T)",
+      "must": [
+        "API Key",
+        "Dashboard Connection",
+        "Feature Flags",
+        "Guardrail Configuration",
+        "Monitor Configuration",
+        "Optimization Level Reference",
+        "Full Config (JSON)"
+      ]
+    },
+    {
+      "row": 35,
+      "destination": "Settings > Privacy / Configuration / Telemetry / Dictionary (T)",
+      "must": [
+        "privacy-modes",
+        "config-matrix",
+        "otel-export"
+      ]
+    },
+    {
+      "row": 36,
+      "destination": "stays in place; shown only when non-empty/admin; still in Ctrl+K (L)",
+      "must": []
+    },
+    {
+      "row": 37,
+      "destination": "each key kept for its old path and for its tab path",
+      "must": []
+    },
+    {
+      "row": 38,
+      "destination": "ids unchanged; registry.test.js asserts every id resolves",
+      "must": []
+    },
+    {
+      "row": 39,
+      "destination": "travel with the mounted component",
+      "must": []
+    }
+  ],
+  "pages": {
+    "/": {
+      "row": 1,
+      "to": "/",
+      "at": "/",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "SHOWN ?",
+          "reason": "not interface text: a harvest artifact (characters between an arrow function and a tag) of the retired Time left list in RunningNow.jsx, merged into the Running now section",
+          "commit": "running-rows"
+        },
+        {
+          "category": "texts",
+          "value": "etaModel(e)) return (",
+          "reason": "not interface text: a harvest artifact of the retired Time left list in RunningNow.jsx, merged into the Running now section",
+          "commit": "running-rows"
+        },
+        {
+          "category": "texts",
+          "value": "1 ? 13 : 18) return (",
+          "reason": "Static baseline captured a fragment of the flow-graph source (a comparison split at a \">\") as a text line, not a visible text. The pipeline flow graph was restyled and that code no longer exists (a813b3f4b); nothing visible was lost.",
+          "commit": "a813b3f4b"
+        },
+        {
+          "category": "texts",
+          "value": "These parts of the page are not recorded per run or session, so they are not shown for this scope. Widen the scope to Overall to see them.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/insights": {
+      "row": 3,
+      "to": "/#suggestions",
+      "at": [
+        "/",
+        "/insights"
+      ],
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "No data available: no approval workflow",
+          "reason": "relabelled on purpose: an approval workflow exists; the gap is now No data available: no approvals backend connected",
+          "commit": "5a161e1d"
+        },
+        {
+          "category": "links",
+          "value": "/evaluation?mode=experiment",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "texts",
+          "value": "Overall: the checklist describes this installation (proxy, rules, storage), not a run or a session.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/compression": {
+      "row": 4,
+      "to": "/cost/savings",
+      "at": "/cost/savings",
+      "removed": [
+        {
+          "category": "headings",
+          "value": "Savings by agent",
+          "reason": "Cost > Savings charts and lists are folded by default (Pending A (4)): the heading is now the title of a Collapsible, which is still shown on the page with its count; the static harvest only reads <h1-6> as a heading.",
+          "commit": "pending-a-4"
+        },
+        {
+          "category": "texts",
+          "value": "Savings by agent",
+          "reason": "Cost > Savings charts and lists are folded by default (Pending A (4)): the heading is now the title of a Collapsible, which is still shown on the page with its count; the static harvest only reads <h1-6> as a heading.",
+          "commit": "pending-a-4"
+        },
+        {
+          "category": "headings",
+          "value": "Tokens saved over time",
+          "reason": "Cost > Savings charts and lists are folded by default (Pending A (4)): the heading is now the title of a Collapsible, which is still shown on the page with its count; the static harvest only reads <h1-6> as a heading.",
+          "commit": "pending-a-4"
+        },
+        {
+          "category": "texts",
+          "value": "Tokens saved over time",
+          "reason": "Cost > Savings charts and lists are folded by default (Pending A (4)): the heading is now the title of a Collapsible, which is still shown on the page with its count; the static harvest only reads <h1-6> as a heading.",
+          "commit": "pending-a-4"
+        },
+        {
+          "category": "links",
+          "value": "/budget",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "links",
+          "value": "/dictionary",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        }
+      ]
+    },
+    "/budget": {
+      "row": 5,
+      "to": "/cost/limits",
+      "at": "/cost/limits",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "Total Tokens Used",
+          "reason": "relabelled on purpose: the hard-coded window is gone, the line now reads Tokens sent to models, last 24 hours (after compression)",
+          "commit": "d3e732fb"
+        },
+        {
+          "category": "texts",
+          "value": "These parts of the page are not recorded per run or session, so they are not shown for this scope. Widen the scope to Overall to see them.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/analytics": {
+      "row": 6,
+      "to": "/cost/agents",
+      "at": "/cost/agents"
+    },
+    "/finsecops": {
+      "row": 7,
+      "to": "/cost/combined",
+      "at": "/cost/combined",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "navigate('/debugger')} className=\"w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-white/3 border border-white/5 hover:border-purple-500/20 hover:bg-purple-500/5 transition-all text-left\">",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "buttons",
+          "value": "navigate('/playground')} className=\"w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-white/3 border border-white/5 hover:border-green-500/20 hover:bg-green-500/5 transition-all text-left\">",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "texts",
+          "value": "These parts of the page are not recorded per run or session, so they are not shown for this scope. Widen the scope to Overall to see them.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/runs": {
+      "row": 8,
+      "to": "/runs",
+      "at": "/runs",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "One row per session: its turns, subagents, cost and warnings.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/runs/heatmap": {
+      "row": 9,
+      "to": "/runs/heatmap",
+      "at": "/runs/heatmap"
+    },
+    "/topology": {
+      "row": 10,
+      "to": "/runs/topology",
+      "at": "/runs/topology"
+    },
+    "/lineage": {
+      "row": 11,
+      "to": "/runs/lineage",
+      "at": "/runs/lineage",
+      "removed": [
+        {
+          "category": "links",
+          "value": "/lineage?overall=1",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "links",
+          "value": "/lineage?run=*",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} aria-label=\"Close\" className=\"text-gray-600 hover:text-gray-300 p-1\">&#10005;",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} className=\"px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs\">Cancel",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "texts",
+          "value": "Pick a run or a session",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/traces": {
+      "row": 12,
+      "to": "/traces",
+      "at": "/traces"
+    },
+    "/trace": {
+      "row": 12,
+      "to": "/trace",
+      "at": "/trace"
+    },
+    "/agent-run": {
+      "row": 12,
+      "to": "/agent-run",
+      "at": "/agent-run"
+    },
+    "/handoffs": {
+      "row": 12,
+      "to": "/handoffs",
+      "at": "/handoffs"
+    },
+    "/context-analytics": {
+      "row": 12,
+      "to": "/context-analytics",
+      "at": "/context-analytics"
+    },
+    "/classic/agent-run": {
+      "row": 12,
+      "to": "/classic/agent-run",
+      "at": "/classic/agent-run",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} aria-label=\"Close\" className=\"text-gray-600 hover:text-gray-300 p-1\">&#10005;",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} className=\"px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs\">Cancel",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        }
+      ]
+    },
+    "/classic/context-analytics": {
+      "row": 12,
+      "to": "/classic/context-analytics",
+      "at": "/classic/context-analytics"
+    },
+    "/classic/handoffs": {
+      "row": 12,
+      "to": "/classic/handoffs",
+      "at": "/classic/handoffs"
+    },
+    "/classic/trace": {
+      "row": 12,
+      "to": "/classic/trace",
+      "at": "/classic/trace",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "1 ? 13 : 18) return (",
+          "reason": "Static baseline captured a fragment of the flow-graph source (a comparison split at a \">\") as a text line, not a visible text. The pipeline flow graph was restyled and that code no longer exists (a813b3f4b); nothing visible was lost.",
+          "commit": "a813b3f4b"
+        }
+      ]
+    },
+    "/runs/:runId": {
+      "row": 12,
+      "to": "/runs/:runId",
+      "at": "/runs/:runId",
+      "removed": [
+        {
+          "category": "headings",
+          "value": "Prompt Quality",
+          "reason": "renamed on purpose (2026-11-29 nav regroup and run menu): the tab is now Quality, one of the four run lenses (?tab=quality unchanged); its content is kept and extended with the run's quality (retention) signal",
+          "commit": "nav-regroup-run-menu"
+        },
+        {
+          "category": "headings",
+          "value": "Warnings & guard",
+          "reason": "renamed on purpose (2026-11-29 nav regroup and run menu): the tab is now Safety, the same lens as the Safety area scoped to this run (?tab=warnings unchanged); its content is unchanged",
+          "commit": "nav-regroup-run-menu"
+        },
+        {
+          "category": "texts",
+          "value": "Prompt Quality",
+          "reason": "renamed on purpose (2026-11-29 nav regroup and run menu): the tab is now Quality, one of the four run lenses (?tab=quality unchanged); its content is kept and extended with the run's quality (retention) signal",
+          "commit": "nav-regroup-run-menu"
+        },
+        {
+          "category": "texts",
+          "value": "Warnings & guard",
+          "reason": "renamed on purpose (2026-11-29 nav regroup and run menu): the tab is now Safety, the same lens as the Safety area scoped to this run (?tab=warnings unchanged); its content is unchanged",
+          "commit": "nav-regroup-run-menu"
+        },
+        {
+          "category": "links",
+          "value": "/lineage?overall=1",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "links",
+          "value": "/lineage?run=*",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} aria-label=\"Close\" className=\"text-gray-600 hover:text-gray-300 p-1\">&#10005;",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} className=\"px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs\">Cancel",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "texts",
+          "value": "1 ? 13 : 18) return (",
+          "reason": "Static baseline captured a fragment of the flow-graph source (a comparison split at a \">\") as a text line, not a visible text. The pipeline flow graph was restyled and that code no longer exists (a813b3f4b); nothing visible was lost.",
+          "commit": "a813b3f4b"
+        },
+        {
+          "category": "headings",
+          "value": "By component",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "headings",
+          "value": "Guard rules",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "headings",
+          "value": "Guard warnings",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "buttons",
+          "value": "Session ended",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "By component",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "Compression for this session →",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "Guard rules",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "None.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "Pick a run or a session",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "open the session run",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "shown.length return (",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "— a request can appear in more than one",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "— grouped by kind",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "headings",
+          "value": "Execution Trace",
+          "reason": "renamed on purpose (2026-11-29 run tab merge): the Execution Trace tab is now the Requests view of the Trace tab (?tab=trace, the same content); Trace, Agents and Turns each hold two views behind a switch (Spans, Graph and Events were the Trace, Topology and Timeline tabs; every old ?tab= value still opens)",
+          "commit": "run-tab-merge"
+        },
+        {
+          "category": "texts",
+          "value": "Execution Trace",
+          "reason": "renamed on purpose (2026-11-29 run tab merge): the Execution Trace tab is now the Requests view of the Trace tab (?tab=trace, the same content); Trace, Agents and Turns each hold two views behind a switch (Spans, Graph and Events were the Trace, Topology and Timeline tabs; every old ?tab= value still opens)",
+          "commit": "run-tab-merge"
+        }
+      ]
+    },
+    "/runs/:runId/replay": {
+      "row": 12,
+      "to": "/runs/:runId/replay",
+      "at": "/runs/:runId/replay"
+    },
+    "/runs/:runId/provenance": {
+      "row": 12,
+      "to": "/runs/:runId/provenance",
+      "at": "/runs/:runId/provenance"
+    },
+    "/span/:spanId": {
+      "row": 12,
+      "to": "/span/:spanId",
+      "at": "/span/:spanId"
+    },
+    "/guard": {
+      "row": 13,
+      "to": "/guard",
+      "at": "/guard",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "setDraft(channelDraft(c))}>Edit",
+          "reason": "Static baseline captured the handler source as a label. The control remains: the alert channel list keeps its Edit button and the empty state its New channel button (components/guard/ChannelsTab.jsx), now with the scope fields in the draft.",
+          "commit": "scope-ladders"
+        },
+        {
+          "category": "buttons",
+          "value": "setDraft(channelDraft(null))}>New channel",
+          "reason": "Static baseline captured the handler source as a label. The control remains: the alert channel list keeps its Edit button and the empty state its New channel button (components/guard/ChannelsTab.jsx), now with the scope fields in the draft.",
+          "commit": "scope-ladders"
+        },
+        {
+          "category": "texts",
+          "value": "Misses",
+          "reason": "column relabelled on purpose: Predicted / Observed",
+          "commit": "a056326c"
+        },
+        {
+          "category": "texts",
+          "value": "Extra cost",
+          "reason": "column relabelled on purpose: Extra cost (predicted)",
+          "commit": "a056326c"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} aria-label=\"Close\" className=\"text-gray-600 hover:text-gray-300 p-1\">&#10005;",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} className=\"px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs\">Cancel",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "testids",
+          "value": "guard-limits",
+          "reason": "The seven run limits are now built-in rows at the top of the Rules list (components/guard/LimitRows.jsx, RulesTab.jsx), same endpoints, save, reset and audit; the separate Run limits section was merged away on purpose.",
+          "commit": "e811d2804"
+        },
+        {
+          "category": "titles",
+          "value": "Run limits",
+          "reason": "The seven run limits are now built-in rows at the top of the Rules list (components/guard/LimitRows.jsx, RulesTab.jsx), same endpoints, save, reset and audit; the separate Run limits section was merged away on purpose.",
+          "commit": "e811d2804"
+        },
+        {
+          "category": "buttons",
+          "value": "How limits apply",
+          "reason": "The seven run limits are now built-in rows at the top of the Rules list (components/guard/LimitRows.jsx, RulesTab.jsx), same endpoints, save, reset and audit; the separate Run limits section was merged away on purpose.",
+          "commit": "e811d2804"
+        },
+        {
+          "category": "buttons",
+          "value": "save(r)}>Save",
+          "reason": "The seven run limits are now built-in rows at the top of the Rules list (components/guard/LimitRows.jsx, RulesTab.jsx), same endpoints, save, reset and audit; the separate Run limits section was merged away on purpose. Static baseline captured the handler source as a label; each row keeps its Save and Reset buttons.",
+          "commit": "e811d2804"
+        },
+        {
+          "category": "buttons",
+          "value": "setReset(r)}>Reset",
+          "reason": "The seven run limits are now built-in rows at the top of the Rules list (components/guard/LimitRows.jsx, RulesTab.jsx), same endpoints, save, reset and audit; the separate Run limits section was merged away on purpose. Static baseline captured the handler source as a label; each row keeps its Save and Reset buttons.",
+          "commit": "e811d2804"
+        },
+        {
+          "category": "texts",
+          "value": "A limit applies to new requests. Resetting a limit removes your change and uses the default. Every change is written to the audit log.",
+          "reason": "The seven run limits are now built-in rows at the top of the Rules list (components/guard/LimitRows.jsx, RulesTab.jsx), same endpoints, save, reset and audit; the separate Run limits section was merged away on purpose.",
+          "commit": "e811d2804"
+        },
+        {
+          "category": "texts",
+          "value": "Loading limits…",
+          "reason": "The seven run limits are now built-in rows at the top of the Rules list (components/guard/LimitRows.jsx, RulesTab.jsx), same endpoints, save, reset and audit; the separate Run limits section was merged away on purpose.",
+          "commit": "e811d2804"
+        }
+      ]
+    },
+    "/security": {
+      "row": 14,
+      "to": "/guard/security",
+      "at": "/guard/security"
+    },
+    "/alerts": {
+      "row": 15,
+      "to": "/guard/alerts",
+      "at": "/guard/alerts"
+    },
+    "/tool-decisions": {
+      "row": 16,
+      "to": "/guard/tools",
+      "at": "/guard/tools"
+    },
+    "/attachments": {
+      "row": 17,
+      "to": "/guard/attachments",
+      "at": "/guard/attachments"
+    },
+    "/anomalies": {
+      "row": 18,
+      "to": "/incidents/feed",
+      "at": "/incidents/feed",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "Edit the ladder",
+          "reason": "replaced on purpose: the link to detector settings is now the in-page ladder editor (admin Edit control with Save and Reset, ResponseLadder component)",
+          "commit": "7c455529"
+        },
+        {
+          "category": "buttons",
+          "value": "Not configured",
+          "reason": "replaced on purpose: the table of Not configured cells is now the effective response ladder from the Rust ladder rules, with source badges",
+          "commit": "7c455529"
+        },
+        {
+          "category": "buttons",
+          "value": "Pause",
+          "reason": "dead disabled action removed on purpose: no detector or response endpoint on this page; replaced by a link to Incidents, where detection and review live",
+          "commit": "29867d31"
+        },
+        {
+          "category": "buttons",
+          "value": "Stop with checkpoint",
+          "reason": "dead disabled action removed on purpose: no detector or response endpoint on this page; replaced by a link to Incidents, where detection and review live",
+          "commit": "29867d31"
+        },
+        {
+          "category": "buttons",
+          "value": "Mark expected",
+          "reason": "dead disabled action removed on purpose: no detector or response endpoint on this page; replaced by a link to Incidents, where detection and review live",
+          "commit": "29867d31"
+        },
+        {
+          "category": "buttons",
+          "value": "Pause / Stop / Mark expected: no ladder endpoint",
+          "reason": "dead disabled action removed on purpose: no detector or response endpoint on this page; replaced by a link to Incidents, where detection and review live",
+          "commit": "29867d31"
+        },
+        {
+          "category": "links",
+          "value": "/rogue",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        }
+      ]
+    },
+    "/incidents": {
+      "row": 19,
+      "to": "/incidents",
+      "at": "/incidents",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} aria-label=\"Close\" className=\"text-gray-600 hover:text-gray-300 p-1\">&#10005;",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} className=\"px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs\">Cancel",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "texts",
+          "value": "CC_ANOMALY=on",
+          "reason": "The detector-off hint moved into the Incident detector settings section.",
+          "commit": "50e7d4e7"
+        },
+        {
+          "category": "texts",
+          "value": "To turn it on:",
+          "reason": "The detector-off hint moved into the Incident detector settings section.",
+          "commit": "50e7d4e7"
+        },
+        {
+          "category": "texts",
+          "value": "in the dashboard's environment, then restart the dashboard.",
+          "reason": "The detector-off hint moved into the Incident detector settings section.",
+          "commit": "50e7d4e7"
+        }
+      ]
+    },
+    "/incidents/:incidentId": {
+      "row": 19,
+      "to": "/incidents/:incidentId",
+      "at": "/incidents/:incidentId",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} aria-label=\"Close\" className=\"text-gray-600 hover:text-gray-300 p-1\">&#10005;",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} className=\"px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs\">Cancel",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "texts",
+          "value": "CC_ANOMALY=on",
+          "reason": "The detector-off hint moved into the Incident detector settings section.",
+          "commit": "50e7d4e7"
+        },
+        {
+          "category": "texts",
+          "value": "To turn it on:",
+          "reason": "The detector-off hint moved into the Incident detector settings section.",
+          "commit": "50e7d4e7"
+        },
+        {
+          "category": "texts",
+          "value": "in the dashboard's environment, then restart the dashboard.",
+          "reason": "The detector-off hint moved into the Incident detector settings section.",
+          "commit": "50e7d4e7"
+        }
+      ]
+    },
+    "/rogue": {
+      "row": 20,
+      "to": "/incidents/agent",
+      "at": "/incidents/agent",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "No run selected. Pick a run or a session above, open this page from a run, or add ?run=&lt;run id&gt; to the address.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/evaluation": {
+      "row": 21,
+      "to": "/quality/results",
+      "at": "/quality/results",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "Drift alert",
+          "reason": "drift banner rebuilt on purpose as the shared Alert component",
+          "commit": "9a2403cf"
+        },
+        {
+          "category": "texts",
+          "value": "Test a fix →",
+          "reason": "drift banner rebuilt on purpose as the shared Alert component",
+          "commit": "9a2403cf"
+        },
+        {
+          "category": "texts",
+          "value": "Treated as an anomaly input →",
+          "reason": "drift banner rebuilt on purpose as the shared Alert component",
+          "commit": "9a2403cf"
+        },
+        {
+          "category": "links",
+          "value": "/ab-compare",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "links",
+          "value": "/ab-tests",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "links",
+          "value": "/datasets",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "links",
+          "value": "/evaluation?mode=experiment",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "buttons",
+          "value": "Why experiments have no run or session scope",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        },
+        {
+          "category": "texts",
+          "value": "Overall: experiments compare variants over A/B tests and datasets, which are not recorded per run or session, so this mode has no run or session scope.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/quality": {
+      "row": 22,
+      "to": "/quality/checks",
+      "at": [
+        "/quality",
+        "/quality/checks"
+      ]
+    },
+    "/reliability": {
+      "row": 23,
+      "to": "/quality/reliability",
+      "at": "/quality/reliability"
+    },
+    "/ab-tests": {
+      "row": 24,
+      "to": "/offline-eval/setups",
+      "at": "/offline-eval/setups"
+    },
+    "/ab-compare": {
+      "row": 25,
+      "to": "/offline-eval/runs",
+      "at": "/offline-eval/runs"
+    },
+    "/datasets": {
+      "row": 26,
+      "to": "/offline-eval/datasets",
+      "at": "/offline-eval/datasets"
+    },
+    "/debug/setup": {
+      "row": 27,
+      "to": "/debug/setup",
+      "at": "/debug/setup"
+    },
+    "/debug": {
+      "row": 28,
+      "to": "/debug",
+      "at": "/debug"
+    },
+    "/debugger": {
+      "row": 29,
+      "to": "/debug/step",
+      "at": "/debug/step"
+    },
+    "/compliance": {
+      "row": 30,
+      "to": "/settings/audit/compliance",
+      "at": "/settings/audit/compliance",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "Request approval",
+          "reason": "false 'no approval workflow' guide action replaced on purpose by Open Approvals (the panel now reads the real queue)",
+          "commit": "4484a7cb"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} aria-label=\"Close\" className=\"text-gray-600 hover:text-gray-300 p-1\">&#10005;",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} className=\"px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs\">Cancel",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "setPage(view.page - 1)} className=\"disabled:opacity-30 hover:text-gray-300\">‹",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "texts",
+          "value": "These parts of the page are not recorded per run or session, so they are not shown for this scope. Widen the scope to Overall to see them.",
+          "reason": "wording only: the run/session terminology cleanup (2026-11-29, docs/superpowers/specs/2026-11-29-run-session-terminology.md) now says 'run' or 'Session ID' where this said 'session'; the same information is shown with the new wording",
+          "commit": "run-session-terms"
+        }
+      ]
+    },
+    "/changes": {
+      "row": 30,
+      "to": "/settings/audit/changes",
+      "at": "/settings/audit/changes",
+      "removed": [
+        {
+          "category": "links",
+          "value": "/evaluation?mode=experiment",
+          "reason": "retargeted on purpose (step 9 final): the in-app link now points at the tab the old address redirects to, so it costs no redirect hop",
+          "commit": "step-9-links"
+        },
+        {
+          "category": "buttons",
+          "value": "setPage(view.page - 1)} className=\"disabled:opacity-30 hover:text-gray-300\">‹",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        }
+      ]
+    },
+    "/connect": {
+      "row": 31,
+      "to": "/connect",
+      "at": "/connect",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} aria-label=\"Close\" className=\"text-gray-600 hover:text-gray-300 p-1\">&#10005;",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "buttons",
+          "value": "onClose && onClose()} className=\"px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs\">Cancel",
+          "reason": "Static baseline captured handler source as a label. The control remains with its accessible label (Previous page, Close or Cancel); pagination persists in the URL and dismissal is disabled only while saving.",
+          "commit": "enterprise-ux"
+        },
+        {
+          "category": "titles",
+          "value": "Connect an agent",
+          "reason": "Connect hub relabelled: Set up a client, per-tab descriptions.",
+          "commit": "091c9b18"
+        }
+      ]
+    },
+    "/playground": {
+      "row": 33,
+      "to": "/connect/playground",
+      "at": "/connect/playground"
+    },
+    "/settings": {
+      "row": 34,
+      "to": "/settings",
+      "at": [
+        "/settings",
+        "/connect/sources"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "Read-only view",
+          "reason": "Settings > Configuration now edits the safe instance settings; the read-only view text is gone.",
+          "commit": "e83f1e66"
+        },
+        {
+          "category": "texts",
+          "value": "Where each setting is set, its current value and the level it applies at. Read only: secrets show only whether they are set.",
+          "reason": "Settings > Configuration now edits the safe instance settings; the read-only view text is gone.",
+          "commit": "e83f1e66"
+        }
+      ]
+    },
+    "/settings/privacy": {
+      "row": 35,
+      "to": "/settings/privacy",
+      "at": "/settings/privacy",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "Read-only view",
+          "reason": "Settings > Configuration now edits the safe instance settings; the read-only view text is gone.",
+          "commit": "e83f1e66"
+        },
+        {
+          "category": "texts",
+          "value": "Where each setting is set, its current value and the level it applies at. Read only: secrets show only whether they are set.",
+          "reason": "Settings > Configuration now edits the safe instance settings; the read-only view text is gone.",
+          "commit": "e83f1e66"
+        }
+      ]
+    },
+    "/settings/configuration": {
+      "row": 35,
+      "to": "/settings/configuration",
+      "at": "/settings/configuration",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "Read-only view",
+          "reason": "Settings > Configuration now edits the safe instance settings; the read-only view text is gone.",
+          "commit": "e83f1e66"
+        },
+        {
+          "category": "texts",
+          "value": "Where each setting is set, its current value and the level it applies at. Read only: secrets show only whether they are set.",
+          "reason": "Settings > Configuration now edits the safe instance settings; the read-only view text is gone.",
+          "commit": "e83f1e66"
+        }
+      ]
+    },
+    "/settings/telemetry": {
+      "row": 35,
+      "to": "/settings/telemetry",
+      "at": "/settings/telemetry",
+      "removed": [
+        {
+          "category": "texts",
+          "value": "Read-only view",
+          "reason": "Settings > Configuration now edits the safe instance settings; the read-only view text is gone.",
+          "commit": "e83f1e66"
+        },
+        {
+          "category": "texts",
+          "value": "Where each setting is set, its current value and the level it applies at. Read only: secrets show only whether they are set.",
+          "reason": "Settings > Configuration now edits the safe instance settings; the read-only view text is gone.",
+          "commit": "e83f1e66"
+        }
+      ]
+    },
+    "/dictionary": {
+      "row": 35,
+      "to": "/settings/dictionary",
+      "at": "/settings/dictionary"
+    },
+    "/catalog": {
+      "row": 36,
+      "to": "/context-catalog",
+      "at": "/context-catalog"
+    },
+    "/admin": {
+      "row": 36,
+      "to": "/admin",
+      "at": "/admin",
+      "removed": [
+        {
+          "category": "testids",
+          "value": "admin-users",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "titles",
+          "value": "Add",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Catalogs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Namespaces",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Users & roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How catalogs and namespaces relate",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How roles work",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "In catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Move runs to",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Namespace for runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New namespace name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Node to rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Run IDs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Active",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalogs hold namespaces, and every run belongs to one namespace.",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Hierarchy",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Last sign-in",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Rename…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles cap every grant: viewer reads, operator also sees content, admin manages.",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "User",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "setMsg(e.message))) return (",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task (review 2026-11-22).",
+          "commit": "feat/admin-structure"
+        }
+      ]
+    },
+    "/admin/users": {
+      "row": 36,
+      "to": "/admin/users",
+      "at": "/admin/users",
+      "removed": [
+        {
+          "category": "testids",
+          "value": "admin-users",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "titles",
+          "value": "Add",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Catalogs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Namespaces",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Users & roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How catalogs and namespaces relate",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How roles work",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "In catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Move runs to",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Namespace for runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New namespace name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Node to rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Run IDs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Active",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalogs hold namespaces, and every run belongs to one namespace.",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Hierarchy",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Last sign-in",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Rename…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles cap every grant: viewer reads, operator also sees content, admin manages.",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "User",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "setMsg(e.message))) return (",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task (review 2026-11-22).",
+          "commit": "feat/admin-structure"
+        }
+      ]
+    },
+    "/admin/namespaces": {
+      "row": 36,
+      "to": "/admin/namespaces",
+      "at": "/admin/namespaces",
+      "removed": [
+        {
+          "category": "testids",
+          "value": "admin-users",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "titles",
+          "value": "Add",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Catalogs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Namespaces",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Users & roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How catalogs and namespaces relate",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How roles work",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "In catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Move runs to",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Namespace for runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New namespace name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Node to rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Run IDs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Active",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalogs hold namespaces, and every run belongs to one namespace.",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Hierarchy",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Last sign-in",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Rename…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles cap every grant: viewer reads, operator also sees content, admin manages.",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "User",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "setMsg(e.message))) return (",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task (review 2026-11-22).",
+          "commit": "feat/admin-structure"
+        }
+      ]
+    },
+    "/admin/grants": {
+      "row": 36,
+      "to": "/admin/grants",
+      "at": "/admin/grants",
+      "removed": [
+        {
+          "category": "testids",
+          "value": "admin-users",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "titles",
+          "value": "Add",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Catalogs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Namespaces",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Users & roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How catalogs and namespaces relate",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How roles work",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "In catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Move runs to",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Namespace for runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New namespace name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Node to rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Run IDs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Active",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalogs hold namespaces, and every run belongs to one namespace.",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Hierarchy",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Last sign-in",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Rename…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles cap every grant: viewer reads, operator also sees content, admin manages.",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "User",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "setMsg(e.message))) return (",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task (review 2026-11-22).",
+          "commit": "feat/admin-structure"
+        }
+      ]
+    },
+    "/admin/budgets": {
+      "row": 36,
+      "to": "/admin/budgets",
+      "at": "/admin/budgets",
+      "removed": [
+        {
+          "category": "testids",
+          "value": "admin-users",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "titles",
+          "value": "Add",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Catalogs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Namespaces",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Users & roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How catalogs and namespaces relate",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How roles work",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "In catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Move runs to",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Namespace for runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New namespace name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Node to rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Run IDs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Active",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalogs hold namespaces, and every run belongs to one namespace.",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Hierarchy",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Last sign-in",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Rename…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles cap every grant: viewer reads, operator also sees content, admin manages.",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "User",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "setMsg(e.message))) return (",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task (review 2026-11-22).",
+          "commit": "feat/admin-structure"
+        }
+      ]
+    },
+    "/admin/audit": {
+      "row": 30,
+      "to": "/admin/audit",
+      "at": "/admin/audit",
+      "removed": [
+        {
+          "category": "testids",
+          "value": "admin-users",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "titles",
+          "value": "Add",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Catalogs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Namespaces",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "titles",
+          "value": "Users & roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How catalogs and namespaces relate",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "How roles work",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "buttons",
+          "value": "In catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Move runs to",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Namespace for runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New catalog name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "New namespace name",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Node to rename",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "buttons",
+          "value": "Run IDs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Active",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Add catalog",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Add namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Assign runs",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog or namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalogs hold namespaces, and every run belongs to one namespace.",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Catalog…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Hierarchy",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Last sign-in",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Namespace…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Rename…",
+          "reason": "The old Namespaces panel was replaced by the Namespaces console (Explorer layout, people table, runs and access tabs).",
+          "commit": "9af4b4e3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "Roles cap every grant: viewer reads, operator also sees content, admin manages.",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "User",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "setMsg(e.message))) return (",
+          "reason": "The read-only Users table was replaced by the Users console (list, drawer, New user).",
+          "commit": "63a912c3"
+        },
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task (review 2026-11-22).",
+          "commit": "feat/admin-structure"
+        }
+      ]
+    },
+    "/device": {
+      "row": 36,
+      "to": "/device",
+      "at": "/device",
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "answer(false)} data-testid=\"device-deny-btn\" className=\"px-4 py-2 text-xs font-mono rounded border border-white/10 text-gray-300 disabled:opacity-40\">Deny",
+          "reason": "Static baseline captured the button handler and class names as the label. The control remains with its label and test id; the sign-in screens were restyled to the shared pre-login look (class cc-pre-btn, 25d0c4f12).",
+          "commit": "25d0c4f12"
+        },
+        {
+          "category": "buttons",
+          "value": "answer(true)} data-testid=\"device-approve-btn\" className=\"px-4 py-2 text-xs font-mono rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 disabled:opacity-40\">Approve",
+          "reason": "Static baseline captured the button handler and class names as the label. The control remains with its label and test id; the sign-in screens were restyled to the shared pre-login look (class cc-pre-btn, 25d0c4f12).",
+          "commit": "25d0c4f12"
+        }
+      ]
+    }
+  }
+}

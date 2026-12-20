@@ -1,0 +1,65 @@
+{
+ "name": "a dead replica's row does not count",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 3,
+    "now": 0.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "a",
+      "b"
+     ],
+     "rows": [
+      {
+       "scope": "ws_streams",
+       "key": "w1",
+       "replica": "b",
+       "value": 1
+      },
+      {
+       "scope": "ws_streams",
+       "key": "w1",
+       "replica": "c",
+       "value": 5
+      }
+     ]
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 3,
+    "now": 1.0
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 3,
+    "now": 1.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "ok",
+   {
+    "count": 2,
+    "mode": "shared"
+   },
+   "admit"
+  ]
+ }
+}

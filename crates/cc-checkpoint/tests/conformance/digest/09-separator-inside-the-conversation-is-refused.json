@@ -1,0 +1,12 @@
+{
+ "name": "separator inside the conversation is refused",
+ "op": "scope",
+ "in": {
+  "ns": "proxy",
+  "ws": "",
+  "conv": "c\u001f"
+ },
+ "out": {
+  "error": "bad_scope"
+ }
+}

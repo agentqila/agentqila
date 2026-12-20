@@ -1,0 +1,203 @@
+{
+ "id": "c10",
+ "name": "openai stream, cached tokens",
+ "family": "openai",
+ "route": "/v1/chat/completions",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:c10] Summarise the release notes."
+   }
+  ],
+  "stream": true
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": [
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-0000000000000013",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "delta": {
+        "role": "assistant",
+        "content": "ok"
+       },
+       "finish_reason": null
+      }
+     ]
+    }
+   },
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-0000000000000013",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "delta": {},
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-0000000000000013",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [],
+     "usage": {
+      "prompt_tokens": 1224,
+      "completion_tokens": 90,
+      "total_tokens": 1314,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024
+      }
+     }
+    }
+   },
+   {
+    "event": null,
+    "data": "[DONE]"
+   }
+  ]
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "gpt-4o-mini",
+   "messages": [
+    {
+     "role": "user",
+     "content": "[corpus:c10] Summarise the release notes."
+    }
+   ],
+   "stream": true,
+   "stream_options": {
+    "include_usage": true
+   }
+  },
+  "client_reply": {
+   "status": 200,
+   "body": [
+    {
+     "event": null,
+     "data": {
+      "id": "chatcmpl-0000000000000013",
+      "object": "chat.completion.chunk",
+      "created": 1767225600,
+      "model": "gpt-4o-mini-2024-07-18",
+      "choices": [
+       {
+        "index": 0,
+        "delta": {
+         "role": "assistant",
+         "content": "ok"
+        },
+        "finish_reason": null
+       }
+      ]
+     }
+    },
+    {
+     "event": null,
+     "data": {
+      "id": "chatcmpl-0000000000000013",
+      "object": "chat.completion.chunk",
+      "created": 1767225600,
+      "model": "gpt-4o-mini-2024-07-18",
+      "choices": [
+       {
+        "index": 0,
+        "delta": {},
+        "finish_reason": "stop"
+       }
+      ]
+     }
+    },
+    {
+     "event": null,
+     "data": "[DONE]"
+    }
+   ]
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": null
+ }
+}

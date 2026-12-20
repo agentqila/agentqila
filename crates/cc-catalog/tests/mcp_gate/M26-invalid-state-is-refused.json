@@ -1,0 +1,35 @@
+{
+ "name": "a state that says approved without an approved snapshot cannot build a gate",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": null,
+  "observed_digest": null
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "new_error": "invalid_state",
+ "steps": []
+}

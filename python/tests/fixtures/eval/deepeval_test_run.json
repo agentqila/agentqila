@@ -1,0 +1,228 @@
+{
+ "testRunData": {
+  "identifier": "ci-run-1",
+  "testCases": [
+   {
+    "name": "test_case_0",
+    "input": "question 0",
+    "actualOutput": "answer 0",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.9,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     },
+     {
+      "name": "G-Eval (Correctness)",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.8,
+      "reason": "fine",
+      "evaluationModel": "gpt-4o"
+     }
+    ]
+   },
+   {
+    "name": "test_case_1",
+    "input": "question 1",
+    "actualOutput": "answer 1",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": null,
+      "reason": null,
+      "evaluationModel": "gpt-4o",
+      "error": "timeout"
+     }
+    ]
+   },
+   {
+    "name": "test_case_2",
+    "input": "question 2",
+    "actualOutput": "answer 2",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.88,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     },
+     {
+      "name": "Brand Voice Check",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.7,
+      "reason": "x",
+      "evaluationModel": "gpt-4o"
+     }
+    ]
+   },
+   {
+    "name": "test_case_3",
+    "input": "question 3",
+    "actualOutput": "answer 3",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.87,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "test_case_4",
+    "input": "question 4",
+    "actualOutput": "answer 4",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.86,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "test_case_5",
+    "input": "question 5",
+    "actualOutput": "answer 5",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.85,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "test_case_6",
+    "input": "question 6",
+    "actualOutput": "answer 6",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.84,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "test_case_7",
+    "input": "question 7",
+    "actualOutput": "answer 7",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.83,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "test_case_8",
+    "input": "question 8",
+    "actualOutput": "answer 8",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.82,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "test_case_9",
+    "input": "question 9",
+    "actualOutput": "answer 9",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.81,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "test_case_10",
+    "input": "question 10",
+    "actualOutput": "answer 10",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.8,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   },
+   {
+    "name": "test_case_11",
+    "input": "question 11",
+    "actualOutput": "answer 11",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.79,
+      "reason": "ok",
+      "evaluationModel": "gpt-4o",
+      "error": null
+     }
+    ]
+   }
+  ],
+  "conversationalTestCases": []
+ }
+}

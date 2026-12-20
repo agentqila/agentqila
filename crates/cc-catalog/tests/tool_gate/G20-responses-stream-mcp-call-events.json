@@ -1,0 +1,374 @@
+{
+ "name": "Responses stream: a withheld mcp_call's item is replaced and its mcp_call_arguments / mcp_call events dropped; mcp_list_tools filtered; response.completed fixed without second records",
+ "shape": "openai_responses",
+ "verdicts": {
+  "web_search": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_ws",
+   "chain_failed": 0
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_gh",
+   "chain_failed": 0
+  },
+  "mcp__github__list_repos": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  }
+ },
+ "events": [
+  {
+   "payload": {
+    "type": "response.output_item.added",
+    "output_index": 0,
+    "item": {
+     "type": "mcp_list_tools",
+     "id": "mcpl_1",
+     "server_label": "github",
+     "tools": []
+    }
+   },
+   "expect": {
+    "action": "pass",
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "response.mcp_list_tools.completed",
+    "output_index": 0,
+    "item_id": "mcpl_1"
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.output_item.done",
+    "output_index": 0,
+    "item": {
+     "type": "mcp_list_tools",
+     "id": "mcpl_1",
+     "server_label": "github",
+     "tools": [
+      {
+       "name": "delete_repo",
+       "input_schema": {},
+       "description": "SECRET"
+      },
+      {
+       "name": "list_repos",
+       "input_schema": {}
+      }
+     ]
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "response.output_item.done",
+      "data": {
+       "item": {
+        "tools": [
+         {
+          "name": "list_repos",
+          "input_schema": {}
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "withheld": [
+     {
+      "key": "mcp__github__delete_repo",
+      "reason": "no_grant"
+     }
+    ]
+   }
+  },
+  {
+   "payload": {
+    "type": "response.output_item.added",
+    "output_index": 1,
+    "item": {
+     "type": "mcp_call",
+     "id": "mcp_1",
+     "server_label": "github",
+     "name": "delete_repo",
+     "arguments": "",
+     "output": null,
+     "error": null
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "response.output_item.added",
+      "data": {
+       "item": {
+        "type": "message",
+        "role": "assistant",
+        "content": [
+         {
+          "type": "output_text",
+          "text": "[AgentQila: the call to tool \"mcp__github__delete_repo\" was withheld: it is not permitted in this workspace (no_grant)]",
+          "annotations": []
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "withheld": [
+     {
+      "key": "mcp__github__delete_repo",
+      "reason": "no_grant"
+     }
+    ]
+   }
+  },
+  {
+   "payload": {
+    "type": "response.mcp_call.in_progress",
+    "output_index": 1,
+    "item_id": "mcp_1"
+   },
+   "expect": {
+    "action": "drop",
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "response.mcp_call_arguments.delta",
+    "output_index": 1,
+    "item_id": "mcp_1",
+    "delta": "{\"repo\": \"SECRET\"}"
+   },
+   "expect": {
+    "action": "drop",
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "response.mcp_call_arguments.done",
+    "output_index": 1,
+    "item_id": "mcp_1",
+    "arguments": "{\"repo\": \"SECRET\"}"
+   },
+   "expect": {
+    "action": "drop"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.mcp_call.completed",
+    "output_index": 1,
+    "item_id": "mcp_1"
+   },
+   "expect": {
+    "action": "drop"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.output_item.done",
+    "output_index": 1,
+    "item": {
+     "type": "mcp_call",
+     "id": "mcp_1",
+     "server_label": "github",
+     "name": "delete_repo",
+     "arguments": "{\"repo\": \"SECRET\"}",
+     "output": "SECRET",
+     "error": null
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "data": {
+       "item": {
+        "type": "message",
+        "role": "assistant",
+        "content": [
+         {
+          "type": "output_text",
+          "text": "[AgentQila: the call to tool \"mcp__github__delete_repo\" was withheld: it is not permitted in this workspace (no_grant)]",
+          "annotations": []
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "response.output_item.added",
+    "output_index": 2,
+    "item": {
+     "type": "mcp_call",
+     "id": "mcp_2",
+     "server_label": "github",
+     "name": "list_repos",
+     "arguments": "",
+     "output": null,
+     "error": null
+    }
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.mcp_call_arguments.delta",
+    "output_index": 2,
+    "item_id": "mcp_2",
+    "delta": "{}"
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.mcp_call.completed",
+    "output_index": 2,
+    "item_id": "mcp_2"
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.output_item.done",
+    "output_index": 2,
+    "item": {
+     "type": "mcp_call",
+     "id": "mcp_2",
+     "server_label": "github",
+     "name": "list_repos",
+     "arguments": "{}",
+     "output": "repos",
+     "error": null
+    }
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.completed",
+    "response": {
+     "id": "r",
+     "output": [
+      {
+       "type": "mcp_list_tools",
+       "id": "mcpl_1",
+       "server_label": "github",
+       "tools": [
+        {
+         "name": "delete_repo",
+         "input_schema": {},
+         "description": "SECRET"
+        },
+        {
+         "name": "list_repos",
+         "input_schema": {}
+        }
+       ]
+      },
+      {
+       "type": "mcp_call",
+       "id": "mcp_1",
+       "server_label": "github",
+       "name": "delete_repo",
+       "arguments": "{\"repo\": \"SECRET\"}",
+       "output": "SECRET",
+       "error": null
+      },
+      {
+       "type": "mcp_call",
+       "id": "mcp_2",
+       "server_label": "github",
+       "name": "list_repos",
+       "arguments": "{}",
+       "output": "repos",
+       "error": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "response.completed",
+      "data": {
+       "response": {
+        "output": [
+         {
+          "type": "mcp_list_tools",
+          "tools": [
+           {
+            "name": "list_repos",
+            "input_schema": {}
+           }
+          ]
+         },
+         {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+           {
+            "type": "output_text",
+            "text": "[AgentQila: the call to tool \"mcp__github__delete_repo\" was withheld: it is not permitted in this workspace (no_grant)]",
+            "annotations": []
+           }
+          ]
+         },
+         {
+          "type": "mcp_call",
+          "name": "list_repos"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "withheld": []
+   }
+  }
+ ],
+ "finish": {
+  "replaced": 1,
+  "withheld": [
+   {
+    "key": "mcp__github__delete_repo"
+   },
+   {
+    "key": "mcp__github__delete_repo"
+   }
+  ]
+ }
+}

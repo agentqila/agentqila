@@ -1,0 +1,12 @@
+{
+ "name": "facts name the window and gauge totals",
+ "op": "quota_facts",
+ "in": {
+  "window_total": 41,
+  "gauge_total": 2
+ },
+ "out": {
+  "workspace_requests_per_min": 41,
+  "workspace_active_streams": 2
+ }
+}

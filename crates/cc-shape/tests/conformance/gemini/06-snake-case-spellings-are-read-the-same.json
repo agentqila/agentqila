@@ -1,0 +1,121 @@
+{
+ "name": "snake_case spellings are read the same",
+ "op": "slots",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "system_instruction": {
+    "parts": [
+     {
+      "text": "sys"
+     }
+    ]
+   },
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "hello"
+      }
+     ]
+    },
+    {
+     "role": "model",
+     "parts": [
+      {
+       "function_call": {
+        "name": "f",
+        "args": {
+         "q": "x"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "function_response": {
+        "name": "f",
+        "response": {
+         "r": "y"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "system_instruction",
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "sys"
+  },
+  {
+   "path": [
+    "contents",
+    0,
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "hello"
+  },
+  {
+   "path": [
+    "contents",
+    1,
+    "parts",
+    0,
+    "function_call",
+    "args",
+    "q"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "x"
+  },
+  {
+   "path": [
+    "contents",
+    2,
+    "parts",
+    0,
+    "function_response",
+    "response",
+    "r"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "y"
+  }
+ ]
+}

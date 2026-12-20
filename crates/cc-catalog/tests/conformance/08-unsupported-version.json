@@ -1,0 +1,3 @@
+{"name":"an unsupported contract version is an error (a denial)",
+ "request":{"v":9,"op":"decide","mode":"shared","nodes":[],"principal":{"sub":"admin","role":"admin"},"scope":"ns_x","need":"read"},
+ "expect":{"ok":false,"error":"unsupported_version"}}

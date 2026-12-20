@@ -1,0 +1,493 @@
+{
+  "ok": true,
+  "pages": [
+    {
+      "depends_on": [],
+      "feeds": [
+        {
+          "label": "Groups",
+          "page": "groups",
+          "path": null
+        },
+        {
+          "label": "Roles",
+          "page": "roles",
+          "path": null
+        },
+        {
+          "label": "Tokens",
+          "page": "tokens",
+          "path": null
+        }
+      ],
+      "page": "users",
+      "step": "people",
+      "why": "Every other access setting is about people."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Users",
+          "page": "users",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Roles",
+          "page": "roles",
+          "path": null
+        },
+        {
+          "label": "Grants",
+          "page": "grants",
+          "path": null
+        }
+      ],
+      "page": "groups",
+      "step": "people",
+      "why": "Give access once to a set of people instead of one by one."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Users",
+          "page": "users",
+          "path": null
+        },
+        {
+          "label": "Groups",
+          "page": "groups",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "What each person sees",
+          "page": null,
+          "path": "/"
+        }
+      ],
+      "page": "roles",
+      "step": "access",
+      "why": "A role applies at a level: the organization, a department or a workspace."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Roles",
+          "page": "roles",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Connect an agent",
+          "page": null,
+          "path": "/connect"
+        }
+      ],
+      "page": "tokens",
+      "step": "access",
+      "why": "An application needs a token before it can send runs."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Users",
+          "page": "users",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Workspaces",
+          "page": "workspaces",
+          "path": null
+        },
+        {
+          "label": "Organization cost and budgets",
+          "page": "cost",
+          "path": null
+        }
+      ],
+      "page": "departments",
+      "step": "shape",
+      "why": "A department owns workspaces and a spend limit."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Departments",
+          "page": "departments",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Tokens",
+          "page": "tokens",
+          "path": null
+        },
+        {
+          "label": "Runs",
+          "page": null,
+          "path": "/runs"
+        }
+      ],
+      "page": "workspaces",
+      "step": "shape",
+      "why": "Runs, tokens and settings belong to a workspace."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Workspaces",
+          "page": "workspaces",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Explore",
+          "page": null,
+          "path": "/explore"
+        }
+      ],
+      "page": "collections",
+      "step": "shape",
+      "why": "The catalog tree decides what data teams can reach."
+    },
+    {
+      "depends_on": [],
+      "feeds": [
+        {
+          "label": "Evaluation settings",
+          "page": "evaluation-settings",
+          "path": null
+        },
+        {
+          "label": "Judges",
+          "page": null,
+          "path": "/quality/judges"
+        }
+      ],
+      "page": "model-connections",
+      "step": "models",
+      "why": "Judging, compression and classification each use a model role; without a connection they do nothing."
+    },
+    {
+      "depends_on": [],
+      "feeds": [
+        {
+          "label": "Runs",
+          "page": null,
+          "path": "/runs"
+        }
+      ],
+      "page": "connectors",
+      "step": "connect",
+      "why": "Data sources the platform reads from."
+    },
+    {
+      "depends_on": [],
+      "feeds": [
+        {
+          "label": "Incident detector",
+          "page": "incident-detector",
+          "path": null
+        },
+        {
+          "label": "Audit",
+          "page": null,
+          "path": "/settings/audit"
+        }
+      ],
+      "page": "integrations",
+      "step": "connect",
+      "why": "Where alerts, telemetry and the audit export are sent."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Model connections",
+          "page": "model-connections",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Quality",
+          "page": null,
+          "path": "/quality"
+        },
+        {
+          "label": "Incidents",
+          "page": null,
+          "path": "/incidents"
+        }
+      ],
+      "page": "evaluation-settings",
+      "step": "review",
+      "why": "Sets the judging ceiling; no judge can run above it."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Integrations",
+          "page": "integrations",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Incidents",
+          "page": null,
+          "path": "/incidents"
+        },
+        {
+          "label": "Anomalies",
+          "page": null,
+          "path": "/anomalies"
+        }
+      ],
+      "page": "incident-detector",
+      "step": "review",
+      "why": "Turns unusual behaviour into incidents, and says where an alert goes."
+    },
+    {
+      "depends_on": [],
+      "feeds": [
+        {
+          "label": "The pages each feature adds",
+          "page": null,
+          "path": "/"
+        }
+      ],
+      "page": "features",
+      "step": "extend",
+      "why": "An optional page or check exists only when its feature is on."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Features",
+          "page": "features",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Data connectors",
+          "page": "connectors",
+          "path": null
+        }
+      ],
+      "page": "extensions",
+      "step": "extend",
+      "why": "Packs and connectors built by others, reviewed before they run."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Content privacy",
+          "page": "privacy",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Your observability tool",
+          "page": null,
+          "path": "/"
+        }
+      ],
+      "page": "telemetry",
+      "step": "export",
+      "why": "Nothing leaves this install until you choose where and which fields."
+    },
+    {
+      "depends_on": [],
+      "feeds": [
+        {
+          "label": "Organization cost and budgets",
+          "page": "cost",
+          "path": null
+        }
+      ],
+      "page": "reconciliation",
+      "step": "export",
+      "why": "Shows where recorded spend and the provider's bill differ."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Content privacy",
+          "page": "privacy",
+          "path": null
+        },
+        {
+          "label": "Access reviews",
+          "page": "access-reviews",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Organization audit",
+          "page": "org-audit",
+          "path": null
+        }
+      ],
+      "page": "compliance-frameworks",
+      "step": "export",
+      "why": "Checks this install against GDPR, SOC 2, HIPAA, ISO 27001 or the EU AI Act and says what to fix: readiness, not certification."
+    },
+    {
+      "depends_on": [
+        {
+          "label": "Tools",
+          "page": "tools",
+          "path": null
+        },
+        {
+          "label": "Agents",
+          "page": "agents",
+          "path": null
+        }
+      ],
+      "feeds": [
+        {
+          "label": "Compliance frameworks",
+          "page": "compliance-frameworks",
+          "path": null
+        }
+      ],
+      "page": "agentic-posture",
+      "step": "export",
+      "why": "Checks the controls that limit agent risks (tools, identity, agent traffic, spend) against the OWASP agentic risk list: a posture check, not a compliance claim."
+    },
+    {
+      "depends_on": [],
+      "feeds": [
+        {
+          "label": "Telemetry export",
+          "page": "telemetry",
+          "path": null
+        }
+      ],
+      "page": "privacy",
+      "step": "export",
+      "why": "Decides what content is stored at all, which limits every later export."
+    }
+  ],
+  "steps": [
+    {
+      "icon": "US",
+      "id": "people",
+      "n": 1,
+      "pages": [
+        "users",
+        "groups"
+      ],
+      "short": "People",
+      "signal": null,
+      "title": "People",
+      "unlocks": "Someone can sign in, and access can be given to a person or a group."
+    },
+    {
+      "icon": "SE",
+      "id": "access",
+      "n": 2,
+      "pages": [
+        "roles",
+        "tokens"
+      ],
+      "short": "Access",
+      "signal": null,
+      "title": "Roles and tokens",
+      "unlocks": "What each person may do is set, and applications can call in with a token."
+    },
+    {
+      "icon": "CT",
+      "id": "shape",
+      "n": 3,
+      "pages": [
+        "departments",
+        "workspaces",
+        "collections"
+      ],
+      "short": "Structure",
+      "signal": null,
+      "title": "Departments, workspaces and catalogs",
+      "unlocks": "Teams have their own area, budget and data tree."
+    },
+    {
+      "icon": "DB",
+      "id": "models",
+      "n": 4,
+      "pages": [
+        "model-connections"
+      ],
+      "short": "Models",
+      "signal": "models",
+      "title": "Model connections",
+      "unlocks": "Judging, compression and classification have a model to use."
+    },
+    {
+      "icon": "LN",
+      "id": "connect",
+      "n": 5,
+      "pages": [
+        "connectors",
+        "integrations"
+      ],
+      "short": "Connectors",
+      "signal": "sinks",
+      "title": "Connectors and alert destinations",
+      "unlocks": "Alerts, telemetry and audit records reach the tools you already use."
+    },
+    {
+      "icon": "TD",
+      "id": "review",
+      "n": 6,
+      "pages": [
+        "evaluation-settings",
+        "incident-detector"
+      ],
+      "short": "Review",
+      "signal": "incidents",
+      "title": "Evaluation and the incident detector",
+      "unlocks": "Judges can score runs, and unusual behaviour opens an incident."
+    },
+    {
+      "icon": "EX",
+      "id": "extend",
+      "n": 7,
+      "pages": [
+        "features",
+        "extensions"
+      ],
+      "short": "Extensions",
+      "signal": "features",
+      "title": "Features and extensions",
+      "unlocks": "Optional abilities are switched on, and packs built by others can be added."
+    },
+    {
+      "icon": "TE",
+      "id": "export",
+      "n": 8,
+      "pages": [
+        "privacy",
+        "telemetry",
+        "reconciliation",
+        "compliance-frameworks",
+        "agentic-posture"
+      ],
+      "short": "Data out",
+      "signal": "export",
+      "title": "Privacy, telemetry and reconciliation",
+      "unlocks": "Run data leaves only where you allow, and spend is checked against the provider's bill."
+    }
+  ]
+}

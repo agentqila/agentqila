@@ -1,0 +1,29 @@
+{
+ "name": "size-warn-within",
+ "why": "a warn-only budget within its limit",
+ "op": "lease_size",
+ "in": {
+  "workspace": "ws_a",
+  "period": "2026-10",
+  "limit_micros": 10000000,
+  "warn_pct": 75,
+  "enforce": "warn",
+  "spent_micros": 2000000,
+  "reserved_micros": 1000000
+ },
+ "out": {
+  "ok": true,
+  "reason": "granted",
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 700000,
+   "spent_snapshot_micros": 3000000,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "warn",
+   "exhausted": false
+  }
+ },
+ "exact": true
+}

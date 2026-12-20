@@ -1,0 +1,11 @@
+[package]
+name = "cc-budget"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Token budget allocation system for AgentQila"
+
+[dependencies]
+cc-types = { path = "../cc-types" }
+serde = { version = "1", features = ["derive"] }

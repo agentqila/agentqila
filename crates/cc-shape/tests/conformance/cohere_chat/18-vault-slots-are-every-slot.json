@@ -1,0 +1,47 @@
+{
+ "name": "vault slots are every slot",
+ "op": "vault_slots",
+ "in": {
+  "family": "cohere_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": "mail bob@example.com"
+    }
+   ],
+   "documents": [
+    "doc"
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "mail bob@example.com"
+  },
+  {
+   "path": [
+    "documents",
+    0
+   ],
+   "inner": null,
+   "role": "",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "doc"
+  }
+ ]
+}

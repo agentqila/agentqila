@@ -1,0 +1,11 @@
+{
+  "messageVersion": "1.0",
+  "agent": {"name": "order-agent", "id": "AGENT12345", "alias": "TSTALIASID", "version": "DRAFT"},
+  "inputText": "cancel it",
+  "sessionId": "sess-0002",
+  "actionGroup": "orders",
+  "function": "cancel_order",
+  "parameters": [{"name": "id", "type": "string", "value": "SECRET_MARKER_7f3a"}],
+  "sessionAttributes": {},
+  "promptSessionAttributes": {}
+}

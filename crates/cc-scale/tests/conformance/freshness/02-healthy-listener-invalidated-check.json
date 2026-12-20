@@ -1,0 +1,15 @@
+{
+ "name": "healthy listener, invalidated: check",
+ "op": "freshness",
+ "in": {
+  "built": true,
+  "listener_healthy": true,
+  "invalidated": true,
+  "confirm_age_s": 0.5,
+  "check": "none"
+ },
+ "out": {
+  "action": "check",
+  "stale": false
+ }
+}

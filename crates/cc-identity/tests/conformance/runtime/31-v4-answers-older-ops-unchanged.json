@@ -1,0 +1,27 @@
+{
+ "name": "contract 4 answers versions 1 to 3's ops as they do",
+ "op": "secret_check",
+ "in": {
+  "secret": "scim-token-for-tests-only",
+  "hash": "d9ef4d0e98b534c30422ff869bc36cbb47f5818e420370e0a2fc3fab53716fe4"
+ },
+ "out": {
+  "ok": true,
+  "matches": true
+ },
+ "also": [
+  {
+   "op": "gateway_hop_verify",
+   "in": {
+    "key": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "hop": "v1.x",
+    "now": 0
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "malformed"
+   }
+  }
+ ]
+}

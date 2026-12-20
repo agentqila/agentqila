@@ -1,0 +1,51 @@
+{
+ "name": "every tool withheld: tools and tool_choice are removed",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "request": {
+  "fields": {
+   "tools": [
+    {
+     "name": "refund_payment"
+    }
+   ],
+   "tool_choice": {
+    "type": "any"
+   }
+  },
+  "expect": {
+   "ok": true,
+   "changed": true,
+   "refuse": null,
+   "set": {},
+   "remove": [
+    "tools",
+    "tool_choice"
+   ],
+   "report": {
+    "allowed": 0,
+    "withheld": [
+     {
+      "key": "refund_payment"
+     }
+    ]
+   }
+  }
+ }
+}

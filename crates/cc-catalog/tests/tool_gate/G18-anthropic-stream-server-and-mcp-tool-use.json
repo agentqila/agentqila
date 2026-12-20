@@ -1,0 +1,306 @@
+{
+ "name": "Anthropic stream: withheld server_tool_use and mcp_tool_use starts replaced, their input deltas and result blocks withheld; a permitted MCP call passes; stop tool_use with no client call left becomes end_turn",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "web_search": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_ws",
+   "chain_failed": 0
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_gh",
+   "chain_failed": 0
+  },
+  "mcp__github__list_repos": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  }
+ },
+ "events": [
+  {
+   "payload": {
+    "type": "content_block_start",
+    "index": 0,
+    "content_block": {
+     "type": "server_tool_use",
+     "id": "srv_1",
+     "name": "web_search",
+     "input": {}
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 0,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 0,
+       "delta": {
+        "type": "text_delta",
+        "text": "[AgentQila: the call to tool \"web_search\" was withheld: it is not permitted in this workspace (no_grant)]"
+       }
+      }
+     }
+    ],
+    "withheld": [
+     {
+      "key": "web_search",
+      "reason": "no_grant"
+     }
+    ]
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_delta",
+    "index": 0,
+    "delta": {
+     "type": "input_json_delta",
+     "partial_json": "{\"query\": \"SECRET\"}"
+    }
+   },
+   "expect": {
+    "action": "drop",
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_stop",
+    "index": 0
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_start",
+    "index": 1,
+    "content_block": {
+     "type": "web_search_tool_result",
+     "tool_use_id": "srv_1",
+     "content": [
+      {
+       "type": "web_search_result",
+       "title": "SECRET"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 1,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 1,
+       "delta": {
+        "type": "text_delta",
+        "text": "[AgentQila: the call to tool \"web_search\" was withheld: it is not permitted in this workspace (no_grant)]"
+       }
+      }
+     }
+    ],
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_start",
+    "index": 2,
+    "content_block": {
+     "type": "mcp_tool_use",
+     "id": "mcp_1",
+     "name": "delete_repo",
+     "server_name": "github",
+     "input": {}
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 2,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 2,
+       "delta": {
+        "type": "text_delta",
+        "text": "[AgentQila: the call to tool \"mcp__github__delete_repo\" was withheld: it is not permitted in this workspace (no_grant)]"
+       }
+      }
+     }
+    ],
+    "withheld": [
+     {
+      "key": "mcp__github__delete_repo",
+      "reason": "no_grant"
+     }
+    ]
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_delta",
+    "index": 2,
+    "delta": {
+     "type": "input_json_delta",
+     "partial_json": "SECRET"
+    }
+   },
+   "expect": {
+    "action": "drop"
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_start",
+    "index": 3,
+    "content_block": {
+     "type": "mcp_tool_result",
+     "tool_use_id": "mcp_1",
+     "content": [
+      {
+       "type": "text",
+       "text": "SECRET"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 3,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 3,
+       "delta": {
+        "type": "text_delta",
+        "text": "[AgentQila: the call to tool \"mcp__github__delete_repo\" was withheld: it is not permitted in this workspace (no_grant)]"
+       }
+      }
+     }
+    ],
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_start",
+    "index": 4,
+    "content_block": {
+     "type": "mcp_tool_use",
+     "id": "mcp_2",
+     "name": "list_repos",
+     "server_name": "github",
+     "input": {}
+    }
+   },
+   "expect": {
+    "action": "pass",
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_start",
+    "index": 5,
+    "content_block": {
+     "type": "mcp_tool_result",
+     "tool_use_id": "mcp_2",
+     "content": []
+    }
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "message_delta",
+    "delta": {
+     "stop_reason": "tool_use"
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "data": {
+       "delta": {
+        "stop_reason": "end_turn"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "finish": {
+  "replaced": 2,
+  "withheld": [
+   {
+    "key": "web_search"
+   },
+   {
+    "key": "mcp__github__delete_repo"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "name": "instructions and a string input are accepted",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": "fine",
+   "shiny": 1,
+   "instructions": "also fine"
+  }
+ },
+ "out": {
+  "ok": true
+ }
+}

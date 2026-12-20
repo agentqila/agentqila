@@ -1,0 +1,153 @@
+{
+ "name": "an archived project does not reveal itself to a non-member",
+ "request": {
+  "v": 4,
+  "op": "prj_enter",
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance",
+    "status": "active"
+   },
+   {
+    "id": "ws_sup",
+    "name": "Support",
+    "status": "active"
+   },
+   {
+    "id": "ws_old",
+    "name": "Old finance",
+    "status": "archived"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_legacy",
+    "access": "read_only"
+   },
+   {
+    "workspace": "ws_sup",
+    "catalog": "cat_support",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_old",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   }
+  ],
+  "principal": {
+   "sub": "sales-user",
+   "kind": "user",
+   "role": "operator",
+   "groups": [],
+   "grants": [
+    {
+     "scope": "org_default",
+     "privilege": "content",
+     "via": null
+    }
+   ],
+   "memberships": [
+    {
+     "workspace": "ws_fin",
+     "ws_role": "user",
+     "via": null
+    }
+   ]
+  },
+  "projects": [
+   {
+    "id": "prj_close",
+    "workspace": "ws_fin",
+    "name": "Month close",
+    "kind": "team",
+    "members": [
+     "fin-analyst"
+    ],
+    "catalogs": [
+     "cat_finance"
+    ]
+   },
+   {
+    "id": "prj_p_fin_analyst",
+    "workspace": "ws_fin",
+    "name": "fin-analyst",
+    "kind": "personal",
+    "owner": "fin-analyst"
+   },
+   {
+    "id": "prj_old",
+    "workspace": "ws_fin",
+    "name": "Old",
+    "kind": "team",
+    "members": [
+     "fin-analyst"
+    ],
+    "status": "archived"
+   },
+   {
+    "id": "prj_sup",
+    "workspace": "ws_sup",
+    "name": "Queue",
+    "kind": "team",
+    "members": [
+     "fin-analyst"
+    ],
+    "catalogs": [
+     "cat_support"
+    ]
+   }
+  ],
+  "project": "prj_old"
+ },
+ "expect": {
+  "ok": true,
+  "allowed": false,
+  "reason": "not_project_member",
+  "chain_failed": 0
+ }
+}

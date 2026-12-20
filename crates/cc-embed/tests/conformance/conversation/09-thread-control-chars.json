@@ -1,0 +1,15 @@
+{
+ "name": "thread-control-chars",
+ "why": "any text, control characters too",
+ "op": "conversation_id",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "framework": "ai_sdk",
+  "thread": "a\tb\nc"
+ },
+ "out": {
+  "ok": true,
+  "conversation": "fw35da40e69899a4d1b610091fde4916"
+ },
+ "exact": true
+}

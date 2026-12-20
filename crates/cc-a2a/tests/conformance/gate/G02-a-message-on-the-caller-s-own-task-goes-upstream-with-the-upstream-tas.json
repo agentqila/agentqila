@@ -1,0 +1,160 @@
+{
+ "name": "a message on the caller's own task goes upstream with the upstream task id",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "next"
+        }
+       ],
+       "taskId": "a2at_T1aaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup",
+    "need": {
+     "tasks": [
+      "a2at_T1aaaaaaaaaaaaaaaaaaaa"
+     ],
+     "contexts": [],
+     "refs": []
+    },
+    "new_task": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {
+     "tasks": {
+      "a2at_T1aaaaaaaaaaaaaaaaaaaa": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_alice",
+        "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-task-1",
+       "state": "TASK_STATE_INPUT_REQUIRED",
+       "context_id": "a2ac_C1aaaaaaaaaaaaaaaaaaaa",
+       "context_upstream_id": "up-ctx-1"
+      }
+     }
+    },
+    {
+     "messages": 2,
+     "bytes": 400,
+     "age_s": 10.5
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "task": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+    "upstream_task": "up-task-1",
+    "message": {
+     "params": {
+      "message": {
+       "taskId": "up-task-1",
+       "parts": [
+        {
+         "text": "next"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "server",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "task": {
+       "id": "up-task-1",
+       "status": {
+        "state": "TASK_STATE_COMPLETED"
+       },
+       "contextId": "up-ctx-1"
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "message": {
+     "result": {
+      "task": {
+       "id": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+       "contextId": "a2ac_C1aaaaaaaaaaaaaaaaaaaa",
+       "status": {
+        "state": "TASK_STATE_COMPLETED"
+       }
+      }
+     }
+    },
+    "created": [],
+    "states": [
+     {
+      "task": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+      "state": "TASK_STATE_COMPLETED"
+     }
+    ]
+   },
+   "lacks": [
+    "up-task-1",
+    "up-ctx-1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "empty strings, image blocks and a body of the wrong shape have no slots",
+ "op": "slots",
+ "in": {
+  "family": "cohere_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": ""
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "https://x.test/a.png"
+       }
+      }
+     ]
+    }
+   ],
+   "documents": [
+    ""
+   ]
+  }
+ },
+ "out": []
+}

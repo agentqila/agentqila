@@ -1,0 +1,73 @@
+{
+  "cost_saved": {
+    "available": true,
+    "basis": "tokens saved by compression, priced with the install's price table when each run was recorded: an estimate, not an invoice",
+    "estimate": true,
+    "value": 0.06
+  },
+  "enforce_path": "/account/setup",
+  "enforce_pointer": "the Setup page (/account/setup): move from observe to enforce",
+  "mcp_servers": {
+    "available": true,
+    "value": [
+      {
+        "calls": 5,
+        "server": "db",
+        "tools": 1
+      },
+      {
+        "calls": 3,
+        "server": "github",
+        "tools": 1
+      }
+    ]
+  },
+  "period": {
+    "hours": 168,
+    "label": "last 7 days",
+    "since_ms": 1799395200000,
+    "until_ms": 1800000000000
+  },
+  "runs_counted": 2,
+  "secrets_pii_caught": {
+    "available": true,
+    "pii": 9,
+    "secrets": 4,
+    "total": 13
+  },
+  "since_choices": [
+    "24h",
+    "7d",
+    "14d",
+    "30d",
+    "90d"
+  ],
+  "tokens_saved": {
+    "available": true,
+    "value": 2000
+  },
+  "top_tools": {
+    "available": true,
+    "value": [
+      {
+        "calls": 42,
+        "tool": "Bash",
+        "would_deny": 0
+      },
+      {
+        "calls": 5,
+        "tool": "mcp__db__query",
+        "would_deny": 5
+      },
+      {
+        "calls": 3,
+        "tool": "mcp__github__list_prs",
+        "would_deny": 0
+      }
+    ]
+  },
+  "would_deny": {
+    "available": true,
+    "value": 5
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "name": "OpenAI usage shape priced",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "prices": {
+  "models": [
+   [
+    "claude-opus-5-5",
+    {
+     "input": 4.0,
+     "output": 20.0,
+     "cached_input": 0.2,
+     "cache_write": 5.0
+    }
+   ],
+   [
+    "gpt-4o",
+    {
+     "input": 2.5,
+     "output": 10.0,
+     "cached_input": 1.25
+    }
+   ]
+  ],
+  "default": {
+   "input": 3.0,
+   "output": 15.0,
+   "cached_input": 0.3
+  }
+ },
+ "steps": [
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 0
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "charge",
+   "args": {
+    "workspace": "ws_support",
+    "model": "gpt-4o",
+    "now": 1791779400,
+    "usage": {
+     "prompt_tokens": 1000000,
+     "completion_tokens": 100000,
+     "prompt_tokens_details": {
+      "cached_tokens": 200000
+     }
+    }
+   },
+   "expect": 3250000
+  },
+  {
+   "call": "status",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779401
+   },
+   "expect": {
+    "spent_micros": 3250000,
+    "unpriced_requests": 0,
+    "unflushed_micros": 3250000,
+    "enforce": "block",
+    "warn_pct": 80,
+    "first": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "cc-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Content-addressed segment store with fold/expand views"
+
+[dependencies]
+cc-hir = { path = "../cc-hir" }
+cc-types = { path = "../cc-types" }
+cc-middleend = { path = "../cc-middleend" }
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

@@ -1,0 +1,278 @@
+# AgentQila OTLP -> OTLP JSON files for Databricks Auto Loader (see README.md).
+# attributes/delete and resource/delete are a second safety layer (AQ's export guard already never sends these
+# fields). This file only deletes; it adds no attribute. cumulativetodelta rewrites metric temporality only.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+processors:
+  attributes/delete:
+    actions:
+      - key: cc.agent.id
+        action: delete
+      - key: enduser.id
+        action: delete
+      - key: user.email
+        action: delete
+      - key: gen_ai.prompt
+        action: delete
+      - key: gen_ai.completion
+        action: delete
+      - key: cc.decision
+        action: delete
+      - key: cc.detail
+        action: delete
+      - key: cc.tool.name
+        action: delete
+      - key: cc.tool.use_id
+        action: delete
+      - key: process.command_args
+        action: delete
+      - key: file.path
+        action: delete
+      - key: cc.guard.rule_name
+        action: delete
+      - key: cc.guard.message
+        action: delete
+      - key: cc.guard.matched
+        action: delete
+      - key: cc.run.tags
+        action: delete
+      - key: cc.guard.note
+        action: delete
+      - key: host.name
+        action: delete
+  resource/delete:
+    attributes:
+      - key: host.name
+        action: delete
+  # Delete-only OTTL: span events, scopes, data points, log records and resources are not reached by the
+  # attributes processor. Every local_only key is deleted in every context a signal can carry attributes in.
+  transform/delete:
+    error_mode: ignore
+    trace_statements:
+      - context: resource
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+      - context: scope
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+      - context: span
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+      - context: spanevent
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+    metric_statements:
+      - context: resource
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+      - context: scope
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+      - context: datapoint
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+    log_statements:
+      - context: resource
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+      - context: scope
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+      - context: log
+        statements:
+          - delete_key(attributes, "cc.agent.id")
+          - delete_key(attributes, "enduser.id")
+          - delete_key(attributes, "user.email")
+          - delete_key(attributes, "gen_ai.prompt")
+          - delete_key(attributes, "gen_ai.completion")
+          - delete_key(attributes, "cc.decision")
+          - delete_key(attributes, "cc.detail")
+          - delete_key(attributes, "cc.tool.name")
+          - delete_key(attributes, "cc.tool.use_id")
+          - delete_key(attributes, "process.command_args")
+          - delete_key(attributes, "file.path")
+          - delete_key(attributes, "cc.guard.rule_name")
+          - delete_key(attributes, "cc.guard.message")
+          - delete_key(attributes, "cc.guard.matched")
+          - delete_key(attributes, "cc.run.tags")
+          - delete_key(attributes, "cc.guard.note")
+          - delete_key(attributes, "host.name")
+  cumulativetodelta: {}
+  batch: {}
+exporters:
+  file/traces:
+    path: /data/otlp/traces/traces.jsonl
+    format: json
+    rotation:
+      max_megabytes: 100
+  file/metrics:
+    path: /data/otlp/metrics/metrics.jsonl
+    format: json
+    rotation:
+      max_megabytes: 100
+  file/logs:
+    path: /data/otlp/logs/logs.jsonl
+    format: json
+    rotation:
+      max_megabytes: 100
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [attributes/delete, resource/delete, transform/delete, batch]
+      exporters: [file/traces]
+    metrics:
+      receivers: [otlp]
+      processors: [attributes/delete, resource/delete, transform/delete, cumulativetodelta, batch]
+      exporters: [file/metrics]
+    logs:
+      receivers: [otlp]
+      processors: [attributes/delete, resource/delete, transform/delete, batch]
+      exporters: [file/logs]

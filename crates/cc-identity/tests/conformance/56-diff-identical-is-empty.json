@@ -1,0 +1,139 @@
+{
+ "name": "identical inputs (in any order) give an empty diff: a second sync changes nothing",
+ "request": {
+  "v": 2,
+  "op": "mirror_diff",
+  "current": {
+   "nodes": [
+    {
+     "source_full_name": "main",
+     "source_type": "catalog",
+     "owner": "alice@x.com",
+     "comment": null
+    },
+    {
+     "source_full_name": "main.sales.orders",
+     "source_type": "table",
+     "owner": "alice@x.com",
+     "comment": "c"
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_alice",
+     "full_name": "main",
+     "privilege": "manage"
+    },
+    {
+     "principal": "usr_bob",
+     "full_name": "main.sales.orders",
+     "privilege": "read"
+    }
+   ],
+   "labels": [
+    {
+     "full_name": "main",
+     "label": "gold"
+    },
+    {
+     "full_name": "main.sales.orders",
+     "label": "pii"
+    }
+   ]
+  },
+  "desired": {
+   "nodes": [
+    {
+     "comment": "c",
+     "owner": "alice@x.com",
+     "source_type": "table",
+     "source_full_name": "main.sales.orders"
+    },
+    {
+     "source_full_name": "main",
+     "source_type": "catalog",
+     "owner": "alice@x.com",
+     "comment": null
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_bob",
+     "full_name": "main.sales.orders",
+     "privilege": "read"
+    },
+    {
+     "principal": "usr_alice",
+     "full_name": "main",
+     "privilege": "manage"
+    }
+   ],
+   "labels": [
+    {
+     "full_name": "main.sales.orders",
+     "label": "pii"
+    },
+    {
+     "full_name": "main",
+     "label": "gold"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "ok": true,
+  "withdraw": false,
+  "add": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "change": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "remove": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  }
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    }
+   },
+   "expect": {
+    "ok": true,
+    "withdraw": false,
+    "add": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "change": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "remove": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    }
+   }
+  }
+ ]
+}

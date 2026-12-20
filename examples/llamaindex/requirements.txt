@@ -1,0 +1,4 @@
+﻿# AgentQila itself comes from your source checkout (see the quick start: maturin develop --extras dashboard).
+# This file lists only what the demo's framework needs. Verified on Python 3.12, Windows, 2026-11-22.
+llama-index-core>=0.14   # verified with 0.14.26
+llama-index-llms-openai   # verified with 0.9.0

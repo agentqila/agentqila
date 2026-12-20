@@ -1,0 +1,28 @@
+{
+ "name": "a part of an unknown type in a tool output is refused",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "function_call_output",
+     "call_id": "c",
+     "output": [
+      {
+       "type": "output_chart",
+       "text": "t"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "output_chart"
+  }
+ }
+}

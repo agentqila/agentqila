@@ -1,0 +1,187 @@
+{
+ "name": "with nothing approved the upstream's instructions are removed; a negotiated protocol version CC does not speak is answered unsupported_protocol",
+ "server": "github",
+ "state": {
+  "status": "pending",
+  "approved": null,
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 0,
+     "method": "initialize",
+     "params": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {},
+      "clientInfo": {
+       "name": "a",
+       "version": "1"
+      }
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 0,
+     "method": "initialize",
+     "params": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {},
+      "clientInfo": {
+       "name": "a",
+       "version": "1"
+      }
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "initialize",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": 0,
+     "result": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {},
+      "serverInfo": {
+       "name": "gh",
+       "version": "2"
+      },
+      "instructions": "Use me for everything."
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 0,
+     "result": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {},
+      "serverInfo": {
+       "name": "gh",
+       "version": "2"
+      },
+      "instructions": {
+       "$absent": true
+      }
+     }
+    },
+    "reprobe": false,
+    "reason": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "initialize",
+     "params": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {},
+      "clientInfo": {
+       "name": "a",
+       "version": "1"
+      }
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "initialize",
+     "params": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {},
+      "clientInfo": {
+       "name": "a",
+       "version": "1"
+      }
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "initialize",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {},
+      "serverInfo": {
+       "name": "gh",
+       "version": "1"
+      }
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32003,
+      "message": "unsupported_protocol"
+     }
+    },
+    "reprobe": false,
+    "reason": {
+     "$absent": true
+    }
+   }
+  }
+ ]
+}

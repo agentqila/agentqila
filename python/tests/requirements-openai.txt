@@ -1,0 +1,6 @@
+# The OpenAI Python SDK the proxy stream tests run against (python/tests/test_responses_stream_guard.py RM1 serves the
+# guarded stream to the real SDK, tests/_stream_leak.py imports its stream-state classes). Not a dependency of
+# context-compiler. Install: python -m pip install -r python/tests/requirements-openai.txt
+# 3.37.0 is the release the tests were written on (docs/handoff/c3-r5-middleware/ledger.md) and passes in a
+# clean venv. Without it the SDK-dependent tests cannot run.
+openai==3.37.0

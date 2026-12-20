@@ -1,0 +1,74 @@
+{
+ "name": "TTL counts from the last use",
+ "op": "book",
+ "in": {
+  "config": {
+   "ttl_s": 600
+  },
+  "steps": [
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a1",
+     "level": 0,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000500
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1001099
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1001100
+   },
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "",
+    "now": 1001100
+   },
+   {
+    "op": "stats"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "new": true
+   },
+   "inserted",
+   {
+    "item": "a1",
+    "level": 0,
+    "mask": null,
+    "out": "f1",
+    "at": 1000000
+   },
+   null,
+   {
+    "new": true
+   },
+   {
+    "conversations_expired": 1,
+    "pins": 0
+   }
+  ]
+ }
+}

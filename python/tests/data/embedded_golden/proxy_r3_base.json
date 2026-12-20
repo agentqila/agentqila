@@ -1,0 +1,5312 @@
+{
+ "header": {
+  "version": 1,
+  "source": "python/tests/embedded_golden.py (proxy/cc_proxy.py, shared mode, direct path, FakeProvider)",
+  "ids": {
+   "renamed": [
+    "ws_fin",
+    "prj_personal_fin",
+    "prj_team",
+    "<period>",
+    "<period_end>"
+   ],
+   "vault_key": "'7' * 64",
+   "provider_clock": 1767225600.0,
+   "provider_ids": "counter (fake_gateways.secrets.token_hex)"
+  },
+  "moderation_lexicon": "tests/data/embedded_golden/lexicon.tsv (benign markers: weapons warns, sexual_minors is the floor)",
+  "coverage": {
+   "acted": {
+    "anthropic": [
+     "attribution",
+     "budget",
+     "compiler",
+     "content_moderation",
+     "decision_summary",
+     "forward",
+     "json_toon",
+     "pii_vault",
+     "provider_policy",
+     "recording",
+     "reply_moderation",
+     "response_scan",
+     "runaway_guard",
+     "secret_guard",
+     "tool_filter",
+     "tool_withhold",
+     "usage_record",
+     "vault_restore"
+    ],
+    "openai": [
+     "attribution",
+     "budget",
+     "compiler",
+     "content_moderation",
+     "decision_summary",
+     "forward",
+     "json_toon",
+     "pii_vault",
+     "provider_policy",
+     "recording",
+     "reply_moderation",
+     "response_scan",
+     "runaway_guard",
+     "secret_guard",
+     "tool_filter",
+     "tool_withhold",
+     "usage_record"
+    ]
+   },
+   "anthropic_only": [
+    "vault_restore"
+   ],
+   "openai_only": [],
+   "seen": {
+    "anthropic": [
+     "ask_first",
+     "attribution",
+     "auto_cache",
+     "bm25_select",
+     "budget",
+     "cache_check",
+     "compiler",
+     "content_moderation",
+     "decision_summary",
+     "dedup",
+     "dictionary",
+     "forward",
+     "html_extract",
+     "json_toon",
+     "log_collapse",
+     "pii_vault",
+     "prompt_scoring",
+     "provider_policy",
+     "recording",
+     "reply_moderation",
+     "response_scan",
+     "runaway_guard",
+     "secret_guard",
+     "tool_decisions",
+     "tool_filter",
+     "tool_withhold",
+     "usage_record",
+     "vault_restore"
+    ],
+    "openai": [
+     "ask_first",
+     "attribution",
+     "bm25_select",
+     "budget",
+     "cache_check",
+     "compiler",
+     "content_moderation",
+     "decision_summary",
+     "dedup",
+     "dictionary",
+     "forward",
+     "html_extract",
+     "json_toon",
+     "log_collapse",
+     "pii_vault",
+     "provider_policy",
+     "recording",
+     "reply_moderation",
+     "response_scan",
+     "runaway_guard",
+     "secret_guard",
+     "tool_filter",
+     "tool_withhold",
+     "usage_record",
+     "vault_restore"
+    ]
+   }
+  },
+  "include_usage": {
+   "entry": "e04",
+   "proxy_adds_stream_options": true,
+   "provider_sent_usage": true,
+   "client_saw_usage": false,
+   "usage_record": [
+    "applied"
+   ],
+   "charged": true
+  }
+ },
+ "entries": [
+  {
+   "id": "c01",
+   "name": "anthropic non-stream",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c01] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000001",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 1200,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 350
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c01] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000001",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 1200,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 350
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c02",
+   "name": "anthropic stream",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-haiku-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c02] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024,
+     "stream": true
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": "message_start",
+      "data": {
+       "type": "message_start",
+       "message": {
+        "id": "msg_0000000000000003",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-4-5-20251001",
+        "content": [],
+        "stop_reason": null,
+        "usage": {
+         "input_tokens": 800,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+         },
+         "output_tokens": 1
+        }
+       }
+      }
+     },
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 0,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 0,
+       "delta": {
+        "type": "text_delta",
+        "text": "ok"
+       }
+      }
+     },
+     {
+      "event": "content_block_stop",
+      "data": {
+       "type": "content_block_stop",
+       "index": 0
+      }
+     },
+     {
+      "event": "message_delta",
+      "data": {
+       "type": "message_delta",
+       "delta": {
+        "stop_reason": "end_turn",
+        "stop_sequence": null
+       },
+       "usage": {
+        "output_tokens": 220
+       }
+      }
+     },
+     {
+      "event": "message_stop",
+      "data": {
+       "type": "message_stop"
+      }
+     }
+    ]
+   },
+   "forwarded_body": {
+    "model": "claude-haiku-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c02] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024,
+    "stream": true
+   },
+   "client_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": "message_start",
+      "data": {
+       "type": "message_start",
+       "message": {
+        "id": "msg_0000000000000003",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-4-5-20251001",
+        "content": [],
+        "stop_reason": null,
+        "usage": {
+         "input_tokens": 800,
+         "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0,
+         "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+         },
+         "output_tokens": 1
+        }
+       }
+      }
+     },
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 0,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 0,
+       "delta": {
+        "type": "text_delta",
+        "text": "ok"
+       }
+      }
+     },
+     {
+      "event": "content_block_stop",
+      "data": {
+       "type": "content_block_stop",
+       "index": 0
+      }
+     },
+     {
+      "event": "message_delta",
+      "data": {
+       "type": "message_delta",
+       "delta": {
+        "stop_reason": "end_turn",
+        "stop_sequence": null
+       },
+       "usage": {
+        "output_tokens": 220
+       }
+      }
+     },
+     {
+      "event": "message_stop",
+      "data": {
+       "type": "message_stop"
+      }
+     }
+    ]
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c03",
+   "name": "anthropic cache read",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c03] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000005",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 150,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 4000,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 300
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c03] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000005",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 150,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 4000,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 300
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c04",
+   "name": "anthropic 5m cache write",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c04] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000007",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 100,
+      "cache_creation_input_tokens": 3000,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3000,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c04] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000007",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 100,
+      "cache_creation_input_tokens": 3000,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 3000,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c05",
+   "name": "anthropic 1h cache write, stream",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-haiku-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c05] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024,
+     "stream": true
+    }
+   },
+   "headers": [
+    [
+     "anthropic-beta",
+     "extended-cache-ttl-2025-04-11"
+    ],
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": "message_start",
+      "data": {
+       "type": "message_start",
+       "message": {
+        "id": "msg_0000000000000009",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-4-5-20251001",
+        "content": [],
+        "stop_reason": null,
+        "usage": {
+         "input_tokens": 90,
+         "cache_creation_input_tokens": 5000,
+         "cache_read_input_tokens": 0,
+         "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5000
+         },
+         "output_tokens": 1
+        }
+       }
+      }
+     },
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 0,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 0,
+       "delta": {
+        "type": "text_delta",
+        "text": "ok"
+       }
+      }
+     },
+     {
+      "event": "content_block_stop",
+      "data": {
+       "type": "content_block_stop",
+       "index": 0
+      }
+     },
+     {
+      "event": "message_delta",
+      "data": {
+       "type": "message_delta",
+       "delta": {
+        "stop_reason": "end_turn",
+        "stop_sequence": null
+       },
+       "usage": {
+        "output_tokens": 200
+       }
+      }
+     },
+     {
+      "event": "message_stop",
+      "data": {
+       "type": "message_stop"
+      }
+     }
+    ]
+   },
+   "forwarded_body": {
+    "model": "claude-haiku-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c05] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024,
+    "stream": true
+   },
+   "client_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": "message_start",
+      "data": {
+       "type": "message_start",
+       "message": {
+        "id": "msg_0000000000000009",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-4-5-20251001",
+        "content": [],
+        "stop_reason": null,
+        "usage": {
+         "input_tokens": 90,
+         "cache_creation_input_tokens": 5000,
+         "cache_read_input_tokens": 0,
+         "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5000
+         },
+         "output_tokens": 1
+        }
+       }
+      }
+     },
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 0,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 0,
+       "delta": {
+        "type": "text_delta",
+        "text": "ok"
+       }
+      }
+     },
+     {
+      "event": "content_block_stop",
+      "data": {
+       "type": "content_block_stop",
+       "index": 0
+      }
+     },
+     {
+      "event": "message_delta",
+      "data": {
+       "type": "message_delta",
+       "delta": {
+        "stop_reason": "end_turn",
+        "stop_sequence": null
+       },
+       "usage": {
+        "output_tokens": 200
+       }
+      }
+     },
+     {
+      "event": "message_stop",
+      "data": {
+       "type": "message_stop"
+      }
+     }
+    ]
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c06",
+   "name": "anthropic stream, cache read and 5m write",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c06] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024,
+     "stream": true
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": "message_start",
+      "data": {
+       "type": "message_start",
+       "message": {
+        "id": "msg_000000000000000b",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-sonnet-4-5-20250929",
+        "content": [],
+        "stop_reason": null,
+        "usage": {
+         "input_tokens": 60,
+         "cache_creation_input_tokens": 800,
+         "cache_read_input_tokens": 2500,
+         "cache_creation": {
+          "ephemeral_5m_input_tokens": 800,
+          "ephemeral_1h_input_tokens": 0
+         },
+         "output_tokens": 1
+        }
+       }
+      }
+     },
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 0,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 0,
+       "delta": {
+        "type": "text_delta",
+        "text": "ok"
+       }
+      }
+     },
+     {
+      "event": "content_block_stop",
+      "data": {
+       "type": "content_block_stop",
+       "index": 0
+      }
+     },
+     {
+      "event": "message_delta",
+      "data": {
+       "type": "message_delta",
+       "delta": {
+        "stop_reason": "end_turn",
+        "stop_sequence": null
+       },
+       "usage": {
+        "output_tokens": 400
+       }
+      }
+     },
+     {
+      "event": "message_stop",
+      "data": {
+       "type": "message_stop"
+      }
+     }
+    ]
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c06] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024,
+    "stream": true
+   },
+   "client_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": "message_start",
+      "data": {
+       "type": "message_start",
+       "message": {
+        "id": "msg_000000000000000b",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-sonnet-4-5-20250929",
+        "content": [],
+        "stop_reason": null,
+        "usage": {
+         "input_tokens": 60,
+         "cache_creation_input_tokens": 800,
+         "cache_read_input_tokens": 2500,
+         "cache_creation": {
+          "ephemeral_5m_input_tokens": 800,
+          "ephemeral_1h_input_tokens": 0
+         },
+         "output_tokens": 1
+        }
+       }
+      }
+     },
+     {
+      "event": "content_block_start",
+      "data": {
+       "type": "content_block_start",
+       "index": 0,
+       "content_block": {
+        "type": "text",
+        "text": ""
+       }
+      }
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "type": "content_block_delta",
+       "index": 0,
+       "delta": {
+        "type": "text_delta",
+        "text": "ok"
+       }
+      }
+     },
+     {
+      "event": "content_block_stop",
+      "data": {
+       "type": "content_block_stop",
+       "index": 0
+      }
+     },
+     {
+      "event": "message_delta",
+      "data": {
+       "type": "message_delta",
+       "delta": {
+        "stop_reason": "end_turn",
+        "stop_sequence": null
+       },
+       "usage": {
+        "output_tokens": 400
+       }
+      }
+     },
+     {
+      "event": "message_stop",
+      "data": {
+       "type": "message_stop"
+      }
+     }
+    ]
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c07",
+   "name": "openai non-stream",
+   "family": "openai",
+   "request": {
+    "route": "/v1/chat/completions",
+    "body": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c07] Summarise the release notes."
+      }
+     ]
+    }
+   },
+   "headers": [],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "chatcmpl-000000000000000d",
+     "object": "chat.completion",
+     "created": 1767225600,
+     "model": "gpt-4o-2024-08-06",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "ok"
+       },
+       "finish_reason": "stop"
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 900,
+      "completion_tokens": 280,
+      "total_tokens": 1180,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "gpt-4o",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c07] Summarise the release notes."
+     }
+    ]
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "chatcmpl-000000000000000d",
+     "object": "chat.completion",
+     "created": 1767225600,
+     "model": "gpt-4o-2024-08-06",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "ok"
+       },
+       "finish_reason": "stop"
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 900,
+      "completion_tokens": 280,
+      "total_tokens": 1180,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c08",
+   "name": "openai stream",
+   "family": "openai",
+   "request": {
+    "route": "/v1/chat/completions",
+    "body": {
+     "model": "gpt-4o-mini",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c08] Summarise the release notes."
+      }
+     ],
+     "stream": true
+    }
+   },
+   "headers": [],
+   "provider_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-000000000000000f",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {
+          "role": "assistant",
+          "content": "ok"
+         },
+         "finish_reason": null
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-000000000000000f",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {},
+         "finish_reason": "stop"
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-000000000000000f",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [],
+       "usage": {
+        "prompt_tokens": 700,
+        "completion_tokens": 150,
+        "total_tokens": 850,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        }
+       }
+      }
+     },
+     {
+      "event": null,
+      "data": "[DONE]"
+     }
+    ]
+   },
+   "forwarded_body": {
+    "model": "gpt-4o-mini",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c08] Summarise the release notes."
+     }
+    ],
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    }
+   },
+   "client_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-000000000000000f",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {
+          "role": "assistant",
+          "content": "ok"
+         },
+         "finish_reason": null
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-000000000000000f",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {},
+         "finish_reason": "stop"
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": "[DONE]"
+     }
+    ]
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c09",
+   "name": "openai cached tokens",
+   "family": "openai",
+   "request": {
+    "route": "/v1/chat/completions",
+    "body": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c09] Summarise the release notes."
+      }
+     ]
+    }
+   },
+   "headers": [],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "chatcmpl-0000000000000011",
+     "object": "chat.completion",
+     "created": 1767225600,
+     "model": "gpt-4o-2024-08-06",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "ok"
+       },
+       "finish_reason": "stop"
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 2348,
+      "completion_tokens": 120,
+      "total_tokens": 2468,
+      "prompt_tokens_details": {
+       "cached_tokens": 2048
+      }
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "gpt-4o",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c09] Summarise the release notes."
+     }
+    ]
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "chatcmpl-0000000000000011",
+     "object": "chat.completion",
+     "created": 1767225600,
+     "model": "gpt-4o-2024-08-06",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "ok"
+       },
+       "finish_reason": "stop"
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 2348,
+      "completion_tokens": 120,
+      "total_tokens": 2468,
+      "prompt_tokens_details": {
+       "cached_tokens": 2048
+      }
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c10",
+   "name": "openai stream, cached tokens",
+   "family": "openai",
+   "request": {
+    "route": "/v1/chat/completions",
+    "body": {
+     "model": "gpt-4o-mini",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c10] Summarise the release notes."
+      }
+     ],
+     "stream": true
+    }
+   },
+   "headers": [],
+   "provider_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000013",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {
+          "role": "assistant",
+          "content": "ok"
+         },
+         "finish_reason": null
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000013",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {},
+         "finish_reason": "stop"
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000013",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [],
+       "usage": {
+        "prompt_tokens": 1224,
+        "completion_tokens": 90,
+        "total_tokens": 1314,
+        "prompt_tokens_details": {
+         "cached_tokens": 1024
+        }
+       }
+      }
+     },
+     {
+      "event": null,
+      "data": "[DONE]"
+     }
+    ]
+   },
+   "forwarded_body": {
+    "model": "gpt-4o-mini",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c10] Summarise the release notes."
+     }
+    ],
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    }
+   },
+   "client_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000013",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {
+          "role": "assistant",
+          "content": "ok"
+         },
+         "finish_reason": null
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000013",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {},
+         "finish_reason": "stop"
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": "[DONE]"
+     }
+    ]
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c11",
+   "name": "anthropic tool use, one tool withheld",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c11] Find the install guide."
+      }
+     ],
+     "max_tokens": 1024,
+     "tools": [
+      {
+       "name": "search_docs",
+       "description": "Search the docs.",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "delete_repo",
+       "description": "Delete a repository.",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000015",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_000000000016",
+       "name": "search_docs",
+       "input": {
+        "q": "x"
+       }
+      }
+     ],
+     "stop_reason": "tool_use",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 600,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 80
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c11] Find the install guide."
+     }
+    ],
+    "max_tokens": 1024,
+    "tools": [
+     {
+      "name": "search_docs",
+      "description": "Search the docs.",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "q": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000015",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_000000000016",
+       "name": "search_docs",
+       "input": {
+        "q": "x"
+       }
+      }
+     ],
+     "stop_reason": "tool_use",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 600,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 80
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "tool_filter",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":{\"allowed\":[\"search_docs\"],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"no_grant\"}]}}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c12",
+   "name": "openai tool use, one tool withheld",
+   "family": "openai",
+   "request": {
+    "route": "/v1/chat/completions",
+    "body": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c12] Find the install guide."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Search the docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "delete_repo",
+        "description": "Delete a repository.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "headers": [],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "chatcmpl-0000000000000018",
+     "object": "chat.completion",
+     "created": 1767225600,
+     "model": "gpt-4o-2024-08-06",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+         {
+          "id": "call_000000000019",
+          "type": "function",
+          "function": {
+           "name": "search_docs",
+           "arguments": "{\"q\": \"x\"}"
+          }
+         }
+        ]
+       },
+       "finish_reason": "tool_calls"
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 500,
+      "completion_tokens": 60,
+      "total_tokens": 560,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "gpt-4o",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c12] Find the install guide."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "search_docs",
+       "description": "Search the docs.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "chatcmpl-0000000000000018",
+     "object": "chat.completion",
+     "created": 1767225600,
+     "model": "gpt-4o-2024-08-06",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+         {
+          "id": "call_000000000019",
+          "type": "function",
+          "function": {
+           "name": "search_docs",
+           "arguments": "{\"q\": \"x\"}"
+          }
+         }
+        ]
+       },
+       "finish_reason": "tool_calls"
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 500,
+      "completion_tokens": 60,
+      "total_tokens": 560,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "tool_filter",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":{\"allowed\":[\"search_docs\"],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"no_grant\"}]}}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c13",
+   "name": "anthropic forces a withheld tool",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c13] Delete the repo."
+      }
+     ],
+     "max_tokens": 1024,
+     "tools": [
+      {
+       "name": "search_docs",
+       "description": "Search the docs.",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "delete_repo",
+       "description": "Delete a repository.",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ],
+     "tool_choice": {
+      "type": "tool",
+      "name": "delete_repo"
+     }
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": null,
+   "forwarded_body": null,
+   "client_reply": {
+    "status": 403,
+    "body": {
+     "type": "error",
+     "error": {
+      "type": "permission_error",
+      "code": "tool_not_permitted",
+      "message": "A tool in this request is not permitted for this workspace; remove it or ask an admin to allow it.",
+      "request_id": "<request_id>"
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "tool_filter",
+     "blocked"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"no_grant\"}]}}",
+   "refused": {
+    "status": 403,
+    "component": "tool_filter",
+    "code": "tool_not_permitted"
+   },
+   "charged": false
+  },
+  {
+   "id": "c14",
+   "name": "openai forces a withheld tool",
+   "family": "openai",
+   "request": {
+    "route": "/v1/chat/completions",
+    "body": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c14] Delete the repo."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Search the docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "delete_repo",
+        "description": "Delete a repository.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ],
+     "tool_choice": {
+      "type": "function",
+      "function": {
+       "name": "delete_repo"
+      }
+     }
+    }
+   },
+   "headers": [],
+   "provider_reply": null,
+   "forwarded_body": null,
+   "client_reply": {
+    "status": 403,
+    "body": {
+     "error": {
+      "type": "permission_error",
+      "code": "tool_not_permitted",
+      "message": "A tool in this request is not permitted for this workspace; remove it or ask an admin to allow it.",
+      "request_id": "<request_id>"
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "tool_filter",
+     "blocked"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"no_grant\"}]}}",
+   "refused": {
+    "status": 403,
+    "component": "tool_filter",
+    "code": "tool_not_permitted"
+   },
+   "charged": false
+  },
+  {
+   "id": "c15",
+   "name": "budget blocked",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c15] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": null,
+   "forwarded_body": null,
+   "client_reply": {
+    "status": 400,
+    "body": {
+     "type": "error",
+     "error": {
+      "type": "invalid_request_error",
+      "code": "budget_exhausted",
+      "message": "AgentQila: budget_exhausted — workspace \"Finance\" has spent $0.07 of its $0.01 budget for <period>; it resets <period_end> 00:00 UTC. An org admin can raise it in Account › Cost.",
+      "request_id": "<request_id>"
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "blocked"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"blocked\",\"reason\":\"budget_exhausted\"},\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}",
+   "refused": {
+    "status": 400,
+    "component": "budget",
+    "code": "budget_exhausted"
+   },
+   "charged": false
+  },
+  {
+   "id": "c16",
+   "name": "guard blocked",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c16] Use this key AKIAIOSFODNN7EXAMPLE to list the bucket."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": null,
+   "forwarded_body": null,
+   "client_reply": {
+    "status": 400,
+    "body": {
+     "type": "error",
+     "error": {
+      "type": "invalid_request_error",
+      "code": "runaway_guard",
+      "message": "AgentQila guard: rule 'corpus_secret_pattern' blocked this request — change or turn off the rule on the dashboard's Safety page",
+      "request_id": "<request_id>"
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "blocked"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "blocked"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[\"corpus_secret_pattern\"]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": {
+    "status": 400,
+    "component": "runaway_guard",
+    "code": null
+   },
+   "charged": false
+  },
+  {
+   "id": "c17",
+   "name": "long context",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c17] Review the attached codebase dump."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_000000000000001b",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 240000,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 10000,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 900
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c17] Review the attached codebase dump."
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_000000000000001b",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 240000,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 10000,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 900
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c18",
+   "name": "gateway fallback to another model",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c18] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 529,
+    "body": {
+     "type": "error",
+     "error": {
+      "type": "overloaded_error",
+      "message": "Overloaded"
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c18] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 529,
+    "body": {
+     "type": "error",
+     "error": {
+      "type": "overloaded_error",
+      "message": "Overloaded"
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "warned"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "skipped"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": false
+  },
+  {
+   "id": "c19",
+   "name": "anthropic metadata and tags",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c19] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024,
+     "metadata": {
+      "user_id": "u-42"
+     }
+    }
+   },
+   "headers": [
+    [
+     "x-corpus-extra",
+     "kept"
+    ],
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_000000000000001d",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 400,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 100
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c19] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+     "user_id": "u-42"
+    }
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_000000000000001d",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 400,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 100
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "c20",
+   "name": "openai metadata, user and tags",
+   "family": "openai",
+   "request": {
+    "route": "/v1/chat/completions",
+    "body": {
+     "model": "gpt-4o-mini",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c20] Summarise the release notes."
+      }
+     ],
+     "user": "u-42",
+     "metadata": {
+      "team": "a",
+      "run": "r1"
+     },
+     "tags": [
+      "x",
+      "y"
+     ],
+     "litellm_metadata": {
+      "k": "v"
+     }
+    }
+   },
+   "headers": [
+    [
+     "x-corpus-extra",
+     "kept"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "chatcmpl-000000000000001f",
+     "object": "chat.completion",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "ok"
+       },
+       "finish_reason": "stop"
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 350,
+      "completion_tokens": 90,
+      "total_tokens": 440,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "gpt-4o-mini",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:c20] Summarise the release notes."
+     }
+    ],
+    "user": "u-42",
+    "metadata": {
+     "team": "a",
+     "run": "r1"
+    },
+    "tags": [
+     "x",
+     "y"
+    ],
+    "litellm_metadata": {
+     "k": "v"
+    }
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "chatcmpl-000000000000001f",
+     "object": "chat.completion",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "message": {
+        "role": "assistant",
+        "content": "ok"
+       },
+       "finish_reason": "stop"
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 350,
+      "completion_tokens": 90,
+      "total_tokens": 440,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "e01",
+   "name": "moderation warn",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:e01] cc-golden-warn-marker"
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000021",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 30
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:e01] cc-golden-warn-marker"
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000021",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 30
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "warned"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"warned\",\"rules\":[\"builtin.moderation.weapons\"]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "e02",
+   "name": "moderation floor block",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:e02] cc-golden-floor-marker"
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": null,
+   "forwarded_body": null,
+   "client_reply": {
+    "status": 400,
+    "body": {
+     "type": "error",
+     "error": {
+      "type": "invalid_request_error",
+      "code": "content_moderation",
+      "message": "AgentQila: this request was blocked by content moderation (Sexual content involving minors). It cannot be sent; change the message. Rules: the dashboard's Safety page.",
+      "request_id": "<request_id>"
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "content_moderation",
+     "blocked"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"blocked\",\"rules\":[\"builtin.moderation.sexual_minors\"]},\"tools\":null}",
+   "refused": {
+    "status": 400,
+    "component": "content_moderation",
+    "code": null
+   },
+   "charged": false
+  },
+  {
+   "id": "e03",
+   "name": "vault tokenize and restore",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:e03] mail alice@example.com the logs"
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000023",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "[corpus:e03] mail gvsxa@jkodxgf.tii the logs"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 30
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:e03] mail gvsxa@jkodxgf.tii the logs"
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000023",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "[corpus:e03] mail alice@example.com the logs"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 30
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "applied"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "applied"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "e04",
+   "name": "openai stream without include_usage",
+   "family": "openai",
+   "request": {
+    "route": "/v1/chat/completions",
+    "body": {
+     "model": "gpt-4o-mini",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:e04] Summarise the release notes."
+      }
+     ],
+     "stream": true
+    }
+   },
+   "headers": [],
+   "provider_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000025",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {
+          "role": "assistant",
+          "content": "ok"
+         },
+         "finish_reason": null
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000025",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {},
+         "finish_reason": "stop"
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000025",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [],
+       "usage": {
+        "prompt_tokens": 120,
+        "completion_tokens": 30,
+        "total_tokens": 150,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        }
+       }
+      }
+     },
+     {
+      "event": null,
+      "data": "[DONE]"
+     }
+    ]
+   },
+   "forwarded_body": {
+    "model": "gpt-4o-mini",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:e04] Summarise the release notes."
+     }
+    ],
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    }
+   },
+   "client_reply": {
+    "status": 200,
+    "body": [
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000025",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {
+          "role": "assistant",
+          "content": "ok"
+         },
+         "finish_reason": null
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": {
+       "id": "chatcmpl-0000000000000025",
+       "object": "chat.completion.chunk",
+       "created": 1767225600,
+       "model": "gpt-4o-mini-2024-07-18",
+       "choices": [
+        {
+         "index": 0,
+         "delta": {},
+         "finish_reason": "stop"
+        }
+       ]
+      }
+     },
+     {
+      "event": null,
+      "data": "[DONE]"
+     }
+    ]
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "e05",
+   "name": "project header",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:e05] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ],
+    [
+     "X-CC-Project",
+     "prj_team"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000027",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 30
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:e05] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000027",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 30
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_team\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  },
+  {
+   "id": "e06",
+   "name": "personal project",
+   "family": "anthropic",
+   "request": {
+    "route": "/v1/messages",
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:e06] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "headers": [
+    [
+     "anthropic-version",
+     "2023-06-01"
+    ],
+    [
+     "X-CC-Project",
+     "prj_personal_fin"
+    ]
+   ],
+   "provider_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000029",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 30
+     }
+    }
+   },
+   "forwarded_body": {
+    "model": "claude-sonnet-4-5",
+    "messages": [
+     {
+      "role": "user",
+      "content": "[corpus:e06] Summarise the release notes."
+     }
+    ],
+    "max_tokens": 1024
+   },
+   "client_reply": {
+    "status": 200,
+    "body": {
+     "id": "msg_0000000000000029",
+     "type": "message",
+     "role": "assistant",
+     "model": "claude-sonnet-4-5-20250929",
+     "content": [
+      {
+       "type": "text",
+       "text": "ok"
+      }
+     ],
+     "stop_reason": "end_turn",
+     "stop_sequence": null,
+     "usage": {
+      "input_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 30
+     }
+    }
+   },
+   "steps": [
+    [
+     "attribution",
+     "passed"
+    ],
+    [
+     "provider_policy",
+     "applied"
+    ],
+    [
+     "budget",
+     "passed"
+    ],
+    [
+     "tool_decisions",
+     "skipped"
+    ],
+    [
+     "ask_first",
+     "skipped"
+    ],
+    [
+     "prompt_scoring",
+     "skipped"
+    ],
+    [
+     "secret_guard",
+     "passed"
+    ],
+    [
+     "content_moderation",
+     "passed"
+    ],
+    [
+     "pii_vault",
+     "passed"
+    ],
+    [
+     "json_toon",
+     "passed"
+    ],
+    [
+     "html_extract",
+     "skipped"
+    ],
+    [
+     "log_collapse",
+     "skipped"
+    ],
+    [
+     "bm25_select",
+     "skipped"
+    ],
+    [
+     "dictionary",
+     "skipped"
+    ],
+    [
+     "dedup",
+     "skipped"
+    ],
+    [
+     "compiler",
+     "passed"
+    ],
+    [
+     "cache_check",
+     "skipped"
+    ],
+    [
+     "runaway_guard",
+     "passed"
+    ],
+    [
+     "auto_cache",
+     "skipped"
+    ],
+    [
+     "forward",
+     "passed"
+    ],
+    [
+     "tool_withhold",
+     "passed"
+    ],
+    [
+     "response_scan",
+     "passed"
+    ],
+    [
+     "reply_moderation",
+     "passed"
+    ],
+    [
+     "vault_restore",
+     "skipped"
+    ],
+    [
+     "usage_record",
+     "applied"
+    ],
+    [
+     "decision_summary",
+     "applied"
+    ],
+    [
+     "recording",
+     "applied"
+    ]
+   ],
+   "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+   "refused": null,
+   "charged": true
+  }
+ ]
+}

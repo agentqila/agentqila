@@ -1,0 +1,163 @@
+{
+ "note": "counts-only: measured on the first real phase 0 run (Haiku, ORIGINAL arm, matrix-v1, tasks 0..calls-1 per type); no prompts or answers",
+ "price_in_per_token": 1e-07,
+ "price_out_per_token": 5e-07,
+ "types": {
+  "J1": {
+   "calls": 40,
+   "tokens_in": 551834,
+   "cost_usd": 0.071466,
+   "out_tokens_per_call": 814,
+   "original_pass_rate": 0.8,
+   "by_family": {
+    "needle": 1.0,
+    "structure": 0.6
+   },
+   "reported_status": "too_hard"
+  },
+  "J2": {
+   "calls": 40,
+   "tokens_in": 490628,
+   "cost_usd": 0.056286,
+   "out_tokens_per_call": 361,
+   "original_pass_rate": 0.975,
+   "by_family": {
+    "aggregate": 1.0,
+    "needle": 0.95
+   },
+   "reported_status": "too_easy"
+  },
+  "H1": {
+   "calls": 40,
+   "tokens_in": 370892,
+   "cost_usd": 0.040088,
+   "out_tokens_per_call": 150,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "attribute": 1.0,
+    "needle": 1.0
+   },
+   "reported_status": "blind"
+  },
+  "L1": {
+   "calls": 40,
+   "tokens_in": 602774,
+   "cost_usd": 0.065262,
+   "out_tokens_per_call": 249,
+   "original_pass_rate": 0.675,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 0.35
+   },
+   "reported_status": "too_hard"
+  },
+  "L2": {
+   "calls": 40,
+   "tokens_in": 560643,
+   "cost_usd": 0.061464,
+   "out_tokens_per_call": 270,
+   "original_pass_rate": 0.675,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 0.35
+   },
+   "reported_status": "too_hard"
+  },
+  "T1": {
+   "calls": 40,
+   "tokens_in": 506855,
+   "cost_usd": 0.056225,
+   "out_tokens_per_call": 277,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 1.0
+   },
+   "reported_status": "blind"
+  },
+  "C1": {
+   "calls": 40,
+   "tokens_in": 505289,
+   "cost_usd": 0.053268,
+   "out_tokens_per_call": 137,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "code_understanding": 1.0,
+    "exact_token": 1.0
+   },
+   "reported_status": "blind"
+  },
+  "G1": {
+   "calls": 40,
+   "tokens_in": 498581,
+   "cost_usd": 0.055038,
+   "out_tokens_per_call": 259,
+   "original_pass_rate": 0.95,
+   "by_family": {
+    "aggregate": 1.0,
+    "needle": 0.9
+   },
+   "reported_status": "in_band"
+  },
+  "D1": {
+   "calls": 40,
+   "tokens_in": 563485,
+   "cost_usd": 0.069497,
+   "out_tokens_per_call": 657,
+   "original_pass_rate": 0.925,
+   "by_family": {
+    "aggregate": 0.85,
+    "diff_understanding": 1.0
+   },
+   "reported_status": "in_band"
+  },
+  "B1": {
+   "calls": 40,
+   "tokens_in": 598684,
+   "cost_usd": 0.064785,
+   "out_tokens_per_call": 246,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "aggregate": 1.0,
+    "structure": 1.0
+   },
+   "reported_status": "blind"
+  },
+  "P1": {
+   "calls": 40,
+   "tokens_in": 291708,
+   "cost_usd": 0.031439,
+   "out_tokens_per_call": 113,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "needle": 1.0,
+    "position": 1.0
+   },
+   "reported_status": "blind"
+  },
+  "P2": {
+   "calls": 40,
+   "tokens_in": 289934,
+   "cost_usd": 0.031751,
+   "out_tokens_per_call": 138,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "needle": 1.0,
+    "position": 1.0
+   },
+   "reported_status": "blind"
+  },
+  "K1": {
+   "calls": 24,
+   "tokens_in": 411375,
+   "cost_usd": 0.043878,
+   "out_tokens_per_call": 228,
+   "original_pass_rate": 0.6,
+   "by_family": {
+    "history_old": 0.6,
+    "history_recent": 0.6
+   },
+   "reported_status": "too_hard"
+  }
+ }
+}

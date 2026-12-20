@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "generated_at": "2026-11-23T00:00:00Z",
+  "publishers": {
+    "contextcompiler": {
+      "name": "Context Compiler",
+      "url": "https://github.com/agentqila/agentqila",
+      "verified": true
+    }
+  },
+  "items": [
+    {
+      "id": "contextcompiler.splunk-hec-audit",
+      "kind": "connector_preset",
+      "title": "Splunk HEC audit export",
+      "summary": "Audit events and guard decisions to Splunk. Replace the example URL after installing; the token stays an env reference.",
+      "tags": [
+        "siem",
+        "splunk",
+        "audit"
+      ],
+      "tier": "official",
+      "publisher": {
+        "id": "contextcompiler",
+        "name": "Context Compiler"
+      },
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-23",
+          "notes": "First release: a preset for the built-in siem_splunk_hec connector."
+        }
+      ],
+      "homepage": "https://github.com/agentqila/agentqila",
+      "manifest": {
+        "compat": {
+          "context_compiler": ">=0.2 <1.0"
+        },
+        "description": "A ready preset that ships audit events and guard decisions to a Splunk HTTP Event Collector.",
+        "id": "contextcompiler.splunk-hec-audit",
+        "integrity": {
+          "content_hash": "1471c13977002849325e38fae13dc0f5858c1b4c955a7f3d45d4b9462145b988",
+          "files": []
+        },
+        "kind": "pack",
+        "license": "Apache-2.0",
+        "maturity": "beta",
+        "name": "Splunk HEC audit export",
+        "provides": {
+          "connector_presets": [
+            {
+              "config": {
+                "sourcetype": "cc_audit",
+                "token": "env:SPLUNK_HEC_TOKEN",
+                "url": "https://splunk.example.com:8088/services/collector/event"
+              },
+              "id": "splunk-hec",
+              "kind": "siem_splunk_hec",
+              "label": "Splunk HEC (audit and guard events)"
+            }
+          ]
+        },
+        "publisher": {
+          "id": "contextcompiler",
+          "name": "Context Compiler"
+        },
+        "schema": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "contextcompiler.slack-alerts",
+      "kind": "connector_preset",
+      "title": "Slack alerts",
+      "summary": "Post alerts to a Slack channel through an incoming webhook held as an env reference.",
+      "tags": [
+        "alerts",
+        "slack",
+        "chat"
+      ],
+      "tier": "official",
+      "publisher": {
+        "id": "contextcompiler",
+        "name": "Context Compiler"
+      },
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-23",
+          "notes": "First release: a preset for the built-in alert_slack connector."
+        }
+      ],
+      "homepage": "https://github.com/agentqila/agentqila",
+      "manifest": {
+        "compat": {
+          "context_compiler": ">=0.2 <1.0"
+        },
+        "description": "A preset that posts alert messages to a Slack incoming webhook.",
+        "id": "contextcompiler.slack-alerts",
+        "integrity": {
+          "content_hash": "2ee3302bffb0796ea65c2a5d991e2dedc5fefcd7694fea146fbad43d26256cca",
+          "files": []
+        },
+        "kind": "pack",
+        "license": "Apache-2.0",
+        "maturity": "beta",
+        "name": "Slack alerts",
+        "provides": {
+          "connector_presets": [
+            {
+              "config": {
+                "webhook_url": "env:SLACK_WEBHOOK_URL"
+              },
+              "id": "slack",
+              "kind": "alert_slack",
+              "label": "Slack incoming webhook"
+            }
+          ]
+        },
+        "publisher": {
+          "id": "contextcompiler",
+          "name": "Context Compiler"
+        },
+        "schema": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "contextcompiler.pagerduty-alerts",
+      "kind": "connector_preset",
+      "title": "PagerDuty alerts",
+      "summary": "Open PagerDuty incidents for alerts. The routing key stays an env reference.",
+      "tags": [
+        "alerts",
+        "paging",
+        "pagerduty"
+      ],
+      "tier": "official",
+      "publisher": {
+        "id": "contextcompiler",
+        "name": "Context Compiler"
+      },
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-23",
+          "notes": "First release: a preset for the built-in alert_pagerduty connector."
+        }
+      ],
+      "homepage": "https://github.com/agentqila/agentqila",
+      "manifest": {
+        "compat": {
+          "context_compiler": ">=0.2 <1.0"
+        },
+        "description": "A preset that opens PagerDuty incidents for alerts through the Events API v2.",
+        "id": "contextcompiler.pagerduty-alerts",
+        "integrity": {
+          "content_hash": "5ea59c845c3b8b5b44a88ed8190b2b70dccfee9a1e7efe3877c5dc9743d7f469",
+          "files": []
+        },
+        "kind": "pack",
+        "license": "Apache-2.0",
+        "maturity": "beta",
+        "name": "PagerDuty alerts",
+        "provides": {
+          "connector_presets": [
+            {
+              "config": {
+                "routing_key": "env:PAGERDUTY_ROUTING_KEY",
+                "severity": "warning"
+              },
+              "id": "pagerduty",
+              "kind": "alert_pagerduty",
+              "label": "PagerDuty Events API v2"
+            }
+          ]
+        },
+        "publisher": {
+          "id": "contextcompiler",
+          "name": "Context Compiler"
+        },
+        "schema": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "contextcompiler.otel-local-collector",
+      "kind": "connector_preset",
+      "title": "OpenTelemetry to a local collector",
+      "summary": "Traces, metrics and logs of governed runs to an OTLP receiver on localhost.",
+      "tags": [
+        "telemetry",
+        "otel",
+        "observability"
+      ],
+      "tier": "official",
+      "publisher": {
+        "id": "contextcompiler",
+        "name": "Context Compiler"
+      },
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-23",
+          "notes": "First release: a preset for the built-in otlp_export connector."
+        }
+      ],
+      "homepage": "https://github.com/agentqila/agentqila",
+      "manifest": {
+        "compat": {
+          "context_compiler": ">=0.2 <1.0"
+        },
+        "description": "A preset that sends governed run telemetry to an OpenTelemetry collector on this machine.",
+        "id": "contextcompiler.otel-local-collector",
+        "integrity": {
+          "content_hash": "ba7fb0a9e3f096be180bf18b304cc6fd78acb97dba429ce2a32a9b1f3433ae63",
+          "files": []
+        },
+        "kind": "pack",
+        "license": "Apache-2.0",
+        "maturity": "beta",
+        "name": "OpenTelemetry local collector",
+        "provides": {
+          "connector_presets": [
+            {
+              "config": {
+                "endpoint": "http://127.0.0.1:4318",
+                "protocol": "http/protobuf"
+              },
+              "id": "otel-local",
+              "kind": "otlp_export",
+              "label": "OpenTelemetry collector (127.0.0.1:4318)"
+            }
+          ]
+        },
+        "publisher": {
+          "id": "contextcompiler",
+          "name": "Context Compiler"
+        },
+        "schema": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "contextcompiler.cost-at-a-glance",
+      "kind": "widget",
+      "title": "Cost at a glance",
+      "summary": "A single stat widget showing total spend, rendered by the app from a schema (no script runs).",
+      "tags": [
+        "cost",
+        "widget",
+        "starter"
+      ],
+      "tier": "official",
+      "publisher": {
+        "id": "contextcompiler",
+        "name": "Context Compiler"
+      },
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-23",
+          "notes": "First release."
+        }
+      ],
+      "homepage": "https://github.com/agentqila/agentqila",
+      "manifest": {
+        "compat": {
+          "context_compiler": ">=0.2 <1.0"
+        },
+        "description": "One stat widget that shows total spend.",
+        "id": "contextcompiler.cost-at-a-glance",
+        "integrity": {
+          "content_hash": "6478beef2f1eb578b3575ab2b7ed098fb0c05d3a5bc566b3a29f2f71bfc09932",
+          "files": []
+        },
+        "kind": "pack",
+        "license": "Apache-2.0",
+        "maturity": "beta",
+        "name": "Cost at a glance",
+        "permissions": [
+          "data.read:cost",
+          "ui.widget"
+        ],
+        "provides": {
+          "widgets": [
+            {
+              "id": "spend-total",
+              "spec": {
+                "id": "spend-total",
+                "kind": "stat",
+                "metric": "spend",
+                "title": "Spend"
+              }
+            }
+          ]
+        },
+        "publisher": {
+          "id": "contextcompiler",
+          "name": "Context Compiler"
+        },
+        "schema": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "contextcompiler.example-http-sink",
+      "kind": "extension",
+      "title": "Example HTTP sink",
+      "summary": "A small signed-call HTTP server you run yourself; start here to build your own sink. Needs the remote extensions switch.",
+      "tags": [
+        "extension",
+        "sink",
+        "example"
+      ],
+      "tier": "official",
+      "publisher": {
+        "id": "contextcompiler",
+        "name": "Context Compiler"
+      },
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-23",
+          "notes": "First release: mirrors the connector-python scaffold."
+        }
+      ],
+      "homepage": "https://github.com/agentqila/agentqila",
+      "manifest": {
+        "compat": {
+          "context_compiler": ">=0.2 <1.0",
+          "contract": 1
+        },
+        "description": "The reference connector server from the connector-python scaffold, as an out-of-process extension.",
+        "id": "contextcompiler.example-http-sink",
+        "integrity": {
+          "content_hash": "9b59c4a27edc9e323bef8dfc44abc288afc72a9675ccf45b432328bb56ef3dcb",
+          "files": []
+        },
+        "kind": "connector",
+        "license": "Apache-2.0",
+        "maturity": "beta",
+        "name": "Example HTTP sink",
+        "permissions": [
+          "connector.sink",
+          "data.read:runs_metadata",
+          "egress:127.0.0.1",
+          "secret.ref:EXAMPLE_SINK_SECRET"
+        ],
+        "publisher": {
+          "id": "contextcompiler",
+          "name": "Context Compiler"
+        },
+        "remote": {
+          "endpoint": "http://127.0.0.1:8799",
+          "secret_ref": "env:EXAMPLE_SINK_SECRET",
+          "timeout_ms": 2000
+        },
+        "schema": 1,
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "revoked": []
+}

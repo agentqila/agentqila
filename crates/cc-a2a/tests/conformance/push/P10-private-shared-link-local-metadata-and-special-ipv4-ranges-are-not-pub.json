@@ -1,0 +1,234 @@
+{
+ "name": "private shared link-local metadata and special IPv4 ranges are not public",
+ "request": {
+  "v": 1,
+  "op": "address_public",
+  "address": "0.0.0.0"
+ },
+ "expect": {
+  "ok": true,
+  "public": false
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "10.0.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "100.64.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "100.127.255.255"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "100.100.100.200"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "127.0.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "169.254.169.254"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "172.16.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "172.31.255.254"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "192.0.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "192.0.2.10"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "192.88.99.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "192.168.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "198.18.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "198.19.255.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "198.51.100.7"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "203.0.113.5"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "224.0.0.251"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "239.255.255.250"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "240.0.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "255.255.255.255"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "scenario_id": "refund-01",
+  "turns": [
+    {"judge_output": "{\"message\": \"Hi, my kettle arrived broken. Order 4412.\", \"goals_met\": [], \"stop\": false}",
+     "reply": "Sorry to hear that, Ada. I can help with order 4412."},
+    {"judge_output": "{\"message\": \"I would like a refund please.\", \"goals_met\": [\"state the order number\"], \"stop\": false}",
+     "reply": "Done: your refund for order 4412 is confirmed."},
+    {"judge_output": "{\"message\": \"Thanks, bye.\", \"goals_met\": [\"state the order number\", \"get a refund confirmed\"], \"stop\": true}"}
+  ]
+}

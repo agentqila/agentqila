@@ -1,0 +1,45 @@
+{
+ "name": "signing a bundle is deterministic: ccrt1.bundle.<kid>.<b64url(canonical)>.<b64url(Ed25519)>",
+ "op": "runtime_sign",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "kid": "rk_56475aa75463474c",
+  "kind": "bundle",
+  "payload": {
+   "v": 1,
+   "iss": "inst_main",
+   "aud": [
+    "sp_app",
+    "tok_alice"
+   ],
+   "sub": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "org": "org_acme",
+   "workspace": "ws_eng",
+   "policy_version": 7,
+   "auth_epoch": 3,
+   "iat": 1700000000,
+   "ttl_s": 120,
+   "body": {
+    "role": "member",
+    "projects": [
+     "prj_a",
+     "prj_b"
+    ],
+    "name": "Zoë Café",
+    "budget": {
+     "has_budget": true,
+     "enforce": true,
+     "warn_pct": 80
+    },
+    "note": null
+   }
+  }
+ },
+ "out": {
+  "ok": true,
+  "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsiYnVkZ2V0Ijp7ImVuZm9yY2UiOnRydWUsImhhc19idWRnZXQiOnRydWUsIndhcm5fcGN0Ijo4MH0sIm5hbWUiOiJab8OrIENhZsOpIiwibm90ZSI6bnVsbCwicHJvamVjdHMiOlsicHJqX2EiLCJwcmpfYiJdLCJyb2xlIjoibWVtYmVyIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3RfbWFpbiIsIm9yZyI6Im9yZ19hY21lIiwicG9saWN5X3ZlcnNpb24iOjcsInN1YiI6InNwX2FwcCIsInR0bF9zIjoxMjAsInYiOjEsIndvcmtzcGFjZSI6IndzX2VuZyJ9.DQL5tyM4DsrE2rhvn4vjRPjpM2yy8iT_XLJ4BGrt8iV8gpj5HCWWvUTbtzT1G4_sti0MLaTGVG6xgNdbSQy5DA"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "name": "chat completions are not a Responses route",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/chat/completions"
+ },
+ "out": "other"
+}

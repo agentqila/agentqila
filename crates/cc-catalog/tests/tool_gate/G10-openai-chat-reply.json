@@ -1,0 +1,68 @@
+{
+ "name": "OpenAI chat reply: the withheld call leaves tool_calls, NOTICE in content, finish_reason stop",
+ "shape": "openai_chat",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "reply": {
+  "body": {
+   "id": "c1",
+   "object": "chat.completion",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "call_1",
+        "type": "function",
+        "function": {
+         "name": "refund_payment",
+         "arguments": "{\"amount\":100}"
+        }
+       }
+      ]
+     },
+     "finish_reason": "tool_calls"
+    }
+   ]
+  },
+  "expect": {
+   "changed": true,
+   "body": {
+    "choices": [
+     {
+      "message": {
+       "content": "[AgentQila: the call to tool \"refund_payment\" was withheld: it is not permitted in this workspace (no_grant)]",
+       "tool_calls": {
+        "$absent": true
+       }
+      },
+      "finish_reason": "stop"
+     }
+    ]
+   },
+   "withheld": [
+    {
+     "key": "refund_payment"
+    }
+   ]
+  }
+ }
+}

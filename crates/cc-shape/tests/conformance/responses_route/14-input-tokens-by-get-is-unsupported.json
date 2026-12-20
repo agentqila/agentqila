@@ -1,0 +1,9 @@
+{
+ "name": "input_tokens by GET is unsupported",
+ "op": "route",
+ "in": {
+  "method": "GET",
+  "path": "/v1/responses/input_tokens"
+ },
+ "out": "unsupported"
+}

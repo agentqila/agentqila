@@ -1,0 +1,152 @@
+{
+ "name": "rows only in current are removed; a removed grant withdraws",
+ "request": {
+  "v": 2,
+  "op": "mirror_diff",
+  "current": {
+   "nodes": [
+    {
+     "source_full_name": "main",
+     "source_type": "catalog",
+     "owner": "alice@x.com",
+     "comment": null
+    },
+    {
+     "source_full_name": "main.old",
+     "source_type": "schema",
+     "owner": "alice@x.com",
+     "comment": null
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_alice",
+     "full_name": "main.old",
+     "privilege": "read"
+    },
+    {
+     "principal": "usr_alice",
+     "full_name": "main",
+     "privilege": "browse"
+    }
+   ],
+   "labels": [
+    {
+     "full_name": "main.old",
+     "label": "pii"
+    },
+    {
+     "full_name": "main",
+     "label": "gold"
+    }
+   ]
+  },
+  "desired": {
+   "nodes": [
+    {
+     "source_full_name": "main",
+     "source_type": "catalog",
+     "owner": "alice@x.com",
+     "comment": null
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_alice",
+     "full_name": "main",
+     "privilege": "browse"
+    }
+   ],
+   "labels": [
+    {
+     "full_name": "main",
+     "label": "gold"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "ok": true,
+  "withdraw": true,
+  "add": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "change": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "remove": {
+   "nodes": [
+    {
+     "source_full_name": "main.old",
+     "source_type": "schema",
+     "owner": "alice@x.com",
+     "comment": null
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_alice",
+     "full_name": "main.old",
+     "privilege": "read"
+    }
+   ],
+   "labels": [
+    {
+     "full_name": "main.old",
+     "label": "pii"
+    }
+   ]
+  }
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": [
+      {
+       "full_name": "main",
+       "label": "pii"
+      }
+     ]
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    }
+   },
+   "expect": {
+    "ok": true,
+    "withdraw": false,
+    "add": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "change": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "remove": {
+     "nodes": [],
+     "grants": [],
+     "labels": [
+      {
+       "full_name": "main",
+       "label": "pii"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

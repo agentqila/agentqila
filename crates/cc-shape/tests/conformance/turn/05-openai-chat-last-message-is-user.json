@@ -1,0 +1,20 @@
+{
+ "name": "openai chat: last message is user",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "s"
+    },
+    {
+     "role": "user",
+     "content": "q"
+    }
+   ]
+  }
+ },
+ "out": true
+}

@@ -1,0 +1,46 @@
+{
+ "name": "admit-priced-usage",
+ "why": "usage is priced with the proxy's table for the verdict (gpt-4.1: $2 in, $8 out per million)",
+ "op": "lease_admit",
+ "in": {
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 700000,
+   "spent_snapshot_micros": 3000000,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "block",
+   "exhausted": false
+  },
+  "debits": [
+   {
+    "model": "gpt-4.1",
+    "usage": {
+     "prompt_tokens": 100000,
+     "completion_tokens": 25000
+    }
+   }
+  ],
+  "now": 1792756800.0
+ },
+ "out": {
+  "ok": true,
+  "verdict": {
+   "action": "allow",
+   "reason": "within",
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "spent_micros": 3400000,
+   "limit_micros": 10000000,
+   "pct": 34.0,
+   "resets_at_s": 1793491200.0,
+   "stale_s": 0.0,
+   "first": false
+  },
+  "debited_micros": 400000,
+  "remaining_micros": 300000,
+  "refresh": true
+ },
+ "exact": true
+}

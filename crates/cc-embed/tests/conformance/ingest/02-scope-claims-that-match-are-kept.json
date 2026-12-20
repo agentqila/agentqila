@@ -1,0 +1,63 @@
+{
+ "name": "scope-claims-that-match-are-kept",
+ "why": "claims equal to the facts are accepted (and set from the facts)",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ]
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 0
+   }
+  ],
+  "refused": []
+ },
+ "exact": true
+}

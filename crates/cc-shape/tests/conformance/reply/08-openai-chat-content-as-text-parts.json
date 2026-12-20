@@ -1,0 +1,43 @@
+{
+ "name": "openai chat: content as text parts",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_chat",
+  "reply": {
+   "choices": [
+    {
+     "message": {
+      "content": [
+       {
+        "type": "text",
+        "text": "part one"
+       },
+       {
+        "type": "image_url"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "choices",
+    0,
+    "message",
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "part one"
+  }
+ ]
+}

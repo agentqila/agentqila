@@ -1,0 +1,156 @@
+{
+ "id": "r23",
+ "name": "responses compact is governed",
+ "family": "openai_responses",
+ "route": "/v1/responses/compact",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "input": "[corpus:r23] Compact the history."
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": {
+   "id": "resp_cmp_00000000008b",
+   "object": "response.compaction",
+   "created_at": 1767225600,
+   "output": [
+    {
+     "type": "message",
+     "role": "user",
+     "id": "msg_cmp_1",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "Compacted history."
+      }
+     ]
+    },
+    {
+     "type": "compaction",
+     "id": "cmp_1",
+     "encrypted_content": "opaque-state"
+    }
+   ],
+   "usage": {
+    "input_tokens": 120,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 30,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 150
+   }
+  }
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "gpt-4o-mini",
+   "input": "[corpus:r23] Compact the history."
+  },
+  "client_reply": {
+   "status": 200,
+   "body": {
+    "id": "resp_cmp_00000000008b",
+    "object": "response.compaction",
+    "created_at": 1767225600,
+    "output": [
+     {
+      "type": "message",
+      "role": "user",
+      "id": "msg_cmp_1",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "Compacted history."
+       }
+      ]
+     },
+     {
+      "type": "compaction",
+      "id": "cmp_1",
+      "encrypted_content": "opaque-state"
+     }
+    ],
+    "usage": {
+     "input_tokens": 120,
+     "input_tokens_details": {
+      "cached_tokens": 0
+     },
+     "output_tokens": 30,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 150
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "skipped"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"skipped\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": null
+ }
+}

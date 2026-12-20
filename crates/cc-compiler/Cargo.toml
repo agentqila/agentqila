@@ -1,0 +1,72 @@
+[package]
+name = "cc-compiler"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Top-level compiler pipeline for AgentQila"
+
+[dependencies]
+blake3 = "1"
+cc-types = { path = "../cc-types" }
+cc-jev = { path = "../cc-jev" }
+cc-hir = { path = "../cc-hir" }
+cc-frontend = { path = "../cc-frontend" }
+cc-mir = { path = "../cc-mir" }
+cc-middleend = { path = "../cc-middleend" }
+cc-lir = { path = "../cc-lir" }
+cc-budget = { path = "../cc-budget" }
+cc-backend = { path = "../cc-backend" }
+cc-manifest = { path = "../cc-manifest" }
+cc-safety = { path = "../cc-safety" }
+cc-observe = { path = "../cc-observe" }
+cc-store = { path = "../cc-store" }
+cc-checkpoint = { path = "../cc-checkpoint" }
+cc-shape = { path = "../cc-shape" }
+cc-policy = { path = "../cc-policy" }
+cc-runs = { path = "../cc-runs" }
+cc-attach = { path = "../cc-attach" }
+serde_json = "1"
+
+[dev-dependencies]
+cc-types = { path = "../cc-types" }
+cc-lir = { path = "../cc-lir" }
+cc-manifest = { path = "../cc-manifest" }
+cc-safety = { path = "../cc-safety" }
+cc-rules = { path = "../cc-rules" }
+
+[[bin]]
+name = "quality-check"
+path = "src/bin/quality_check.rs"
+
+[[test]]
+name = "passthrough_test"
+path = "tests/integration/passthrough_test.rs"
+
+[[test]]
+name = "lossless_test"
+path = "tests/integration/lossless_test.rs"
+
+[[test]]
+name = "o2_test"
+path = "tests/integration/o2_test.rs"
+
+[[test]]
+name = "manifest_test"
+path = "tests/integration/manifest_test.rs"
+
+[[test]]
+name = "safety_test"
+path = "tests/integration/safety_test.rs"
+
+[[test]]
+name = "auto_mode_test"
+path = "tests/integration/auto_mode_test.rs"
+
+[[test]]
+name = "multi_source_test"
+path = "tests/integration/multi_source_test.rs"
+
+[[bench]]
+name = "checkpoint_miss"
+harness = false

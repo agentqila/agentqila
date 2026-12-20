@@ -1,0 +1,28 @@
+{
+ "name": "an unknown type next to a configuration_update is still refused",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "effort": "high"
+     }
+    },
+    {
+     "type": "hologram",
+     "text": "secret"
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "hologram"
+  }
+ }
+}

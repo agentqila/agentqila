@@ -1,0 +1,15 @@
+pii:
+  - name: mrn
+    pattern: "\\bMRN[:\\s]?\\d{6,10}\\b"
+  - name: npi
+    pattern: "\\b\\d{10}\\b"
+  - name: dea_number
+    pattern: "\\b[A-Z]{2}\\d{7}\\b"
+
+block:
+  - name: phi_diagnosis
+    keywords: ["diagnosis:", "ICD-10:", "CPT:"]
+
+flag:
+  - name: hipaa_sensitive
+    keywords: ["patient record", "medical history", "prescription"]

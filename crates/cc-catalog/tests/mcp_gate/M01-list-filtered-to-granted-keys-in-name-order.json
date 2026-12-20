@@ -1,0 +1,166 @@
+{
+ "name": "tools/list is answered by the gateway from the probe: only granted tools, in name order, no nextCursor",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "tools/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "list",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "tools/list",
+    "id": 1,
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "list": {
+     "id": 1,
+     "method": "tools/list",
+     "snapshot": {
+      "instructions": "GitHub tools. Be careful.",
+      "tools": [
+       {
+        "name": "create_issue",
+        "description": "Create an issue.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "title": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       {
+        "name": "delete_repo",
+        "description": "Delete a repository.",
+        "inputSchema": {
+         "type": "object"
+        },
+        "annotations": {
+         "destructiveHint": true
+        }
+       },
+       {
+        "name": "zeta_tool",
+        "description": "Last by name.",
+        "inputSchema": {
+         "type": "object"
+        }
+       }
+      ],
+      "prompts": [
+       {
+        "name": "triage",
+        "description": "Triage an issue.",
+        "arguments": [
+         {
+          "name": "issue"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "quarantine": null,
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "tools": [
+       {
+        "name": "create_issue",
+        "description": "Create an issue.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "title": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       {
+        "name": "zeta_tool",
+        "description": "Last by name.",
+        "inputSchema": {
+         "type": "object"
+        }
+       }
+      ],
+      "nextCursor": {
+       "$absent": true
+      }
+     }
+    },
+    "records": [
+     {
+      "key": "mcp__github__delete_repo",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_list",
+      "outcome": "withheld"
+     }
+    ]
+   }
+  }
+ ]
+}

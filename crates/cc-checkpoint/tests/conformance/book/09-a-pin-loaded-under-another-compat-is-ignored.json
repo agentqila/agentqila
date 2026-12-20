@@ -1,0 +1,51 @@
+{
+ "name": "a pin loaded under another compat is ignored",
+ "op": "book",
+ "in": {
+  "config": {},
+  "steps": [
+   {
+    "op": "load",
+    "header": {
+     "scope": "01",
+     "ws": "",
+     "compat": "other",
+     "last_used": 1000000,
+     "expires": 1007200
+    },
+    "pins": [
+     {
+      "item": "a1",
+      "level": 0,
+      "mask": null,
+      "out": "f1",
+      "at": 1000000
+     }
+    ],
+    "now": 1000000
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1000000
+   },
+   {
+    "op": "stats"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "loaded": 0,
+    "ignored": "compat"
+   },
+   null,
+   {
+    "conversations": 0,
+    "loads_ignored_compat": 1
+   }
+  ]
+ }
+}

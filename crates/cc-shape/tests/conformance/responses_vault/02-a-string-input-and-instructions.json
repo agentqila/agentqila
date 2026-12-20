@@ -1,0 +1,37 @@
+{
+ "name": "a string input and instructions",
+ "op": "vault_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "instructions": "i",
+   "input": "x"
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "instructions"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "i"
+  },
+  {
+   "path": [
+    "input"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "x"
+  }
+ ]
+}

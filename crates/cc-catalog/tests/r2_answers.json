@@ -1,0 +1,290 @@
+[
+  {
+    "answer": "{\"allowed\":true,\"effective\":{\"capped\":false,\"privilege\":\"content\",\"source\":{\"granted\":\"content\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+    "case": "01-finance-reads-its-namespace.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_payroll\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"effective\":{\"capped\":false,\"privilege\":\"content\",\"source\":{\"granted\":\"content\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_payroll\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"no_grant\"}",
+    "case": "02-finance-cannot-read-support.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_tier1\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"no_grant\"}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_tier1\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"all\":false,\"namespaces\":[\"ns_payroll\"],\"ok\":true}",
+    "case": "03-legacy-rows-are-admin-only.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"visible\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"org_default\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"all\":false,\"namespaces\":[\"ns_payroll\"],\"ok\":true}",
+      "request": "{\"need\":\"read\",\"op\":\"visible\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"org_default\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":\"browse\",\"source\":{\"granted\":\"browse\",\"kind\":\"grant\",\"on\":\"org_default\"}},\"ok\":true,\"reason\":\"browse_only\"}",
+    "case": "04-browse-is-not-read.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"browse\",\"scope\":\"org_default\"}],\"role\":\"viewer\",\"sub\":\"aud\"},\"scope\":\"ns_tier1\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":\"browse\",\"source\":{\"granted\":\"browse\",\"kind\":\"grant\",\"on\":\"org_default\"}},\"ok\":true,\"reason\":\"browse_only\"}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"browse\",\"scope\":\"org_default\"}],\"role\":\"viewer\",\"sub\":\"aud\"},\"scope\":\"ns_tier1\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"effective\":{\"capped\":true,\"privilege\":\"read\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"insufficient\"}",
+    "case": "05-grant-capped-by-role.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"content\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"manage\",\"scope\":\"cat_finance\"}],\"role\":\"viewer\",\"sub\":\"v\"},\"scope\":\"ns_payroll\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"effective\":{\"capped\":true,\"privilege\":\"read\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"insufficient\"}",
+      "request": "{\"need\":\"content\",\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"manage\",\"scope\":\"cat_finance\"}],\"role\":\"viewer\",\"sub\":\"v\"},\"scope\":\"ns_payroll\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"all\":true,\"namespaces\":[],\"ok\":true}",
+    "case": "06-local-mode-allows.json",
+    "request": "{\"mode\":\"local\",\"need\":\"read\",\"nodes\":[],\"op\":\"visible\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"org_default\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"all\":true,\"namespaces\":[],\"ok\":true}",
+      "request": "{\"need\":\"read\",\"op\":\"visible\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"org_default\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"unknown_scope\"}",
+    "case": "07-unknown-scope-denied.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"ns_deleted\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"unknown_scope\"}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"ns_deleted\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"error\":\"unsupported_version\",\"ok\":false}",
+    "case": "08-unsupported-version.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[],\"op\":\"decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"ns_x\",\"v\":9}",
+    "snapshot": {
+      "answer": "{\"error\":\"unsupported_version\",\"ok\":false}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"ns_x\",\"v\":9}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"read\",\"source\":{\"granted\":\"read\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+    "case": "09-group-grant-applies.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"read\",\"scope\":\"cat_finance\",\"via\":\"grp_00000000000000f1\"}],\"groups\":[\"grp_00000000000000f1\"],\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"viewer\",\"sub\":\"pay-clerk\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"read\",\"source\":{\"granted\":\"read\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+      "request": "{\"need\":\"read\",\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"read\",\"scope\":\"cat_finance\",\"via\":\"grp_00000000000000f1\"}],\"groups\":[\"grp_00000000000000f1\"],\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"viewer\",\"sub\":\"pay-clerk\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"read\",\"source\":{\"granted\":\"read\",\"kind\":\"grant\",\"on\":\"cat_support\"}},\"ok\":true,\"reason\":\"grant\"}",
+    "case": "10-group-membership-counts.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"read\",\"scope\":\"cat_support\",\"via\":null}],\"groups\":[\"grp_00000000000000f1\"],\"memberships\":[{\"via\":\"grp_00000000000000f1\",\"workspace\":\"ws_sup\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"agent-1\"},\"scope\":\"ns_tier1\",\"v\":2,\"workspace\":\"ws_sup\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"read\",\"source\":{\"granted\":\"read\",\"kind\":\"grant\",\"on\":\"cat_support\"}},\"ok\":true,\"reason\":\"grant\"}",
+      "request": "{\"need\":\"read\",\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"read\",\"scope\":\"cat_support\",\"via\":null}],\"groups\":[\"grp_00000000000000f1\"],\"memberships\":[{\"via\":\"grp_00000000000000f1\",\"workspace\":\"ws_sup\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"agent-1\"},\"scope\":\"ns_tier1\",\"v\":2,\"workspace\":\"ws_sup\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":null,\"ok\":true,\"reason\":\"not_member\"}",
+    "case": "11-not-a-member.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null},{\"privilege\":\"read\",\"scope\":\"cat_support\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_tier1\",\"v\":2,\"workspace\":\"ws_sup\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":null,\"ok\":true,\"reason\":\"not_member\"}",
+      "request": "{\"need\":\"read\",\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null},{\"privilege\":\"read\",\"scope\":\"cat_support\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_tier1\",\"v\":2,\"workspace\":\"ws_sup\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":null,\"ok\":true,\"reason\":\"not_bound\"}",
+    "case": "12-catalog-not-bound.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"org_default\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_tier1\",\"v\":2,\"workspace\":\"ws_fin\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":null,\"ok\":true,\"reason\":\"not_bound\"}",
+      "request": "{\"need\":\"read\",\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"org_default\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_tier1\",\"v\":2,\"workspace\":\"ws_fin\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":{\"capped\":true,\"privilege\":\"content\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_legacy\"}},\"ok\":true,\"reason\":\"capped\"}",
+    "case": "13-read-only-binding-caps-at-content.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"manage\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_unassigned\",\"v\":2,\"workspace\":\"ws_fin\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":{\"capped\":true,\"privilege\":\"content\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_legacy\"}},\"ok\":true,\"reason\":\"capped\"}",
+      "request": "{\"need\":\"manage\",\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_unassigned\",\"v\":2,\"workspace\":\"ws_fin\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":true,\"privilege\":\"content\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_legacy\"}},\"ok\":true,\"reason\":\"grant\"}",
+    "case": "13-read-only-binding-caps-at-content.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"content\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_unassigned\",\"v\":2,\"workspace\":\"ws_fin\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":true,\"privilege\":\"content\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_legacy\"}},\"ok\":true,\"reason\":\"grant\"}",
+      "request": "{\"need\":\"content\",\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_unassigned\",\"v\":2,\"workspace\":\"ws_fin\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":null,\"ok\":true,\"reason\":\"workspace_archived\"}",
+    "case": "14-archived-workspace.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_old\",\"ws_role\":\"admin\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_old\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":null,\"ok\":true,\"reason\":\"workspace_archived\"}",
+      "request": "{\"need\":\"read\",\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_old\",\"ws_role\":\"admin\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_old\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":null,\"ok\":true,\"reason\":\"workspace_archived\"}",
+    "case": "14-archived-workspace.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"root\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_old\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"chain_failed\":0,\"effective\":null,\"ok\":true,\"reason\":\"workspace_archived\"}",
+      "request": "{\"need\":\"read\",\"op\":\"ws_decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"root\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_old\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"manage\",\"source\":{\"kind\":\"role_admin\"}},\"ok\":true,\"reason\":\"org_admin\"}",
+    "case": "15-org-admin-everywhere.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"manage\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"root\"},\"scope\":\"ns_tier1\",\"v\":2,\"workspace\":\"ws_sup\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"manage\",\"source\":{\"kind\":\"role_admin\"}},\"ok\":true,\"reason\":\"org_admin\"}",
+      "request": "{\"need\":\"manage\",\"op\":\"ws_decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"root\"},\"scope\":\"ns_tier1\",\"v\":2,\"workspace\":\"ws_sup\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"manage\",\"source\":{\"kind\":\"role_admin\"}},\"ok\":true,\"reason\":\"org_admin\"}",
+    "case": "15-org-admin-everywhere.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"manage\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"root\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"manage\",\"source\":{\"kind\":\"role_admin\"}},\"ok\":true,\"reason\":\"org_admin\"}",
+      "request": "{\"need\":\"manage\",\"op\":\"ws_decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"root\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"chain_failed\":1,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"no_grant\"}",
+    "case": "16-chain-second-link-lacks-grant.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"chain\":[{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},{\"kind\":\"agent\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"asset_00000000000000a1\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"chain_failed\":1,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"no_grant\"}",
+      "request": "{\"chain\":[{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},{\"kind\":\"agent\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"asset_00000000000000a1\"}],\"need\":\"read\",\"op\":\"ws_decide\",\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"content\",\"source\":{\"granted\":\"content\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+    "case": "17-one-link-chain-equals-the-principal.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"chain\":[{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"content\",\"source\":{\"granted\":\"content\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+      "request": "{\"chain\":[{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"}],\"need\":\"read\",\"op\":\"ws_decide\",\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"content\",\"source\":{\"granted\":\"content\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+    "case": "17-one-link-chain-equals-the-principal.json",
+    "request": "{\"bindings\":[{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_fin\"},{\"access\":\"read_only\",\"catalog\":\"cat_legacy\",\"workspace\":\"ws_fin\"},{\"access\":\"read_write\",\"catalog\":\"cat_support\",\"workspace\":\"ws_sup\"},{\"access\":\"read_write\",\"catalog\":\"cat_finance\",\"workspace\":\"ws_old\"}],\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\",\"workspaces\":[{\"id\":\"ws_fin\",\"name\":\"Finance\",\"status\":\"active\"},{\"id\":\"ws_sup\",\"name\":\"Support\",\"status\":\"active\"},{\"id\":\"ws_old\",\"name\":\"Old finance\",\"status\":\"archived\"}]}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"chain_failed\":null,\"effective\":{\"capped\":false,\"privilege\":\"content\",\"source\":{\"granted\":\"content\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+      "request": "{\"need\":\"read\",\"op\":\"ws_decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\",\"via\":null},{\"privilege\":\"manage\",\"scope\":\"cat_legacy\",\"via\":null}],\"groups\":[],\"kind\":\"user\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_payroll\",\"v\":2,\"workspace\":\"ws_fin\"}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"token_revoked\",\"token_id\":\"0123456789abcdef\"}",
+    "case": "18-token-revoked.json",
+    "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":true,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"token_revoked\",\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":true,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"token_revoked\",\"token_id\":\"0123456789abcdef\"}",
+    "case": "18-token-revoked.json",
+    "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[],\"principal_status\":\"disabled\",\"revoked\":true,\"workspace\":\"ws_fin\",\"workspace_status\":\"archived\"},\"now\":1900000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"token_revoked\",\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[],\"principal_status\":\"disabled\",\"revoked\":true,\"workspace\":\"ws_fin\",\"workspace_status\":\"archived\"},\"now\":1900000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"ok\":true,\"reason\":\"allowed\",\"token_id\":\"0123456789abcdef\"}",
+    "case": "18-token-revoked.json",
+    "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"ok\":true,\"reason\":\"allowed\",\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"token_expired\",\"token_id\":\"0123456789abcdef\"}",
+    "case": "19-token-expired.json",
+    "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1800000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"token_expired\",\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1800000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":true,\"ok\":true,\"reason\":\"allowed\",\"token_id\":\"0123456789abcdef\"}",
+    "case": "19-token-expired.json",
+    "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1799999999,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"ok\":true,\"reason\":\"allowed\",\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1799999999,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"token_expired\",\"token_id\":\"0123456789abcdef\"}",
+    "case": "19-token-expired.json",
+    "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"disabled\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1800000001,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"token_expired\",\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"disabled\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1800000001,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"invalid_credential\",\"token_id\":\"0123456789abcdef\"}",
+    "case": "20-wrong-secret-equals-unknown.json",
+    "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"2deff06499ed6f558319d00118df5ae8ae9c1006565f0cdd4d8256e5fcde10de\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"invalid_credential\",\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"2deff06499ed6f558319d00118df5ae8ae9c1006565f0cdd4d8256e5fcde10de\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"invalid_credential\",\"token_id\":\"0123456789abcdef\"}",
+    "case": "20-wrong-secret-equals-unknown.json",
+    "request": "{\"facts\":null,\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"invalid_credential\",\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"facts\":null,\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"invalid_credential\",\"token_id\":null}",
+    "case": "20-wrong-secret-equals-unknown.json",
+    "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZX=\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"ok\":true,\"reason\":\"invalid_credential\",\"token_id\":null}",
+      "request": "{\"facts\":{\"expires_at\":1800000000,\"hash\":\"8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1\",\"memberships\":[{\"via\":null,\"workspace\":\"ws_fin\",\"ws_role\":\"user\"}],\"principal_status\":\"active\",\"revoked\":false,\"workspace\":\"ws_fin\",\"workspace_status\":\"active\"},\"now\":1790000000,\"op\":\"token_check\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZX=\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"ok\":true,\"token_id\":\"0123456789abcdef\"}",
+    "case": "20-wrong-secret-equals-unknown.json",
+    "request": "{\"op\":\"token_parse\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"ok\":true,\"token_id\":\"0123456789abcdef\"}",
+      "request": "{\"op\":\"token_parse\",\"token\":\"ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ\",\"v\":2}"
+    }
+  },
+  {
+    "answer": "{\"error\":\"invalid_credential\",\"ok\":false}",
+    "case": "20-wrong-secret-equals-unknown.json",
+    "request": "{\"op\":\"token_parse\",\"token\":\"CCWT_0123456789ABCDEF_ZM9YLXRLC3RZLW9UBHKTBM90LWETCMVHBC1ZZWNYZXQ\",\"v\":2}",
+    "snapshot": {
+      "answer": "{\"error\":\"invalid_credential\",\"ok\":false}",
+      "request": "{\"op\":\"token_parse\",\"token\":\"CCWT_0123456789ABCDEF_ZM9YLXRLC3RZLW9UBHKTBM90LWETCMVHBC1ZZWNYZXQ\",\"v\":2}"
+    }
+  }
+]

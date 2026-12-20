@@ -1,0 +1,43 @@
+{
+ "name": "function calls are starts with parsed arguments; their outputs are results",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "weather?"
+    },
+    {
+     "type": "function_call",
+     "call_id": "call_1",
+     "name": "get_weather",
+     "arguments": "{\"city\": \"Paris\"}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "call_1",
+     "output": "sunny"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 1,
+   "id": "call_1",
+   "name": "get_weather",
+   "input": {
+    "city": "Paris"
+   }
+  },
+  {
+   "kind": "result",
+   "message": 2,
+   "id": "call_1",
+   "is_error": false
+  }
+ ]
+}

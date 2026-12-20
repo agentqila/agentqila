@@ -1,0 +1,27 @@
+{
+ "name": "tool calls and outputs after a user message do not start one",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "q"
+    },
+    {
+     "type": "function_call",
+     "call_id": "c",
+     "name": "f",
+     "arguments": "{}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c",
+     "output": "o"
+    }
+   ]
+  }
+ },
+ "out": false
+}

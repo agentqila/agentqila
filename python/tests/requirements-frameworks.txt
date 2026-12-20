@@ -1,0 +1,29 @@
+# Dev-only framework packages for the framework middleware compat tests (C3 R5, FM29; plan 2026-10-24).
+# Never a dependency of context-compiler itself (FM26). Install: python -m pip install -r python/tests/requirements-frameworks.txt
+# Pinned to the versions the suites last passed with. The oldest supported release of each (FM28) is
+# embedded_frameworks.SUPPORTED[...]['min']; scripts/fw_compat.py installs min and latest into isolated venvs.
+
+# Task 4: LangChain v1 + LangGraph (python/tests/test_fw_langchain.py). Installed 2026-10-25 (latest = planning, 3a):
+#   langchain-core 1.7.0, langgraph-prebuilt 1.1.1, langgraph-checkpoint 4.3.0 come with these.
+#   langchain-anthropic 1.7.6 requires anthropic>=0.120,<2: it installs anthropic 1.17.0 over a newer 2.x.
+langchain==1.4.7
+langgraph==1.2.17
+langchain-anthropic==1.7.6
+langchain-openai==1.7.2
+
+# Task 6: OpenAI Agents SDK (python/tests/test_fw_openai_agents.py). Installed 2026-10-29 into the test venv; it brings
+#   griffelib, websockets, requests; openai stays at the version already installed (>= 2).
+openai-agents==0.24.0
+
+# Task 9: Claude Agent SDK (python/tests/test_fw_claude_agent.py). Installed 2026-10-29 into the test venv; bundles the
+#   Claude Code CLI 2.1.310 (the `slow` tests run it for real against the relay with a fake provider and a fake key).
+claude-agent-sdk==0.2.174
+
+# Task 12: Strands Agents (python/tests/test_fw_strands.py). Installed 2026-10-29 into the test venv. The extras pull
+#   anthropic 0.125 and openai 2.54 (strands pins them below the versions the other suites use): after installing,
+#   restore `anthropic==2.1.0 openai==3.37.0 mcp==2.3.0`; strands 1.62.0 runs on those (the suite passes there).
+strands-agents[anthropic,openai]==1.62.0
+
+# Task 13 recipes (python/tests/test_fw_recipes.py). They cannot share one environment (openai 3 vs openai<3):
+#   env A: pydantic-ai-slim[anthropic,openai]==2.61.0
+#   env B: llama-index-core==0.14.25 llama-index-llms-openai==0.8.3 llama-index-llms-anthropic==0.12.3

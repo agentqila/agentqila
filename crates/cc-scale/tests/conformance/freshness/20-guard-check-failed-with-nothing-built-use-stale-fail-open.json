@@ -1,0 +1,16 @@
+{
+ "name": "guard: check failed with nothing built: use stale (fail open)",
+ "op": "freshness",
+ "in": {
+  "built": false,
+  "listener_healthy": true,
+  "invalidated": false,
+  "confirm_age_s": null,
+  "check": "failed",
+  "fail_open": true
+ },
+ "out": {
+  "action": "use",
+  "stale": true
+ }
+}

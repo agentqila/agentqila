@@ -1,0 +1,57 @@
+{{- $v := .Values -}}
+{{- if $v.demoPostgres.enabled }}
+# NOT FOR PRODUCTION. One Postgres pod on an emptyDir: every restart loses all data. No backup, no HA, no TLS.
+# For a trial cluster only. Production: a managed Postgres or an operator (docs/deployment/kubernetes.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "aq.fullname" . }}-demo-postgres
+  labels: {{- include "aq.labels" . | nindent 4 }}
+    app.kubernetes.io/component: demo-postgres
+    agentqila.dev/not-for-production: "true"
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {{- include "aq.selector" (dict "ctx" . "component" "demo-postgres") | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "aq.selector" (dict "ctx" . "component" "demo-postgres") | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 70, runAsGroup: 70, fsGroup: 70, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: postgres
+          image: {{ $v.demoPostgres.image }}
+          env:
+            - {name: POSTGRES_USER, value: agentqila}
+            - {name: POSTGRES_DB, value: agentqila}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: {{ $v.secrets.existingSecret }}, key: {{ $v.demoPostgres.passwordKey }}}}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          ports: [{name: pg, containerPort: 5432}]
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "agentqila"]}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: run, mountPath: /var/run/postgresql}
+      volumes:
+        - {name: data, emptyDir: {}}
+        - {name: run, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "aq.fullname" . }}-demo-postgres
+  labels: {{- include "aq.labels" . | nindent 4 }}
+    agentqila.dev/not-for-production: "true"
+spec:
+  selector: {{- include "aq.selector" (dict "ctx" . "component" "demo-postgres") | nindent 4 }}
+  ports: [{name: pg, port: 5432, targetPort: pg}]
+{{- end }}

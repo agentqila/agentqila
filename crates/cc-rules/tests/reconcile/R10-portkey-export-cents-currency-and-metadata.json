@@ -1,0 +1,97 @@
+{
+ "name": "portkey export cents currency and metadata",
+ "steps": [
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "portkey",
+    "page": "{\"id\": \"pk-1\", \"trace_id\": \"trace-a\", \"metadata\": {\"cc_request_id\": \"req_1\", \"_user\": \"alice-user\", \"team\": \"team-y\"}, \"cost\": 1.5, \"cost_currency\": \"USD\", \"ai_model\": \"gpt-4o\", \"req_units\": 1000, \"res_units\": 50, \"created_at\": \"2026-10-12T04:30:00.000Z\", \"request\": {\"messages\": \"SECRET PROMPT\"}, \"response\": \"SECRET ANSWER\"}\n{\"id\": \"pk-2\", \"metadata\": \"{\\\"cc_request_id\\\": \\\"req_2\\\"}\", \"cost\": 2, \"cost_currency\": \"EUR\", \"ai_model\": \"gpt-4o\", \"req_units\": 10, \"res_units\": 1, \"created_at\": \"2026-10-12T04:30:00Z\"}\n{\"id\": \"pk-3\", \"cost\": \"1.5\", \"cost_currency\": \"usd\", \"ai_model\": \"gpt-4o\", \"req_units\": 10, \"res_units\": 1, \"created_at\": \"2026-10-12T04:30:00Z\"}\n{not json\n\n{\"id\": \"pk-6\", \"cost\": 5e-05, \"ai_model\": \"gpt-4o\", \"req_units\": 10.0, \"res_units\": 1, \"created_at\": \"2026-10-12T04:30:00Z\", \"cache_status\": \"SEMANTIC HIT\"}\n{\"id\": \"pk-7\", \"cost\": -1, \"ai_model\": \"gpt-4o\", \"created_at\": \"2026-10-12T04:30:00Z\"}\n"
+   },
+   "expect": {
+    "rows": [
+     {
+      "gw_id": "pk-1",
+      "call_id": "trace-a",
+      "cc_request_id": "req_1",
+      "model": "gpt-4o",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 15000,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "pk-2",
+      "cc_request_id": "req_2",
+      "model": "gpt-4o",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "currency"
+     },
+     {
+      "gw_id": "pk-3",
+      "model": "gpt-4o",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     },
+     {
+      "gw_id": "pk-6",
+      "model": "gpt-4o",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 1,
+      "cache_hit": true,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "pk-7",
+      "model": "gpt-4o",
+      "input_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     }
+    ],
+    "rejected": {
+     "invalid_row": 1
+    },
+    "page": null,
+    "total_pages": null
+   },
+   "forbidden": [
+    "SECRET",
+    "alice-user",
+    "team-y"
+   ]
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "portkey",
+    "page": ""
+   },
+   "expect": {
+    "rows": [],
+    "rejected": {},
+    "page": null,
+    "total_pages": null
+   }
+  }
+ ]
+}

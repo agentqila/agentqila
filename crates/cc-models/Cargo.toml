@@ -1,0 +1,13 @@
+[package]
+name = "cc-models"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Model connections and model roles: what a model connection is, which job (role) each is bound to, what data it may see, what it costs, and when a small model is worth it"
+
+[dependencies]
+serde_json = "1"
+regex = "1"
+cc-safety = { path = "../cc-safety" }
+cc-catalog = { path = "../cc-catalog" }

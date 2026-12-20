@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses a count larger than the input",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16affff0300"
+ },
+ "out": {
+  "error": "truncated"
+ }
+}

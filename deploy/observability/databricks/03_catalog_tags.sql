@@ -1,0 +1,32 @@
+-- Unity Catalog tags: each silver column's catalogued field and export class (docs/telemetry-datasheet.md).
+-- Re-run after the silver tables are replaced.
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN client SET TAGS ('cc_field' = 'cc.client', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN provider SET TAGS ('cc_field' = 'gen_ai.provider.name', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN model SET TAGS ('cc_field' = 'gen_ai.request.model', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN token_type SET TAGS ('cc_field' = 'gen_ai.token.type', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN outcome SET TAGS ('cc_field' = 'cc.outcome', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN component SET TAGS ('cc_field' = 'cc.component', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN action SET TAGS ('cc_field' = 'cc.action', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN tool SET TAGS ('cc_field' = 'cc.tool', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN command_class SET TAGS ('cc_field' = 'cc.command_class', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN tool_outcome SET TAGS ('cc_field' = 'cc.tool.outcome', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN guard_rule SET TAGS ('cc_field' = 'cc.guard.rule', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN guard_trigger SET TAGS ('cc_field' = 'cc.guard.trigger', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN guard_mode SET TAGS ('cc_field' = 'cc.guard.mode', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN guard_outcome SET TAGS ('cc_field' = 'cc.guard.outcome', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.metric_points ALTER COLUMN guard_action SET TAGS ('cc_field' = 'cc.guard.action', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN event_name SET TAGS ('cc_field' = 'event.name', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN client SET TAGS ('cc_field' = 'cc.client', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN client_version SET TAGS ('cc_field' = 'cc.client.version', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN tool SET TAGS ('cc_field' = 'cc.tool', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN command_class SET TAGS ('cc_field' = 'cc.command_class', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN tool_outcome SET TAGS ('cc_field' = 'cc.tool.outcome', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN gap_ms SET TAGS ('cc_field' = 'cc.tool.gap_ms', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN guard_rule SET TAGS ('cc_field' = 'cc.guard.rule', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN guard_trigger SET TAGS ('cc_field' = 'cc.guard.trigger', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN guard_action SET TAGS ('cc_field' = 'cc.guard.action', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN guard_mode SET TAGS ('cc_field' = 'cc.guard.mode', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN guard_outcome SET TAGS ('cc_field' = 'cc.guard.outcome', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN guard_actions SET TAGS ('cc_field' = 'cc.guard.actions', 'cc_export_class' = 'public');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN run_pseudonym SET TAGS ('cc_field' = 'cc.run.id', 'cc_export_class' = 'pseudonymized');
+ALTER TABLE cc_otel.silver.log_records ALTER COLUMN run_pseudonym COMMENT 'HMAC-SHA256 pseudonym of the run id (16 hex); the key never leaves the producing machine';

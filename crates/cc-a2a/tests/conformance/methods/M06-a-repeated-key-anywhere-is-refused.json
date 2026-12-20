@@ -1,0 +1,30 @@
+{
+ "name": "a repeated key anywhere is refused",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"SendMessage\",\"params\":{\"message\":{\"role\":\"user\",\"role\":\"agent\"}}}",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "action": "refuse",
+  "code": -32600,
+  "reason": "duplicate_key"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"GetTask\",\"method\":\"ListTasks\"}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "refuse",
+    "reason": "duplicate_key"
+   }
+  }
+ ]
+}

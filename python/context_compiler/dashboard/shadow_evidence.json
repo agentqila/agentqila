@@ -1,0 +1,294 @@
+{
+ "cells": {
+  "code/bm25_select": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "code/dedup": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "code/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "diff/bm25_select": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 6.57,
+   "verdict": "unproven"
+  },
+  "diff/dedup": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 6.54,
+   "verdict": "unproven"
+  },
+  "diff/whitespace_minify": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 6.56,
+   "verdict": "unproven"
+  },
+  "document/bm25_select": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 90.52,
+   "verdict": "blind"
+  },
+  "document/dedup": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "document/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "filler_prose/bm25_select": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 90.65,
+   "verdict": "blind"
+  },
+  "filler_prose/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "grep_hits/bm25_select": {
+   "default": "never",
+   "delta_points": -77.5,
+   "tasks": 40,
+   "tokens_saved_pct": 82.87,
+   "verdict": "loss"
+  },
+  "grep_hits/dedup": {
+   "default": "never",
+   "delta_points": -5.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "unproven"
+  },
+  "grep_hits/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "unproven"
+  },
+  "html/bm25_select": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 90.34,
+   "verdict": "blind"
+  },
+  "html/html_extract": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 31.76,
+   "verdict": "blind"
+  },
+  "html/whitespace_minify": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 31.86,
+   "verdict": "blind"
+  },
+  "json/bm25_select": {
+   "default": "never",
+   "delta_points": -75.0,
+   "tasks": 40,
+   "tokens_saved_pct": 95.45,
+   "verdict": "loss"
+  },
+  "json/json_toon": {
+   "default": "shadow_only",
+   "delta_points": -5.0,
+   "tasks": 40,
+   "tokens_saved_pct": 64.05,
+   "verdict": "blind"
+  },
+  "json/whitespace_minify": {
+   "default": "shadow_only",
+   "delta_points": -2.5,
+   "tasks": 40,
+   "tokens_saved_pct": 64.05,
+   "verdict": "blind"
+  },
+  "json_records/bm25_select": {
+   "default": "never",
+   "delta_points": -70.0,
+   "tasks": 40,
+   "tokens_saved_pct": 97.11,
+   "verdict": "loss"
+  },
+  "json_records/json_toon": {
+   "default": "always_on",
+   "delta_points": 5.0,
+   "tasks": 40,
+   "tokens_saved_pct": 49.91,
+   "verdict": "safe"
+  },
+  "json_records/whitespace_minify": {
+   "default": "shadow_only",
+   "delta_points": 6.25,
+   "tasks": 16,
+   "tokens_saved_pct": 49.89,
+   "verdict": "unproven"
+  },
+  "log_repeats/bm25_select": {
+   "default": "shadow_only",
+   "delta_points": -7.5,
+   "tasks": 40,
+   "tokens_saved_pct": 87.41,
+   "verdict": "blind"
+  },
+  "log_repeats/dedup": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "log_repeats/log_collapse": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 31.23,
+   "verdict": "blind"
+  },
+  "log_repeats/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "log_unique/bm25_select": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 86.51,
+   "verdict": "blind"
+  },
+  "log_unique/dedup": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "log_unique/log_collapse": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "log_unique/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "stack_trace/bm25_select": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 91.96,
+   "verdict": "blind"
+  },
+  "stack_trace/dedup": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "stack_trace/log_collapse": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "stack_trace/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "table/bm25_select": {
+   "default": "never",
+   "delta_points": -87.5,
+   "tasks": 40,
+   "tokens_saved_pct": 87.71,
+   "verdict": "loss"
+  },
+  "table/json_toon": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "table/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "text/bm25_select": {
+   "default": "shadow_only",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 90.52,
+   "verdict": "blind"
+  },
+  "text/dedup": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 16,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  },
+  "text/whitespace_minify": {
+   "default": "never",
+   "delta_points": 0.0,
+   "tasks": 40,
+   "tokens_saved_pct": 0.0,
+   "verdict": "blind"
+  }
+ },
+ "label": "SYNTHETIC tasks, one model (claude-haiku-5-5); evidence, not a measurement of real traffic",
+ "readme": "docs/evidence/2026-11-05-compression-matrix-haiku/README.md",
+ "source": "docs/evidence/2026-11-05-compression-matrix-haiku/phase1.json"
+}

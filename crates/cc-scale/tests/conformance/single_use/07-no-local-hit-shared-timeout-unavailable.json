@@ -1,0 +1,11 @@
+{
+ "name": "no local hit, shared timeout: unavailable",
+ "op": "single_use",
+ "in": {
+  "local_hit": false,
+  "shared": "timeout"
+ },
+ "out": {
+  "outcome": "unavailable"
+ }
+}

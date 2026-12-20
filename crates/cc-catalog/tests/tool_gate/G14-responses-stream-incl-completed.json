@@ -1,0 +1,193 @@
+{
+ "name": "Responses stream: item added/done replaced, argument events dropped, response.completed fixed",
+ "shape": "openai_responses",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "events": [
+  {
+   "payload": {
+    "type": "response.created",
+    "sequence_number": 0,
+    "response": {
+     "id": "r",
+     "output": []
+    }
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.output_item.added",
+    "sequence_number": 1,
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc_1",
+     "call_id": "call_1",
+     "name": "refund_payment",
+     "arguments": ""
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "response.output_item.added",
+      "data": {
+       "type": "response.output_item.added",
+       "sequence_number": 1,
+       "output_index": 0,
+       "item": {
+        "type": "message",
+        "role": "assistant",
+        "content": [
+         {
+          "type": "output_text",
+          "text": "[AgentQila: the call to tool \"refund_payment\" was withheld: it is not permitted in this workspace (no_grant)]",
+          "annotations": []
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "withheld": [
+     {
+      "key": "refund_payment"
+     }
+    ]
+   }
+  },
+  {
+   "payload": {
+    "type": "response.function_call_arguments.delta",
+    "sequence_number": 2,
+    "output_index": 0,
+    "item_id": "fc_1",
+    "delta": "{\"amount\""
+   },
+   "expect": {
+    "action": "drop"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.function_call_arguments.done",
+    "sequence_number": 3,
+    "output_index": 0,
+    "item_id": "fc_1",
+    "arguments": "{\"amount\":1}"
+   },
+   "expect": {
+    "action": "drop"
+   }
+  },
+  {
+   "payload": {
+    "type": "response.output_item.done",
+    "sequence_number": 4,
+    "output_index": 0,
+    "item": {
+     "type": "function_call",
+     "id": "fc_1",
+     "call_id": "call_1",
+     "name": "refund_payment",
+     "arguments": "{\"amount\":1}"
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "response.output_item.done",
+      "data": {
+       "item": {
+        "type": "message",
+        "role": "assistant",
+        "content": [
+         {
+          "type": "output_text",
+          "text": "[AgentQila: the call to tool \"refund_payment\" was withheld: it is not permitted in this workspace (no_grant)]",
+          "annotations": []
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "withheld": []
+   }
+  },
+  {
+   "payload": {
+    "type": "response.completed",
+    "sequence_number": 5,
+    "response": {
+     "id": "r",
+     "status": "completed",
+     "output": [
+      {
+       "type": "function_call",
+       "id": "fc_1",
+       "call_id": "call_1",
+       "name": "refund_payment",
+       "arguments": "{\"amount\":1}"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "response.completed",
+      "data": {
+       "response": {
+        "status": "completed",
+        "output": [
+         {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+           {
+            "type": "output_text",
+            "text": "[AgentQila: the call to tool \"refund_payment\" was withheld: it is not permitted in this workspace (no_grant)]",
+            "annotations": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "withheld": []
+   }
+  }
+ ],
+ "finish": {
+  "replaced": 1,
+  "withheld": [
+   {
+    "key": "refund_payment"
+   }
+  ]
+ }
+}

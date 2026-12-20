@@ -1,0 +1,25 @@
+{
+  "about": "Transfer 3: blocked when the recipient is not listed, when the package has expired, when its integrity check fails, and when its version is unknown.",
+  "config": {"project": "local", "deployment": "local", "client": "sdk", "provider": "generic", "roles": {}},
+  "key_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+  "policy": null,
+  "steps": [
+    {"seal": {"package_id": "p1", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "i1", "content": "Deploy window is 02:00 UTC."}]}, "now": 100, "as": "p1"},
+    {"import": "p1", "recipient": "agent-c", "now": 110,
+     "expect": {"verdict": "block", "verified": true, "reasons": ["recipient_not_listed"], "rules": ["builtin.recipient_not_listed@1"],
+                "released_contains": [], "record_excludes": ["Deploy window"]}},
+    {"seal": {"package_id": "p2", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "i1", "content": "Deploy window is 02:00 UTC."}]}, "now": 100, "as": "p2"},
+    {"import": "p2", "recipient": "agent-b", "now": 700,
+     "expect": {"verdict": "block", "verified": true, "reasons": ["expired"], "rules": ["builtin.expired@1"]}},
+    {"seal": {"package_id": "p3", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "i1", "content": "Deploy window is 02:00 UTC."}]}, "now": 100, "as": "p3"},
+    {"modify": "p3", "set": {"/items/0/content": "Deploy window is 03:00 UTC."}, "as": "p3x"},
+    {"import": "p3x", "recipient": "agent-b", "now": 110,
+     "expect": {"verdict": "block", "verified": false, "reasons": ["integrity_failed"], "rules": ["builtin.integrity_failed@1"],
+                "record_excludes": ["Deploy window"]}},
+    {"import": {"raw": {"version": 3, "package_id": "p9"}}, "recipient": "agent-b", "now": 110,
+     "expect": {"verdict": "block", "verified": false, "reasons": ["unsupported_version"]}}
+  ]
+}

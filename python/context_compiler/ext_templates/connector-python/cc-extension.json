@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "0.1.0",
+  "description": "An out-of-process connector: receives signed events over HTTP.",
+  "license": "Apache-2.0",
+  "publisher": { "id": "{{publisher}}", "name": "{{publisher}}" },
+  "kind": "connector",
+  "maturity": "experimental",
+  "compat": { "context_compiler": ">=0.2 <1.0", "contract": 1 },
+  "permissions": [
+    "connector.sink",
+    "data.read:runs_metadata",
+    "egress:127.0.0.1",
+    "secret.ref:MY_EXT_SECRET"
+  ],
+  "remote": {
+    "endpoint": "http://127.0.0.1:8799",
+    "secret_ref": "env:MY_EXT_SECRET",
+    "timeout_ms": 2000
+  }
+}

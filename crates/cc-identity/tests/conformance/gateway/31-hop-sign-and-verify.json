@@ -1,0 +1,76 @@
+{
+ "name": "a hop marker signs v1.<request_id>.<iat> and verifies within 60 s",
+ "op": "gateway_hop_sign",
+ "in": {
+  "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "iat": 1700000000
+ },
+ "out": {
+  "ok": true,
+  "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ"
+ },
+ "also": [
+  {
+   "op": "gateway_hop_verify",
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": true,
+    "relay_of": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "iat": 1700000000
+   }
+  },
+  {
+   "op": "gateway_hop_verify",
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ",
+    "now": 1699999940
+   },
+   "out": {
+    "ok": true,
+    "valid": true,
+    "relay_of": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "iat": 1700000000
+   }
+  },
+  {
+   "in": {
+    "key": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA==",
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "iat": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "error": "weak_secret"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "request_id": "a.b",
+    "iat": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "iat": -1
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

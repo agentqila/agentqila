@@ -1,0 +1,38 @@
+{
+ "name": "configuration fields are never slots",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "gpt-5",
+   "user": "u-1",
+   "safety_identifier": "s-1",
+   "prompt_cache_key": "k",
+   "tools": [
+    {
+     "type": "function",
+     "name": "f",
+     "description": "does f",
+     "parameters": {
+      "type": "object"
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "reasoning": {
+    "effort": "low"
+   },
+   "previous_response_id": "resp_1",
+   "conversation": "conv_1",
+   "include": [
+    "reasoning.encrypted_content"
+   ]
+  }
+ },
+ "out": []
+}

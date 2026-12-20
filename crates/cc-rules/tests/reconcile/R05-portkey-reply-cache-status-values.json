@@ -1,0 +1,131 @@
+{
+ "name": "portkey reply cache status values",
+ "steps": [
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": [
+     [
+      "x-portkey-cache-status",
+      "SEMANTIC HIT"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": true,
+    "cache_status": "semantic_hit"
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": [
+     [
+      "x-portkey-cache-status",
+      "MISS"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": "miss"
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": [
+     [
+      "x-portkey-cache-status",
+      "semantic miss"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": "semantic_miss"
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": [
+     [
+      "x-portkey-cache-status",
+      "REFRESH"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": "refresh"
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": [
+     [
+      "x-portkey-cache-status",
+      "DISABLED"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": "disabled"
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": [
+     [
+      "x-portkey-cache-status",
+      "HIT!"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": "unknown"
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "helicone",
+    "headers": []
+   },
+   "expect_error": "unknown_kind"
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": {
+     "x-portkey-trace-id": "t"
+    }
+   },
+   "expect_error": "invalid_headers"
+  }
+ ]
+}

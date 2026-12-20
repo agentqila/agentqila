@@ -1,0 +1,78 @@
+{
+ "name": "file_search_call: queries are tool inputs; result text is rag; ids, scores and attributes are not text",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "file_search_call",
+     "id": "fs_1",
+     "queries": [
+      "q one",
+      "q two"
+     ],
+     "results": [
+      {
+       "file_id": "file_1",
+       "filename": "a.md",
+       "score": 0.9,
+       "attributes": {
+        "k": "v"
+       },
+       "text": "chunk of a.md"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "queries",
+    0
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "q one"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "queries",
+    1
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "q two"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "results",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "chunk of a.md"
+  }
+ ]
+}

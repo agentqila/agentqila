@@ -1,0 +1,88 @@
+{
+ "name": "anthropic: text and tool_use input values, thinking skipped",
+ "op": "reply_slots",
+ "in": {
+  "family": "anthropic",
+  "reply": {
+   "id": "msg_01",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-sonnet-4-5",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "plan",
+     "signature": "s"
+    },
+    {
+     "type": "text",
+     "text": "Running the tests."
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_9",
+     "name": "Bash",
+     "input": {
+      "command": "pytest -q",
+      "description": "",
+      "env": {
+       "TOKEN": "abc"
+      }
+     }
+    }
+   ],
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 10,
+    "output_tokens": 5
+   }
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "content",
+    1,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Running the tests."
+  },
+  {
+   "path": [
+    "content",
+    2,
+    "input",
+    "command"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "pytest -q"
+  },
+  {
+   "path": [
+    "content",
+    2,
+    "input",
+    "env",
+    "TOKEN"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "abc"
+  }
+ ]
+}

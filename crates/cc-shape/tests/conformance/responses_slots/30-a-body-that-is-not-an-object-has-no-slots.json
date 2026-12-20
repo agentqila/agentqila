@@ -1,0 +1,11 @@
+{
+ "name": "a body that is not an object has no slots",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": [
+   "x"
+  ]
+ },
+ "out": []
+}

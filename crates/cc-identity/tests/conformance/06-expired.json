@@ -1,0 +1,75 @@
+{
+ "name": "a token past exp plus the 60 s skew is expired",
+ "request": {
+  "v": 1,
+  "op": "jwt_validate",
+  "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMTExMTExMTEtMjIyMi0zMzMzLTQ0NDQtNTU1NTU1NTU1NTU1L3YyLjAiLCJhdWQiOiJjYy1jbGllbnQtMSIsImlhdCI6MTc4OTk5OTk5MCwibmJmIjoxNzg5OTk5OTkwLCJleHAiOjE3ODk5OTk4ODAsInN1YiI6InN1Yi1hbGljZSIsIm9pZCI6Im9pZC1hbGljZSIsInRpZCI6IjExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NSIsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiQWxpY2UgRXhhbXBsZSIsInByZWZlcnJlZF91c2VybmFtZSI6ImFsaWNlQGV4YW1wbGUuY29tIiwiZ3JvdXBzIjpbImdycC1maW4iLCJncnAtb3BzIl0sIm5vbmNlIjoibm9uY2UtMSIsInZlciI6IjIuMCJ9.a9ovyEXaJWBndl8c2HRjXA0oOXtPUKyFxIqnQLcW84MRxzOhFhCRCLyq9xVLxeY7PzWlbcBgS2yyEzsTdygma09dPHbSUOemyHz3UWFATdh71mXKz5n049SPLN-tqHjOTZjTWxkq2s6vTptIDElWR_eVvE15jRuk3xkiZTMwijcF3-kotht9xP0smSJhQtZBQ061SAiACZKl6eHnlLzcXK_6wpWizom3DJG3lO6OGy6ryBFj6wB__C9QMd8yFGnNZxJhDqJvnXbNvXEXZLyK9Zwjp-a4J0vEHmGB829TyagySHBJeO1HqoBuK9Jo1N70bCGdZqK37ypme_KEEli8qg",
+  "jwks": {
+   "keys": [
+    {
+     "kty": "RSA",
+     "use": "sig",
+     "kid": "k1",
+     "alg": "RS256",
+     "n": "xxTqEmEAll5eYGypjFqdopdvUhuSTwmWH8ECK6hXrJFJjr8zXBnLZ4nqe3YWxiMy_pGS5y8SxmAalyz_IphRAnmLPciRoBveUNDY2LzHKx70UAyPTPIB2WHNt6NHNZ2W1icJa2kgerDSgAgXNjAJAkfs2y0CCNx4eOjUOof60HH6VXFgeF2h-jE0J7y0niDHZ5b00ugwrfgTuzyDCNbyUOrhzbGxZF_d-9DJWZGcyUjdbVYzglZK_MYtuCVYSTYm1aJvvZJ-5NCBno9iqBaJpSUBvbvA-nckwL94_S2XcNZNgXLAv4p0vUTOtMipKjcj4i52JDA1uuHuOjqmkegfXw",
+     "e": "AQAB"
+    },
+    {
+     "kty": "RSA",
+     "use": "sig",
+     "kid": "k2",
+     "alg": "RS256",
+     "n": "no7bmjiuyzlm1ynAVGmYSWHdiqyzPZAgudp-pOj0FVag4kkfqnykjLglaRKbT5sclam3vjJShP4KCQYNNAsa4NZw0_gOvNyxQknRUh2d9O8bb5iPFdRCsa54PJyuMbA_wtI39sQtFRVKoN3ZuV75aok__6j2b7_fh_0vEy68_Yd-5DjQ4JNv4T7MoEhuy7CmDCLmCD_UBwHPBsmu4lkCcxt7zRe0ijsdNb7Pm7ne5W0jahx81_9R31GN9YgqRNZKpdI9RvEv8c3rOwzRhnK6myZNVJ4EU98QZkqy2M1o5JM2Q6cS33XrXEkmdcdjG1K1zgqgeugycEaDTSHV8A_oDw",
+     "e": "AQAB"
+    }
+   ]
+  },
+  "issuer": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+  "audience": "cc-client-1",
+  "nonce": "nonce-1",
+  "now": 1790000000
+ },
+ "expect": {
+  "ok": true,
+  "valid": false,
+  "reason": "expired"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "jwt_validate",
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMTExMTExMTEtMjIyMi0zMzMzLTQ0NDQtNTU1NTU1NTU1NTU1L3YyLjAiLCJhdWQiOiJjYy1jbGllbnQtMSIsImlhdCI6MTc4OTk5OTk5MCwibmJmIjoxNzg5OTk5OTkwLCJleHAiOjE3ODk5OTk5MzksInN1YiI6InN1Yi1hbGljZSIsIm9pZCI6Im9pZC1hbGljZSIsInRpZCI6IjExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NSIsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiQWxpY2UgRXhhbXBsZSIsInByZWZlcnJlZF91c2VybmFtZSI6ImFsaWNlQGV4YW1wbGUuY29tIiwiZ3JvdXBzIjpbImdycC1maW4iLCJncnAtb3BzIl0sIm5vbmNlIjoibm9uY2UtMSIsInZlciI6IjIuMCJ9.NoX7-4dLFGELIhT1i23uUE-_e25mg0A2tPPjIA18X7bQGjTfVoszd9CtHm3MIaOrcDj9B0_lM6cH-E2l7Bb-96a32PjaeGfNCksj3iiCxRTaUrX9NGs5MlSRbEuxBLWUvjJX3oE02AelRK7-QkZPiaEMJWXp4WG7hkYtncj7qbmPqS9RBRDQKnNs_RFy-hEvjTznHZHT4ETWBkAGP9_O2yket_K_OUKzJk-au0H9zS5E1QJ7qLsrtVPox-Whh5acvHlqZ0YkVoS9jg361PPtBOv6_vQXY1hizsfZ6v9MQPfTUf0ivzYsxeqCgS3-ldyhm9dfD4R-iRQ7RcxYJZ9Niw",
+    "jwks": {
+     "keys": [
+      {
+       "kty": "RSA",
+       "use": "sig",
+       "kid": "k1",
+       "alg": "RS256",
+       "n": "xxTqEmEAll5eYGypjFqdopdvUhuSTwmWH8ECK6hXrJFJjr8zXBnLZ4nqe3YWxiMy_pGS5y8SxmAalyz_IphRAnmLPciRoBveUNDY2LzHKx70UAyPTPIB2WHNt6NHNZ2W1icJa2kgerDSgAgXNjAJAkfs2y0CCNx4eOjUOof60HH6VXFgeF2h-jE0J7y0niDHZ5b00ugwrfgTuzyDCNbyUOrhzbGxZF_d-9DJWZGcyUjdbVYzglZK_MYtuCVYSTYm1aJvvZJ-5NCBno9iqBaJpSUBvbvA-nckwL94_S2XcNZNgXLAv4p0vUTOtMipKjcj4i52JDA1uuHuOjqmkegfXw",
+       "e": "AQAB"
+      },
+      {
+       "kty": "RSA",
+       "use": "sig",
+       "kid": "k2",
+       "alg": "RS256",
+       "n": "no7bmjiuyzlm1ynAVGmYSWHdiqyzPZAgudp-pOj0FVag4kkfqnykjLglaRKbT5sclam3vjJShP4KCQYNNAsa4NZw0_gOvNyxQknRUh2d9O8bb5iPFdRCsa54PJyuMbA_wtI39sQtFRVKoN3ZuV75aok__6j2b7_fh_0vEy68_Yd-5DjQ4JNv4T7MoEhuy7CmDCLmCD_UBwHPBsmu4lkCcxt7zRe0ijsdNb7Pm7ne5W0jahx81_9R31GN9YgqRNZKpdI9RvEv8c3rOwzRhnK6myZNVJ4EU98QZkqy2M1o5JM2Q6cS33XrXEkmdcdjG1K1zgqgeugycEaDTSHV8A_oDw",
+       "e": "AQAB"
+      }
+     ]
+    },
+    "issuer": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+    "audience": "cc-client-1",
+    "nonce": "nonce-1",
+    "now": 1790000000
+   },
+   "expect": {
+    "ok": true,
+    "valid": false,
+    "reason": "expired"
+   }
+  }
+ ]
+}

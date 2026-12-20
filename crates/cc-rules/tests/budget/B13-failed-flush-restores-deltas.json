@@ -1,0 +1,173 @@
+{
+ "name": "a failed flush restores its deltas",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "prices": {
+  "models": [
+   [
+    "claude-opus-5-5",
+    {
+     "input": 4.0,
+     "output": 20.0,
+     "cached_input": 0.2,
+     "cache_write": 5.0
+    }
+   ],
+   [
+    "gpt-4o",
+    {
+     "input": 2.5,
+     "output": 10.0,
+     "cached_input": 1.25
+    }
+   ]
+  ],
+  "default": {
+   "input": 3.0,
+   "output": 15.0,
+   "cached_input": 0.3
+  }
+ },
+ "steps": [
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 0
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "charge",
+   "args": {
+    "workspace": "ws_support",
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input_tokens": 1000000,
+     "output_tokens": 0
+    },
+    "now": 1791779400
+   },
+   "expect": 4000000
+  },
+  {
+   "call": "charge",
+   "args": {
+    "workspace": "ws_finance",
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input_tokens": 1000000,
+     "output_tokens": 0
+    },
+    "now": 1791779400
+   },
+   "expect": 4000000
+  },
+  {
+   "call": "take_deltas",
+   "args": {},
+   "expect": [
+    {
+     "workspace": "ws_finance",
+     "period": "2026-10",
+     "micros": 4000000,
+     "requests": 1
+    },
+    {
+     "workspace": "ws_support",
+     "period": "2026-10",
+     "micros": 4000000,
+     "requests": 1
+    }
+   ]
+  },
+  {
+   "call": "take_deltas",
+   "args": {},
+   "expect": []
+  },
+  {
+   "call": "restore_deltas",
+   "args": {
+    "deltas": [
+     {
+      "workspace": "ws_finance",
+      "period": "2026-10",
+      "micros": 4000000,
+      "requests": 1
+     },
+     {
+      "workspace": "ws_support",
+      "period": "2026-10",
+      "micros": 4000000,
+      "requests": 1
+     }
+    ]
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779401
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within",
+    "spent_micros": 4000000
+   }
+  },
+  {
+   "call": "take_deltas",
+   "args": {},
+   "expect": [
+    {
+     "workspace": "ws_finance",
+     "period": "2026-10",
+     "micros": 4000000,
+     "requests": 1
+    },
+    {
+     "workspace": "ws_support",
+     "period": "2026-10",
+     "micros": 4000000,
+     "requests": 1
+    }
+   ]
+  },
+  {
+   "call": "restore_deltas",
+   "args": {
+    "deltas": [
+     {
+      "workspace": "ws_support",
+      "period": "2026-10",
+      "micros": -1,
+      "requests": 1
+     }
+    ]
+   },
+   "expect_error": true
+  }
+ ]
+}

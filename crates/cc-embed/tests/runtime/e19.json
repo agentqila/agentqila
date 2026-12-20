@@ -1,0 +1,222 @@
+{
+ "id": "e19",
+ "name": "openai json tool message compressed to toon",
+ "family": "openai",
+ "route": "/v1/chat/completions",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "Search the docs.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "q": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:e19] List the items."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_e19",
+      "type": "function",
+      "function": {
+       "name": "search_docs",
+       "arguments": "{\"q\": \"x\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_e19",
+    "content": "[{\"id\": 0, \"name\": \"item0\", \"status\": \"retry\", \"qty\": 0}, {\"id\": 1, \"name\": \"item1\", \"status\": \"ok\", \"qty\": 3}, {\"id\": 2, \"name\": \"item2\", \"status\": \"ok\", \"qty\": 6}, {\"id\": 3, \"name\": \"item3\", \"status\": \"retry\", \"qty\": 9}, {\"id\": 4, \"name\": \"item4\", \"status\": \"ok\", \"qty\": 12}, {\"id\": 5, \"name\": \"item5\", \"status\": \"ok\", \"qty\": 15}, {\"id\": 6, \"name\": \"item6\", \"status\": \"retry\", \"qty\": 18}, {\"id\": 7, \"name\": \"item7\", \"status\": \"ok\", \"qty\": 21}, {\"id\": 8, \"name\": \"item8\", \"status\": \"ok\", \"qty\": 24}, {\"id\": 9, \"name\": \"item9\", \"status\": \"retry\", \"qty\": 27}, {\"id\": 10, \"name\": \"item10\", \"status\": \"ok\", \"qty\": 30}, {\"id\": 11, \"name\": \"item11\", \"status\": \"ok\", \"qty\": 33}, {\"id\": 12, \"name\": \"item12\", \"status\": \"retry\", \"qty\": 36}, {\"id\": 13, \"name\": \"item13\", \"status\": \"ok\", \"qty\": 39}, {\"id\": 14, \"name\": \"item14\", \"status\": \"ok\", \"qty\": 42}, {\"id\": 15, \"name\": \"item15\", \"status\": \"retry\", \"qty\": 45}, {\"id\": 16, \"name\": \"item16\", \"status\": \"ok\", \"qty\": 48}, {\"id\": 17, \"name\": \"item17\", \"status\": \"ok\", \"qty\": 51}, {\"id\": 18, \"name\": \"item18\", \"status\": \"retry\", \"qty\": 54}, {\"id\": 19, \"name\": \"item19\", \"status\": \"ok\", \"qty\": 57}, {\"id\": 20, \"name\": \"item20\", \"status\": \"ok\", \"qty\": 60}, {\"id\": 21, \"name\": \"item21\", \"status\": \"retry\", \"qty\": 63}, {\"id\": 22, \"name\": \"item22\", \"status\": \"ok\", \"qty\": 66}, {\"id\": 23, \"name\": \"item23\", \"status\": \"ok\", \"qty\": 69}, {\"id\": 24, \"name\": \"item24\", \"status\": \"retry\", \"qty\": 72}, {\"id\": 25, \"name\": \"item25\", \"status\": \"ok\", \"qty\": 75}, {\"id\": 26, \"name\": \"item26\", \"status\": \"ok\", \"qty\": 78}, {\"id\": 27, \"name\": \"item27\", \"status\": \"retry\", \"qty\": 81}, {\"id\": 28, \"name\": \"item28\", \"status\": \"ok\", \"qty\": 84}, {\"id\": 29, \"name\": \"item29\", \"status\": \"ok\", \"qty\": 87}, {\"id\": 30, \"name\": \"item30\", \"status\": \"retry\", \"qty\": 90}, {\"id\": 31, \"name\": \"item31\", \"status\": \"ok\", \"qty\": 93}, {\"id\": 32, \"name\": \"item32\", \"status\": \"ok\", \"qty\": 96}, {\"id\": 33, \"name\": \"item33\", \"status\": \"retry\", \"qty\": 99}, {\"id\": 34, \"name\": \"item34\", \"status\": \"ok\", \"qty\": 102}, {\"id\": 35, \"name\": \"item35\", \"status\": \"ok\", \"qty\": 105}, {\"id\": 36, \"name\": \"item36\", \"status\": \"retry\", \"qty\": 108}, {\"id\": 37, \"name\": \"item37\", \"status\": \"ok\", \"qty\": 111}, {\"id\": 38, \"name\": \"item38\", \"status\": \"ok\", \"qty\": 114}, {\"id\": 39, \"name\": \"item39\", \"status\": \"retry\", \"qty\": 117}]"
+   }
+  ]
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": {
+   "id": "chatcmpl-0000000000000040",
+   "object": "chat.completion",
+   "created": 1767225600,
+   "model": "gpt-4o-mini-2024-07-18",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "ok"
+     },
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 120,
+    "completion_tokens": 30,
+    "total_tokens": 150,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  }
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "gpt-4o-mini",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "search_docs",
+      "description": "Search the docs.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "q": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "[corpus:e19] List the items."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "call_e19",
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "arguments": "{\"q\": \"x\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_e19",
+     "content": "[{\"id\": 0, \"name\": \"item0\", \"status\": \"retry\", \"qty\": 0}, {\"id\": 1, \"name\": \"item1\", \"status\": \"ok\", \"qty\": 3}, {\"id\": 2, \"name\": \"item2\", \"status\": \"ok\", \"qty\": 6}, {\"id\": 3, \"name\": \"item3\", \"status\": \"retry\", \"qty\": 9}, {\"id\": 4, \"name\": \"item4\", \"status\": \"ok\", \"qty\": 12}, {\"id\": 5, \"name\": \"item5\", \"status\": \"ok\", \"qty\": 15}, {\"id\": 6, \"name\": \"item6\", \"status\": \"retry\", \"qty\": 18}, {\"id\": 7, \"name\": \"item7\", \"status\": \"ok\", \"qty\": 21}, {\"id\": 8, \"name\": \"item8\", \"status\": \"ok\", \"qty\": 24}, {\"id\": 9, \"name\": \"item9\", \"status\": \"retry\", \"qty\": 27}, {\"id\": 10, \"name\": \"item10\", \"status\": \"ok\", \"qty\": 30}, {\"id\": 11, \"name\": \"item11\", \"status\": \"ok\", \"qty\": 33}, {\"id\": 12, \"name\": \"item12\", \"status\": \"retry\", \"qty\": 36}, {\"id\": 13, \"name\": \"item13\", \"status\": \"ok\", \"qty\": 39}, {\"id\": 14, \"name\": \"item14\", \"status\": \"ok\", \"qty\": 42}, {\"id\": 15, \"name\": \"item15\", \"status\": \"retry\", \"qty\": 45}, {\"id\": 16, \"name\": \"item16\", \"status\": \"ok\", \"qty\": 48}, {\"id\": 17, \"name\": \"item17\", \"status\": \"ok\", \"qty\": 51}, {\"id\": 18, \"name\": \"item18\", \"status\": \"retry\", \"qty\": 54}, {\"id\": 19, \"name\": \"item19\", \"status\": \"ok\", \"qty\": 57}, {\"id\": 20, \"name\": \"item20\", \"status\": \"ok\", \"qty\": 60}, {\"id\": 21, \"name\": \"item21\", \"status\": \"retry\", \"qty\": 63}, {\"id\": 22, \"name\": \"item22\", \"status\": \"ok\", \"qty\": 66}, {\"id\": 23, \"name\": \"item23\", \"status\": \"ok\", \"qty\": 69}, {\"id\": 24, \"name\": \"item24\", \"status\": \"retry\", \"qty\": 72}, {\"id\": 25, \"name\": \"item25\", \"status\": \"ok\", \"qty\": 75}, {\"id\": 26, \"name\": \"item26\", \"status\": \"ok\", \"qty\": 78}, {\"id\": 27, \"name\": \"item27\", \"status\": \"retry\", \"qty\": 81}, {\"id\": 28, \"name\": \"item28\", \"status\": \"ok\", \"qty\": 84}, {\"id\": 29, \"name\": \"item29\", \"status\": \"ok\", \"qty\": 87}, {\"id\": 30, \"name\": \"item30\", \"status\": \"retry\", \"qty\": 90}, {\"id\": 31, \"name\": \"item31\", \"status\": \"ok\", \"qty\": 93}, {\"id\": 32, \"name\": \"item32\", \"status\": \"ok\", \"qty\": 96}, {\"id\": 33, \"name\": \"item33\", \"status\": \"retry\", \"qty\": 99}, {\"id\": 34, \"name\": \"item34\", \"status\": \"ok\", \"qty\": 102}, {\"id\": 35, \"name\": \"item35\", \"status\": \"ok\", \"qty\": 105}, {\"id\": 36, \"name\": \"item36\", \"status\": \"retry\", \"qty\": 108}, {\"id\": 37, \"name\": \"item37\", \"status\": \"ok\", \"qty\": 111}, {\"id\": 38, \"name\": \"item38\", \"status\": \"ok\", \"qty\": 114}, {\"id\": 39, \"name\": \"item39\", \"status\": \"retry\", \"qty\": 117}]"
+    }
+   ]
+  },
+  "client_reply": {
+   "status": 200,
+   "body": {
+    "id": "chatcmpl-0000000000000040",
+    "object": "chat.completion",
+    "created": 1767225600,
+    "model": "gpt-4o-mini-2024-07-18",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "ok"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 120,
+     "completion_tokens": 30,
+     "total_tokens": 150,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "tool_filter",
+    "passed"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":{\"allowed\":[\"search_docs\"],\"withheld\":[]}}",
+  "refused": null
+ }
+}

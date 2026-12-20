@@ -1,0 +1,18 @@
+[package]
+name = "cc-rules"
+version.workspace = true
+edition = "2021"
+license.workspace = true
+description = "Guard rule engine core for AgentQila: rule format, validation, catalogue, evaluation"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+regex = "1"
+unicode_categories = "0.1"
+sha2 = "0.10"
+blake3 = "1"
+cc-runs = { path = "../cc-runs" }
+cc-shape = { path = "../cc-shape" }
+cc-policy = { path = "../cc-policy" }
+cc-scale = { path = "../cc-scale" }

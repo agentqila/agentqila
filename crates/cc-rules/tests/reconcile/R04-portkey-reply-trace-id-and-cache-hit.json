@@ -1,0 +1,49 @@
+{
+ "name": "portkey reply trace id and cache hit",
+ "steps": [
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": [
+     [
+      "x-portkey-trace-id",
+      "trace-1"
+     ],
+     [
+      "X-Portkey-Cache-Status",
+      "HIT"
+     ],
+     [
+      "x-litellm-response-cost",
+      "0.5"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": "trace-1",
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": true,
+    "cache_status": "hit"
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "portkey",
+    "headers": [
+     [
+      "x-portkey-trace-id",
+      "trace-2"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": "trace-2",
+    "provisional_cost_micros": null,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  }
+ ]
+}

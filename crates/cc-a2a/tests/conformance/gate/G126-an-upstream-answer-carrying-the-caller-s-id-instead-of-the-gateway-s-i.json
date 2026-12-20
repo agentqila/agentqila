@@ -1,0 +1,111 @@
+{
+ "name": "an upstream answer carrying the caller's id instead of the gateway's is an invalid response",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup"
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {},
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "id": "cc-a2a-1"
+    }
+   }
+  },
+  {
+   "call": "server",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "result": {
+      "message": {
+       "messageId": "a",
+       "role": "ROLE_AGENT",
+       "parts": [
+        {
+         "text": "ok"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "error": {
+      "code": -32000,
+      "data": [
+       {
+        "reason": "upstream_invalid_response"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

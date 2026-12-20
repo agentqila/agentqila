@@ -1,0 +1,1 @@
+import{j as s}from"./vendor-react-Dov9ICsB.js";function n({rows:a=3}){return s.jsx("div",{className:"animate-pulse space-y-3",children:Array.from({length:a}).map((r,e)=>s.jsx("div",{className:"h-4 bg-cc-surface-2 rounded w-full",style:{width:`${80-e*15}%`}},e))})}export{n as L};

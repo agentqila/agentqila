@@ -1,0 +1,259 @@
+{
+ "name": "reconcile fingerprint: an ambiguous group with equal counts on both sides is paired in time order; unequal counts stay unmatched; a time-order pair more than 30 s apart leaves the group unmatched",
+ "steps": [
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": false
+     },
+     {
+      "request_id": "r2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779401000,
+      "merged_metadata": false
+     },
+     {
+      "request_id": "r3",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779500000,
+      "merged_metadata": false
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "g2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779401500
+     },
+     {
+      "gw_id": "g1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779400500
+     },
+     {
+      "gw_id": "g3",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779500000
+     },
+     {
+      "gw_id": "g4",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779500010
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    },
+    "params": {
+     "pairs": true
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 24000,
+     "gw_micros": 24000,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 2,
+    "matched_by": {
+     "cc_request_id": 0,
+     "call_id": 0,
+     "fingerprint": 2
+    },
+    "unmatched_cc": 1,
+    "unmatched_gw": 2,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [
+     "r3"
+    ],
+    "unmatched_gw_ids": [
+     "g3",
+     "g4"
+    ],
+    "verdict": "drift",
+    "pairs": [
+     {
+      "cc_request_id": "r1",
+      "gw_id": "g1",
+      "by": "fingerprint",
+      "class": null
+     },
+     {
+      "cc_request_id": "r2",
+      "gw_id": "g2",
+      "by": "fingerprint",
+      "class": null
+     }
+    ]
+   }
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": false
+     },
+     {
+      "request_id": "r2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779415000,
+      "merged_metadata": false
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "g1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779420000
+     },
+     {
+      "gw_id": "g2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779450000
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 0,
+     "gw_micros": 0,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 0,
+    "matched_by": {
+     "cc_request_id": 0,
+     "call_id": 0,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 2,
+    "unmatched_gw": 2,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [
+     "r1",
+     "r2"
+    ],
+    "unmatched_gw_ids": [
+     "g1",
+     "g2"
+    ],
+    "verdict": "drift"
+   }
+  }
+ ]
+}

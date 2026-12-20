@@ -1,0 +1,1 @@
+const a={O0:"None",O1:"Light",O2:"Standard",O3:"Aggressive"},r=t=>Object.prototype.hasOwnProperty.call(a,t)?`${a[t]} (${t})`:String(t??""),s=t=>String(t).replace(/\bO[0-3]\b/g,n=>r(n));export{r as l,s as w};

@@ -1,0 +1,60 @@
+{
+ "name": "prompt.variables: strings and input_text values are typed; image and file variables are not",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "prompt": {
+    "id": "pmpt_1",
+    "version": "2",
+    "variables": {
+     "name": "Ada",
+     "doc": {
+      "type": "input_text",
+      "text": "see below"
+     },
+     "pic": {
+      "type": "input_image",
+      "image_url": "https://x/p.png"
+     },
+     "file": {
+      "type": "input_file",
+      "file_id": "file_1"
+     },
+     "n": 3
+    }
+   }
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "prompt",
+    "variables",
+    "doc",
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "see below"
+  },
+  {
+   "path": [
+    "prompt",
+    "variables",
+    "name"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Ada"
+  }
+ ]
+}

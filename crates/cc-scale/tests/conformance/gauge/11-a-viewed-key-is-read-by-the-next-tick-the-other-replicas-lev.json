@@ -1,0 +1,76 @@
+{
+ "name": "a viewed key is read by the next tick: the other replicas' levels count before any own stream",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "view",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 0.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 0.5,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "a",
+      "b"
+     ],
+     "rows": [
+      {
+       "scope": "ws_streams",
+       "key": "w1",
+       "replica": "b",
+       "value": 2
+      }
+     ]
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 1.0
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 1.0
+   },
+   {
+    "op": "current"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "count": 0,
+    "limit": 2,
+    "mode": "local"
+   },
+   "ok",
+   {
+    "count": 2,
+    "limit": 2,
+    "mode": "shared"
+   },
+   {
+    "retry_after": 1
+   },
+   [
+    {
+     "scope": "ws_streams",
+     "key": "w1",
+     "value": 0
+    }
+   ]
+  ]
+ }
+}

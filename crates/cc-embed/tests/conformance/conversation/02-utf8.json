@@ -1,0 +1,15 @@
+{
+ "name": "utf8",
+ "why": "a UTF-8 thread id (its bytes are hashed)",
+ "op": "conversation_id",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "framework": "langgraph",
+  "thread": "für-会话-🧵"
+ },
+ "out": {
+  "ok": true,
+  "conversation": "fw10642b7eef835c465ec6ef749b9350"
+ },
+ "exact": true
+}

@@ -1,0 +1,9 @@
+{
+ "name": "compact is governed",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/responses/compact"
+ },
+ "out": "compact"
+}

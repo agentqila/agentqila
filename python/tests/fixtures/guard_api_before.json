@@ -1,0 +1,997 @@
+{
+ "delete_loop": {
+  "body": {
+   "ok": true,
+   "scope": "loop"
+  },
+  "status": 200
+ },
+ "delete_session_usd": {
+  "body": {
+   "ok": true,
+   "scope": "session_usd"
+  },
+  "status": 200
+ },
+ "events_all": {
+  "body": {
+   "events": [
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "day_usd",
+     "message": "day msg",
+     "request_id": null,
+     "root_run_id": "5f6e7d8c-9b0a-4c1d-8e2f-3a4b5c6d7e8f",
+     "run_id": "5f6e7d8c-9b0a-4c1d-8e2f-3a4b5c6d7e8f",
+     "usd": 101.5
+    },
+    {
+     "action": "block",
+     "created_at": "<ts>",
+     "kind": "stopped",
+     "message": "stopped msg",
+     "request_id": null,
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_usd",
+     "message": "spend msg",
+     "request_id": "11111111-2222-4333-8444-555555555555",
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 3.25
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "loop",
+     "message": "loop msg",
+     "request_id": null,
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_turns",
+     "message": "old msg",
+     "request_id": null,
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    }
+   ]
+  },
+  "status": 200
+ },
+ "events_child_1": {
+  "body": {
+   "events": [
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "loop",
+     "message": "loop msg",
+     "request_id": null,
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+     "usd": 0.0
+    }
+   ]
+  },
+  "status": 200
+ },
+ "events_root": {
+  "body": {
+   "events": [
+    {
+     "action": "block",
+     "created_at": "<ts>",
+     "kind": "stopped",
+     "message": "stopped msg",
+     "request_id": null,
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_usd",
+     "message": "spend msg",
+     "request_id": "11111111-2222-4333-8444-555555555555",
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 3.25
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "loop",
+     "message": "loop msg",
+     "request_id": null,
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_turns",
+     "message": "old msg",
+     "request_id": null,
+     "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    }
+   ]
+  },
+  "status": 200
+ },
+ "put_bad": {
+  "body": {
+   "error": "block must be at least warn"
+  },
+  "status": 400
+ },
+ "put_cache": {
+  "body": {
+   "ok": true,
+   "scope": "cache_loss_usd"
+  },
+  "status": 200
+ },
+ "put_loop": {
+  "body": {
+   "ok": true,
+   "scope": "loop"
+  },
+  "status": 200
+ },
+ "put_turns": {
+  "body": {
+   "ok": true,
+   "scope": "session_turns"
+  },
+  "status": 200
+ },
+ "run_guard_child": {
+  "body": {
+   "blocks": 1,
+   "events": [
+    {
+     "action": "block",
+     "created_at": "<ts>",
+     "kind": "stopped",
+     "message": "stopped msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_usd",
+     "message": "spend msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 3.25
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "loop",
+     "message": "loop msg",
+     "run_id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_turns",
+     "message": "old msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    }
+   ],
+   "is_subagent": true,
+   "limits": [
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "used": 5.0,
+     "warn": 4.0
+    },
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Subagent run spend",
+     "scope": "subagent_usd",
+     "unit": "usd",
+     "used": 1.5,
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "used": 12,
+     "warn": 200.0
+    }
+   ],
+   "read_only": false,
+   "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+   "run_id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+   "stopped": true,
+   "stopped_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+   "warnings": 3
+  },
+  "status": 200
+ },
+ "run_guard_child_1": {
+  "body": {
+   "blocks": 1,
+   "events": [
+    {
+     "action": "block",
+     "created_at": "<ts>",
+     "kind": "stopped",
+     "message": "stopped msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_usd",
+     "message": "spend msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 3.25
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "loop",
+     "message": "loop msg",
+     "run_id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_turns",
+     "message": "old msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    }
+   ],
+   "is_subagent": true,
+   "limits": [
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "used": 5.0,
+     "warn": 4.0
+    },
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Subagent run spend",
+     "scope": "subagent_usd",
+     "unit": "usd",
+     "used": 1.5,
+     "warn": 5.0
+    },
+    {
+     "block": 300.0,
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "used": 12,
+     "warn": 150.0
+    }
+   ],
+   "read_only": false,
+   "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+   "run_id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+   "stopped": true,
+   "stopped_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+   "warnings": 3
+  },
+  "status": 200
+ },
+ "run_guard_other": {
+  "body": {
+   "blocks": 0,
+   "events": [
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "day_usd",
+     "message": "day msg",
+     "run_id": "5f6e7d8c-9b0a-4c1d-8e2f-3a4b5c6d7e8f",
+     "usd": 101.5
+    }
+   ],
+   "is_subagent": false,
+   "limits": [
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "used": 0.25,
+     "warn": 4.0
+    },
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "used": 2,
+     "warn": 200.0
+    }
+   ],
+   "read_only": false,
+   "root_run_id": "5f6e7d8c-9b0a-4c1d-8e2f-3a4b5c6d7e8f",
+   "run_id": "5f6e7d8c-9b0a-4c1d-8e2f-3a4b5c6d7e8f",
+   "stopped": false,
+   "stopped_run_id": null,
+   "warnings": 1
+  },
+  "status": 200
+ },
+ "run_guard_root": {
+  "body": {
+   "blocks": 1,
+   "events": [
+    {
+     "action": "block",
+     "created_at": "<ts>",
+     "kind": "stopped",
+     "message": "stopped msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_usd",
+     "message": "spend msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 3.25
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "loop",
+     "message": "loop msg",
+     "run_id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+     "usd": 0.0
+    },
+    {
+     "action": "warn",
+     "created_at": "<ts>",
+     "kind": "session_turns",
+     "message": "old msg",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "usd": 0.0
+    }
+   ],
+   "is_subagent": false,
+   "limits": [
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "used": 5.0,
+     "warn": 4.0
+    },
+    {
+     "block": null,
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "used": 12,
+     "warn": 200.0
+    }
+   ],
+   "read_only": false,
+   "root_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+   "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+   "stopped": true,
+   "stopped_run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+   "warnings": 3
+  },
+  "status": 200
+ },
+ "runs_counts": {
+  "body": {
+   "5f6e7d8c-9b0a-4c1d-8e2f-3a4b5c6d7e8f": [
+    1,
+    0
+   ],
+   "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e": [
+    3,
+    1
+   ]
+  },
+  "status": 200
+ },
+ "settings_0": {
+  "body": {
+   "read_only": false,
+   "settings": [
+    {
+     "block": null,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 20.0
+     },
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "warn": 4.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Subagent run spend",
+     "scope": "subagent_usd",
+     "unit": "usd",
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 100.0
+     },
+     "enabled": true,
+     "label": "Spend today (all runs)",
+     "scope": "day_usd",
+     "unit": "usd",
+     "warn": 100.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 200.0
+     },
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "warn": 200.0
+    },
+    {
+     "block": 4.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 3.0
+     },
+     "enabled": false,
+     "label": "Identical tool call repeats (last 10 calls)",
+     "scope": "loop",
+     "unit": "repeats",
+     "warn": null
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Failed tool calls in a row",
+     "scope": "no_progress",
+     "unit": "errors",
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 1.0
+     },
+     "enabled": true,
+     "label": "Predicted cache loss (block: model switch only)",
+     "scope": "cache_loss_usd",
+     "unit": "usd",
+     "warn": 1.0
+    }
+   ]
+  },
+  "status": 200
+ },
+ "settings_1": {
+  "body": {
+   "read_only": false,
+   "settings": [
+    {
+     "block": null,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 20.0
+     },
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "warn": 4.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Subagent run spend",
+     "scope": "subagent_usd",
+     "unit": "usd",
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 100.0
+     },
+     "enabled": true,
+     "label": "Spend today (all runs)",
+     "scope": "day_usd",
+     "unit": "usd",
+     "warn": 100.0
+    },
+    {
+     "block": 300.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 200.0
+     },
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "warn": 150.0
+    },
+    {
+     "block": 4.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 3.0
+     },
+     "enabled": false,
+     "label": "Identical tool call repeats (last 10 calls)",
+     "scope": "loop",
+     "unit": "repeats",
+     "warn": null
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Failed tool calls in a row",
+     "scope": "no_progress",
+     "unit": "errors",
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 1.0
+     },
+     "enabled": true,
+     "label": "Predicted cache loss (block: model switch only)",
+     "scope": "cache_loss_usd",
+     "unit": "usd",
+     "warn": 1.0
+    }
+   ]
+  },
+  "status": 200
+ },
+ "settings_2": {
+  "body": {
+   "read_only": false,
+   "settings": [
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 20.0
+     },
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "warn": 20.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Subagent run spend",
+     "scope": "subagent_usd",
+     "unit": "usd",
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 100.0
+     },
+     "enabled": true,
+     "label": "Spend today (all runs)",
+     "scope": "day_usd",
+     "unit": "usd",
+     "warn": 100.0
+    },
+    {
+     "block": 300.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 200.0
+     },
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "warn": 150.0
+    },
+    {
+     "block": 4.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 3.0
+     },
+     "enabled": false,
+     "label": "Identical tool call repeats (last 10 calls)",
+     "scope": "loop",
+     "unit": "repeats",
+     "warn": null
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Failed tool calls in a row",
+     "scope": "no_progress",
+     "unit": "errors",
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 1.0
+     },
+     "enabled": true,
+     "label": "Predicted cache loss (block: model switch only)",
+     "scope": "cache_loss_usd",
+     "unit": "usd",
+     "warn": 1.0
+    }
+   ]
+  },
+  "status": 200
+ },
+ "settings_3": {
+  "body": {
+   "read_only": false,
+   "settings": [
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 20.0
+     },
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "warn": 20.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Subagent run spend",
+     "scope": "subagent_usd",
+     "unit": "usd",
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 100.0
+     },
+     "enabled": true,
+     "label": "Spend today (all runs)",
+     "scope": "day_usd",
+     "unit": "usd",
+     "warn": 100.0
+    },
+    {
+     "block": 300.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 200.0
+     },
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "warn": 150.0
+    },
+    {
+     "block": null,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 3.0
+     },
+     "enabled": false,
+     "label": "Identical tool call repeats (last 10 calls)",
+     "scope": "loop",
+     "unit": "repeats",
+     "warn": 3.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Failed tool calls in a row",
+     "scope": "no_progress",
+     "unit": "errors",
+     "warn": 5.0
+    },
+    {
+     "block": 5.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 1.0
+     },
+     "enabled": true,
+     "label": "Predicted cache loss (block: model switch only)",
+     "scope": "cache_loss_usd",
+     "unit": "usd",
+     "warn": 2.0
+    }
+   ]
+  },
+  "status": 200
+ },
+ "settings_4": {
+  "body": {
+   "read_only": false,
+   "settings": [
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 20.0
+     },
+     "enabled": true,
+     "label": "Session spend (incl. subagents)",
+     "scope": "session_usd",
+     "unit": "usd",
+     "warn": 20.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Subagent run spend",
+     "scope": "subagent_usd",
+     "unit": "usd",
+     "warn": 5.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 100.0
+     },
+     "enabled": true,
+     "label": "Spend today (all runs)",
+     "scope": "day_usd",
+     "unit": "usd",
+     "warn": 100.0
+    },
+    {
+     "block": 300.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 200.0
+     },
+     "enabled": true,
+     "label": "Turns per session",
+     "scope": "session_turns",
+     "unit": "turns",
+     "warn": 150.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 3.0
+     },
+     "enabled": true,
+     "label": "Identical tool call repeats (last 10 calls)",
+     "scope": "loop",
+     "unit": "repeats",
+     "warn": 3.0
+    },
+    {
+     "block": null,
+     "custom": false,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 5.0
+     },
+     "enabled": true,
+     "label": "Failed tool calls in a row",
+     "scope": "no_progress",
+     "unit": "errors",
+     "warn": 5.0
+    },
+    {
+     "block": 5.0,
+     "custom": true,
+     "default": {
+      "block": null,
+      "enabled": true,
+      "warn": 1.0
+     },
+     "enabled": true,
+     "label": "Predicted cache loss (block: model switch only)",
+     "scope": "cache_loss_usd",
+     "unit": "usd",
+     "warn": 2.0
+    }
+   ]
+  },
+  "status": 200
+ },
+ "stops": {
+  "body": {
+   "stops": [
+    {
+     "note": "n",
+     "run_id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+     "stopped_at": "<ts>"
+    }
+   ]
+  },
+  "status": 200
+ },
+ "summary_30": {
+  "body": {
+   "blocks": 1,
+   "since": "<ts>",
+   "warnings": 3
+  },
+  "status": 200
+ },
+ "summary_7": {
+  "body": {
+   "blocks": 1,
+   "since": "<ts>",
+   "warnings": 3
+  },
+  "status": 200
+ }
+}

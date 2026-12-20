@@ -1,0 +1,12 @@
+{
+ "name": "the conversation id under a bad key is refused",
+ "op": "conversation_digest",
+ "in": {
+  "key": "00",
+  "workspace": "ws_a",
+  "conversation": "c"
+ },
+ "out": {
+  "error": "bad_secret"
+ }
+}

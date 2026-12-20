@@ -1,0 +1,215 @@
+{
+ "name": "an unattributed request (empty chain) is refused every registered tool",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "6f2c42c6034ab7cb90f5ca5b4ff1036f6f0d2437a235cfc51adccf4c8ed39d56",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "list_prs",
+    "merge_pr"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub."
+  },
+  "observed_digest": "6f2c42c6034ab7cb90f5ca5b4ff1036f6f0d2437a235cfc51adccf4c8ed39d56"
+ },
+ "snapshot": {
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "ns_ap",
+    "parent": "cat_finance",
+    "name": "Accounts payable"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance",
+    "status": "active"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   }
+  ],
+  "registry": [
+   {
+    "asset_id": "asset_00000000000000a1",
+    "kind": "mcp_server",
+    "name": "github",
+    "namespace": "ns_payroll"
+   },
+   {
+    "asset_id": "asset_00000000000000a2",
+    "kind": "tool",
+    "name": "mcp__github__delete_repo",
+    "namespace": "ns_ap"
+   },
+   {
+    "asset_id": "asset_00000000000000a3",
+    "kind": "tool",
+    "name": "mcp__github__merge_pr",
+    "namespace": "ns_ap"
+   },
+   {
+    "asset_id": "asset_00000000000000a4",
+    "kind": "mcp_server",
+    "name": "docs",
+    "namespace": "ns_payroll"
+   }
+  ],
+  "unregistered": "allow",
+  "assets": [
+   {
+    "id": "asset_00000000000000a1",
+    "namespace": "ns_payroll"
+   },
+   {
+    "id": "asset_00000000000000a2",
+    "namespace": "ns_ap"
+   },
+   {
+    "id": "asset_00000000000000a3",
+    "namespace": "ns_ap"
+   },
+   {
+    "id": "asset_00000000000000a4",
+    "namespace": "ns_payroll"
+   }
+  ]
+ },
+ "chain": [],
+ "workspace": "ws_fin",
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "tools/call",
+     "params": {
+      "name": "create_issue",
+      "arguments": {}
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "answer": {
+     "error": {
+      "code": -32003
+     }
+    },
+    "records": [
+     {
+      "key": "mcp__github__create_issue",
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ]
+   }
+  },
+  {
+   "in": {
+    "list": {
+     "id": 2,
+     "method": "tools/list",
+     "snapshot": {
+      "instructions": "GitHub.",
+      "tools": [
+       {
+        "name": "create_issue",
+        "description": "Create an issue.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "title": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       {
+        "name": "delete_repo",
+        "description": "Delete a repository.",
+        "inputSchema": {
+         "type": "object"
+        },
+        "annotations": {
+         "destructiveHint": true
+        }
+       },
+       {
+        "name": "list_prs",
+        "description": "List pull requests.",
+        "inputSchema": {
+         "type": "object"
+        }
+       },
+       {
+        "name": "merge_pr",
+        "description": "Merge a pull request.",
+        "inputSchema": {
+         "type": "object"
+        }
+       }
+      ],
+      "prompts": [
+       {
+        "name": "triage",
+        "description": "Triage an issue.",
+        "arguments": [
+         {
+          "name": "issue"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "answer": {
+     "result": {
+      "tools": []
+     }
+    }
+   }
+  }
+ ]
+}

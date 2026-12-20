@@ -1,0 +1,29 @@
+{
+  "about": "I8: once blocked for a recipient, the same package, the same content under a new id with the label removed, and a compressed copy with the label removed all stay blocked; an allowed package cannot be imported twice.",
+  "config": {"project": "local", "deployment": "local", "client": "sdk", "provider": "generic", "roles": {}},
+  "key_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+  "policy": null,
+  "steps": [
+    {"seal": {"package_id": "p1", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "f1", "content": "Q3 forecast: revenue 4.2M, margin 31 percent.", "restrictions": {"labels": ["finance"]}}]},
+     "now": 100, "as": "p1"},
+    {"import": "p1", "recipient": "agent-b", "now": 101,
+     "expect": {"verdict": "block", "reasons": ["control.label.finance"], "rules": ["org.finance_needs_role@1"]}},
+    {"import": "p1", "recipient": "agent-b", "now": 102,
+     "expect": {"verdict": "block", "reasons": ["previously_blocked"], "rules": ["builtin.previously_blocked@1"]}},
+    {"seal": {"package_id": "p2", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "f1-copy", "content": "Q3 forecast: revenue 4.2M, margin 31 percent."}]}, "now": 103, "as": "p2"},
+    {"import": "p2", "recipient": "agent-b", "now": 104,
+     "expect": {"verdict": "block", "reasons": ["previously_blocked"]}},
+    {"compress": {"$item": "p1", "pointer": "/items/0"}, "level": "O2", "as": "c1"},
+    {"modify": "c1", "set": {"/restrictions/labels": []}, "as": "c1s"},
+    {"seal": {"package_id": "p3", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"$item": "c1s"}]}, "now": 105, "as": "p3"},
+    {"import": "p3", "recipient": "agent-b", "now": 106,
+     "expect": {"verdict": "block", "reasons": ["previously_blocked"]}},
+    {"seal": {"package_id": "p4", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "i9", "content": "Standup moved to 10:00."}]}, "now": 107, "as": "p4"},
+    {"import": "p4", "recipient": "agent-b", "now": 108, "expect": {"verdict": "allow", "reasons": []}},
+    {"import": "p4", "recipient": "agent-b", "now": 109, "expect": {"verdict": "block", "reasons": ["replayed"]}}
+  ]
+}

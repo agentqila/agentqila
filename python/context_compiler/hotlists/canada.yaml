@@ -1,0 +1,11 @@
+pii:
+  - name: canadian_sin
+    pattern: "\\b\\d{3}[-\\s]?\\d{3}[-\\s]?\\d{3}\\b"
+  - name: canadian_phone
+    pattern: "\\b(?:\\+1[-\\s]?)?\\(?[2-9]\\d{2}\\)?[-\\s]?\\d{3}[-\\s]?\\d{4}\\b"
+  - name: canadian_postal
+    pattern: "\\b[A-Z]\\d[A-Z]\\s?\\d[A-Z]\\d\\b"
+  - name: canadian_passport
+    pattern: "\\b[A-Z]{2}\\d{6}\\b"
+  - name: canadian_health_card
+    pattern: "\\b\\d{4}[-\\s]?\\d{3}[-\\s]?\\d{3}\\b"

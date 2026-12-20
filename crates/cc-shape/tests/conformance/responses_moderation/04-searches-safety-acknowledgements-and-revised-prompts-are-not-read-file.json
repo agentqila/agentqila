@@ -1,0 +1,59 @@
+{
+ "name": "searches, safety acknowledgements and revised prompts are not read; file search results are",
+ "op": "moderation_pieces",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "web_search_call",
+     "action": {
+      "query": "q"
+     }
+    },
+    {
+     "type": "file_search_call",
+     "queries": [
+      "fq"
+     ],
+     "results": [
+      {
+       "text": "chunk"
+      }
+     ]
+    },
+    {
+     "type": "computer_call_output",
+     "call_id": "c",
+     "acknowledged_safety_checks": [
+      {
+       "message": "ok"
+      }
+     ]
+    },
+    {
+     "type": "image_generation_call",
+     "revised_prompt": "fox"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    1,
+    "results",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "chunk"
+  }
+ ]
+}

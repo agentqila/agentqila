@@ -1,0 +1,1002 @@
+[
+  {
+    "name": "python_control_00",
+    "url": "https://docs.python.org/3/contents.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/contents.html",
+    "fetched_at": "2026-09-27T23:53:37.873147+00:00",
+    "sha256": "cbe88e0492c97efae849e51bdb22f081c8c1bb2c71aa3798709d367700880ceb",
+    "bytes": 829866
+  },
+  {
+    "name": "python_control_01",
+    "url": "https://docs.python.org/3/tutorial/introduction.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/tutorial/introduction.html",
+    "fetched_at": "2026-09-27T23:53:38.256901+00:00",
+    "sha256": "e57eee19be14c57c94c8cface5bd26c59b8ffa9a9f583204ae46119ed98da6ca",
+    "bytes": 71957
+  },
+  {
+    "name": "python_control_02",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "fetched_at": "2026-09-27T23:53:37.831360+00:00",
+    "sha256": "5807a1345afc20a5d09585eb57c07aca4f7b3e44c3a593e5d1931fbb57e8bbc5",
+    "bytes": 101544
+  },
+  {
+    "name": "python_control_03",
+    "url": "https://docs.python.org/3/bugs.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/bugs.html",
+    "fetched_at": "2026-09-27T23:53:37.808664+00:00",
+    "sha256": "c77a885451a1a0aadc4b0f75da99847abdb332cfef07481930bc23df66cfca56",
+    "bytes": 21255
+  },
+  {
+    "name": "python_control_04",
+    "url": "https://docs.python.org/3/improve-page-nojs.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/improve-page-nojs.html",
+    "fetched_at": "2026-09-27T23:53:38.114080+00:00",
+    "sha256": "913da07abd5af6a92a093f296ca654bb5ef291b718694a1a365f2ef167af2f92",
+    "bytes": 13767
+  },
+  {
+    "name": "python_control_05",
+    "url": "https://docs.python.org/3/genindex.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/genindex.html",
+    "fetched_at": "2026-09-27T23:53:38.148033+00:00",
+    "sha256": "b3bf03f694ef0dcc8b5a743b7d092088d1783367be0b32a68230c15efce00e1f",
+    "bytes": 11043
+  },
+  {
+    "name": "python_control_06",
+    "url": "https://docs.python.org/3/py-modindex.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/py-modindex.html",
+    "fetched_at": "2026-09-27T23:53:38.194514+00:00",
+    "sha256": "cc4a7545a52792c90b19123523a13a89553fb68a6d7f7243e47d47ead928ce29",
+    "bytes": 88110
+  },
+  {
+    "name": "python_control_07",
+    "url": "https://docs.python.org/3/index.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/index.html",
+    "fetched_at": "2026-09-27T23:53:38.438916+00:00",
+    "sha256": "abf3199ff3f21076a57ee829ca9cdecef60dc998fbe33774ecd26173c009fd64",
+    "bytes": 19641
+  },
+  {
+    "name": "python_control_08",
+    "url": "https://docs.python.org/3/tutorial/index.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/tutorial/index.html",
+    "fetched_at": "2026-09-27T23:53:38.485442+00:00",
+    "sha256": "1cfd4bdeb21c860e8654856d08095b9c52fb05878b3257eab92cde407c8faac6",
+    "bytes": 37133
+  },
+  {
+    "name": "python_control_09",
+    "url": "https://docs.python.org/3/reference/compound_stmts.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/reference/compound_stmts.html",
+    "fetched_at": "2026-09-27T23:53:38.571623+00:00",
+    "sha256": "d061846df9880c695fa2a570512ed546e3b20cd8cbf03f5767352991a927185c",
+    "bytes": 228740
+  },
+  {
+    "name": "python_control_10",
+    "url": "https://docs.python.org/3/builtins/stdtypes.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/builtins/stdtypes.html",
+    "fetched_at": "2026-09-27T23:53:38.661792+00:00",
+    "sha256": "e9e0972ebc56572a5d50c2b7d222d40ee06d70e323bb66a98c14d22ea7501188",
+    "bytes": 773977
+  },
+  {
+    "name": "python_control_11",
+    "url": "https://docs.python.org/3/builtins/functions.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/builtins/functions.html",
+    "fetched_at": "2026-09-27T23:53:39.644647+00:00",
+    "sha256": "cbddd863f554e99216e3b6a5c36d4b07a01425e982c407df5c398542e7a0277d",
+    "bytes": 318871
+  },
+  {
+    "name": "python_control_12",
+    "url": "https://docs.python.org/3/glossary.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/glossary.html",
+    "fetched_at": "2026-09-27T23:53:38.819701+00:00",
+    "sha256": "54ce945758edc3ce6ce04d87ceab9ce7ce5c09fc5fcf1a9438d05c64785ce6d8",
+    "bytes": 213458
+  },
+  {
+    "name": "python_control_13",
+    "url": "https://docs.python.org/3/reference/simple_stmts.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/reference/simple_stmts.html",
+    "fetched_at": "2026-09-27T23:53:38.912466+00:00",
+    "sha256": "626eb9ab690b275c70d2f4de0b2539f801942f3667e7d13d61d9af794b441c04",
+    "bytes": 117001
+  },
+  {
+    "name": "python_control_14",
+    "url": "https://docs.python.org/3/tutorial/errors.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/tutorial/errors.html",
+    "fetched_at": "2026-09-27T23:53:38.941048+00:00",
+    "sha256": "5fd0f4c597535fb0ee7534d8094965f55be4643775823f7598a3a41f6777ceab",
+    "bytes": 85619
+  },
+  {
+    "name": "python_control_15",
+    "url": "https://docs.python.org/3/tutorial/classes.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/tutorial/classes.html",
+    "fetched_at": "2026-09-27T23:53:39.338567+00:00",
+    "sha256": "0fb8f499a46801d056db2d9e5d713a0b8ea0eb4ab275ae49b9c07ed83b7b2813",
+    "bytes": 105328
+  },
+  {
+    "name": "python_control_16",
+    "url": "https://docs.python.org/3/reference/expressions.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/reference/expressions.html",
+    "fetched_at": "2026-09-27T23:53:39.278250+00:00",
+    "sha256": "46a50bd6d3c009a922d6d29950edea9010a2ce77399f1235fc6a106bab89df6e",
+    "bytes": 256109
+  },
+  {
+    "name": "python_control_17",
+    "url": "https://docs.python.org/3/reference/datamodel.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/reference/datamodel.html",
+    "fetched_at": "2026-09-27T23:53:39.686863+00:00",
+    "sha256": "2dd9ccf334765cb3f5ebdf7268e86def2a6f4eed1d679651af0bedf988b528b0",
+    "bytes": 466173
+  },
+  {
+    "name": "python_control_18",
+    "url": "https://docs.python.org/3/copyright.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/copyright.html",
+    "fetched_at": "2026-09-27T23:53:39.559352+00:00",
+    "sha256": "1b45c8c698c1d9af5f827b54b65604fd9c6f62eb4d134d5fe7c2814130962fa4",
+    "bytes": 14745
+  },
+  {
+    "name": "python_control_19",
+    "url": "https://docs.python.org/3/whatsnew/index.html",
+    "reference_region": "div[role=\"main\"]",
+    "site_family": "python_control",
+    "final_url": "https://docs.python.org/3/whatsnew/index.html",
+    "fetched_at": "2026-09-27T23:55:37.346080+00:00",
+    "sha256": "88bfa36f18e157673679a595099551e325f99ad21c8c6d4dd8c227dfe760567a",
+    "bytes": 82746
+  },
+  {
+    "name": "rust_ownership_00",
+    "url": "https://doc.rust-lang.org/book/print.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/print.html",
+    "fetched_at": "2026-09-27T23:53:40.013573+00:00",
+    "sha256": "40837ff83377df4ee0044a205ae82b0b4d1020143d02c9332c10afb008803c21",
+    "bytes": 1877626
+  },
+  {
+    "name": "rust_ownership_01",
+    "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch03-02-data-types.html",
+    "fetched_at": "2026-09-27T23:53:40.667280+00:00",
+    "sha256": "c0d294a51ba8e44330400708037fcfe844e925294c63476b7ed97234591901b7",
+    "bytes": 44687
+  },
+  {
+    "name": "rust_ownership_02",
+    "url": "https://doc.rust-lang.org/book/ch08-02-strings.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch08-02-strings.html",
+    "fetched_at": "2026-09-27T23:53:40.709696+00:00",
+    "sha256": "2e2501c0b78a9a2eceaff4d839a8a87bb640aa9c59bf02359e8f7e2985f57471",
+    "bytes": 49696
+  },
+  {
+    "name": "rust_ownership_03",
+    "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html",
+    "fetched_at": "2026-09-27T23:53:40.797338+00:00",
+    "sha256": "16d174b2ec69126e17f8fc3d165d0a8a7f52d5fef605df3e70806e97719aadc0",
+    "bytes": 42072
+  },
+  {
+    "name": "rust_ownership_04",
+    "url": "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html",
+    "fetched_at": "2026-09-27T23:53:41.107464+00:00",
+    "sha256": "d175d44dd9863eda23d6fee4f8d91631cadc83166738c869e6fbeec5faab570f",
+    "bytes": 45061
+  },
+  {
+    "name": "rust_ownership_05",
+    "url": "https://doc.rust-lang.org/book/ch10-02-traits.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch10-02-traits.html",
+    "fetched_at": "2026-09-27T23:53:40.798143+00:00",
+    "sha256": "e02b767f45043365844015f8ef4940ea3254491e4040c35f7d40f519359ee32a",
+    "bytes": 55368
+  },
+  {
+    "name": "rust_ownership_06",
+    "url": "https://doc.rust-lang.org/book/appendix-03-derivable-traits.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/appendix-03-derivable-traits.html",
+    "fetched_at": "2026-09-27T23:53:41.590271+00:00",
+    "sha256": "dd51b20309e5624da89bf6fee8866a1689cdf94045eac9459ceeb58ae6ffefd2",
+    "bytes": 34689
+  },
+  {
+    "name": "rust_ownership_07",
+    "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html",
+    "fetched_at": "2026-09-27T23:53:40.893566+00:00",
+    "sha256": "4aab6509980bfc5e5921c3798deca33eff1dccb1541a4e3561679d2fa8cd6a0f",
+    "bytes": 22961
+  },
+  {
+    "name": "rust_ownership_08",
+    "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+    "fetched_at": "2026-09-27T23:53:40.913901+00:00",
+    "sha256": "d95202704da71a0b545ab38217829ab0a48d92d1b7460a2086cefb68b18c2076",
+    "bytes": 39805
+  },
+  {
+    "name": "rust_ownership_09",
+    "url": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html",
+    "fetched_at": "2026-09-27T23:54:42.865415+00:00",
+    "sha256": "43f15d6514f3f3c548ea4c3ebf0c63351e074d678c6b6e92efdf13ac52f94305",
+    "bytes": 83095
+  },
+  {
+    "name": "rust_ownership_10",
+    "url": "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html",
+    "fetched_at": "2026-09-27T23:54:43.025043+00:00",
+    "sha256": "6dd7fd7e2cbaab0524aef0d5a3f3e122d3c6e450c857c4e0d848d7a0b2a5856f",
+    "bytes": 32705
+  },
+  {
+    "name": "rust_ownership_11",
+    "url": "https://doc.rust-lang.org/book/appendix-02-operators.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/appendix-02-operators.html",
+    "fetched_at": "2026-09-27T23:54:42.826597+00:00",
+    "sha256": "06be602e87b604db15fba49edc02e3d84c23bb727069b7736f897fe4d397c4b1",
+    "bytes": 39907
+  },
+  {
+    "name": "rust_ownership_12",
+    "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html",
+    "fetched_at": "2026-09-27T23:54:42.484907+00:00",
+    "sha256": "4c748b75b8a87a2f410acfd536222b7cf16eb411b4bc019f800db5f9d76426aa",
+    "bytes": 46494
+  },
+  {
+    "name": "rust_ownership_13",
+    "url": "https://doc.rust-lang.org/book/ch08-01-vectors.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch08-01-vectors.html",
+    "fetched_at": "2026-09-27T23:54:43.097628+00:00",
+    "sha256": "05da1efea122cc2573071418cd9900084e48ebe73ac376fb94c800a033218fc4",
+    "bytes": 38648
+  },
+  {
+    "name": "rust_ownership_14",
+    "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
+    "fetched_at": "2026-09-27T23:54:43.681181+00:00",
+    "sha256": "5cdb42a57bf3ebe297a500a4d5e5e5b3f24e028532c6ed2e81adc4be7161575e",
+    "bytes": 34512
+  },
+  {
+    "name": "rust_ownership_15",
+    "url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html",
+    "fetched_at": "2026-09-27T23:54:43.708713+00:00",
+    "sha256": "d25dfdc1b3da65a5acda679bb6b023fb3d52cf35e5f83c37b4aad523ffcda36e",
+    "bytes": 37049
+  },
+  {
+    "name": "rust_ownership_16",
+    "url": "https://doc.rust-lang.org/book/ch08-03-hash-maps.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch08-03-hash-maps.html",
+    "fetched_at": "2026-09-27T23:54:43.855573+00:00",
+    "sha256": "6137c094c1f5b02c76ddda2ecb2f8fe705e94726d0d0ed692689279d53d04a7f",
+    "bytes": 38738
+  },
+  {
+    "name": "rust_ownership_17",
+    "url": "https://doc.rust-lang.org/book/ch06-00-enums.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch06-00-enums.html",
+    "fetched_at": "2026-09-27T23:54:43.183124+00:00",
+    "sha256": "18bc68936709fff9c283adf4ff14c7245071dd80fd9431f29e6e871a09acac76",
+    "bytes": 23274
+  },
+  {
+    "name": "rust_ownership_18",
+    "url": "https://doc.rust-lang.org/book/ch18-02-trait-objects.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch18-02-trait-objects.html",
+    "fetched_at": "2026-09-27T23:54:44.296649+00:00",
+    "sha256": "ff4db6205fbc2fd51b307158ad519f502095dbab481ff1728659f6250a0a7367",
+    "bytes": 42226
+  },
+  {
+    "name": "rust_ownership_19",
+    "url": "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html",
+    "reference_region": "main",
+    "site_family": "rust_ownership",
+    "final_url": "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html",
+    "fetched_at": "2026-09-27T23:54:43.775160+00:00",
+    "sha256": "da56b5f633a6c7e2dcde139d336b707e7993f0451752a358d46f4d4e43e44246",
+    "bytes": 32159
+  },
+  {
+    "name": "mdn_table_00",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    "fetched_at": "2026-09-27T23:53:41.085291+00:00",
+    "sha256": "764b6bafd5cb8265e5d6c37421fd8a7b351c9c2ff35a6ed10cb4dd4a51f912da",
+    "bytes": 186512
+  },
+  {
+    "name": "mdn_table_01",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements",
+    "fetched_at": "2026-09-27T23:53:41.107464+00:00",
+    "sha256": "7bfc66e7e2be263016b670e05bb1a622987083a90050a6f14cdae1e3cb3d613c",
+    "bytes": 232233
+  },
+  {
+    "name": "mdn_table_02",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes",
+    "fetched_at": "2026-09-27T23:53:41.224922+00:00",
+    "sha256": "08ac70a512a28745b542122c97c32fd3660045aff5ef0fade88b636e226fc349",
+    "bytes": 217227
+  },
+  {
+    "name": "mdn_table_03",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes",
+    "fetched_at": "2026-09-27T23:53:41.275157+00:00",
+    "sha256": "9e0dbc3e6991eaf6c22df49d4f9e701218b14b66fda8f177a2bf8fa59688550f",
+    "bytes": 250913
+  },
+  {
+    "name": "mdn_table_04",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference",
+    "fetched_at": "2026-09-27T23:53:41.254590+00:00",
+    "sha256": "68097356e28998cc16a111818a3ffda9f2ccf999fb9c2d8d9fde2f0e31a0f4b1",
+    "bytes": 172843
+  },
+  {
+    "name": "mdn_table_05",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+    "fetched_at": "2026-09-27T23:53:41.382302+00:00",
+    "sha256": "23d4f6f1f21186a594d8aa0caccddcd98e144afe60273bd13f724092bea8d0dd",
+    "bytes": 202002
+  },
+  {
+    "name": "mdn_table_06",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet",
+    "fetched_at": "2026-09-27T23:53:41.439356+00:00",
+    "sha256": "f2a025566b6206d39b3fdb568802c10d324f377ab7fa46a4ebc94ae0d5dd9dde",
+    "bytes": 197156
+  },
+  {
+    "name": "mdn_table_07",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Date_and_time_formats",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Date_and_time_formats",
+    "fetched_at": "2026-09-27T23:53:41.414107+00:00",
+    "sha256": "5cedf53cc39d4dc25a11a01ae5a34982adf92fb805ccfb43fbd14d49521bcc03",
+    "bytes": 200696
+  },
+  {
+    "name": "mdn_table_08",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides",
+    "fetched_at": "2026-09-27T23:53:41.541224+00:00",
+    "sha256": "a16cb188dd639445c6fb74e1cbc1fc6823f249f092b684517f205afc533c468c",
+    "bytes": 174603
+  },
+  {
+    "name": "mdn_table_09",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "fetched_at": "2026-09-27T23:53:41.614609+00:00",
+    "sha256": "fd74ac8883755ff65e9001e2d957ce5393fa47a25c55b9405e92694c569efe19",
+    "bytes": 180293
+  },
+  {
+    "name": "mdn_table_10",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/MathML",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/MathML",
+    "fetched_at": "2026-09-27T23:53:41.614609+00:00",
+    "sha256": "9c377bd20ec7f88cccbd174133d4f1b8d36ec1d1c3b5e3ba4ca3b7198d6c0ff0",
+    "bytes": 165601
+  },
+  {
+    "name": "mdn_table_11",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/XML",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/XML",
+    "fetched_at": "2026-09-27T23:53:41.741920+00:00",
+    "sha256": "7b7e4b51a109e6e0c864431ddf4a5826fbd5bf88b51119bafd1e916b3caee787",
+    "bytes": 152985
+  },
+  {
+    "name": "mdn_table_12",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "fetched_at": "2026-09-27T23:53:42.131208+00:00",
+    "sha256": "014925a9a0cc0327d5ff33b573d64fe6b9520cc1b151714a1f9b74298848f60e",
+    "bytes": 323747
+  },
+  {
+    "name": "mdn_table_13",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties",
+    "fetched_at": "2026-09-27T23:53:41.830878+00:00",
+    "sha256": "8d59d05b03caf9329d9aaffdc59398dcfba022a2836965f093bb98cbd96d04af",
+    "bytes": 379130
+  },
+  {
+    "name": "mdn_table_14",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors",
+    "fetched_at": "2026-09-27T23:53:41.796969+00:00",
+    "sha256": "053baa3329853007d99b34e788a189e54112b2855e242e3a38f19d757ee4f916",
+    "bytes": 314366
+  },
+  {
+    "name": "mdn_table_15",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules",
+    "fetched_at": "2026-09-27T23:53:41.886402+00:00",
+    "sha256": "7da67d1f3c260fb0825b6185f0318932c77af0f530437f56a8f5d6fca790ed29",
+    "bytes": 323424
+  },
+  {
+    "name": "mdn_table_16",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values",
+    "fetched_at": "2026-09-27T23:53:42.022956+00:00",
+    "sha256": "29eaacd86ee83753e326d59609c2f77c363df82fe28e8c50865982a63f4fb402",
+    "bytes": 313184
+  },
+  {
+    "name": "mdn_table_17",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference",
+    "fetched_at": "2026-09-27T23:53:42.071100+00:00",
+    "sha256": "3919235619a592b2381fca4d5a5c50625638a9b9d43a03258540b56289a54358",
+    "bytes": 475986
+  },
+  {
+    "name": "mdn_table_18",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction",
+    "fetched_at": "2026-09-27T23:53:42.073275+00:00",
+    "sha256": "c5e7a5faf25040724952536cd4bf8f64e211f60528cab016de8ea8074165eba6",
+    "bytes": 321730
+  },
+  {
+    "name": "mdn_table_19",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using",
+    "reference_region": "main",
+    "site_family": "mdn_table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using",
+    "fetched_at": "2026-09-27T23:53:42.214250+00:00",
+    "sha256": "2cbeb7ae49c4be14b60b7a2bcc9598af5f2a087c337d7d17bd8e07e8d9f6c6a4",
+    "bytes": 350010
+  },
+  {
+    "name": "rfc9110_00",
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+    "fetched_at": "2026-09-27T23:54:44.366789+00:00",
+    "sha256": "ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7",
+    "bytes": 232630
+  },
+  {
+    "name": "rfc9110_01",
+    "url": "https://www.rfc-editor.org/rfc/rfc1950.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc1950.html",
+    "fetched_at": "2026-09-27T23:54:44.228787+00:00",
+    "sha256": "d3c9d031292be13c93f0bacc854b71c1654f8995df4865eb119748592a6a1cc9",
+    "bytes": 24687
+  },
+  {
+    "name": "rfc9110_02",
+    "url": "https://www.rfc-editor.org/rfc/rfc1951.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc1951.html",
+    "fetched_at": "2026-09-27T23:54:44.470094+00:00",
+    "sha256": "c9f66817477f02bff589f0afa05a654d730e979930f0e9c2a82644a3ebc7a3e4",
+    "bytes": 42266
+  },
+  {
+    "name": "rfc9110_03",
+    "url": "https://www.rfc-editor.org/rfc/rfc1952.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc1952.html",
+    "fetched_at": "2026-09-27T23:54:44.648013+00:00",
+    "sha256": "fb98ac09af618ee985c5a48798dc874957bf89be1fd4984c8cac57cc84756fb6",
+    "bytes": 29108
+  },
+  {
+    "name": "rfc9110_04",
+    "url": "https://www.rfc-editor.org/rfc/rfc2046.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc2046.html",
+    "fetched_at": "2026-09-27T23:54:44.766756+00:00",
+    "sha256": "cedc0229f8aaa203b77547e93d47ed5531d00c93ed737567764db17146208aaf",
+    "bytes": 120693
+  },
+  {
+    "name": "rfc9110_05",
+    "url": "https://www.rfc-editor.org/rfc/rfc2119.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc2119.html",
+    "fetched_at": "2026-09-27T23:54:44.733095+00:00",
+    "sha256": "3eb4d7bb487a09ec3936e386d1b61a620a9f5716f701f27676ff1564d18d2a5a",
+    "bytes": 5830
+  },
+  {
+    "name": "rfc9110_06",
+    "url": "https://www.rfc-editor.org/rfc/rfc4647.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc4647.html",
+    "fetched_at": "2026-09-27T23:54:44.889677+00:00",
+    "sha256": "46256ba0824e58af45430691fb6e44bb730a6249214dc03a10246d86ff70468c",
+    "bytes": 56036
+  },
+  {
+    "name": "rfc9110_07",
+    "url": "https://www.rfc-editor.org/rfc/rfc4648.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc4648.html",
+    "fetched_at": "2026-09-27T23:54:45.042034+00:00",
+    "sha256": "460eaf27363d875f6b595dea328f9a8156aacfee1d71343b38d3ed3ad3316317",
+    "bytes": 44594
+  },
+  {
+    "name": "rfc9110_08",
+    "url": "https://www.rfc-editor.org/rfc/rfc5234.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc5234.html",
+    "fetched_at": "2026-09-27T23:54:45.151641+00:00",
+    "sha256": "efad508f02e0b59974b64426885e6e277bb81e3f6a58b41cac686b435c005e9c",
+    "bytes": 33305
+  },
+  {
+    "name": "rfc9110_09",
+    "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+    "fetched_at": "2026-09-27T23:54:45.195226+00:00",
+    "sha256": "0172571582e70ad81dde1335773491fdc5be21f8c8d8a6b42f4d7aab7b323eca",
+    "bytes": 417320
+  },
+  {
+    "name": "rfc9110_10",
+    "url": "https://www.rfc-editor.org/rfc/rfc5322.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc5322.html",
+    "fetched_at": "2026-09-27T23:54:45.348629+00:00",
+    "sha256": "f56811068b3c14a15e52ebd800ba7a03e7c10ef68eb9a2e07dee96d7cba0a261",
+    "bytes": 152198
+  },
+  {
+    "name": "rfc9110_11",
+    "url": "https://www.rfc-editor.org/rfc/rfc5646.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc5646.html",
+    "fetched_at": "2026-09-27T23:54:45.475180+00:00",
+    "sha256": "b184da959296601926af6723163b89dcc1f50a39c27f8abbf8b46de905d75a39",
+    "bytes": 246812
+  },
+  {
+    "name": "rfc9110_12",
+    "url": "https://www.rfc-editor.org/rfc/rfc6125.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc6125.html",
+    "fetched_at": "2026-09-27T23:54:45.569823+00:00",
+    "sha256": "7ae3d27095fa3ad343baec0ed4167019fdebe35c6de4e8851993939a21ae7d4b",
+    "bytes": 179998
+  },
+  {
+    "name": "rfc9110_13",
+    "url": "https://www.rfc-editor.org/rfc/rfc6365.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc6365.html",
+    "fetched_at": "2026-09-27T23:54:45.606781+00:00",
+    "sha256": "8af0c2fac7ae140b3edff9074b268d637e8e91060c301d534f9eba2f2e1ec6bd",
+    "bytes": 126321
+  },
+  {
+    "name": "rfc9110_14",
+    "url": "https://www.rfc-editor.org/rfc/rfc7405.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc7405.html",
+    "fetched_at": "2026-09-27T23:54:45.739390+00:00",
+    "sha256": "b3d04ffaa0d278582364aa363b60d27ce12a21d4ff2f3bd0a08eb327721bcef3",
+    "bytes": 8627
+  },
+  {
+    "name": "rfc9110_15",
+    "url": "https://www.rfc-editor.org/rfc/rfc8174.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc8174.html",
+    "fetched_at": "2026-09-27T23:54:45.863738+00:00",
+    "sha256": "fa760f13d456fc6d0b95d2d565d4bfa698d3c542e0890c19a2a8c6125e1c3260",
+    "bytes": 8200
+  },
+  {
+    "name": "rfc9110_16",
+    "url": "https://www.rfc-editor.org/rfc/rfc793.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc793.html",
+    "fetched_at": "2026-09-27T23:54:45.991215+00:00",
+    "sha256": "00cdf5e93493a34bb072cb2802871e35051ee5a20249d2f87f29db7b0529e11e",
+    "bytes": 181860
+  },
+  {
+    "name": "rfc9110_17",
+    "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+    "fetched_at": "2026-09-27T23:54:46.114672+00:00",
+    "sha256": "370ed8c0e6da22c8b8f4ad0230b6c12e6ec8ae807eca034220070828f25684fb",
+    "bytes": 419115
+  },
+  {
+    "name": "rfc9110_18",
+    "url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+    "fetched_at": "2026-09-27T23:54:46.141158+00:00",
+    "sha256": "28869fb6d1a48e86b4faaf03f9f1b1391ecd191cc619a51931a04cfaf328caac",
+    "bytes": 171264
+  },
+  {
+    "name": "rfc9110_19",
+    "url": "https://www.rfc-editor.org/rfc/rfc7838.html",
+    "reference_region": "body",
+    "site_family": "rfc9110",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc7838.html",
+    "fetched_at": "2026-09-27T23:54:46.309825+00:00",
+    "sha256": "8e6d2c1cd984f9239022a249d3c3c99564a48f8e776068a64deb16dd98dd0ee4",
+    "bytes": 55827
+  },
+  {
+    "name": "wikipedia_earth_00",
+    "url": "https://en.wikipedia.org/wiki/Planet_Earth_(disambiguation)",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Planet_Earth_(disambiguation)",
+    "fetched_at": "2026-09-27T23:53:43.284295+00:00",
+    "sha256": "f03608c87ef82fd1fc01525cd47d439472ecdbdc2b852c144c5fd2bd6cc92c32",
+    "bytes": 66927
+  },
+  {
+    "name": "wikipedia_earth_01",
+    "url": "https://en.wikipedia.org/wiki/Earth_(disambiguation)",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Earth_(disambiguation)",
+    "fetched_at": "2026-09-27T23:53:42.844473+00:00",
+    "sha256": "350c3fd28c939b6af57244f1485e77f29dfa1180108e3c60470f42c286e28ecc",
+    "bytes": 95070
+  },
+  {
+    "name": "wikipedia_earth_02",
+    "url": "https://en.wikipedia.org/wiki/Meteosat_12",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Meteosat_12",
+    "fetched_at": "2026-09-27T23:53:43.206989+00:00",
+    "sha256": "6bc014be2b323489f32ffebccd0064f759ad349b32c354f9af423a8563234262",
+    "bytes": 254975
+  },
+  {
+    "name": "wikipedia_earth_03",
+    "url": "https://en.wikipedia.org/wiki/March_equinox",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/March_equinox",
+    "fetched_at": "2026-09-27T23:53:43.404630+00:00",
+    "sha256": "564e4bf358cc83f02a1bdc6554f1b9bbd3c16a1b0ddc05f45a8822bdddc6c0aa",
+    "bytes": 249184
+  },
+  {
+    "name": "wikipedia_earth_04",
+    "url": "https://en.wikipedia.org/wiki/Provisional_designation_in_astronomy",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Provisional_designation_in_astronomy",
+    "fetched_at": "2026-09-27T23:53:43.301871+00:00",
+    "sha256": "f2dbb5f91c08466ef3a193782eeb3328639426a6129cc5ce6f69617ed8eeebf5",
+    "bytes": 285877
+  },
+  {
+    "name": "wikipedia_earth_05",
+    "url": "https://en.wikipedia.org/wiki/Globe",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Globe",
+    "fetched_at": "2026-09-27T23:53:44.048938+00:00",
+    "sha256": "16e57701264a8e3debb2b4efa7f9509d35e6e67e1b7a625ef246fdb683c08fa9",
+    "bytes": 211480
+  },
+  {
+    "name": "wikipedia_earth_06",
+    "url": "https://en.wikipedia.org/wiki/Terra_(mythology)",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Terra_(mythology)",
+    "fetched_at": "2026-09-27T23:53:44.495077+00:00",
+    "sha256": "0315364fa44c6181c4101d0b8147255463b9226a5533b1f1f7a17d9daea45f78",
+    "bytes": 326493
+  },
+  {
+    "name": "wikipedia_earth_07",
+    "url": "https://en.wikipedia.org/wiki/Gaia",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Gaia",
+    "fetched_at": "2026-09-27T23:53:44.862487+00:00",
+    "sha256": "da9aa62168e79a4dbcd332ac156410af8d3874eb8a9ac0bb67bf4c683340969d",
+    "bytes": 682515
+  },
+  {
+    "name": "wikipedia_earth_08",
+    "url": "https://en.wikipedia.org/wiki/List_of_adjectivals_and_demonyms_of_astronomical_bodies",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/List_of_adjectivals_and_demonyms_of_astronomical_bodies",
+    "fetched_at": "2026-09-27T23:53:44.268556+00:00",
+    "sha256": "8420ddd070f6707acecda8e180a03b73daefd2f58e494d435465954e31521a1d",
+    "bytes": 183391
+  },
+  {
+    "name": "wikipedia_earth_09",
+    "url": "https://en.wikipedia.org/wiki/Planet_symbols",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Planet_symbols",
+    "fetched_at": "2026-09-27T23:53:44.462262+00:00",
+    "sha256": "7117b0322cdc750a0513c4d254aa11777a97e945ce03a872c6cd51d2f402c6eb",
+    "bytes": 612214
+  },
+  {
+    "name": "wikipedia_earth_10",
+    "url": "https://en.wikipedia.org/wiki/Osculating_orbit",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Osculating_orbit",
+    "fetched_at": "2026-09-27T23:53:45.153855+00:00",
+    "sha256": "647d65160758981a8ce4dd647388f9f470fbe6a5ab86565908213121b43baf2c",
+    "bytes": 129849
+  },
+  {
+    "name": "wikipedia_earth_11",
+    "url": "https://en.wikipedia.org/wiki/Epoch_(astronomy)",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Epoch_(astronomy)",
+    "fetched_at": "2026-09-27T23:53:45.351234+00:00",
+    "sha256": "a35d697878383722d2e94669217135c384d9b45f4e20f255a7c09596ea454c87",
+    "bytes": 205825
+  },
+  {
+    "name": "wikipedia_earth_12",
+    "url": "https://en.wikipedia.org/wiki/J2000.0",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/J2000.0",
+    "fetched_at": "2026-09-27T23:53:46.012470+00:00",
+    "sha256": "9333d4fd4b4187e3497cd22ab30b315dbc00d6b905dadcd3c753ff9b2750a955",
+    "bytes": 206264
+  },
+  {
+    "name": "wikipedia_earth_13",
+    "url": "https://en.wikipedia.org/wiki/Perihelion_and_aphelion",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Perihelion_and_aphelion",
+    "fetched_at": "2026-09-27T23:53:45.390201+00:00",
+    "sha256": "0fb5a2100d39e4d09e8248020dc9dee1db00f40ae8deabc3d5c522d5b51b07b5",
+    "bytes": 402591
+  },
+  {
+    "name": "wikipedia_earth_14",
+    "url": "https://en.wikipedia.org/wiki/Semi-major_and_semi-minor_axes",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Semi-major_and_semi-minor_axes",
+    "fetched_at": "2026-09-27T23:53:46.101006+00:00",
+    "sha256": "8f4a189c3e62e3fab1f6563de0846fac6ae6be7c24990ee5947088945cbdcdd1",
+    "bytes": 258079
+  },
+  {
+    "name": "wikipedia_earth_15",
+    "url": "https://en.wikipedia.org/wiki/Orbital_eccentricity",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Orbital_eccentricity",
+    "fetched_at": "2026-09-27T23:53:46.533115+00:00",
+    "sha256": "0a9c181deff01336ca351e773f575eef8ff3001f349f617d2f5dece05774e5e4",
+    "bytes": 371488
+  },
+  {
+    "name": "wikipedia_earth_16",
+    "url": "https://en.wikipedia.org/wiki/Orbital_period",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Orbital_period",
+    "fetched_at": "2026-09-27T23:53:47.170987+00:00",
+    "sha256": "215dccf4ef3efaf3498c9ea37427e5b2b5df0c3ddb8baad80b8660e9d9616f45",
+    "bytes": 263120
+  },
+  {
+    "name": "wikipedia_earth_17",
+    "url": "https://en.wikipedia.org/wiki/Annum",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Annum",
+    "fetched_at": "2026-09-27T23:53:47.446874+00:00",
+    "sha256": "b14b6f87d331e34d96b6ced3993ed0ac3318b4d98aa61fd60bd288611ad155c4",
+    "bytes": 480955
+  },
+  {
+    "name": "wikipedia_earth_18",
+    "url": "https://en.wikipedia.org/wiki/Julian_year_(astronomy)",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Julian_year_(astronomy)",
+    "fetched_at": "2026-09-27T23:53:46.400263+00:00",
+    "sha256": "a0bbe36413b002acf5b80e7f4e72cb0ad0cdbd0e255293041973832a1fe38a4f",
+    "bytes": 106451
+  },
+  {
+    "name": "wikipedia_earth_19",
+    "url": "https://en.wikipedia.org/wiki/Orbital_speed",
+    "reference_region": "main",
+    "site_family": "wikipedia_earth",
+    "final_url": "https://en.wikipedia.org/wiki/Orbital_speed",
+    "fetched_at": "2026-09-27T23:53:48.014002+00:00",
+    "sha256": "44e84a7a756b689160045833f20b336312bf15be93e3d1dee3a8719347ed5610",
+    "bytes": 198675
+  }
+]

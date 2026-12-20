@@ -1,0 +1,17 @@
+{
+ "name": "a quoted value may escape a quote",
+ "request": {
+  "v": 1,
+  "op": "scim_filter",
+  "filter": "displayName eq \"The \\\"Ops\\\" team\""
+ },
+ "expect": {
+  "ok": true,
+  "clauses": [
+   {
+    "attr": "displayName",
+    "value": "The \"Ops\" team"
+   }
+  ]
+ }
+}

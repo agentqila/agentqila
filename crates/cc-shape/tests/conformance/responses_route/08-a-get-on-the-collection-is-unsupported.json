@@ -1,0 +1,9 @@
+{
+ "name": "a GET on the collection is unsupported",
+ "op": "route",
+ "in": {
+  "method": "GET",
+  "path": "/v1/responses"
+ },
+ "out": "unsupported"
+}

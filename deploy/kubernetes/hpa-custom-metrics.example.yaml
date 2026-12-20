@@ -1,0 +1,23 @@
+# OPTIONAL, not in kustomization.yaml. Replaces hpa.yaml (delete that HPA first: two HPAs on one Deployment fight).
+# Scales on cc_proxy_admission_inflight, a gauge the proxy really exports on /__cc_metrics (docs/proxy-metrics.md):
+# requests admitted now on that replica, with the cap CC_PROXY_MAX_INFLIGHT (default 256) in cc_proxy_admission_limit.
+# Needs Prometheus scraping the proxy pods with the bearer token (README.md) AND prometheus-adapter (or KEDA) exposing the
+# series as a Pods metric. Untested here: no cluster was available. The target of 100 is a placeholder to tune from your own
+# benchmarks/proxy_load run, not a measured value.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: proxy
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: proxy}
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Pods
+      pods:
+        metric: {name: cc_proxy_admission_inflight}
+        target: {type: AverageValue, averageValue: "100"}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies: [{type: Pods, value: 1, periodSeconds: 120}]

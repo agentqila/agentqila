@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "name": "suspension_within_one_generation",
+      "reply": {
+        "action": {
+          "governance_status": "quarantined",
+          "status": {
+            "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "generation": 42,
+            "kind": "tool",
+            "name": "acme/security/scanner",
+            "protocol": "mcp",
+            "state": "suspended",
+            "version": "1.0.0"
+          },
+          "type": "update",
+          "verdict": {
+            "effect": "hard_deny",
+            "reason": "capability_suspended"
+          }
+        },
+        "ok": true
+      },
+      "request": {
+        "change": {
+          "actor": "system:evaluator",
+          "at": 1794960003,
+          "from_state": "active",
+          "generation": 42,
+          "kind": "status_changed",
+          "name": "acme/security/scanner",
+          "to_state": "suspended",
+          "version": "1.0.0"
+        },
+        "contract": 1,
+        "current": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "tool",
+          "name": "acme/security/scanner",
+          "protocol": "mcp",
+          "state": "active",
+          "version": "1.0.0"
+        },
+        "op": "feed_apply"
+      }
+    },
+    {
+      "name": "older_generation_ignored",
+      "reply": {
+        "action": {
+          "type": "ignore"
+        },
+        "ok": true
+      },
+      "request": {
+        "change": {
+          "generation": 40,
+          "kind": "status_changed",
+          "name": "acme/security/scanner",
+          "to_state": "suspended",
+          "version": "1.0.0"
+        },
+        "contract": 1,
+        "current": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "tool",
+          "name": "acme/security/scanner",
+          "protocol": "mcp",
+          "state": "active",
+          "version": "1.0.0"
+        },
+        "op": "feed_apply"
+      }
+    },
+    {
+      "name": "hidden_placeholder_resync",
+      "reply": {
+        "action": {
+          "type": "resync"
+        },
+        "ok": true
+      },
+      "request": {
+        "change": {
+          "generation": 43,
+          "kind": "hidden"
+        },
+        "contract": 1,
+        "current": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "tool",
+          "name": "acme/security/scanner",
+          "protocol": "mcp",
+          "state": "active",
+          "version": "1.0.0"
+        },
+        "op": "feed_apply"
+      }
+    },
+    {
+      "name": "tag_ignored",
+      "reply": {
+        "action": {
+          "type": "ignore"
+        },
+        "ok": true
+      },
+      "request": {
+        "change": {
+          "generation": 43,
+          "kind": "tagged",
+          "name": "acme/security/scanner",
+          "tag": "stable",
+          "version": "1.0.0"
+        },
+        "contract": 1,
+        "current": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "tool",
+          "name": "acme/security/scanner",
+          "protocol": "mcp",
+          "state": "active",
+          "version": "1.0.0"
+        },
+        "op": "feed_apply"
+      }
+    }
+  ],
+  "description": "request/reply pairs for capmesh_cc_adapter::handle (contract 1)"
+}

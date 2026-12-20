@@ -1,0 +1,55 @@
+{
+ "id": "r13",
+ "name": "responses unsupported subpath",
+ "family": "openai_responses",
+ "route": "/v1/responses/x/export",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "input": "[corpus:r13] Compact the history."
+ },
+ "provider_reply": null,
+ "setup": {},
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 400,
+   "body": {
+    "error": {
+     "type": "invalid_request_error",
+     "code": "responses_path_unsupported",
+     "message": "AgentQila: this /v1/responses path is not supported",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "provider_policy",
+    "blocked"
+   ],
+   [
+    "budget",
+    "skipped"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"skipped\",\"reason\":null},\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}",
+  "refused": {
+   "status": 400,
+   "component": "provider_policy",
+   "code": "responses_path_unsupported"
+  }
+ }
+}

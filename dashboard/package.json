@@ -1,0 +1,32 @@
+{
+  "name": "context-compiler-dashboard",
+  "private": true,
+  "version": "0.2.0-alpha.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "wasm": "wasm-pack build ../crates/cc-wasm --target web --out-dir ../../dashboard/src/wasm --out-name cc_wasm -- --no-default-features --features rules",
+    "wasm:node": "wasm-pack build ../crates/cc-wasm --target nodejs --out-dir ../../dashboard/.wasm-node --out-name cc_wasm -- --no-default-features --features rules",
+    "build": "npm run wasm && vite build",
+    "preview": "vite preview",
+    "test": "npm run wasm:node && npm run wasm && node scripts/run-tests.mjs && node scripts/ia-ledger.mjs --known ia-data/ia-known.json && node scripts/ia-ledger.mjs --baseline ia-data/admin-baseline.json --ledger ia-data/admin-ledger.json",
+    "ia-ledger": "node scripts/ia-ledger.mjs --known ia-data/ia-known.json && node scripts/ia-ledger.mjs --baseline ia-data/admin-baseline.json --ledger ia-data/admin-ledger.json",
+    "gen:capture": "node scripts/genCaptureRegister.mjs",
+    "bench:explorer": "node scripts/bench-explorer.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-grid-layout": "^2.2.4",
+    "react-router-dom": "^7.18.5",
+    "recharts": "^2.13.3",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "vite": "^6.0.3"
+  }
+}

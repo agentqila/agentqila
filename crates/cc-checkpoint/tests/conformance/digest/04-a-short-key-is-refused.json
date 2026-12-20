@@ -1,0 +1,10 @@
+{
+ "name": "a short key is refused",
+ "op": "fingerprint",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+ },
+ "out": {
+  "error": "bad_key"
+ }
+}

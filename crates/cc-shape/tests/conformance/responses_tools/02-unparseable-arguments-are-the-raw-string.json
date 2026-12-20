@@ -1,0 +1,26 @@
+{
+ "name": "unparseable arguments are the raw string",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "function_call",
+     "call_id": "c",
+     "name": "f",
+     "arguments": "{\"x\": "
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 0,
+   "id": "c",
+   "name": "f",
+   "input": "{\"x\": "
+  }
+ ]
+}

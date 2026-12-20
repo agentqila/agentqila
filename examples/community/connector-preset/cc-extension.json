@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "example.opsgenie-alerts",
+  "name": "Opsgenie alerts",
+  "version": "0.1.0",
+  "description": "Example connector preset: Opsgenie alerts with the API key held as an environment reference.",
+  "license": "Apache-2.0",
+  "publisher": { "id": "example", "name": "Example Publisher" },
+  "kind": "pack",
+  "maturity": "experimental",
+  "compat": { "context_compiler": ">=0.2 <1.0" },
+  "provides": {
+    "connector_presets": [
+      { "id": "opsgenie", "label": "Opsgenie (EU region)", "kind": "alert_opsgenie", "config": { "api_key": "env:OPSGENIE_API_KEY", "region": "eu", "priority": "P3" } }
+    ]
+  }
+}

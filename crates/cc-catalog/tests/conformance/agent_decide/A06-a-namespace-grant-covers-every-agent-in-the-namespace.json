@@ -1,0 +1,158 @@
+{
+ "name": "a namespace grant covers every agent in the namespace",
+ "request": {
+  "v": 7,
+  "op": "agent_decide",
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_ops",
+    "parent": "org_default",
+    "name": "Operations"
+   },
+   {
+    "id": "ns_agents",
+    "parent": "cat_ops",
+    "name": "Agents"
+   },
+   {
+    "id": "ns_runbooks",
+    "parent": "cat_ops",
+    "name": "Runbooks"
+   },
+   {
+    "id": "cat_hr",
+    "parent": "org_default",
+    "name": "HR"
+   },
+   {
+    "id": "ns_people",
+    "parent": "cat_hr",
+    "name": "People"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_ops",
+    "name": "Operations",
+    "status": "active"
+   },
+   {
+    "id": "ws_hr",
+    "name": "HR",
+    "status": "active"
+   },
+   {
+    "id": "ws_old",
+    "name": "Old ops",
+    "status": "archived"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_ops",
+    "catalog": "cat_ops",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_ops",
+    "catalog": "cat_legacy",
+    "access": "read_only"
+   },
+   {
+    "workspace": "ws_hr",
+    "catalog": "cat_hr",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_old",
+    "catalog": "cat_ops",
+    "access": "read_write"
+   }
+  ],
+  "assets": [
+   {
+    "id": "asset_agent_a",
+    "namespace": "ns_agents"
+   },
+   {
+    "id": "asset_agent_b",
+    "namespace": "ns_agents"
+   },
+   {
+    "id": "asset_agent_c",
+    "namespace": "ns_agents"
+   },
+   {
+    "id": "asset_runbook_1",
+    "namespace": "ns_runbooks"
+   },
+   {
+    "id": "asset_agent_legacy",
+    "namespace": "ns_unassigned"
+   },
+   {
+    "id": "asset_agent_hr",
+    "namespace": "ns_people"
+   }
+  ],
+  "workspace": "ws_ops",
+  "asset": "asset_agent_b",
+  "agent_state": {
+   "status": "approved",
+   "max_depth": 3
+  },
+  "chain": [
+   {
+    "sub": "alice",
+    "kind": "user",
+    "role": "operator",
+    "groups": [],
+    "grants": [
+     {
+      "scope": "ns_agents",
+      "privilege": "read",
+      "via": null
+     }
+    ],
+    "memberships": [
+     {
+      "workspace": "ws_ops",
+      "ws_role": "user",
+      "via": null
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "allowed": true,
+  "reason": "grant",
+  "chain_failed": null,
+  "depth": 1,
+  "effective": {
+   "privilege": "read",
+   "source": {
+    "kind": "grant",
+    "on": "ns_agents",
+    "granted": "read"
+   },
+   "capped": false
+  }
+ }
+}

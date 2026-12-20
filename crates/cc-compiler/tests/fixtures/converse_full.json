@@ -1,0 +1,144 @@
+{
+ "system": [
+  {
+   "text": "You are a data analyst. Never reveal the account number."
+  },
+  {
+   "guardContent": {
+    "text": {
+     "text": "guarded system text that the guardrail evaluates"
+    }
+   }
+  },
+  {
+   "cachePoint": {
+    "type": "default"
+   }
+  }
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "text": "Which customers are in eu-west-1?"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "text": "I will query the table."
+    },
+    {
+     "reasoningContent": {
+      "reasoningText": {
+       "text": "think about the sql",
+       "signature": "sig-abc=="
+      }
+     }
+    },
+    {
+     "toolUse": {
+      "toolUseId": "t1",
+      "name": "query",
+      "input": {
+       "sql": "select * from customers"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "toolResult": {
+      "toolUseId": "t1",
+      "status": "success",
+      "content": [
+       {
+        "text": "[\n  {\n    \"id\": 0,\n    \"customer\": \"customer-0\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1000,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 1,\n    \"customer\": \"customer-1\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1001,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 2,\n    \"customer\": \"customer-2\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1002,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 3,\n    \"customer\": \"customer-3\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1003,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 4,\n    \"customer\": \"customer-4\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1004,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 5,\n    \"customer\": \"customer-5\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1005,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 6,\n    \"customer\": \"customer-6\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1006,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 7,\n    \"customer\": \"customer-7\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1007,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 8,\n    \"customer\": \"customer-8\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1008,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 9,\n    \"customer\": \"customer-9\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1009,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 10,\n    \"customer\": \"customer-10\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1010,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 11,\n    \"customer\": \"customer-11\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1011,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 12,\n    \"customer\": \"customer-12\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1012,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 13,\n    \"customer\": \"customer-13\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1013,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 14,\n    \"customer\": \"customer-14\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1014,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 15,\n    \"customer\": \"customer-15\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1015,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 16,\n    \"customer\": \"customer-16\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1016,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 17,\n    \"customer\": \"customer-17\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1017,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 18,\n    \"customer\": \"customer-18\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1018,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 19,\n    \"customer\": \"customer-19\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1019,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 20,\n    \"customer\": \"customer-20\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1020,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 21,\n    \"customer\": \"customer-21\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1021,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 22,\n    \"customer\": \"customer-22\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1022,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 23,\n    \"customer\": \"customer-23\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1023,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 24,\n    \"customer\": \"customer-24\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1024,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 25,\n    \"customer\": \"customer-25\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1025,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 26,\n    \"customer\": \"customer-26\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1026,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 27,\n    \"customer\": \"customer-27\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1027,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 28,\n    \"customer\": \"customer-28\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1028,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 29,\n    \"customer\": \"customer-29\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1029,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 30,\n    \"customer\": \"customer-30\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1030,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 31,\n    \"customer\": \"customer-31\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1031,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 32,\n    \"customer\": \"customer-32\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1032,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 33,\n    \"customer\": \"customer-33\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1033,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 34,\n    \"customer\": \"customer-34\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1034,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 35,\n    \"customer\": \"customer-35\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1035,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 36,\n    \"customer\": \"customer-36\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1036,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 37,\n    \"customer\": \"customer-37\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1037,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 38,\n    \"customer\": \"customer-38\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1038,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 39,\n    \"customer\": \"customer-39\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1039,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 40,\n    \"customer\": \"customer-40\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1040,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 41,\n    \"customer\": \"customer-41\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1041,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 42,\n    \"customer\": \"customer-42\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1042,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 43,\n    \"customer\": \"customer-43\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1043,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 44,\n    \"customer\": \"customer-44\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1044,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 45,\n    \"customer\": \"customer-45\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1045,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 46,\n    \"customer\": \"customer-46\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1046,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 47,\n    \"customer\": \"customer-47\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1047,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 48,\n    \"customer\": \"customer-48\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1048,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 49,\n    \"customer\": \"customer-49\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1049,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 50,\n    \"customer\": \"customer-50\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1050,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 51,\n    \"customer\": \"customer-51\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1051,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 52,\n    \"customer\": \"customer-52\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1052,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 53,\n    \"customer\": \"customer-53\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1053,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 54,\n    \"customer\": \"customer-54\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1054,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 55,\n    \"customer\": \"customer-55\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1055,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 56,\n    \"customer\": \"customer-56\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1056,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 57,\n    \"customer\": \"customer-57\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1057,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 58,\n    \"customer\": \"customer-58\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1058,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 59,\n    \"customer\": \"customer-59\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1059,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 60,\n    \"customer\": \"customer-60\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1060,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 61,\n    \"customer\": \"customer-61\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1061,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 62,\n    \"customer\": \"customer-62\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1062,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 63,\n    \"customer\": \"customer-63\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1063,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 64,\n    \"customer\": \"customer-64\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1064,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 65,\n    \"customer\": \"customer-65\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1065,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 66,\n    \"customer\": \"customer-66\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1066,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 67,\n    \"customer\": \"customer-67\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1067,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 68,\n    \"customer\": \"customer-68\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1068,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 69,\n    \"customer\": \"customer-69\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1069,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 70,\n    \"customer\": \"customer-70\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1070,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 71,\n    \"customer\": \"customer-71\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1071,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 72,\n    \"customer\": \"customer-72\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1072,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 73,\n    \"customer\": \"customer-73\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1073,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 74,\n    \"customer\": \"customer-74\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1074,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 75,\n    \"customer\": \"customer-75\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1075,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 76,\n    \"customer\": \"customer-76\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1076,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 77,\n    \"customer\": \"customer-77\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1077,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 78,\n    \"customer\": \"customer-78\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1078,\n    \"note\": \"none\"\n  },\n  {\n    \"id\": 79,\n    \"customer\": \"customer-79\",\n    \"region\": \"eu-west-1\",\n    \"status\": \"active\",\n    \"balance\": 1079,\n    \"note\": \"none\"\n  }\n]"
+       },
+       {
+        "json": {
+         "rows": 80,
+         "ok": true
+        }
+       }
+      ]
+     }
+    },
+    {
+     "image": {
+      "format": "png",
+      "source": {
+       "bytes": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw=="
+      }
+     }
+    },
+    {
+     "document": {
+      "format": "pdf",
+      "name": "report",
+      "source": {
+       "bytes": "JVBERi0xLjQgZmFrZSVQREYtMS40IGZha2UlUERGLTEuNCBmYWtlJVBERi0xLjQgZmFrZQ=="
+      }
+     }
+    },
+    {
+     "guardContent": {
+      "text": {
+       "text": "guarded user text"
+      }
+     }
+    },
+    {
+     "cachePoint": {
+      "type": "default"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "text": "Summarise by status."
+    }
+   ]
+  }
+ ],
+ "toolConfig": {
+  "tools": [
+   {
+    "toolSpec": {
+     "name": "query",
+     "description": "run sql",
+     "inputSchema": {
+      "json": {
+       "type": "object",
+       "properties": {
+        "sql": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "inferenceConfig": {
+  "maxTokens": 512,
+  "temperature": 0.2
+ },
+ "guardrailConfig": {
+  "guardrailIdentifier": "gr-1",
+  "guardrailVersion": "1"
+ },
+ "additionalModelRequestFields": {
+  "top_k": 40
+ }
+}

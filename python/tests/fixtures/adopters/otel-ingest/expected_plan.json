@@ -1,0 +1,28 @@
+{
+  "code_line": null,
+  "edits": [
+    {
+      "key": "OTEL_EXPORTER_OTLP_ENDPOINT",
+      "target": "dotenv",
+      "value": "http://127.0.0.1:8741"
+    },
+    {
+      "key": "OTEL_EXPORTER_OTLP_PROTOCOL",
+      "target": "dotenv",
+      "value": "http/protobuf"
+    },
+    {
+      "key": "OTEL_EXPORTER_OTLP_HEADERS",
+      "secret": true,
+      "source": "proxy_token",
+      "target": "dotenv",
+      "template": "Authorization=Bearer {}"
+    }
+  ],
+  "id": "otel-ingest",
+  "mode": "embedded",
+  "notes": [
+    "otel_observe_only",
+    "otel_genai_spans_only"
+  ]
+}

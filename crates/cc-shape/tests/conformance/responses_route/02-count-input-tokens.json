@@ -1,0 +1,9 @@
+{
+ "name": "count (input_tokens)",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/responses/input_tokens"
+ },
+ "out": "count"
+}

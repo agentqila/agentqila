@@ -1,0 +1,38 @@
+/* Modern shell, LIGHT theme: the content canvas (.mx-canvas) holds the Classic pages, which are written with dark-surface Tailwind
+   classes. This sheet makes that canvas genuinely light. It is loaded by the modern shell only and every selector is scoped under
+   `.mx[data-theme="light"] .mx-canvas`, so Classic (no .mx ancestor) and the dark theme are untouched.
+   Part 1 (this file, hand-written): the canvas surface, the Classic design tokens (--cc-*, chart tokens) and native controls.
+   Part 2 (appended by scripts/gen-modern-light.mjs): a light counterpart for every colour utility the Classic CSS defines, derived from
+   the Tailwind output, so a new class cannot be missed (modernLight.test.js regenerates and compares). */
+.mx[data-theme="light"] :is(.mx-canvas,.mx-lt){
+  /* the Classic tokens (globals.css :root) on a light surface */
+  --cc-surface-0:#ffffff; --cc-surface-1:#ffffff; --cc-surface-2:#ffffff; --cc-surface-3:#ffffff;
+  --cc-border:#e8eaee; --cc-border-strong:rgba(15,23,42,.38);
+  --cc-text:#1e293b; --cc-text-strong:#0f172a; --cc-text-muted:#4b5563;
+  --cc-focus:#0e7490;
+  --cc-status-measured:#047857;      --cc-status-measured-bg:rgba(4,120,87,.1);
+  --cc-status-estimated:#92400e;     --cc-status-estimated-bg:rgba(180,83,9,.1);
+  --cc-status-partial:#9a3412;       --cc-status-partial-bg:rgba(194,65,12,.1);
+  --cc-status-stale:#475569;         --cc-status-stale-bg:rgba(71,85,105,.12);
+  --cc-status-unavailable:#566275;   --cc-status-unavailable-bg:rgba(86,98,117,.12);
+  --cc-status-not-permitted:#b91c1c; --cc-status-not-permitted-bg:rgba(185,28,28,.1);
+  /* chart tokens: the light steps globals.css already defines for :root[data-theme="light"] */
+  --gv-s1:#2a78d6; --gv-s2:#eb6834; --gv-s3:#1baf7a; --gv-s4:#eda100; --gv-s5:#e87ba4; --gv-s6:#008300; --gv-s7:#6250d6; --gv-s8:#e34948;
+  --gv-muted:#6b6a65; --gv-ink:#0b0b0b; --gv-ink2:#52514e; --gv-grid:#e1e0d9; --gv-axis:#c3c2b7; --gv-surface:#fcfcfb;
+  --mv-s1:#2a78d6; --mv-s2:#eb6834; --mv-s3:#1baf7a; --mv-s4:#eda100; --mv-s5:#e87ba4; --mv-s6:#008300; --mv-s7:#6250d6; --mv-s8:#e34948;
+  --mv-other:#6b7280; --mv-surface:#fcfcfb; --mv-grid:rgba(0,0,0,.08); --mv-ink2:#52514e;
+  color:var(--tx); color-scheme:light;
+}
+.mx[data-theme="light"] :is(.mx-canvas,.mx-lt) select option,.mx[data-theme="light"] :is(.mx-canvas,.mx-lt) select optgroup{background-color:#ffffff;color:#111827}
+.mx[data-theme="light"] :is(.mx-canvas,.mx-lt) select option:disabled{color:#6b7280}
+.mx[data-theme="light"] :is(.mx-canvas,.mx-lt) select option:checked{background-color:#e5e7eb}
+.mx[data-theme="light"] :is(.mx-canvas,.mx-lt) ::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42,.3)}
+/* Classic dialogs are portalled to .cc-dialog-host at the end of <body>, outside the canvas: same light tokens and ink there */
+body:has(.mx[data-theme="light"]) .cc-dialog-host{
+  --cc-surface-0:#ffffff; --cc-surface-1:#ffffff; --cc-surface-2:#ffffff; --cc-surface-3:#ffffff;
+  --cc-border:#e8eaee; --cc-border-strong:rgba(15,23,42,.38);
+  --cc-text:#1e293b; --cc-text-strong:#0f172a; --cc-text-muted:#4b5563; --cc-focus:#0e7490;
+  color:#0f172a; color-scheme:light;
+}
+body:has(.mx[data-theme="light"]) .cc-dialog-host select option,body:has(.mx[data-theme="light"]) .cc-dialog-host select optgroup{background-color:#ffffff;color:#111827}
+body:has(.mx[data-theme="light"]) .cc-dialog-host select option:checked{background-color:#e5e7eb}

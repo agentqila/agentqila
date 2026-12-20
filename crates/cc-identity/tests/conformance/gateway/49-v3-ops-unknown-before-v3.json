@@ -1,0 +1,168 @@
+{
+ "name": "every contract 3 op is unknown_op at versions 1 and 2",
+ "op": "gateway_outbound",
+ "in": {
+  "v": 2,
+  "kind": "litellm",
+  "mode": "client",
+  "family": "anthropic",
+  "headers": [],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+ },
+ "out": {
+  "ok": false,
+  "error": "unknown_op"
+ },
+ "also": [
+  {
+   "op": "gateway_outbound",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_reply_headers",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_inbound",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_assert_sign",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_assert_verify",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_hop_sign",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_hop_verify",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_outbound",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_reply_headers",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_inbound",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_assert_sign",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_assert_verify",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_hop_sign",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_hop_verify",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "gateway_outbound",
+   "in": {
+    "v": 8
+   },
+   "out": {
+    "ok": false,
+    "error": "unsupported_version"
+   }
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "name": "a push config inside SendMessage is swapped for CC's relay before it goes upstream",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": [],
+   "push_allowed_hosts": [
+    ".hooks.example.com"
+   ],
+   "push_relay_url": "https://cc.example.com"
+  },
+  "push_enabled": true
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      },
+      "configuration": {
+       "taskPushNotificationConfig": {
+        "url": "https://a.hooks.example.com/cb",
+        "token": "caller-token-SECRET_ARG_MARKER_5c1e"
+       }
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup",
+    "new_task": {
+     "$var": "NEW"
+    }
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {},
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "params": {
+      "configuration": {
+       "taskPushNotificationConfig": {
+        "id": {
+         "$var": "CFG"
+        },
+        "url": {
+         "$var": "RELAY"
+        },
+        "token": {
+         "$var": "TOK"
+        }
+       }
+      }
+     }
+    },
+    "push": {
+     "store": {
+      "config_id": {
+       "$var": "CFG"
+      },
+      "task": {
+       "$var": "NEW"
+      },
+      "url": "https://a.hooks.example.com/cb"
+     },
+     "caller_config": {
+      "id": {
+       "$var": "CFG"
+      },
+      "taskId": {
+       "$var": "NEW"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

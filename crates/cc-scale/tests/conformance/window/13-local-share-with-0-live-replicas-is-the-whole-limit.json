@@ -1,0 +1,33 @@
+{
+ "name": "local share with 0 live replicas is the whole limit",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "live": 0,
+     "totals": []
+    }
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 4,
+    "now": 10.0,
+    "times": 6
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "ok",
+   {
+    "admitted": 4,
+    "refused": 2
+   }
+  ]
+ }
+}

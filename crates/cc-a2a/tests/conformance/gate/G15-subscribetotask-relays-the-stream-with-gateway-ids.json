@@ -1,0 +1,120 @@
+{
+ "name": "SubscribeToTask relays the stream with gateway ids",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SubscribeToTask",
+     "params": {
+      "id": "a2at_T1aaaaaaaaaaaaaaaaaaaa"
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup"
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {
+     "tasks": {
+      "a2at_T1aaaaaaaaaaaaaaaaaaaa": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_alice",
+        "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-task-1",
+       "state": "TASK_STATE_WORKING",
+       "context_id": "a2ac_C1aaaaaaaaaaaaaaaaaaaa",
+       "context_upstream_id": "up-ctx-1"
+      }
+     }
+    },
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward"
+   }
+  },
+  {
+   "call": "event",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "statusUpdate": {
+       "taskId": "up-task-1",
+       "contextId": "up-ctx-1",
+       "status": {
+        "state": "TASK_STATE_WORKING"
+       }
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "pass",
+    "data": {
+     "result": {
+      "statusUpdate": {
+       "taskId": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+       "contextId": "a2ac_C1aaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    },
+    "states": [
+     {
+      "task": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+      "state": "TASK_STATE_WORKING"
+     }
+    ],
+    "created": []
+   },
+   "lacks": [
+    "up-task-1"
+   ]
+  }
+ ]
+}

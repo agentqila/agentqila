@@ -1,0 +1,65 @@
+# Local trial stack. The database password is development only; set your own: export POSTGRES_PASSWORD (or put it in
+# a .env file beside this file) before the first `docker compose up`. It becomes part of a URL below, so use
+# letters, digits, `-` and `_` only. Postgres keeps the password it was first started with (volume `pgdata`).
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ccdb
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cc}  # development only; set your own
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cc"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "8741:8741"
+    environment:
+      # development only; set your own POSTGRES_PASSWORD
+      CC_METRICS_DSN: postgresql://cc:${POSTGRES_PASSWORD:-cc}@postgres:5432/ccdb
+      # A shared dashboard refuses to start (exit 2) until these are set (docs/security.md):
+      # CC_SECRET_KEY 32+ random characters, CC_ADMIN_PASSWORD 12+ characters and not a default.
+      # Empty when unset, so `docker compose up postgres` needs none of them.
+      CC_SECRET_KEY: ${CC_SECRET_KEY:-}
+      CC_ADMIN_PASSWORD: ${CC_ADMIN_PASSWORD:-}
+      CC_DASHBOARD_PUSH_TOKEN: ${CC_DASHBOARD_PUSH_TOKEN:-}
+      # Host names browsers use to reach the dashboard (DNS-rebinding defence); add yours when not on this machine.
+      CC_DASHBOARD_ALLOWED_HOSTS: ${CC_DASHBOARD_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      CC_DASHBOARD_USERS_PATH: /data/dashboard-users.json
+      # A team install: namespaces and grants scope what each user sees (docs/security.md, "Namespaces").
+      CC_INSTALL_MODE: shared
+    volumes:
+      - dashstate:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  demo:
+    build:
+      context: .
+      dockerfile: demo/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # development only; set your own POSTGRES_PASSWORD
+      CC_METRICS_DSN: postgresql://cc:${POSTGRES_PASSWORD:-cc}@postgres:5432/ccdb
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  dashstate:

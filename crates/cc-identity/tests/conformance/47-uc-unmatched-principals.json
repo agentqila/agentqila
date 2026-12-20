@@ -1,0 +1,125 @@
+{
+ "name": "a principal with no CC principal gets no grant and is listed with its grant count (ownership counts)",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": "svc-etl",
+    "grants": [
+     {
+      "principal": "eve@x.com",
+      "privileges": [
+       "USE CATALOG"
+      ]
+     },
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "eve@x.com",
+      "privileges": [
+       "USE SCHEMA",
+       "BROWSE"
+      ]
+     },
+     {
+      "principal": "contractors",
+      "privileges": [
+       "CREATE TABLE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": "eve@x.com",
+    "grants": [
+     {
+      "principal": "eve@x.com",
+      "privileges": [
+       "ALL PRIVILEGES"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales",
+    "privilege": "browse"
+   }
+  ],
+  "labels": [],
+  "unmatched": [
+   {
+    "principal": "contractors",
+    "grant_count": 1
+   },
+   {
+    "principal": "eve@x.com",
+    "grant_count": 4
+   },
+   {
+    "principal": "svc-etl",
+    "grant_count": 1
+   }
+  ]
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "owner": null,
+      "grants": [
+       {
+        "principal": "blank@x.com",
+        "privileges": [
+         "MANAGE"
+        ]
+       }
+      ]
+     }
+    ],
+    "principals": {
+     "blank@x.com": ""
+    }
+   },
+   "expect": {
+    "ok": true,
+    "grants": [],
+    "unmatched": [
+     {
+      "principal": "blank@x.com",
+      "grant_count": 1
+     }
+    ]
+   }
+  }
+ ]
+}

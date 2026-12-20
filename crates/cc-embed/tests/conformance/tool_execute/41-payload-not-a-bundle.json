@@ -1,0 +1,17 @@
+{
+ "name": "payload-not-a-bundle",
+ "why": "a payload that is not a bundle",
+ "op": "tool_execute",
+ "in": {
+  "payload": "{}",
+  "request_id": "req_x1",
+  "run_id": "fw_0123456789abcdef0123456789abcdef",
+  "key": "search",
+  "now": 1793000000.5
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_bundle"
+ },
+ "exact": true
+}

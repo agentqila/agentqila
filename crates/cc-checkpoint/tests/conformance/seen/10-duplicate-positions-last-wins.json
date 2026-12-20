@@ -1,0 +1,118 @@
+{
+ "name": "duplicate-positions-last-wins",
+ "config": {
+  "max_conversations": 64,
+  "max_pieces": 50000,
+  "max_instances": 8,
+  "enabled": true
+ },
+ "requests": [
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ],
+    [
+     "m0",
+     "a"
+    ],
+    [
+     "m0",
+     "b"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ],
+    [
+     "m0",
+     "b"
+    ],
+    [
+     "m1.0",
+     "running pytest"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ],
+    [
+     "m0",
+     "a"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  }
+ ],
+ "out": [
+  {
+   "seen_before": [
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true
+   ],
+   "new": 3,
+   "resent": 0,
+   "sizes": {
+    "c": 2
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true
+   ],
+   "new": 3,
+   "resent": 0,
+   "sizes": {
+    "c": 5
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "c": 7
+   }
+  }
+ ]
+}

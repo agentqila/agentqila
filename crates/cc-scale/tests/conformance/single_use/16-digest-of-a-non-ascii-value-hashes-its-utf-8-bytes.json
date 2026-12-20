@@ -1,0 +1,12 @@
+{
+ "name": "digest of a non-ASCII value hashes its UTF-8 bytes",
+ "op": "single_use_digest",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "kind": "nonce",
+  "value": "n\u00e9\u2603"
+ },
+ "out": {
+  "digest": "2260af953f121e4b8f2bd3adfcef8063"
+ }
+}

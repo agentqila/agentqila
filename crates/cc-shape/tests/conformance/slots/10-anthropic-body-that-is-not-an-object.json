@@ -1,0 +1,12 @@
+{
+ "name": "anthropic body that is not an object",
+ "op": "slots",
+ "in": {
+  "family": "anthropic",
+  "body": [
+   1,
+   2
+  ]
+ },
+ "out": []
+}

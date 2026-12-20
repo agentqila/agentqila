@@ -1,0 +1,140 @@
+{
+ "name": "litellm log rejected rows",
+ "steps": [
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": [
+      "a string",
+      42,
+      {
+       "request_id": null,
+       "spend": 0,
+       "prompt_tokens": 1,
+       "completion_tokens": 1,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00Z"
+      },
+      {
+       "request_id": "has space",
+       "spend": 0,
+       "prompt_tokens": 1,
+       "completion_tokens": 1,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00Z"
+      },
+      {
+       "request_id": "t-1",
+       "spend": 0,
+       "prompt_tokens": 1,
+       "completion_tokens": 1,
+       "model": "m-a",
+       "startTime": "yesterday"
+      },
+      {
+       "request_id": "k-1",
+       "spend": 0,
+       "prompt_tokens": -5,
+       "completion_tokens": 1,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00Z"
+      },
+      {
+       "request_id": "k-2",
+       "spend": 0,
+       "prompt_tokens": 1,
+       "completion_tokens": "12",
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00Z"
+      },
+      {
+       "request_id": "dup",
+       "spend": 0,
+       "prompt_tokens": 1,
+       "completion_tokens": 1,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00Z"
+      },
+      {
+       "request_id": "dup",
+       "spend": 1,
+       "prompt_tokens": 1,
+       "completion_tokens": 1,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00Z"
+      }
+     ],
+     "page": "1",
+     "total_pages": -1
+    }
+   },
+   "expect": {
+    "rows": [
+     {
+      "gw_id": "dup",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 0,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     }
+    ],
+    "rejected": {
+     "duplicate_id": 1,
+     "invalid_id": 2,
+     "invalid_row": 2,
+     "invalid_time": 1,
+     "invalid_tokens": 2
+    },
+    "page": null,
+    "total_pages": null
+   }
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": []
+   },
+   "expect_error": "invalid_page"
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": 5
+    }
+   },
+   "expect_error": "invalid_page"
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": "not json"
+   },
+   "expect_error": "invalid_page"
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": []
+    }
+   },
+   "expect": {
+    "rows": [],
+    "rejected": {},
+    "page": null,
+    "total_pages": null
+   }
+  }
+ ]
+}

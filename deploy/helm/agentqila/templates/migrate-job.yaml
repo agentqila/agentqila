@@ -1,0 +1,59 @@
+{{- $v := .Values -}}
+{{- if and $v.migrations.enabled (not $v.demoPostgres.enabled) }}
+# Runs before the new pods on every install and upgrade (Helm hook). It references only the existing Secret, never
+# the chart's ConfigMap or ServiceAccount: those do not exist yet when a pre-install hook runs. A failed Job fails the
+# install/upgrade, so no pod of the new version starts on an unmigrated schema.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "aq.fullname" . }}-migrate-{{ .Release.Revision }}
+  labels: {{- include "aq.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: {{ $v.migrations.backoffLimit }}
+  activeDeadlineSeconds: {{ $v.migrations.activeDeadlineSeconds }}
+  ttlSecondsAfterFinished: {{ $v.migrations.ttlSecondsAfterFinished }}   # a failed Job's logs stay readable this long
+  template:
+    metadata:
+      labels: {{- include "aq.selector" (dict "ctx" . "component" "migrate") | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- with $v.image.pullSecrets }}
+      imagePullSecrets: {{- range . }}
+        - name: {{ . }}{{- end }}
+      {{- end }}
+      securityContext: {{- toYaml $v.podSecurityContext | nindent 8 }}
+      containers:
+        - name: migrate
+          image: {{ include "aq.image" (dict "ctx" . "repo" $v.image.dashboardRepository) }}
+          imagePullPolicy: {{ $v.image.pullPolicy }}
+          # the image's ENTRYPOINT is entrypoint.sh + the dashboard; replace it, keep the *_FILE handling
+          command: ["/usr/local/bin/entrypoint.sh", "agentqila", "db", "migrate", "--apply"]
+          env:
+            - {name: CC_METRICS_DSN_FILE, value: /run/secrets/dsn}
+            - {name: HOME, value: /tmp}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+          resources: {{- toYaml $v.migrations.resources | nindent 12 }}
+          securityContext: {{- toYaml $v.containerSecurityContext | nindent 12 }}
+      volumes:
+        - name: secrets
+          secret:
+            secretName: {{ $v.secrets.existingSecret }}
+            # optional: a missing Secret (external secret not synced yet) fails fast with entrypoint.sh's message
+            # "CC_METRICS_DSN_FILE is set but /run/secrets/dsn cannot be read" (exit 78) and is retried by
+            # backoffLimit, instead of hanging in ContainerCreating until the deadline
+            optional: true
+            defaultMode: 0440
+            items:
+              - {key: {{ default $v.secrets.keys.dsn $v.migrations.ownerDsnKey }}, path: dsn}
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+{{- end }}

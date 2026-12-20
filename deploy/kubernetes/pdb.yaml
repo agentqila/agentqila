@@ -1,0 +1,19 @@
+# Voluntary disruptions (node drains, upgrades) take one replica at a time. There is none for dashboard-live: with
+# one replica, a budget of "1 available" would block every node drain, and the live stream has no failover anyway.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: proxy
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: proxy}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: dashboard
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: dashboard}

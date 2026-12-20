@@ -1,0 +1,12 @@
+{
+ "name": "nonce digest vector",
+ "op": "single_use_digest",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "kind": "nonce",
+  "value": "n-0001"
+ },
+ "out": {
+  "digest": "baead2e8cf6d02bfe0bcddb46ecb44f9"
+ }
+}

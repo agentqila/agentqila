@@ -1,0 +1,29 @@
+{
+ "name": "size-small-remainder",
+ "why": "a remainder under 10 micros is granted whole (the share rounds up)",
+ "op": "lease_size",
+ "in": {
+  "workspace": "ws_a",
+  "period": "2026-10",
+  "limit_micros": 10000000,
+  "warn_pct": 75,
+  "enforce": "block",
+  "spent_micros": 9999997,
+  "reserved_micros": 0
+ },
+ "out": {
+  "ok": true,
+  "reason": "granted",
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 1,
+   "spent_snapshot_micros": 9999997,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "block",
+   "exhausted": false
+  }
+ },
+ "exact": true
+}

@@ -1,0 +1,73 @@
+{
+ "name": "exhausted under block blocks",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 10000000
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779401
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "spent_micros": 10000000,
+    "limit_micros": 10000000,
+    "resets_at_s": 1793491200,
+    "first": true
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779402
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "first": false
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_finance",
+    "now": 1791779403
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "no_budget"
+   }
+  }
+ ]
+}

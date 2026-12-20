@@ -1,0 +1,11 @@
+{
+ "name": "no input does not",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "m"
+  }
+ },
+ "out": false
+}

@@ -1,0 +1,16 @@
+{
+ "name": "openai chat: null content is kept",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "content": null
+    }
+   ]
+  }
+ },
+ "out": null
+}

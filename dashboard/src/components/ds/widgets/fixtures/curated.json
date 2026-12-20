@@ -1,0 +1,1616 @@
+{
+ "curated": [
+  {
+   "default_window": "7d",
+   "filter_bar": [
+    "window",
+    "workspace",
+    "application",
+    "agent"
+   ],
+   "footer": [
+    "as_of",
+    "updated_ago",
+    "spend_scope"
+   ],
+   "guide": {
+    "answers": "How is the whole system doing today?",
+    "watch": "cost or errors above yesterday"
+   },
+   "key": "overview",
+   "name": "Overview",
+   "page": "overview",
+   "read_only": true,
+   "regions": [
+    {
+     "anchor": "needs_attention",
+     "collapsed": false,
+     "collapsible": false,
+     "id": "outcomes",
+     "testid": "overview-outcomes",
+     "title": "Operational outcomes"
+    },
+    {
+     "anchor": "running_now",
+     "collapsed": true,
+     "collapsible": true,
+     "id": "tiles",
+     "testid": "overview-tiles",
+     "title": "Detailed cost, cache, safety and coverage metrics"
+    },
+    {
+     "anchor": "top_runs",
+     "collapsed": false,
+     "collapsible": false,
+     "id": "trends",
+     "testid": "overview-trends",
+     "title": "Trends"
+    }
+   ],
+   "version": 1,
+   "widgets": [
+    {
+     "id": "platform_strip",
+     "kind": "panel",
+     "panel": "platform_strip",
+     "pos": {
+      "x": 0,
+      "y": 0
+     },
+     "size": {
+      "h": 1,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "platform-strip"
+    },
+    {
+     "id": "needs_attention",
+     "kind": "panel",
+     "panel": "needs_attention",
+     "pos": {
+      "x": 0,
+      "y": 1
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "needs-attention"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "outcome_spend",
+     "kind": "stat",
+     "link": "/cost",
+     "metric": "spend",
+     "pos": {
+      "x": 0,
+      "y": 0
+     },
+     "region": "outcomes",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "overview-outcome-spend",
+     "title": "Spend in window"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "outcome_runs",
+     "kind": "stat",
+     "link": "/runs",
+     "metric": "runs",
+     "pos": {
+      "x": 3,
+      "y": 0
+     },
+     "region": "outcomes",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "overview-outcome-runs",
+     "title": "Runs in window"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "outcome_pipeline_errors",
+     "kind": "stat",
+     "link": "/guard",
+     "metric": "pipeline_errors",
+     "pos": {
+      "x": 6,
+      "y": 0
+     },
+     "region": "outcomes",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "overview-outcome-errors",
+     "title": "Pipeline errors"
+    },
+    {
+     "id": "outcome_decisions",
+     "kind": "panel",
+     "panel": "attention_count",
+     "pos": {
+      "x": 9,
+      "y": 0
+     },
+     "region": "outcomes",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "overview-outcome-decisions"
+    },
+    {
+     "id": "running_now",
+     "kind": "panel",
+     "panel": "running_now",
+     "pos": {
+      "x": 0,
+      "y": 4
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "running-now"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "tile_spend",
+     "kind": "stat",
+     "link": "/cost",
+     "metric": "spend",
+     "pos": {
+      "x": 0,
+      "y": 0
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "requests",
+      "cache_savings_usd",
+      "unattributed_cost_usd"
+     ],
+     "testid": "overview-tile-spend",
+     "title": "Spend in window"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "tile_cache_hit",
+     "kind": "stat",
+     "metric": "cache_hit_rate",
+     "pos": {
+      "x": 3,
+      "y": 0
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "cache_misses",
+      "cache_miss_cost_usd"
+     ],
+     "testid": "overview-tile-cache",
+     "title": "Cache hit rate",
+     "trend": true
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "tile_compression",
+     "kind": "stat",
+     "link": "/cost",
+     "metric": "tokens_saved",
+     "pos": {
+      "x": 6,
+      "y": 0
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "compression_savings_usd",
+      "compression_share_of_input"
+     ],
+     "testid": "overview-tile-compression",
+     "title": "Compression",
+     "trend": true
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "tile_runs",
+     "kind": "stat",
+     "link": "/runs",
+     "metric": "runs",
+     "pos": {
+      "x": 9,
+      "y": 0
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "failed_runs",
+      "subagent_runs",
+      "side_calls",
+      "requests_in_runs",
+      "sent_requests"
+     ],
+     "testid": "overview-tile-runs",
+     "title": "Runs"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "tile_safety",
+     "kind": "stat",
+     "link": "/guard",
+     "metric": "safety_events",
+     "pos": {
+      "x": 0,
+      "y": 2
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "blocked",
+      "pipeline_errors"
+     ],
+     "testid": "overview-tile-safety",
+     "title": "Safety"
+    },
+    {
+     "id": "tile_guard",
+     "kind": "panel",
+     "panel": "guard_tile",
+     "pos": {
+      "x": 3,
+      "y": 2
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "guard-tile"
+    },
+    {
+     "id": "tile_evaluation",
+     "kind": "panel",
+     "panel": "evaluation_tile",
+     "pos": {
+      "x": 6,
+      "y": 2
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "evaluation-tile"
+    },
+    {
+     "id": "tile_observability",
+     "kind": "panel",
+     "panel": "observability_tile",
+     "pos": {
+      "x": 9,
+      "y": 2
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "observability-tile"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "tile_unattributed",
+     "kind": "stat",
+     "link": "/runs",
+     "metric": "unattributed_calls",
+     "pos": {
+      "x": 0,
+      "y": 4
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "unattributed_cost_usd"
+     ],
+     "testid": "overview-tile-unattributed",
+     "title": "Unattributed"
+    },
+    {
+     "id": "tile_origin_coverage",
+     "kind": "panel",
+     "no_data": "overview.origin-coverage",
+     "panel": "origin_coverage",
+     "pos": {
+      "x": 3,
+      "y": 4
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "origin-coverage"
+    },
+    {
+     "badge": "budget_status",
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "tile_budget",
+     "kind": "stat",
+     "metric": "budget_metered",
+     "no_data": "overview.budget-share",
+     "pos": {
+      "x": 6,
+      "y": 4
+     },
+     "region": "tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "budget-tile",
+     "title": "Budget · this month",
+     "window": "month"
+    },
+    {
+     "id": "path_split",
+     "kind": "panel",
+     "panel": "path_split",
+     "pos": {
+      "x": 0,
+      "y": 7
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "path-split"
+    },
+    {
+     "id": "llm_spend",
+     "kind": "panel",
+     "panel": "llm_spend",
+     "pos": {
+      "x": 0,
+      "y": 10
+     },
+     "size": {
+      "h": 5,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "llm-spend-panel"
+    },
+    {
+     "id": "top_fixes",
+     "kind": "panel",
+     "panel": "top_fixes",
+     "pos": {
+      "x": 0,
+      "y": 15
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "top-fixes"
+    },
+    {
+     "id": "top_runs",
+     "kind": "table",
+     "limit": 10,
+     "link": "/runs?sort=cost",
+     "pos": {
+      "x": 0,
+      "y": 18
+     },
+     "size": {
+      "h": 5,
+      "w": 12
+     },
+     "sort": "cost_desc",
+     "source": "runs",
+     "testid": "overview-top-runs",
+     "title": "Most expensive runs · lifetime cost"
+    },
+    {
+     "chart_type": "line",
+     "compare": "none",
+     "dimension": "day",
+     "filter": {},
+     "id": "trend_latency",
+     "kind": "series",
+     "metric": "latency_p95_ms",
+     "pos": {
+      "x": 0,
+      "y": 0
+     },
+     "region": "trends",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "trend-latency",
+     "title": "Request latency, P95 (provider)"
+    },
+    {
+     "id": "trend_overhead",
+     "kind": "panel",
+     "no_data": "overview.overhead-trend",
+     "panel": "trend_overhead",
+     "pos": {
+      "x": 3,
+      "y": 0
+     },
+     "region": "trends",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "trend-overhead"
+    },
+    {
+     "id": "trend_anomalies",
+     "kind": "panel",
+     "no_data": "overview.anomalies-trend",
+     "panel": "trend_anomalies",
+     "pos": {
+      "x": 6,
+      "y": 0
+     },
+     "region": "trends",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "trend-anomalies"
+    },
+    {
+     "id": "trend_held",
+     "kind": "panel",
+     "no_data": "overview.held-trend",
+     "panel": "trend_held",
+     "pos": {
+      "x": 9,
+      "y": 0
+     },
+     "region": "trends",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "trend-held"
+    },
+    {
+     "chart_type": "area",
+     "compare": "none",
+     "dimension": "day",
+     "filter": {},
+     "id": "trend_card_latency",
+     "kind": "series",
+     "metric": "latency_p95_ms",
+     "pos": {
+      "x": 0,
+      "y": 2
+     },
+     "region": "trends",
+     "size": {
+      "h": 4,
+      "w": 6
+     },
+     "source": "metrics",
+     "testid": "trend-card-latency",
+     "title": "Added latency, request latency"
+    },
+    {
+     "id": "trend_card_overhead",
+     "kind": "panel",
+     "no_data": "overview.overhead-trend",
+     "panel": "trend_card_overhead",
+     "pos": {
+      "x": 6,
+      "y": 2
+     },
+     "region": "trends",
+     "size": {
+      "h": 4,
+      "w": 6
+     },
+     "source": "panel",
+     "testid": "trend-card-overhead"
+    },
+    {
+     "id": "pipeline_graph",
+     "kind": "panel",
+     "panel": "pipeline_graph",
+     "pos": {
+      "x": 0,
+      "y": 23
+     },
+     "size": {
+      "h": 7,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "pipeline-graph"
+    }
+   ]
+  },
+  {
+   "default_window": "7d",
+   "filter_bar": [
+    "window"
+   ],
+   "fixed_panels": [
+    {
+     "panel": "verdict",
+     "testid": "ct-verdict"
+    },
+    {
+     "panel": "platform_health",
+     "testid": "ct-platform"
+    },
+    {
+     "panel": "signals_attention",
+     "testid": "ct-attention"
+    },
+    {
+     "panel": "signals_healthy",
+     "testid": "ct-healthy"
+    },
+    {
+     "panel": "signals_not_set_up",
+     "testid": "ct-notsetup"
+    },
+    {
+     "panel": "alerts",
+     "testid": "ct-alerts"
+    },
+    {
+     "panel": "access_hygiene",
+     "testid": "ct-hygiene"
+    },
+    {
+     "panel": "change_feed",
+     "testid": "ct-changes"
+    },
+    {
+     "panel": "cards_departments",
+     "testid": "ct-cards-departments"
+    },
+    {
+     "panel": "cards_workspaces",
+     "testid": "ct-cards-workspaces"
+    },
+    {
+     "panel": "cards_onboarding",
+     "testid": "ct-cards-onboarding"
+    },
+    {
+     "panel": "cards_conformance",
+     "testid": "ct-cards-conformance"
+    }
+   ],
+   "footer": [
+    "updated_ago"
+   ],
+   "key": "control_tower",
+   "name": "Control tower",
+   "page": "control_tower",
+   "read_only": true,
+   "regions": [
+    {
+     "anchor": null,
+     "collapsed": false,
+     "collapsible": false,
+     "id": "ct_tiles",
+     "testid": "ct-tiles",
+     "title": "Metrics"
+    }
+   ],
+   "version": 1,
+   "widgets": [
+    {
+     "chart_type": "number",
+     "compare": "previous_window",
+     "dimension": "none",
+     "filter": {},
+     "id": "ct_tile_runs",
+     "kind": "stat",
+     "link": "/runs",
+     "metric": "runs",
+     "pos": {
+      "x": 0,
+      "y": 0
+     },
+     "region": "ct_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "failed_runs"
+     ],
+     "testid": "ct-tile-runs",
+     "title": "Runs"
+    },
+    {
+     "chart_type": "number",
+     "compare": "previous_window",
+     "dimension": "none",
+     "filter": {},
+     "id": "ct_tile_denied",
+     "kind": "stat",
+     "link": "/guard",
+     "metric": "blocked",
+     "pos": {
+      "x": 3,
+      "y": 0
+     },
+     "region": "ct_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "ct-tile-denied",
+     "title": "Denied calls"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "ct_tile_spend",
+     "kind": "stat",
+     "link": "/cost",
+     "metric": "spend_in_runs",
+     "pos": {
+      "x": 6,
+      "y": 0
+     },
+     "region": "ct_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "unattributed_cost_usd",
+      "budget_metered"
+     ],
+     "testid": "ct-tile-spend",
+     "title": "Spend · this month",
+     "window": "month"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "ct_tile_savings",
+     "kind": "stat",
+     "link": "/cost",
+     "metric": "tokens_saved",
+     "pos": {
+      "x": 9,
+      "y": 0
+     },
+     "region": "ct_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "subs": [
+      "compression_savings_usd"
+     ],
+     "testid": "ct-tile-savings",
+     "title": "Saved by compression"
+    },
+    {
+     "chart_type": "bar",
+     "compare": "none",
+     "dimension": "day",
+     "filter": {},
+     "id": "ct_trend_runs",
+     "kind": "series",
+     "metric": "runs",
+     "pos": {
+      "x": 0,
+      "y": 2
+     },
+     "region": "ct_tiles",
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "metrics",
+     "testid": "ct-trend-runs",
+     "title": "Runs per day"
+    }
+   ]
+  },
+  {
+   "default_window": "period",
+   "filter_bar": [
+    "window",
+    "workspace",
+    "application",
+    "agent"
+   ],
+   "footer": [
+    "updated_ago"
+   ],
+   "key": "cost",
+   "name": "Cost",
+   "page": "cost",
+   "read_only": true,
+   "regions": [
+    {
+     "anchor": null,
+     "collapsed": false,
+     "collapsible": false,
+     "id": "cost_tiles",
+     "testid": "cost-tiles",
+     "title": "Cost"
+    },
+    {
+     "anchor": "output_split",
+     "collapsed": false,
+     "collapsible": false,
+     "id": "comp_tiles",
+     "testid": "comp-tiles",
+     "title": "Savings"
+    }
+   ],
+   "version": 1,
+   "widgets": [
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "cost_spend",
+     "kind": "stat",
+     "link": "/cost",
+     "metric": "spend",
+     "pos": {
+      "x": 0,
+      "y": 0
+     },
+     "region": "cost_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "tile-spend",
+     "title": "Spend"
+    },
+    {
+     "id": "cost_forecast",
+     "kind": "panel",
+     "panel": "spend_forecast",
+     "pos": {
+      "x": 3,
+      "y": 0
+     },
+     "region": "cost_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "tile-forecast"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "cost_cache_savings",
+     "kind": "stat",
+     "metric": "cache_savings_usd",
+     "pos": {
+      "x": 6,
+      "y": 0
+     },
+     "region": "cost_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "tile-cache",
+     "title": "Provider cache savings"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "cost_compression_savings",
+     "kind": "stat",
+     "metric": "compression_savings_usd",
+     "pos": {
+      "x": 9,
+      "y": 0
+     },
+     "region": "cost_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "tile-compression",
+     "title": "CC compression savings"
+    },
+    {
+     "breakdown": "workspace",
+     "chart_type": "stacked_bar",
+     "compare": "none",
+     "dimension": "day",
+     "filter": {},
+     "id": "cost_daily",
+     "kind": "series",
+     "metric": "spend",
+     "pos": {
+      "x": 0,
+      "y": 0
+     },
+     "size": {
+      "h": 4,
+      "w": 12
+     },
+     "source": "metrics",
+     "testid": "cost-daily-chart",
+     "title": "Spend per day, by workspace"
+    },
+    {
+     "badge": "budget_status",
+     "chart_type": "table",
+     "compare": "none",
+     "dimension": "workspace",
+     "filter": {},
+     "id": "cost_by_workspace",
+     "kind": "table",
+     "metric": "spend",
+     "pos": {
+      "x": 0,
+      "y": 4
+     },
+     "size": {
+      "h": 4,
+      "w": 12
+     },
+     "source": "metrics",
+     "subs": [
+      "budget_metered"
+     ],
+     "testid": "cost-table",
+     "title": "Spend by workspace"
+    },
+    {
+     "id": "savings_story",
+     "kind": "panel",
+     "panel": "savings_story",
+     "pos": {
+      "x": 0,
+      "y": 0
+     },
+     "region": "comp_tiles",
+     "size": {
+      "h": 1,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "savings-story"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "comp_tokens",
+     "kind": "stat",
+     "metric": "tokens_saved",
+     "pos": {
+      "x": 0,
+      "y": 1
+     },
+     "region": "comp_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "comp-tokens",
+     "title": "Tokens saved"
+    },
+    {
+     "chart_type": "number",
+     "compare": "none",
+     "dimension": "none",
+     "filter": {},
+     "id": "comp_usd",
+     "kind": "stat",
+     "metric": "compression_savings_usd",
+     "pos": {
+      "x": 3,
+      "y": 1
+     },
+     "region": "comp_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "metrics",
+     "testid": "comp-usd",
+     "title": "Dollars saved · estimate"
+    },
+    {
+     "id": "output_split",
+     "kind": "panel",
+     "panel": "output_split",
+     "pos": {
+      "x": 0,
+      "y": 8
+     },
+     "size": {
+      "h": 4,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "tile-output-split"
+    },
+    {
+     "id": "comp_pct",
+     "kind": "panel",
+     "panel": "comp_smaller_by",
+     "pos": {
+      "x": 6,
+      "y": 1
+     },
+     "region": "comp_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "comp-pct"
+    },
+    {
+     "id": "comp_touched",
+     "kind": "panel",
+     "no_data": "comp.touched",
+     "panel": "comp_touched",
+     "pos": {
+      "x": 9,
+      "y": 1
+     },
+     "region": "comp_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "comp-touched"
+    },
+    {
+     "id": "comp_quality",
+     "kind": "panel",
+     "no_data": "comp.bands",
+     "panel": "comp_quality",
+     "pos": {
+      "x": 0,
+      "y": 3
+     },
+     "region": "comp_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "comp-quality"
+    },
+    {
+     "id": "comp_stages",
+     "kind": "panel",
+     "panel": "comp_stages",
+     "pos": {
+      "x": 3,
+      "y": 3
+     },
+     "region": "comp_tiles",
+     "size": {
+      "h": 2,
+      "w": 3
+     },
+     "source": "panel",
+     "testid": "comp-stages"
+    },
+    {
+     "chart_type": "area",
+     "compare": "none",
+     "dimension": "day",
+     "filter": {},
+     "id": "comp_trend",
+     "kind": "series",
+     "metric": "tokens_saved",
+     "pos": {
+      "x": 0,
+      "y": 12
+     },
+     "size": {
+      "h": 4,
+      "w": 12
+     },
+     "source": "metrics",
+     "testid": "comp-trend",
+     "title": "Tokens saved over time"
+    },
+    {
+     "chart_type": "bar",
+     "compare": "none",
+     "dimension": "agent",
+     "filter": {},
+     "id": "comp_by_agent",
+     "kind": "bar",
+     "metric": "tokens_saved",
+     "pos": {
+      "x": 0,
+      "y": 16
+     },
+     "size": {
+      "h": 4,
+      "w": 6
+     },
+     "source": "metrics",
+     "testid": "comp-agents",
+     "title": "Savings by agent"
+    },
+    {
+     "chart_type": "bar",
+     "compare": "none",
+     "dimension": "namespace",
+     "filter": {},
+     "id": "comp_by_namespace",
+     "kind": "bar",
+     "metric": "tokens_saved",
+     "pos": {
+      "x": 6,
+      "y": 16
+     },
+     "size": {
+      "h": 4,
+      "w": 6
+     },
+     "source": "metrics",
+     "testid": "comp-namespaces",
+     "title": "Savings by namespace"
+    },
+    {
+     "id": "comp_stage_table",
+     "kind": "panel",
+     "panel": "comp_stage_table",
+     "pos": {
+      "x": 0,
+      "y": 20
+     },
+     "size": {
+      "h": 4,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "comp-stage-table"
+    },
+    {
+     "id": "comp_reach",
+     "kind": "panel",
+     "panel": "comp_reach",
+     "pos": {
+      "x": 0,
+      "y": 24
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "comp-reach"
+    },
+    {
+     "id": "comp_shadow",
+     "kind": "panel",
+     "panel": "comp_shadow",
+     "pos": {
+      "x": 0,
+      "y": 27
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "comp-shadow"
+    },
+    {
+     "id": "comp_actions",
+     "kind": "panel",
+     "no_data": "comp.actions",
+     "panel": "comp_actions",
+     "pos": {
+      "x": 0,
+      "y": 30
+     },
+     "size": {
+      "h": 1,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "comp-actions"
+    },
+    {
+     "id": "comp_idle",
+     "kind": "panel",
+     "no_data": "comp.idle",
+     "panel": "comp_idle",
+     "pos": {
+      "x": 0,
+      "y": 31
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "comp-idle"
+    },
+    {
+     "id": "comp_bands",
+     "kind": "panel",
+     "no_data": "comp.bands",
+     "panel": "comp_bands",
+     "pos": {
+      "x": 0,
+      "y": 34
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "comp-bands"
+    },
+    {
+     "id": "comp_dictionary",
+     "kind": "panel",
+     "panel": "comp_dictionary",
+     "pos": {
+      "x": 0,
+      "y": 37
+     },
+     "size": {
+      "h": 3,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "comp-dictionary"
+    },
+    {
+     "chart_type": "table",
+     "compare": "none",
+     "dimension": "model",
+     "filter": {},
+     "id": "model_table",
+     "kind": "table",
+     "metric": "spend",
+     "pos": {
+      "x": 0,
+      "y": 40
+     },
+     "size": {
+      "h": 4,
+      "w": 6
+     },
+     "source": "metrics",
+     "testid": "cost-by-model-table",
+     "title": "Spend by model"
+    },
+    {
+     "chart_type": "bar",
+     "compare": "none",
+     "dimension": "model",
+     "filter": {},
+     "id": "model_bar",
+     "kind": "bar",
+     "metric": "spend",
+     "pos": {
+      "x": 6,
+      "y": 40
+     },
+     "size": {
+      "h": 4,
+      "w": 6
+     },
+     "source": "metrics",
+     "testid": "cost-by-model-bar",
+     "title": "Spend by model"
+    },
+    {
+     "id": "models_drill",
+     "kind": "panel",
+     "panel": "models_drill",
+     "pos": {
+      "x": 0,
+      "y": 44
+     },
+     "size": {
+      "h": 4,
+      "w": 12
+     },
+     "source": "panel",
+     "testid": "models-view"
+    }
+   ]
+  }
+ ],
+ "pages": [
+  "overview",
+  "control_tower",
+  "cost"
+ ],
+ "panels": [
+  {
+   "component": "PlatformStrip",
+   "key": "platform_strip",
+   "label": "Platform strip",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "NeedsAttention",
+   "key": "needs_attention",
+   "label": "Needs attention",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "Overview.AttentionOutcome",
+   "key": "attention_count",
+   "label": "Decisions and findings",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "RunningNowSection",
+   "key": "running_now",
+   "label": "Running now and quiet runs",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "Overview.GuardTile",
+   "key": "guard_tile",
+   "label": "Guard",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "Overview.InsightTile(evaluation)",
+   "key": "evaluation_tile",
+   "label": "Evaluation",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "Overview.InsightTile(observability)",
+   "key": "observability_tile",
+   "label": "Observability",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "PathSplit.CoverageTile",
+   "key": "origin_coverage",
+   "label": "Origin coverage",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "PathSplit",
+   "key": "path_split",
+   "label": "By path",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "LlmSpendPanel",
+   "key": "llm_spend",
+   "label": "LLM spend",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "TopFixesPanel",
+   "key": "top_fixes",
+   "label": "Top fixes",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "TraceFlowGraph",
+   "key": "pipeline_graph",
+   "label": "Pipeline across runs",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "Trend.TrendTile(overhead)",
+   "key": "trend_overhead",
+   "label": "Added by AgentQila, P95",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "Trend.TrendTile(anomalies)",
+   "key": "trend_anomalies",
+   "label": "Anomalies per day",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "Trend.TrendTile(held)",
+   "key": "trend_held",
+   "label": "Held requests per day",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "Trend.TrendCard(overhead)",
+   "key": "trend_card_overhead",
+   "label": "Added latency by AgentQila",
+   "pages": [
+    "overview"
+   ]
+  },
+  {
+   "component": "account/Cost.ForecastTile",
+   "key": "spend_forecast",
+   "label": "Forecast, this month",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.SmallerByTile",
+   "key": "comp_smaller_by",
+   "label": "Smaller by",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.TouchedTile",
+   "key": "comp_touched",
+   "label": "Requests touched",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.QualityTile",
+   "key": "comp_quality",
+   "label": "Quality change",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.StagesTile",
+   "key": "comp_stages",
+   "label": "Stages acting",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.StageTable",
+   "key": "comp_stage_table",
+   "label": "Compression stages",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.Reach",
+   "key": "comp_reach",
+   "label": "What compression could touch",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.Shadow",
+   "key": "comp_shadow",
+   "label": "What compression would save",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.Idle",
+   "key": "comp_idle",
+   "label": "Where nothing was eligible",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "ModelsView",
+   "key": "models_drill",
+   "label": "By model (drill-down)",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.QualityBands",
+   "key": "comp_bands",
+   "label": "Did compression hurt quality?",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.DictionaryBudget",
+   "key": "comp_dictionary",
+   "label": "Dictionary and budget",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.SavingsStory",
+   "key": "savings_story",
+   "label": "Savings story",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "Compression.ActionsNote",
+   "key": "comp_actions",
+   "label": "Stage and level changes",
+   "pages": [
+    "cost"
+   ]
+  },
+  {
+   "component": "ds/OutputSplitPanel",
+   "key": "output_split",
+   "label": "Output split",
+   "pages": [
+    "cost"
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "id": "24h",
+   "label": "Last 24 hours"
+  },
+  {
+   "id": "7d",
+   "label": "Last 7 days"
+  },
+  {
+   "id": "30d",
+   "label": "Last 30 days"
+  },
+  {
+   "id": "90d",
+   "label": "Last 90 days"
+  },
+  {
+   "id": "period",
+   "label": "This month"
+  }
+ ]
+}

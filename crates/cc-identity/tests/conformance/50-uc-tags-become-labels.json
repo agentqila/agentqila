@@ -1,0 +1,138 @@
+{
+ "name": "tags become labels: key and key=value, lower-cased, [a-z0-9_.:=-]{1,64}, a key with '=' dropped, sorted, unique",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": null,
+    "grants": [],
+    "tags": [
+     {
+      "key": "PII"
+     },
+     {
+      "key": "Sensitivity",
+      "value": "High"
+     },
+     {
+      "key": "has space"
+     },
+     {
+      "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+     },
+     {
+      "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+     },
+     {
+      "key": "class",
+      "value": "a b"
+     },
+     {
+      "key": "Ünï"
+     },
+     {
+      "key": "empty",
+      "value": ""
+     },
+     {
+      "key": "pii",
+      "value": null
+     },
+     {
+      "key": ""
+     },
+     {
+      "key": "team:owner",
+      "value": "data-eng.v2"
+     },
+     {
+      "key": "long",
+      "value": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+     },
+     {
+      "key": "a=b"
+     },
+     {
+      "key": "x=y",
+      "value": "z"
+     }
+    ]
+   },
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [],
+    "tags": [
+     {
+      "key": "Confidential"
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [],
+    "tags": []
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [],
+  "unmatched": [],
+  "labels": [
+   {
+    "full_name": "main.sales",
+    "label": "confidential"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "class"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "empty"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "long"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "pii"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "sensitivity"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "sensitivity=high"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "team:owner"
+   },
+   {
+    "full_name": "main.sales.orders",
+    "label": "team:owner=data-eng.v2"
+   }
+  ]
+ }
+}

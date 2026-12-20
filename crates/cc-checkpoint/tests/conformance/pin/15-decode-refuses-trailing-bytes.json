@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses trailing bytes",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a040007a502c4a00400"
+ },
+ "out": {
+  "error": "trailing_bytes"
+ }
+}

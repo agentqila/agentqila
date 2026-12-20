@@ -1,0 +1,19 @@
+{
+ "name": "decode u32::MAX positions",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010100aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb000000000200ffffffff0f"
+ },
+ "out": {
+  "pin": {
+   "item": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "level": 0,
+   "mask": [
+    0,
+    4294967295
+   ],
+   "out": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "at": 0
+  }
+ }
+}

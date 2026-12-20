@@ -1,0 +1,13 @@
+{
+ "name": "parse-chain-origin-not-sub",
+ "why": "the chain's origin must be the subject",
+ "op": "bundle_parse",
+ "in": {
+  "payload": "{\"aud\":[\"tok_sp_app\",\"tok_alice\"],\"auth_epoch\":3,\"body\":{\"budget\":{\"enforce\":\"block\",\"has_budget\":true,\"warn_pct\":75},\"compression_level\":2,\"decision_summary_stored\":true,\"guard\":{\"fail\":\"closed\",\"rules\":\"[{\\\"id\\\":\\\"spend-warn\\\",\\\"name\\\":\\\"Session over $2.50\\\",\\\"on\\\":\\\"before_request\\\",\\\"scope\\\":\\\"session\\\",\\\"then\\\":[{\\\"action\\\":\\\"warn\\\"}],\\\"when\\\":{\\\"all\\\":[{\\\"metric\\\":\\\"session.cost_usd\\\",\\\"op\\\":\\\">\\\",\\\"value\\\":2.5}]}},{\\\"id\\\":\\\"ws-guard\\\",\\\"name\\\":\\\"Alpha over $5\\\",\\\"on\\\":\\\"before_request\\\",\\\"scope\\\":\\\"session\\\",\\\"then\\\":[{\\\"action\\\":\\\"warn\\\"}],\\\"when\\\":{\\\"all\\\":[{\\\"metric\\\":\\\"session.cost_usd\\\",\\\"op\\\":\\\">\\\",\\\"value\\\":5}]}}]\"},\"moderation\":{\"fail\":\"open\"},\"projects\":{\"enter\":[{\"id\":\"prj_alice_home\",\"status\":\"active\"},{\"id\":\"prj_alpha\",\"status\":\"active\"},{\"id\":\"prj_old\",\"status\":\"archived\"},{\"id\":\"prj_ops\",\"status\":\"active\"}],\"personal\":\"prj_alice_home\"},\"provider\":{\"on_secrets\":\"block\",\"redact_pii\":false},\"proxy_urls\":[\"https://cc.example.internal\"],\"role\":\"operator\",\"tools\":{\"exact\":{\"353ce6c600e55e6e615060c88b3ecf06\":{\"allowed\":true,\"reason\":\"grant\"},\"9721328e2962daad68629455787ecb6c\":{\"chain_failed\":0,\"reason\":\"not_bound\"},\"e72c6696cc4c3a262a6fda79d949578a\":{\"asset_id\":\"asset_deploy\",\"chain_failed\":1,\"reason\":\"no_grant\"},\"fae5646f9e730a797f990a0a990286f4\":{\"asset_id\":\"asset_query\",\"chain_failed\":0,\"reason\":\"no_grant\"}},\"in_force\":true,\"policy\":\"allow\",\"servers\":{\"4e255a07a4d5bba6f91065ff74214e3d\":{\"allowed\":true,\"reason\":\"grant\"},\"5db8046f36a239a0717887f3ebd0f367\":{\"chain_failed\":0,\"reason\":\"not_bound\"}},\"whole\":{\"4e255a07a4d5bba6f91065ff74214e3d\":{\"allowed\":true,\"reason\":\"grant\"},\"5db8046f36a239a0717887f3ebd0f367\":{\"chain_failed\":0,\"reason\":\"not_bound\"}}},\"vault\":{\"enabled\":true,\"types\":[\"email\",\"phone\"]}},\"chain\":[\"alice\",\"sp_app\"],\"credential_id\":\"tok_sp_app\",\"iat\":1793000000,\"iss\":\"inst_main\",\"org\":\"org_default\",\"policy_version\":7,\"sub\":\"sp_app\",\"ttl_s\":90,\"v\":1,\"workspace\":\"ws_a\"}"
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_bundle"
+ },
+ "exact": true
+}

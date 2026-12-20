@@ -1,0 +1,10 @@
+{
+  "pages": 105,
+  "input_tokens": 6742111,
+  "output_tokens": 2120855,
+  "paragraphs_retained": 9396,
+  "paragraphs_total": 9397,
+  "code_blocks_exact": 2942,
+  "code_blocks_total": 2942,
+  "token_reduction_pct": 68.54316103665454
+}

@@ -1,0 +1,136 @@
+{
+ "name": "citations of an echoed assistant message are scanned (text and cited sources)",
+ "op": "slots",
+ "in": {
+  "family": "cohere_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": "Oslo is in Norway."
+      }
+     ],
+     "citations": [
+      {
+       "start": 0,
+       "end": 4,
+       "text": "Oslo",
+       "type": "TEXT_CONTENT",
+       "sources": [
+        {
+         "type": "document",
+         "id": "1",
+         "document": {
+          "id": "1",
+          "snippet": "Oslo, Norway"
+         }
+        },
+        {
+         "type": "tool",
+         "id": "t",
+         "tool_output": {
+          "city": "Oslo"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "Oslo is in Norway."
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "citations",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Oslo"
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "citations",
+    0,
+    "sources",
+    0,
+    "document",
+    "id"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "1"
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "citations",
+    0,
+    "sources",
+    0,
+    "document",
+    "snippet"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Oslo, Norway"
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "citations",
+    0,
+    "sources",
+    1,
+    "tool_output",
+    "city"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Oslo"
+  }
+ ]
+}

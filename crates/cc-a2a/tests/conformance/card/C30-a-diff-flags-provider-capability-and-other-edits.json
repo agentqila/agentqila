@@ -1,0 +1,193 @@
+{
+ "name": "a diff flags provider capability and other edits",
+ "request": {
+  "v": 1,
+  "op": "card_diff",
+  "old": {
+   "name": "Route planner",
+   "description": "Plans routes",
+   "version": "1.2.0",
+   "provider": {
+    "organization": "Example Co",
+    "url": "https://example.com"
+   },
+   "supportedInterfaces": [
+    {
+     "url": "https://agent.example.com/grpc",
+     "protocolBinding": "GRPC",
+     "protocolVersion": "1.0"
+    },
+    {
+     "url": "https://agent.example.com/a2a/v1",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": true,
+    "pushNotifications": true,
+    "extensions": [
+     {
+      "uri": "https://ext.example.com/geo/v1",
+      "description": "geo",
+      "required": false
+     }
+    ]
+   },
+   "securitySchemes": {
+    "oidc": {
+     "openIdConnectSecurityScheme": {
+      "openIdConnectUrl": "https://accounts.example.com/.well-known/openid-configuration"
+     }
+    }
+   },
+   "securityRequirements": [
+    {
+     "schemes": {
+      "oidc": {
+       "list": [
+        "openid"
+       ]
+      }
+     }
+    }
+   ],
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "route-optimizer",
+     "name": "Optimizer",
+     "description": "Optimises routes",
+     "tags": [
+      "maps"
+     ],
+     "examples": [
+      "Fastest way to the airport"
+     ],
+     "securityRequirements": [
+      {
+       "schemes": {
+        "oidc": {
+         "list": [
+          "openid"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "custom-map",
+     "name": "Map",
+     "description": "Draws maps",
+     "tags": [
+      "maps"
+     ]
+    }
+   ]
+  },
+  "new": {
+   "name": "Route planner",
+   "description": "Plans routes",
+   "version": "1.2.0",
+   "provider": {
+    "organization": "Example Co",
+    "url": "https://other.example.com"
+   },
+   "supportedInterfaces": [
+    {
+     "url": "https://agent.example.com/grpc",
+     "protocolBinding": "GRPC",
+     "protocolVersion": "1.0"
+    },
+    {
+     "url": "https://agent.example.com/a2a/v1",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": true,
+    "extensions": [
+     {
+      "uri": "https://ext.example.com/geo/v1",
+      "description": "geo",
+      "required": false
+     }
+    ]
+   },
+   "securitySchemes": {
+    "oidc": {
+     "openIdConnectSecurityScheme": {
+      "openIdConnectUrl": "https://accounts.example.com/.well-known/openid-configuration"
+     }
+    }
+   },
+   "securityRequirements": [
+    {
+     "schemes": {
+      "oidc": {
+       "list": [
+        "openid"
+       ]
+      }
+     }
+    }
+   ],
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "route-optimizer",
+     "name": "Optimizer",
+     "description": "Optimises routes",
+     "tags": [
+      "maps"
+     ],
+     "examples": [
+      "Fastest way to the airport"
+     ],
+     "securityRequirements": [
+      {
+       "schemes": {
+        "oidc": {
+         "list": [
+          "openid"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "custom-map",
+     "name": "Map",
+     "description": "Draws maps",
+     "tags": [
+      "maps"
+     ]
+    }
+   ],
+   "x_custom": 1
+  }
+ },
+ "expect": {
+  "ok": true,
+  "changed": true,
+  "provider_changed": true,
+  "capabilities_changed": true,
+  "other_changed": true
+ }
+}

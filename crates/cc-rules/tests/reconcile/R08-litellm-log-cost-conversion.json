@@ -1,0 +1,129 @@
+{
+ "name": "litellm log cost conversion",
+ "steps": [
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": "{\"data\": [{\"request_id\": \"s-1\", \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\", \"spend\": -0.01}, {\"request_id\": \"s-2\", \"spend\": NaN, \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\"}, {\"request_id\": \"s-3\", \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\", \"spend\": \"0.01\"}, {\"request_id\": \"s-4\", \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\"}, {\"request_id\": \"s-5\", \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\", \"spend\": 1.25e-05}, {\"request_id\": \"s-6\", \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\", \"spend\": 1.24999e-05}, {\"request_id\": \"s-7\", \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\", \"spend\": 10000000.0}, {\"request_id\": \"s-8\", \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\", \"spend\": 0.000123456}, {\"request_id\": \"s-9\", \"spend\": Infinity, \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\"}, {\"request_id\": \"s-10\", \"spend\": -Infinity, \"prompt_tokens\": 1, \"completion_tokens\": 1, \"model\": \"m-a\", \"startTime\": \"2026-10-12T04:30:00Z\"}]}"
+   },
+   "expect": {
+    "rows": [
+     {
+      "gw_id": "s-1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     },
+     {
+      "gw_id": "s-2",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     },
+     {
+      "gw_id": "s-3",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     },
+     {
+      "gw_id": "s-4",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     },
+     {
+      "gw_id": "s-5",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 13,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "s-6",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 12,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "s-7",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     },
+     {
+      "gw_id": "s-8",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 123,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "s-9",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     },
+     {
+      "gw_id": "s-10",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     }
+    ],
+    "rejected": {},
+    "page": null,
+    "total_pages": null
+   }
+  }
+ ]
+}

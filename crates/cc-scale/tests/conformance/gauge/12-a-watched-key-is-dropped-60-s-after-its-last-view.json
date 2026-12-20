@@ -1,0 +1,92 @@
+{
+ "name": "a watched key is dropped 60 s after its last view",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "view",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 0.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 30.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "a"
+     ],
+     "rows": []
+    }
+   },
+   {
+    "op": "current"
+   },
+   {
+    "op": "view",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 40.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 100.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "a"
+     ],
+     "rows": []
+    }
+   },
+   {
+    "op": "current"
+   },
+   {
+    "op": "set_shared",
+    "read_at": 100.5,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "a"
+     ],
+     "rows": []
+    }
+   },
+   {
+    "op": "current"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "count": 0
+   },
+   "ok",
+   [
+    {
+     "scope": "ws_streams",
+     "key": "w1",
+     "value": 0
+    }
+   ],
+   {
+    "count": 0
+   },
+   "ok",
+   [
+    {
+     "scope": "ws_streams",
+     "key": "w1",
+     "value": 0
+    }
+   ],
+   "ok",
+   []
+  ]
+ }
+}

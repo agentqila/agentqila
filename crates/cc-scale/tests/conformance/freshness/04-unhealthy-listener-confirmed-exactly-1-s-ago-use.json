@@ -1,0 +1,15 @@
+{
+ "name": "unhealthy listener, confirmed exactly 1 s ago: use",
+ "op": "freshness",
+ "in": {
+  "built": true,
+  "listener_healthy": false,
+  "invalidated": false,
+  "confirm_age_s": 1.0,
+  "check": "none"
+ },
+ "out": {
+  "action": "use",
+  "stale": false
+ }
+}

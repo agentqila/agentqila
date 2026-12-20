@@ -1,0 +1,22 @@
+{
+  "method": "PATCH",
+  "path": "/scim/v2/Groups/{id}",
+  "body": {
+    "schemas": [
+      "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+    ],
+    "Operations": [
+      {
+        "op": "Add",
+        "name": "addMember",
+        "path": "members",
+        "value": [
+          {
+            "$ref": null,
+            "value": "{member}"
+          }
+        ]
+      }
+    ]
+  }
+}

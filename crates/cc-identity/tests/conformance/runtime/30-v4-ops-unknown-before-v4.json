@@ -1,0 +1,115 @@
+{
+ "name": "every contract 4 op is unknown_op at versions 1 to 3; version 5 is unsupported",
+ "op": "runtime_keygen",
+ "in": {
+  "v": 3,
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+ },
+ "out": {
+  "ok": false,
+  "error": "unknown_op"
+ },
+ "also": [
+  {
+   "op": "runtime_keygen",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_sign",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_verify",
+   "in": {
+    "v": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_keygen",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_sign",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_verify",
+   "in": {
+    "v": 2
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_keygen",
+   "in": {
+    "v": 3
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_sign",
+   "in": {
+    "v": 3
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_verify",
+   "in": {
+    "v": 3
+   },
+   "out": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "op": "runtime_keygen",
+   "in": {
+    "v": 8,
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+   },
+   "out": {
+    "ok": false,
+    "error": "unsupported_version"
+   }
+  }
+ ]
+}

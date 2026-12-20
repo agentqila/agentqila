@@ -1,0 +1,284 @@
+# Release build on a version tag (programme spec 16.18, "Release pipeline"): from a clean checkout of the tag, run
+# every suite (ci.yml), then build the wheels, the sdist and the dashboard bundle, and assemble one `dist/` with
+# CycloneDX SBOMs and SHA256SUMS (scripts/release_artifacts.py). Everything is uploaded as workflow artifacts; this
+# workflow publishes nothing except the tag-only `publish` job at the end (PyPI trusted publishing, docs/releasing.md).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  RUST_TOOLCHAIN: "1.97.0"
+  PYTHON_VERSION: "3.13"
+  NODE_VERSION: "22"
+  WASM_PACK_VERSION: "0.15.0"
+  CYCLONEDX_BOM_VERSION: "7.4.0"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  version:
+    name: Tag matches the application version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: One version everywhere, and it is the tag's
+        id: v
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python scripts/check_versions.py
+          version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match the workspace version $version (expected v$version)"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  suites:
+    name: Every suite
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  # One job per target, every CPython 3.9-3.13 wheel on each: linux x86_64 + aarch64 (manylinux_2_28, aarch64 built natively
+  # on an arm runner), macOS arm64 + x86_64 (x86_64 natively on an Intel runner), windows x64.
+  #
+  # abi3 decision (ten-minute setup, Task 6.1, checked 2026-12-17): NOT feasible yet, so wheels stay per interpreter.
+  # `cargo check -p cc-python --features pyo3/abi3-py39` fails on exactly three call sites of `PyString::to_str`
+  # (crates/cc-python/src/runs.rs:37, rules.rs:55 and rules.rs:150): under the limited API that method needs Python 3.10.
+  # Switching them to `to_cow()` (works on 3.9) is a three-line change; then add `abi3-py39` to the pyo3 features, pass
+  # `--interpreter python3.9` once per target and reduce `args` below to one wheel per target (build_wheel.py's
+  # `wheel_python` needs to accept the abi3 tag for the installed check then).
+  wheels:
+    name: Wheels (${{ matrix.name }})
+    needs: suites
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-24.04
+            target: x86_64
+            args: --interpreter python3.9 python3.10 python3.11 python3.12 python3.13
+            manylinux: "2_28"
+          - name: linux-aarch64
+            os: ubuntu-24.04-arm
+            target: aarch64
+            args: --interpreter python3.9 python3.10 python3.11 python3.12 python3.13
+            manylinux: "2_28"
+          - name: macos-arm64
+            os: macos-14
+            target: aarch64-apple-darwin
+            args: --find-interpreter
+            manylinux: ""
+          - name: macos-x86_64
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            args: --find-interpreter
+            manylinux: ""
+          - name: windows-x64
+            os: windows-2022
+            target: x86_64-pc-windows-msvc
+            args: --find-interpreter
+            manylinux: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Every OS (Linux too, although its wheels are built in the manylinux container): the staging step and the
+      # installed check below run on the runner, and the check needs each wheel's own interpreter.
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: |
+            3.9
+            3.10
+            3.11
+            3.12
+            3.13
+      # The proxy is proxy/cc_proxy.py; the package carries a git-ignored copy that only this step creates
+      # (python/context_compiler/_proxy/, force-included by [tool.maturin] include). Without it the wheel has no proxy.
+      - name: Stage the proxy into the package
+        run: python python/build_wheel.py --stage-only
+      - name: Build wheels
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        env:
+          CC_BUILD_COMMIT: ${{ github.sha }}
+        with:
+          working-directory: python
+          rust-toolchain: ${{ env.RUST_TOOLCHAIN }}
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --locked --out ../dist/wheels ${{ matrix.args }}
+      # Each wheel: the proxy, the dashboard bundle, the core and the console scripts are inside; then it is installed
+      # into a clean virtualenv of its own Python, where `aq proxy` must find the packaged script (not exit 2).
+      - name: Every wheel carries the proxy and finds it once installed
+        run: python python/build_wheel.py --check dist/wheels --require-python 3.9 3.10 3.11 3.12 3.13
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-${{ matrix.name }}
+          path: dist/wheels/*.whl
+          if-no-files-found: error
+
+  sdist:
+    name: Source distribution
+    needs: suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Stage the proxy into the package (the sdist includes it, see [tool.maturin] include)
+        run: python python/build_wheel.py --stage-only
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          working-directory: python
+          command: sdist
+          args: --out ../dist/wheels
+      - name: The sdist carries the proxy
+        run: python python/build_wheel.py --check dist/wheels
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdist
+          path: dist/wheels/*.tar.gz
+          if-no-files-found: error
+
+  dashboard:
+    name: Dashboard bundle
+    needs: [version, suites]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain (with the WASM target)
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          shared-key: dashboard-wasm
+          save-if: false
+      - name: wasm-pack
+        run: command -v wasm-pack >/dev/null || cargo install wasm-pack --locked --version "$WASM_PACK_VERSION"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Build (the rule engine's WASM, then Vite)
+        working-directory: dashboard
+        run: |
+          npm ci
+          npm run wasm
+          npx vite build --outDir "$RUNNER_TEMP/static" --emptyOutDir
+      - name: Archive
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          mkdir -p dist/dashboard
+          tar -C "$RUNNER_TEMP" -czf "dist/dashboard/agentqila-dashboard-$VERSION.tar.gz" static
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dashboard
+          path: dist/dashboard/*.tar.gz
+          if-no-files-found: error
+
+  assemble:
+    name: Checksums and SBOMs
+    needs: [version, wheels, sdist, dashboard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Python environment the SBOM describes (the Linux wheel and its dependencies)
+        run: |
+          python -m pip install "cyclonedx-bom==$CYCLONEDX_BOM_VERSION"
+          python -m pip install dist/context_compiler-*-cp313-cp313-manylinux*_x86_64.whl
+      # Third-party licence list (scripts/gen_third_party_licenses.py: standard library plus cargo metadata, reads the
+      # crates from the local registry and the npm licences from node_modules). It runs before the checksums so
+      # SHA256SUMS covers it. The Python section is skipped: it reads whatever is installed, and the runner's
+      # environment is not the pinned image set (see docs/releasing.md).
+      - name: Third-party licence list
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+          cargo fetch --locked
+          (cd dashboard && npm ci --ignore-scripts)
+          python scripts/gen_third_party_licenses.py --texts --strict --skip python --out dist/THIRD-PARTY-LICENSES-FULL.md
+          test -s dist/THIRD-PARTY-LICENSES-FULL.md
+      - name: SBOMs (Rust, npm, Python) and SHA256SUMS
+        run: python scripts/release_artifacts.py --dist dist --sbom
+      - name: Every expected artifact is there
+        run: |
+          ls -R dist
+          test -n "$(ls dist/*.whl)" && test -n "$(ls dist/*.tar.gz)" && test -n "$(ls dist/*dashboard*.tar.gz)"
+          test -s dist/sbom/rust.cdx.json && test -s dist/sbom/python.cdx.json
+          test -s dist/THIRD-PARTY-LICENSES-FULL.md
+          test -s dist/sbom/npm-dashboard.cdx.json && test -s dist/sbom/npm-sdk-nodejs.cdx.json
+          (cd dist && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ needs.version.outputs.version }}
+          path: dist/
+          if-no-files-found: error
+
+  # PyPI trusted publishing (OIDC: no stored token). Runs only for a `v*` tag, only after every wheel, the sdist and the checksum
+  # assembly passed, and only after a reviewer approves the `pypi` environment. OWNER ACTION before the first tag: register the
+  # trusted publisher on PyPI and create the environment (docs/releasing.md, "PyPI trusted publisher"). This is the only job
+  # with `id-token: write`; it uploads the wheels and the sdist only (not the SBOMs, checksums or the dashboard archive).
+  publish:
+    name: Publish to PyPI
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
+    needs: [version, wheels, sdist, assemble]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: pypi
+      url: https://pypi.org/project/agentqila/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sdist
+          path: dist
+      - name: What will be uploaded
+        run: ls -l dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/

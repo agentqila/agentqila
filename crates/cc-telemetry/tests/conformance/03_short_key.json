@@ -1,0 +1,67 @@
+{
+  "name": "export guard: a key that is not 32 bytes acts as no key",
+  "facts": {
+    "components": [
+      "forward",
+      "runaway_guard"
+    ],
+    "actions": [
+      "passed",
+      "warned"
+    ]
+  },
+  "level": "debug",
+  "key_hex": "07070707070707070707070707070707",
+  "filter": [
+    {
+      "signal": "span",
+      "in": {
+        "cc.run.id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+        "cc.request.id": 42,
+        "gen_ai.conversation.id": "conv-1",
+        "cc.client": "claude_code"
+      },
+      "out": {
+        "cc.client": "claude_code"
+      },
+      "dropped": [
+        [
+          "span",
+          "cc.request.id",
+          "no_key",
+          1
+        ],
+        [
+          "span",
+          "cc.run.id",
+          "no_key",
+          1
+        ],
+        [
+          "span",
+          "gen_ai.conversation.id",
+          "no_key",
+          1
+        ]
+      ]
+    },
+    {
+      "signal": "log_attr",
+      "in": {
+        "cc.run.id": "7d1e2f3a-4b5c-4d6e-8f70-819a2b3c4d5e",
+        "cc.tool": "Bash"
+      },
+      "out": {
+        "cc.tool": "Bash"
+      },
+      "dropped": [
+        [
+          "log_attr",
+          "cc.run.id",
+          "no_key",
+          1
+        ]
+      ]
+    }
+  ]
+}

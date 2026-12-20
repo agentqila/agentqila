@@ -1,0 +1,42 @@
+[
+  {
+    "request": {"v":1,"op":"agent_presence","action":"status","input":{"instances":[],"expected_config_version":1,"expected_workspace_config_version":0}},
+    "response": {"ok":true,"instances":[],"connection":"unknown","connected_instances":0,"current_instances":0}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"status","input":{"instances":[{"age_s":90,"config_version":2,"workspace_config_version":1},{"age_s":300,"config_version":1,"workspace_config_version":1},{"age_s":301,"config_version":2,"workspace_config_version":1}],"expected_config_version":2,"expected_workspace_config_version":1}},
+    "response": {"ok":true,"instances":[{"connection":"connected","config_current":true},{"connection":"delayed","config_current":false},{"connection":"not_seen_recently","config_current":true}],"connection":"connected","connected_instances":1,"current_instances":1}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"admit","input":{"instances":1000,"previous_sequence":null,"sequence":1}},
+    "response": {"ok":false,"error":"agent_instance_limit"}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"admit","input":{"instances":1000,"previous_sequence":2,"sequence":2}},
+    "response": {"ok":true,"write":false}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"validate","input":{"body":{"agent":"researcher","instance_id":"instance_1234567890","sdk_version":"node/test","config_version":1,"workspace_config_version":0,"sequence":1,"health":{"queued_records":true}},"facts":{"active":true,"registered_agents":["researcher"],"config_version":1,"workspace_config_version":0}}},
+    "response": {"ok":false,"error":"invalid_agent_heartbeat"}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"proxy_activity","input":{"last_request_age_s":60.5,"runs_24h":2,"requests_24h":5}},
+    "response": {"ok":true,"state":"recent_activity","label":"Proxied request in the last 15 min","online_claim":false,"evidence":{"last_request_age_s":60.5,"runs_24h":2,"requests_24h":5}}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"proxy_activity","input":{"last_request_age_s":3600.5,"runs_24h":2,"requests_24h":5}},
+    "response": {"ok":true,"state":"activity_today","label":"Proxied requests in the last 24 h","online_claim":false,"evidence":{"last_request_age_s":3600.5,"runs_24h":2,"requests_24h":5}}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"proxy_activity","input":{"last_request_age_s":90000.5,"runs_24h":2,"requests_24h":5}},
+    "response": {"ok":true,"state":"no_recent_activity","label":"No proxied request in 24 h","online_claim":false,"evidence":{"last_request_age_s":90000.5,"runs_24h":2,"requests_24h":5}}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"proxy_activity","input":{"last_request_age_s":null,"runs_24h":2,"requests_24h":5}},
+    "response": {"ok":true,"state":"no_activity","label":"No proxied request yet","online_claim":false,"evidence":{"last_request_age_s":null,"runs_24h":2,"requests_24h":5}}
+  },
+  {
+    "request": {"v":1,"op":"agent_presence","action":"proxy_activity","input":{"last_request_age_s":-1,"runs_24h":2,"requests_24h":5}},
+    "response": {"ok":false,"error":"invalid_presence_facts"}
+  }
+]

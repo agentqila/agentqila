@@ -1,0 +1,26 @@
+{
+ "name": "a part with no type is refused as other",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "text": "x"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "other"
+  }
+ }
+}

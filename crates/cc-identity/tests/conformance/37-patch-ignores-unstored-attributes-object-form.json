@@ -1,0 +1,66 @@
+{
+ "name": "standard attributes we do not store are accepted and ignored (no-path object form)",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "User",
+  "current": {
+   "userName": "a@x",
+   "externalId": "oid-a",
+   "displayName": "Alice",
+   "email": "a@x",
+   "active": true
+  },
+  "operations": [
+   {
+    "op": "Replace",
+    "value": {
+     "displayName": "Alice B",
+     "name.givenName": "A",
+     "title": "Dr",
+     "timezone": "UTC",
+     "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:department": "d"
+    }
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "next": {
+   "userName": "a@x",
+   "externalId": "oid-a",
+   "displayName": "Alice B",
+   "email": "a@x",
+   "active": true
+  },
+  "added_members": [],
+  "removed_members": []
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "a@x",
+     "externalId": "oid-a",
+     "displayName": "Alice",
+     "email": "a@x",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "path": "foo",
+      "value": "x"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "unsupported_path"
+   }
+  }
+ ]
+}

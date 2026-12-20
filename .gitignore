@@ -1,0 +1,103 @@
+# Demo log files (generated during testing)
+demo/*.log
+proxy/*.log
+demo/build-html
+
+# Build output and caches
+/target/
+/.tmp/
+/dist/
+__pycache__/
+*.pyc
+*.whl
+
+# Runtime-generated Chainlit files (demo/.chainlit is tracked; root copy is generated)
+/.chainlit/
+/chainlit.md
+
+# Third-party clone embedded in demo (not part of this repo)
+/demo/perplexica/
+
+# Local secrets (database credentials) - never commit
+.env.local
+# cc.config.json holds real credentials (metrics_dsn password, dashboard
+# auth secret, admin password) — was previously tracked by mistake. Use
+# cc.config.example.json (tracked, placeholder values) as the template.
+cc.config.json
+# Opt-in local investigation artifacts and keys are private operator data.
+*.workbench-case.json
+*.workbench-review.json
+*.workbench-report.json
+*.workbench.key
+
+# Renamed previous extension modules left by python/dev_build_core.py
+python/context_compiler/_core*.old*
+
+# WASM / native builds (generated; the dashboard bundle under python/.../static is the only committed build output)
+/crates/cc-wasm/pkg*/
+/dashboard/src/wasm/
+/dashboard/.wasm-node/
+/sdk/nodejs/native/
+/sdk/nodejs/node_modules/
+
+# release artifacts (scripts/release_artifacts.py)
+dist/
+
+# build output of the standalone cc-server workspace
+crates/*/target/
+
+# the scaling test report of a run (demo/c3/scaling.py); only python/tests/scale/report_example.json is committed
+scale-report.json
+
+# production compose: secrets and per-install settings never committed
+/secrets/
+/.env.prod
+/.env.org
+
+# Isolated multi-framework benchmark environments and generated local secrets
+/.bench-*/
+/.bench-*.yml
+
+# built documentation site (mkdocs build)
+docs-site/site/
+
+# the proxy copy python/build_wheel.py makes for the wheel
+python/context_compiler/_proxy/
+pip/cache/
+
+# local database dumps and run logs in the repository root
+/backups/
+/*.log
+reports/
+
+# local secrets: never commit
+.env
+.env.*
+!.env.example
+!python/tests/fixtures/adopters/**/.env
+
+# local scratch that must never be committed
+/Users/
+/pip/
+/proxy-home/
+/node_modules/
+
+# Local and internal folders: never part of the public repository
+internal/
+.superpowers/
+.claude/
+.cursor/
+.vscode/
+.idea/
+.windsurf/
+.aider*
+scratch/
+*.log
+backups/
+node_modules/
+target/
+dist/
+.env*
+!.env.example
+!python/tests/fixtures/adopters/**/.env
+!python/tests/fixtures/adopters/**/.claude/

@@ -1,0 +1,136 @@
+# One organization, one host: Postgres + proxy + dashboard in SHARED mode, published on loopback only, for a reverse
+# proxy (Caddy, nginx, your load balancer) on the same host to put TLS in front. The step-by-step guide is
+# docs-site/docs/guides/deploy-for-your-organization.md; read it first.
+#
+#   sh deploy/prod/init-secrets.sh secrets             # once: random secrets in ./secrets (mode 600, never committed)
+#   openssl rand -base64 32 > secrets/runtime-org.key  # once: the embedded-SDK signing key (base64 of 32 random bytes)
+#   printf '%s' "$ANTHROPIC_API_KEY" > secrets/anthropic_api_key   # the one provider key, held by the proxy only
+#   cp deploy/org.env.example .env.org && edit it       # host names; no secret goes in it
+#   docker compose -p cc-org -f deploy/docker-compose.org.yml --env-file .env.org build
+#   docker compose -p cc-org -f deploy/docker-compose.org.yml --env-file .env.org up -d
+#
+# Differences from docker-compose.prod.yml (which is the multi-replica layout with its own nginx): one replica of
+# each service, no nginx (you bring the reverse proxy), the embedded-SDK signing key, the proxy starts BEFORE the
+# dashboard (the proxy creates the base tables on its first start; a dashboard started on an empty database logs
+# "could not ensure run schema" and reports not ready), capabilities dropped, and every secret is a file.
+#
+# No secret is written in this file. Secrets are Docker secrets: files under ./secrets mounted at /run/secrets, which
+# deploy/docker/entrypoint.sh turns into the variable named by NAME_FILE.
+#
+# STATUS: the images are built from Dockerfile.dashboard / Dockerfile.proxy (a Rust build, several GB). This file was
+# checked with `docker compose config` and its Postgres service was started and probed; the two AgentQila
+# images were NOT built or run from it. The same settings were run as host processes (the guide says exactly how).
+
+name: cc-org
+
+x-common: &common
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging:
+    driver: json-file
+    options: {max-size: "20m", max-file: "5"}
+
+services:
+  postgres:
+    <<: *common
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ccdb
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    command: ["postgres", "-c", "max_connections=100", "-c", "shared_buffers=256MB"]
+    secrets: [pg_password]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cc -d ccdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    # postgres needs a few capabilities to switch to its own user on first start
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    # no published port: only the other services reach it. For an operator's psql use `docker compose exec postgres psql`.
+
+  proxy:
+    <<: *common
+    build: {context: .., dockerfile: Dockerfile.proxy}
+    image: ${CC_PROXY_IMAGE:-agentqila-proxy:local}
+    environment:
+      CC_INSTALL_MODE: shared
+      CC_PROXY_DSN_FILE: /run/secrets/cc_dsn
+      CC_SECRET_KEY_FILE: /run/secrets/cc_secret_key
+      CC_VAULT_KEY_FILE: /run/secrets/cc_vault_key
+      CC_SINGLE_USE_KEY_FILE: /run/secrets/cc_single_use_key
+      CC_CHECKPOINT_KEY_FILE: /run/secrets/cc_checkpoint_key
+      CC_ENCRYPTION_KEY_FILE: /run/secrets/cc_encryption_key
+      CC_DASHBOARD_PUSH_TOKEN_FILE: /run/secrets/cc_push_token
+      ANTHROPIC_API_KEY_FILE: /run/secrets/anthropic_api_key
+      OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+      CC_DASHBOARD_URL: http://dashboard:8741
+      CC_UPSTREAM: ${CC_UPSTREAM:-https://api.anthropic.com}
+      # the reverse proxy's address as the container sees it (the compose network's gateway), so the failure limiter
+      # keys on the real client from X-Forwarded-For and not on the reverse proxy
+      CC_TRUSTED_PROXIES: ${CC_TRUSTED_PROXIES:-172.16.0.0/12}
+    secrets: [cc_dsn, cc_secret_key, cc_vault_key, cc_single_use_key, cc_checkpoint_key, cc_encryption_key,
+              cc_push_token, anthropic_api_key, openai_api_key]
+    volumes: ["proxystate:/var/lib/cc"]
+    ports: ["127.0.0.1:${CC_PROXY_PORT:-8760}:8760"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    stop_grace_period: 45s
+
+  dashboard:
+    <<: *common
+    build: {context: .., dockerfile: Dockerfile.dashboard}
+    image: ${CC_DASHBOARD_IMAGE:-agentqila-dashboard:local}
+    command: ["--host", "0.0.0.0"]
+    environment:
+      CC_INSTALL_MODE: shared
+      CC_METRICS_DSN_FILE: /run/secrets/cc_dsn
+      CC_SECRET_KEY_FILE: /run/secrets/cc_secret_key
+      CC_ADMIN_PASSWORD_FILE: /run/secrets/cc_admin_password
+      CC_DASHBOARD_PUSH_TOKEN_FILE: /run/secrets/cc_push_token
+      CC_ENCRYPTION_KEY_FILE: /run/secrets/cc_encryption_key
+      CC_DASHBOARD_ALLOWED_HOSTS: "${CC_DASHBOARD_ALLOWED_HOSTS:?set it in .env.org, the names browsers use}"
+      CC_DASHBOARD_PUBLIC_URL: "${CC_DASHBOARD_PUBLIC_URL:?set it in .env.org, the https address of the dashboard}"
+      CC_PROXY_URL: "${CC_PROXY_PUBLIC_URL:?set it in .env.org, the https address agents use for the proxy}"
+      CC_DASHBOARD_USERS_PATH: /var/lib/cc/dashboard-users.json
+      CC_DASHBOARD_SECRET_PATH: /var/lib/cc/dashboard-secret.key
+      # the embedded SDK's signing key: a reference, not the key. `file:` must name a path inside CC_RUNTIME_SECRETS_DIR
+      CC_RUNTIME_SECRETS_DIR: /run/secrets
+      CC_RUNTIME_SIGNING_KEY: file:/run/secrets/runtime-org.key
+      CC_AUTO_RUN_INDEXES: "1"
+      CC_DASHBOARD_RATE_LIMIT_PER_MIN: ${CC_DASHBOARD_RATE_LIMIT_PER_MIN:-20000}
+    secrets:
+      - cc_dsn
+      - cc_secret_key
+      - cc_admin_password
+      - cc_push_token
+      - cc_encryption_key
+      - source: runtime_org_key
+        target: runtime-org.key
+    volumes: ["dashstate:/var/lib/cc"]
+    ports: ["127.0.0.1:${CC_DASHBOARD_PORT:-8741}:8741"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      proxy: {condition: service_healthy}
+
+secrets:
+  pg_password: {file: ../secrets/pg_password}
+  cc_dsn: {file: ../secrets/cc_dsn}
+  cc_secret_key: {file: ../secrets/cc_secret_key}
+  cc_admin_password: {file: ../secrets/cc_admin_password}
+  cc_push_token: {file: ../secrets/cc_push_token}
+  cc_encryption_key: {file: ../secrets/cc_encryption_key}
+  cc_vault_key: {file: ../secrets/cc_vault_key}
+  cc_single_use_key: {file: ../secrets/cc_single_use_key}
+  cc_checkpoint_key: {file: ../secrets/cc_checkpoint_key}
+  anthropic_api_key: {file: ../secrets/anthropic_api_key}
+  openai_api_key: {file: ../secrets/openai_api_key}
+  runtime_org_key: {file: ../secrets/runtime-org.key}
+
+volumes:
+  pgdata:       # the database: back it up with scripts/backup_restore.py, not by copying this volume while it runs
+  dashstate:    # dashboard users file and session-signing secret
+  proxystate:   # proxy key files created on first start; back it up too

@@ -1,0 +1,47 @@
+{
+ "name": "Anthropic server tool (web_search_20250305) is keyed and filtered by its name",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "web_search": {
+   "allowed": false,
+   "reason": "not_bound",
+   "asset_id": "asset_09",
+   "chain_failed": 0
+  }
+ },
+ "request": {
+  "fields": {
+   "tools": [
+    {
+     "type": "web_search_20250305",
+     "name": "web_search",
+     "max_uses": 3
+    },
+    {
+     "name": "get_weather",
+     "input_schema": {
+      "type": "object"
+     }
+    }
+   ]
+  },
+  "expect": {
+   "changed": true,
+   "set": {
+    "tools": [
+     {
+      "name": "get_weather"
+     }
+    ]
+   },
+   "report": {
+    "withheld": [
+     {
+      "key": "web_search",
+      "reason": "not_bound"
+     }
+    ]
+   }
+  }
+ }
+}

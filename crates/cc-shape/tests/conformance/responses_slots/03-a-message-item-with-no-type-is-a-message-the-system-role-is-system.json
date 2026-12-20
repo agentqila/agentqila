@@ -1,0 +1,85 @@
+{
+ "name": "a message item with no type is a message; the system role is system",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "system",
+     "content": "s"
+    },
+    {
+     "role": "user",
+     "content": "u"
+    },
+    {
+     "role": "assistant",
+     "content": "a"
+    },
+    {
+     "role": "critic",
+     "content": "c"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "s"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "u"
+  },
+  {
+   "path": [
+    "input",
+    2,
+    "content"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "a"
+  },
+  {
+   "path": [
+    "input",
+    3,
+    "content"
+   ],
+   "inner": null,
+   "role": "critic",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "c"
+  }
+ ]
+}

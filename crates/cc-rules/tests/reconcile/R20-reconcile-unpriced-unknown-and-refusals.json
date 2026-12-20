@@ -1,0 +1,582 @@
+{
+ "name": "reconcile unpriced unknown and refusals",
+ "steps": [
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-u",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": true
+     },
+     {
+      "request_id": "r2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": true
+     }
+    ],
+    "gw_rows": [],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    },
+    "params": {
+     "pull_error": "log_pull_timeout"
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 0,
+     "gw_micros": 0,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 0,
+    "matched_by": {
+     "cc_request_id": 0,
+     "call_id": 0,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 2,
+    "unmatched_gw": 0,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [
+     "m-u"
+    ],
+    "unmatched_cc_ids": [
+     "r1",
+     "r2"
+    ],
+    "unmatched_gw_ids": [],
+    "verdict": "unknown",
+    "error": "log_pull_timeout"
+   }
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "at_ms": 1791779400000,
+      "merged_metadata": true
+     },
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "at_ms": 1791779400000,
+      "merged_metadata": true
+     }
+    ],
+    "gw_rows": [],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect_error": "duplicate_request_id"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [],
+    "gw_rows": [
+     {
+      "gw_id": "g1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "g1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect_error": "duplicate_gateway_id"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "at_ms": 1791779400000
+     }
+    ],
+    "gw_rows": [],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect_error": "invalid_cc_rows"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "at_ms": 1791779400000,
+      "merged_metadata": true,
+      "prompt": "x"
+     }
+    ],
+    "gw_rows": [],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect_error": "invalid_cc_rows"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": -1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "at_ms": 1791779400000,
+      "merged_metadata": true
+     }
+    ],
+    "gw_rows": [],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect_error": "invalid_cc_rows"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [],
+    "gw_rows": [
+     {
+      "gw_id": "g1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "messages": []
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect_error": "invalid_gw_rows"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [],
+    "gw_rows": [
+     {
+      "gw_id": "g1",
+      "model": "m-a",
+      "input_tokens": 1,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1,
+      "cost_micros": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000,
+      "error": "invalid_cost"
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect_error": "invalid_gw_rows"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [],
+    "gw_rows": [],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    },
+    "params": {
+     "window": 1
+    }
+   },
+   "expect_error": "invalid_params"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [],
+    "gw_rows": [],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    },
+    "params": {
+     "pull_error": "Bad Code"
+    }
+   },
+   "expect_error": "invalid_params"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [],
+    "gw_rows": [],
+    "prices": {
+     "models": 5
+    }
+   },
+   "expect_error": "invalid_prices"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [],
+    "gw_rows": [],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 0,
+     "gw_micros": 0,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 0,
+    "matched_by": {
+     "cc_request_id": 0,
+     "call_id": 0,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 0,
+    "unmatched_gw": 0,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [],
+    "unmatched_gw_ids": [],
+    "verdict": "ok"
+   }
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "helicone",
+    "page": ""
+   },
+   "expect_error": "unknown_kind"
+  }
+ ]
+}

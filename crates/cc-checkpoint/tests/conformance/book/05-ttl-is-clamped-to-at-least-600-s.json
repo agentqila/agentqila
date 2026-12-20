@@ -1,0 +1,42 @@
+{
+ "name": "TTL is clamped to at least 600 s",
+ "op": "book",
+ "in": {
+  "config": {
+   "ttl_s": 1
+  },
+  "steps": [
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a1",
+     "level": 0,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1000599
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "inserted",
+   {
+    "item": "a1",
+    "level": 0,
+    "mask": null,
+    "out": "f1",
+    "at": 1000000
+   }
+  ]
+ }
+}

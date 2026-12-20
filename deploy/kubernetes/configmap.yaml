@@ -1,0 +1,29 @@
+# Non-secret settings. Every name below is read by the proxy or the dashboard (docs/deployment/customer-guide.md,
+# docs/proxy-shutdown.md, docs/proxy-connections.md). Secrets are NOT here: they come from the Secret `cc-secrets`.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cc-config
+data:
+  CC_INSTALL_MODE: "shared"
+  # Shutdown: the Pod's terminationGracePeriodSeconds (proxy.yaml) = CC_DRAIN_S + CC_DRAIN_INFLIGHT_S + 15.
+  # Change one, change the other.
+  CC_DRAIN_S: "10"
+  CC_DRAIN_INFLIGHT_S: "30"
+  # Where the proxy forwards.
+  CC_UPSTREAM: "https://api.anthropic.com"
+  # Connection budget: total = (proxy replicas x about 19) + (dashboard replicas x CC_DASHBOARD_POOL); keep it under
+  # the database's max_connections minus 20. The HPA's maxReplicas (hpa.yaml) counts here.
+  CC_PROXY_POOL_MAX: "10"
+  CC_DASHBOARD_POOL: "10"
+  CC_DASHBOARD_RATE_LIMIT_PER_MIN: "20000"
+  # The names browsers use for the dashboard, and the address people type. EDIT BOTH.
+  CC_DASHBOARD_ALLOWED_HOSTS: "cc.example.com,localhost"
+  CC_DASHBOARD_PUBLIC_URL: "https://cc.example.com"
+  # REQUIRED, EDIT: the ingress controller's pod CIDR (comma separated addresses or CIDRs). Without it the rate limiter
+  # keys on the ingress address, so every user shares one bucket and one client can make everyone get 429 (public
+  # routes such as the sign-in page count too). The placeholder is not a valid address: the pods refuse to start until
+  # it is replaced, so it cannot be forgotten.
+  CC_TRUSTED_PROXIES: "REPLACE-WITH-INGRESS-CONTROLLER-CIDR"
+  # Optional, add when you know them (see README.md):
+  #   CC_PROXY_ALLOWED_HOSTS: "cc-proxy.example.com"               turns the Host check on in shared mode

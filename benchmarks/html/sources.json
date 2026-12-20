@@ -1,0 +1,47 @@
+[
+  {
+    "name": "python_control",
+    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+    "final_url": "https://docs.python.org/3/tutorial/controlflow.html",
+    "fetched_at": "2026-09-27T17:10:10.717682+00:00",
+    "sha256": "bb382f76620130982771628fd0219aa9e7961b580078df4e04d0f64d7413b643",
+    "bytes": 140166,
+    "charset": "utf-8"
+  },
+  {
+    "name": "rust_ownership",
+    "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+    "final_url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+    "fetched_at": "2026-09-27T17:10:12.202799+00:00",
+    "sha256": "d9c8d249ca1f968b407ac99e721dd6b5799ee784a8c673d262c142a4162973ec",
+    "bytes": 56185,
+    "charset": "utf-8"
+  },
+  {
+    "name": "mdn_table",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table",
+    "fetched_at": "2026-09-27T17:10:12.746479+00:00",
+    "sha256": "fb5c9f8a40fd761ca605e43aa4c59b1dc48043088f545d2c0784b3f03eecd404",
+    "bytes": 247445,
+    "charset": "utf-8"
+  },
+  {
+    "name": "rfc9110",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "final_url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "fetched_at": "2026-09-27T17:10:13.471962+00:00",
+    "sha256": "d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+    "bytes": 1187554,
+    "charset": "utf-8"
+  },
+  {
+    "name": "wikipedia_earth",
+    "url": "https://en.wikipedia.org/wiki/Earth",
+    "final_url": "https://en.wikipedia.org/wiki/Earth",
+    "fetched_at": "2026-09-27T17:10:14.225339+00:00",
+    "sha256": "631c046c9cadf742663c72fda0083beab166e99a045d81d2d71950ee331f0a75",
+    "bytes": 1761711,
+    "charset": "utf-8"
+  }
+]

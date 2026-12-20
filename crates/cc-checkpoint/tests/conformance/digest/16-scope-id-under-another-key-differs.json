@@ -1,0 +1,11 @@
+{
+ "name": "scope id under another key differs",
+ "op": "scope_id",
+ "in": {
+  "key": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+  "scope": "proxy\u001f\u001fc1"
+ },
+ "out": {
+  "digest": "a889232fea4d6372d011db7601d3e870"
+ }
+}

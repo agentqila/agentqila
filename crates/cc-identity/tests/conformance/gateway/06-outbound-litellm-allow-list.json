@@ -1,0 +1,113 @@
+{
+ "name": "LiteLLM: allow-listed x-litellm-* and provider headers pass; unknown x-litellm-* and any x-portkey-* dropped",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "litellm",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [
+   [
+    "x-litellm-tags",
+    "team-a,prod"
+   ],
+   [
+    "x-litellm-timeout",
+    "30"
+   ],
+   [
+    "x-litellm-num-retries",
+    "2"
+   ],
+   [
+    "x-litellm-enable-message-redaction",
+    "true"
+   ],
+   [
+    "anthropic-version",
+    "2023-06-01"
+   ],
+   [
+    "anthropic-beta",
+    "prompt-caching-2024-07-31"
+   ],
+   [
+    "openai-organization",
+    "org-1"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "user-agent",
+    "sdk/1"
+   ],
+   [
+    "x-litellm-key-alias",
+    "x"
+   ],
+   [
+    "x-portkey-config",
+    "pc"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "injected": {
+   "key": "sk-m"
+  }
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "x-litellm-tags",
+    "team-a,prod"
+   ],
+   [
+    "x-litellm-timeout",
+    "30"
+   ],
+   [
+    "x-litellm-num-retries",
+    "2"
+   ],
+   [
+    "x-litellm-enable-message-redaction",
+    "true"
+   ],
+   [
+    "anthropic-version",
+    "2023-06-01"
+   ],
+   [
+    "anthropic-beta",
+    "prompt-caching-2024-07-31"
+   ],
+   [
+    "openai-organization",
+    "org-1"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "user-agent",
+    "sdk/1"
+   ],
+   [
+    "x-litellm-spend-logs-metadata",
+    "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+   ],
+   [
+    "Authorization",
+    "Bearer sk-m"
+   ]
+  ],
+  "dropped": [
+   "x-litellm-key-alias",
+   "x-portkey-config"
+  ],
+  "merged_metadata": true
+ }
+}

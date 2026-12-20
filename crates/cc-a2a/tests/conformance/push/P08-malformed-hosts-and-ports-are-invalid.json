@@ -1,0 +1,183 @@
+{
+ "name": "malformed hosts and ports are invalid",
+ "request": {
+  "v": 1,
+  "op": "push_url",
+  "url": "https://a.hooks.example.com:0/",
+  "allowed_hosts": [
+   ".hooks.example.com",
+   "push.example.org"
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "push_url_invalid"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a.hooks.example.com:70000/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a.hooks.example.com:/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a.hooks.example.com:+443/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://-a.hooks.example.com/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a_b.hooks.example.com/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a%2e.hooks.example.com/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://é.hooks.example.com/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a.hooks.example.com/ x",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https:\\\\a.hooks.example.com/",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a.hooks.example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  }
+ ]
+}

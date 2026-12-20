@@ -1,0 +1,16 @@
+{
+ "fn": "code",
+ "input": "import os\n\ndef tiny(): return 1\n\ndef big(x):\n    \"\"\"doc\"\"\"\n    y0 = x + 0\n    y1 = x + 1\n    y2 = x + 2\n    y3 = x + 3\n    y4 = x + 4\n    y5 = x + 5\n    y6 = x + 6\n    y7 = x + 7\n    y8 = x + 8\n    y9 = x + 9\n    return y9\n\nclass K:\n    pass\n",
+ "task": null,
+ "budget": 1,
+ "keep": [
+  "import os",
+  "def tiny(): return 1",
+  "def big(x):",
+  "class K:"
+ ],
+ "absent": [
+  "y5 = x + 5"
+ ],
+ "marker": "    ... [cc: lines 6-17 folded]"
+}

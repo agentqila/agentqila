@@ -1,0 +1,172 @@
+{
+ "name": "an unknown field, a missing field, a duplicate securable, a mistyped field or a v1 request is refused",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": []
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  },
+  "extra": 1
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_request"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": []
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "grants": [],
+      "secret": "x"
+     }
+    ],
+    "principals": {
+     "alice@x.com": "usr_alice",
+     "bob@x.com": "usr_bob",
+     "carol@x.com": "usr_carol",
+     "dave@x.com": "usr_dave",
+     "data-eng": "grp_eng"
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "owner": null,
+      "grants": []
+     },
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "owner": null,
+      "grants": []
+     }
+    ],
+    "principals": {
+     "alice@x.com": "usr_alice",
+     "bob@x.com": "usr_bob",
+     "carol@x.com": "usr_carol",
+     "dave@x.com": "usr_dave",
+     "data-eng": "grp_eng"
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "owner": null,
+      "grants": [
+       {
+        "principal": "alice@x.com",
+        "privileges": "SELECT"
+       }
+      ]
+     }
+    ],
+    "principals": {
+     "alice@x.com": "usr_alice",
+     "bob@x.com": "usr_bob",
+     "carol@x.com": "usr_carol",
+     "dave@x.com": "usr_dave",
+     "data-eng": "grp_eng"
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "owner": null,
+      "grants": []
+     }
+    ],
+    "principals": {
+     "alice@x.com": 5
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "owner": null,
+      "grants": []
+     }
+    ],
+    "principals": {
+     "alice@x.com": "usr_alice",
+     "bob@x.com": "usr_bob",
+     "carol@x.com": "usr_carol",
+     "dave@x.com": "usr_dave",
+     "data-eng": "grp_eng"
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  }
+ ]
+}

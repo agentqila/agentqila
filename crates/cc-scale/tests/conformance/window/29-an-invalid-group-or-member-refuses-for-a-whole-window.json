@@ -1,0 +1,56 @@
+{
+ "name": "an invalid group or member refuses for a whole window",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "a\u0001b",
+    "limit": 5,
+    "now": 0.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "member": "a",
+    "limit": 5,
+    "now": 0.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "g",
+    "member": "a",
+    "limit": 5,
+    "now": "nan"
+   },
+   {
+    "op": "hit_in",
+    "scope": "",
+    "group": "g",
+    "member": "a",
+    "limit": 5,
+    "now": 0.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 60
+   }
+  ]
+ }
+}

@@ -1,0 +1,756 @@
+{
+ "name": "Role ceiling, grants and inheritance on a node (the pre-A0 verdicts and reason strings)",
+ "cases": [
+  {
+   "name": "a catalog grant is inherited by its namespaces",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "read"
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "grant"
+   }
+  },
+  {
+   "name": "a grant on another catalog does not apply",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "read"
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_tier1"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "no_grant"
+   }
+  },
+  {
+   "name": "inheritance never runs upward",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "read"
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "org_default"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "no_grant"
+   }
+  },
+  {
+   "name": "browse is discovery, not reading",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "ns_ap",
+       "privilege": "browse"
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_ap"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "browse_only"
+   }
+  },
+  {
+   "name": "a grant never exceeds the role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "manage"
+      }
+     ]
+    },
+    "action": "run.debug.list_content",
+    "resource": {
+     "id": "ns_ap"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "insufficient"
+   }
+  },
+  {
+   "name": "a viewer manage grant still reads",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "manage"
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_ap"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "grant"
+   }
+  },
+  {
+   "name": "an operator manage grant is capped at content",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "manage"
+      }
+     ]
+    },
+    "action": "run.debug.control",
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "insufficient"
+   }
+  },
+  {
+   "name": "the strongest applicable grant wins",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "org_default",
+       "privilege": "browse"
+      },
+      {
+       "scope": "cat_fin",
+       "privilege": "content"
+      }
+     ]
+    },
+    "action": "run.debug.list_content",
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "grant"
+   }
+  },
+  {
+   "name": "admin manages everything in shared mode",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin",
+     "grants": []
+    },
+    "action": "run.debug.control",
+    "resource": {
+     "id": "ns_tier1"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "role_admin"
+   }
+  },
+  {
+   "name": "an unknown scope is denied even for admin",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin",
+     "grants": []
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_gone"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "unknown_scope"
+   }
+  },
+  {
+   "name": "a role no rule knows gets nothing",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher",
+     "grants": [
+      {
+       "scope": "org_default",
+       "privilege": "manage"
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_ap"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "no_grant"
+   }
+  },
+  {
+   "name": "local mode allows up to the role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer",
+     "grants": []
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_default"
+    },
+    "context": {
+     "mode": "local"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "local_mode"
+   }
+  },
+  {
+   "name": "local mode still stops at the role ceiling",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer",
+     "grants": []
+    },
+    "action": "run.debug.list_content",
+    "resource": {
+     "id": "ns_default"
+    },
+    "context": {
+     "mode": "local"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "insufficient"
+   }
+  }
+ ]
+}

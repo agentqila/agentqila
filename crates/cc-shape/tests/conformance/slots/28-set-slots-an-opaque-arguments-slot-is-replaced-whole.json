@@ -1,0 +1,51 @@
+{
+ "name": "set_slots: an opaque arguments slot is replaced whole",
+ "op": "set_slots",
+ "in": {
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "function": {
+        "arguments": "{\"command\": \"ls"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "edits": [
+   {
+    "path": [
+     "messages",
+     0,
+     "tool_calls",
+     0,
+     "function",
+     "arguments"
+    ],
+    "inner": null,
+    "text": "[withheld]"
+   }
+  ]
+ },
+ "out": {
+  "changed": 1,
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "function": {
+        "arguments": "[withheld]"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

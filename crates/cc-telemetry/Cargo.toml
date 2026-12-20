@@ -1,0 +1,18 @@
+[package]
+name = "cc-telemetry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Governed telemetry core for AgentQila: field catalog, export guard, export records, tool decision classifier"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+sha2 = "0.10"
+cc-rules = { path = "../cc-rules" }
+x25519-dalek = "2"
+chacha20poly1305 = "0.10"
+base64 = "0.22"
+getrandom = "0.2"

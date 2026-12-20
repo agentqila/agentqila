@@ -1,0 +1,25 @@
+# AgentQila telemetry on a local Grafana LGTM stack (Loki, Grafana, Tempo, Mimir/Prometheus).
+#   docker compose -f deploy/observability/docker-compose.lgtm.yml up -d
+# Then set "otel": {"enabled": true, "endpoint": "http://localhost:4318"} in cc.config.json, restart the proxy, use
+# Claude Code through it, and open http://localhost:3000 -> Dashboards -> AgentQila.
+# Ports are bound to 127.0.0.1 only. Grafana uses its documented local-dev login (admin / admin) and this file
+# publishes no other credential; change it or do not expose the port before using this beyond your own machine.
+# AQ sends OTLP/HTTP to the collector (4318), which deletes non-catalogued attributes as a second safety layer and
+# forwards to the LGTM container. Image tags are pinned; bump them deliberately.
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.119.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "127.0.0.1:4318:4318"
+    depends_on:
+      - lgtm
+  lgtm:
+    image: grafana/otel-lgtm:0.8.1
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./grafana/context-compiler.json:/otel-lgtm/grafana/conf/provisioning/dashboards/custom/context-compiler.json:ro
+      - ./grafana/dashboards-provisioning.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/custom.yaml:ro

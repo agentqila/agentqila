@@ -1,0 +1,19 @@
+{
+ "name": "the last request of the minute fits",
+ "op": "quota_check",
+ "in": {
+  "facts": {
+   "workspace_requests_per_min": 59,
+   "workspace_active_streams": 1
+  },
+  "limits": {
+   "rpm": 60,
+   "streams": 2
+  },
+  "streaming": true,
+  "now": 125.5
+ },
+ "out": {
+  "decision": "allow"
+ }
+}

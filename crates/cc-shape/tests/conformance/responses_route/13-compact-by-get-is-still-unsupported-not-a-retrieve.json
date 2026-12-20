@@ -1,0 +1,9 @@
+{
+ "name": "compact by GET is still unsupported, not a retrieve",
+ "op": "route",
+ "in": {
+  "method": "GET",
+  "path": "/v1/responses/compact"
+ },
+ "out": "unsupported"
+}

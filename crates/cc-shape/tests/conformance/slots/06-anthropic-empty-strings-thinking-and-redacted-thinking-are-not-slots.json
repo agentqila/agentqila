@@ -1,0 +1,35 @@
+{
+ "name": "anthropic empty strings, thinking and redacted thinking are not slots",
+ "op": "slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "system": "",
+   "messages": [
+    {
+     "role": "user",
+     "content": ""
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "hmm",
+       "signature": "x"
+      },
+      {
+       "type": "redacted_thinking",
+       "data": "EmwKAhgB"
+      },
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": []
+}

@@ -1,0 +1,199 @@
+{
+ "name": "two tools (or prompts) with one name are invalid_snapshot; a probe like that refuses the list upstream_unavailable (not a quarantine)",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "instructions": null,
+     "tools": [
+      {
+       "name": "a",
+       "description": "1"
+      },
+      {
+       "name": "a",
+       "description": "2"
+      }
+     ],
+     "prompts": []
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_snapshot"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "tools": [
+      {
+       "name": "a"
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p"
+      },
+      {
+       "name": "p"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_snapshot"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "tools": [
+      {
+       "description": "nameless"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_snapshot"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "tools": [
+      {
+       "name": ""
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_snapshot"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "tools": [],
+     "instructions": 5
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_snapshot"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "tools": [],
+     "extra": 1
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "list": {
+     "id": 1,
+     "method": "tools/list",
+     "snapshot": {
+      "instructions": null,
+      "tools": [
+       {
+        "name": "create_issue"
+       },
+       {
+        "name": "create_issue"
+       }
+      ],
+      "prompts": []
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "quarantine": null,
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32003,
+      "message": "upstream_unavailable"
+     }
+    },
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "upstream_unavailable",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_list",
+      "outcome": "withheld"
+     }
+    ]
+   }
+  }
+ ]
+}

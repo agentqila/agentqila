@@ -1,0 +1,146 @@
+{
+ "name": "client-executed built-ins: computer text, shell commands, patch diff are restorable",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "output": [
+    {
+     "type": "computer_call",
+     "call_id": "cc",
+     "action": {
+      "type": "type",
+      "text": "typed"
+     },
+     "pending_safety_checks": []
+    },
+    {
+     "type": "local_shell_call",
+     "call_id": "l",
+     "action": {
+      "type": "exec",
+      "command": [
+       "rm",
+       "-rf",
+       "x"
+      ]
+     }
+    },
+    {
+     "type": "shell_call",
+     "call_id": "s",
+     "action": {
+      "commands": [
+       "ls"
+      ]
+     }
+    },
+    {
+     "type": "apply_patch_call",
+     "call_id": "p",
+     "operation": {
+      "type": "create_file",
+      "path": "a",
+      "diff": "+a"
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "output",
+    0,
+    "action",
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "typed"
+  },
+  {
+   "path": [
+    "output",
+    1,
+    "action",
+    "command",
+    0
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "rm"
+  },
+  {
+   "path": [
+    "output",
+    1,
+    "action",
+    "command",
+    1
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "-rf"
+  },
+  {
+   "path": [
+    "output",
+    1,
+    "action",
+    "command",
+    2
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "x"
+  },
+  {
+   "path": [
+    "output",
+    2,
+    "action",
+    "commands",
+    0
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "ls"
+  },
+  {
+   "path": [
+    "output",
+    3,
+    "operation",
+    "diff"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "+a"
+  }
+ ]
+}

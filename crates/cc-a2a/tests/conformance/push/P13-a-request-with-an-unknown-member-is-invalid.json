@@ -1,0 +1,59 @@
+{
+ "name": "a request with an unknown member is invalid",
+ "request": {
+  "v": 1,
+  "op": "push_url",
+  "url": "https://a.hooks.example.com/",
+  "allowed_hosts": [
+   ".hooks.example.com",
+   "push.example.org"
+  ],
+  "follow_redirects": true
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_request"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "contract"
+   },
+   "expect": {
+    "ok": false,
+    "error": "unsupported_contract"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "contract"
+   },
+   "expect": {
+    "ok": true,
+    "contract": 1,
+    "supported": [
+     1
+    ]
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "nope"
+   },
+   "expect": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "request_text": "{\"v\":1,\"op\":\"contract\",\"op\":\"contract\"}",
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

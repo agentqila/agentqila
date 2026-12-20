@@ -1,0 +1,20 @@
+{
+ "name": "openai chat: only system messages",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "s"
+    },
+    {
+     "role": "developer",
+     "content": "d"
+    }
+   ]
+  }
+ },
+ "out": ""
+}

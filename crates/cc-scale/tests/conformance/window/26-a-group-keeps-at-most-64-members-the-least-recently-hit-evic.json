@@ -1,0 +1,623 @@
+{
+ "name": "a group keeps at most 64 members, the least recently hit evicted with its window",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "h0",
+    "limit": 1,
+    "now": 0.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m0",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m1",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m2",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m3",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m4",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m5",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m6",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m7",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m8",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m9",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m10",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m11",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m12",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m13",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m14",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m15",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m16",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m17",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m18",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m19",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m20",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m21",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m22",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m23",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m24",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m25",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m26",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m27",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m28",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m29",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m30",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m31",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m32",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m33",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m34",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m35",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m36",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m37",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m38",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m39",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m40",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m41",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m42",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m43",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m44",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m45",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m46",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m47",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m48",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m49",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m50",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m51",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m52",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m53",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m54",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m55",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m56",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m57",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m58",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m59",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m60",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m61",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m62",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "m63",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "view",
+    "scope": "rt_route",
+    "key": "cred|h0",
+    "limit": 1,
+    "now": 2.0
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "h0",
+    "limit": 1,
+    "now": 2.0
+   },
+   {
+    "op": "status",
+    "now": 2.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   {
+    "count": 0
+   },
+   "admit",
+   {
+    "keys": 64
+   }
+  ]
+ }
+}

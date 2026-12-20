@@ -1,0 +1,20 @@
+{
+  "code_line": null,
+  "edits": [
+    {
+      "group": "AgentQila proxy",
+      "header": "X-CC-Token",
+      "model_id": "gpt-4o",
+      "secret": true,
+      "source": "proxy_token",
+      "target": "vscode_language_models",
+      "url": "http://127.0.0.1:8760/v1/chat/completions"
+    }
+  ],
+  "id": "vscode",
+  "mode": "proxy",
+  "notes": [
+    "vscode_model_id",
+    "vscode_reload"
+  ]
+}

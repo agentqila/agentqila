@@ -1,0 +1,17 @@
+{
+  "dashboard_url": "http://127.0.0.1:8741",
+  "proxy_url": "http://127.0.0.1:8760",
+  "workspace": "ws_fixture",
+  "application": "fixture-app",
+  "binaries": [],
+  "values": {
+    "client_id": "cid_fixture",
+    "client_secret": "secret_fixture",
+    "proxy_token": "tok_fixture"
+  },
+  "mode": "hybrid",
+  "modules": [
+    "semantic_kernel",
+    "openai"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+ "name": "other-kinds",
+ "why": "events, outcome counts, tool decisions and steps pass with their allow-listed fields",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "event",
+    "ts": 5,
+    "family": "moderation",
+    "action": "blocked",
+    "rule_id": "builtin.moderation.hate",
+    "category": "hate",
+    "severity": "high",
+    "count": 2,
+    "request_id": "req_1"
+   },
+   {
+    "kind": "outcomes",
+    "minute": 29883333,
+    "counts": {
+     "passed": 3,
+     "budget_exhausted": 1
+    }
+   },
+   {
+    "kind": "tool_decision",
+    "request_id": "req_1",
+    "ts": 5,
+    "key": "deploy",
+    "outcome": "withheld",
+    "reason": "no_grant",
+    "direction": "request",
+    "asset_id": "asset_deploy",
+    "chain_failed": 0,
+    "policy_version": 7
+   },
+   {
+    "kind": "step",
+    "request_id": "req_1",
+    "ts": 5,
+    "component": "tool_filter",
+    "action": "applied",
+    "duration_us": 120,
+    "tokens_before": 10,
+    "tokens_after": 10
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [
+   {
+    "kind": "event",
+    "ts": 5,
+    "family": "moderation",
+    "action": "blocked",
+    "rule_id": "builtin.moderation.hate",
+    "category": "hate",
+    "severity": "high",
+    "count": 2,
+    "request_id": "req_1",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 0
+   },
+   {
+    "kind": "outcomes",
+    "minute": 29883333,
+    "counts": {
+     "passed": 3,
+     "budget_exhausted": 1
+    },
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 1
+   },
+   {
+    "kind": "tool_decision",
+    "request_id": "req_1",
+    "ts": 5,
+    "key": "deploy",
+    "outcome": "withheld",
+    "reason": "no_grant",
+    "direction": "request",
+    "asset_id": "asset_deploy",
+    "chain_failed": 0,
+    "policy_version": 7,
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 2
+   },
+   {
+    "kind": "step",
+    "request_id": "req_1",
+    "ts": 5,
+    "component": "tool_filter",
+    "action": "applied",
+    "duration_us": 120,
+    "tokens_before": 10,
+    "tokens_after": 10,
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 3
+   }
+  ],
+  "refused": []
+ },
+ "exact": true
+}

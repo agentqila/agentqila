@@ -1,0 +1,104 @@
+{
+ "name": "a 32-byte public key that cannot verify anything refuses the token",
+ "op": "runtime_verify",
+ "in": {
+  "token": "ccrt1.bundle.rk_af9613760f72635f.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsiYnVkZ2V0Ijp7ImVuZm9yY2UiOnRydWUsImhhc19idWRnZXQiOnRydWUsIndhcm5fcGN0Ijo4MH0sIm5hbWUiOiJab8OrIENhZsOpIiwibm90ZSI6bnVsbCwicHJvamVjdHMiOlsicHJqX2EiLCJwcmpfYiJdLCJyb2xlIjoibWVtYmVyIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3RfbWFpbiIsIm9yZyI6Im9yZ19hY21lIiwicG9saWN5X3ZlcnNpb24iOjcsInN1YiI6InNwX2FwcCIsInR0bF9zIjoxMjAsInYiOjEsIndvcmtzcGFjZSI6IndzX2VuZyJ9.uyCRRkLwrkrcTpZteBd7EJbSv_-vvFCvsCOKinrpexpf8MPl4jzKMzpj0NGA3Ng_iRIN-duHxnixk23pLjqsCA",
+  "keys": [
+   {
+    "kid": "rk_af9613760f72635f",
+    "public": "//////////////////////////////////////////8="
+   }
+  ],
+  "expect": {
+   "kind": "bundle",
+   "iss": "inst_main",
+   "aud": [
+    "tok_alice",
+    "sp_app"
+   ],
+   "now_server": 1700000005
+  }
+ },
+ "out": {
+  "ok": false,
+  "refuse": "invalid_bundle"
+ },
+ "also": [
+  {
+   "in": {
+    "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsiYnVkZ2V0Ijp7ImVuZm9yY2UiOnRydWUsImhhc19idWRnZXQiOnRydWUsIndhcm5fcGN0Ijo4MH0sIm5hbWUiOiJab8OrIENhZsOpIiwibm90ZSI6bnVsbCwicHJvamVjdHMiOlsicHJqX2EiLCJwcmpfYiJdLCJyb2xlIjoibWVtYmVyIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3RfbWFpbiIsIm9yZyI6Im9yZ19hY21lIiwicG9saWN5X3ZlcnNpb24iOjcsInN1YiI6InNwX2FwcCIsInR0bF9zIjoxMjAsInYiOjEsIndvcmtzcGFjZSI6IndzX2VuZyJ9.DQL5tyM4DsrE2rhvn4vjRPjpM2yy8iT_XLJ4BGrt8iV8gpj5HCWWvUTbtzT1G4_sti0MLaTGVG6xgNdbSQy5DA",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "6kpsY+KcUgq+9VB7Ey7F+ZVHdq6+vnuSQh7qaRRG0iw="
+     }
+    ],
+    "expect": {
+     "kind": "bundle",
+     "iss": "inst_main",
+     "aud": [
+      "tok_alice",
+      "sp_app"
+     ],
+     "now_server": 1700000005
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_key"
+   }
+  },
+  {
+   "in": {
+    "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsiYnVkZ2V0Ijp7ImVuZm9yY2UiOnRydWUsImhhc19idWRnZXQiOnRydWUsIndhcm5fcGN0Ijo4MH0sIm5hbWUiOiJab8OrIENhZsOpIiwibm90ZSI6bnVsbCwicHJvamVjdHMiOlsicHJqX2EiLCJwcmpfYiJdLCJyb2xlIjoibWVtYmVyIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3RfbWFpbiIsIm9yZyI6Im9yZ19hY21lIiwicG9saWN5X3ZlcnNpb24iOjcsInN1YiI6InNwX2FwcCIsInR0bF9zIjoxMjAsInYiOjEsIndvcmtzcGFjZSI6IndzX2VuZyJ9.DQL5tyM4DsrE2rhvn4vjRPjpM2yy8iT_XLJ4BGrt8iV8gpj5HCWWvUTbtzT1G4_sti0MLaTGVG6xgNdbSQy5DA",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     },
+     {
+      "kid": "rk_0000000000000000",
+      "public": "6kpsY+KcUgq+9VB7Ey7F+ZVHdq6+vnuSQh7qaRRG0iw="
+     }
+    ],
+    "expect": {
+     "kind": "bundle",
+     "iss": "inst_main",
+     "aud": [
+      "tok_alice",
+      "sp_app"
+     ],
+     "now_server": 1700000005
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_key"
+   }
+  },
+  {
+   "in": {
+    "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsiYnVkZ2V0Ijp7ImVuZm9yY2UiOnRydWUsImhhc19idWRnZXQiOnRydWUsIndhcm5fcGN0Ijo4MH0sIm5hbWUiOiJab8OrIENhZsOpIiwibm90ZSI6bnVsbCwicHJvamVjdHMiOlsicHJqX2EiLCJwcmpfYiJdLCJyb2xlIjoibWVtYmVyIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3RfbWFpbiIsIm9yZyI6Im9yZ19hY21lIiwicG9saWN5X3ZlcnNpb24iOjcsInN1YiI6InNwX2FwcCIsInR0bF9zIjoxMjAsInYiOjEsIndvcmtzcGFjZSI6IndzX2VuZyJ9.DQL5tyM4DsrE2rhvn4vjRPjpM2yy8iT_XLJ4BGrt8iV8gpj5HCWWvUTbtzT1G4_sti0MLaTGVG6xgNdbSQy5DA",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "//////////////////////////////////////////8="
+     }
+    ],
+    "expect": {
+     "kind": "bundle",
+     "iss": "inst_main",
+     "aud": [
+      "tok_alice",
+      "sp_app"
+     ],
+     "now_server": 1700000005
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_key"
+   }
+  }
+ ]
+}

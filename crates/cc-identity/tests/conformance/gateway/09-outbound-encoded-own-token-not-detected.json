@@ -1,0 +1,50 @@
+{
+ "name": "documented limit: only a literal ccwt_ (any case) is detected; a percent-, base64- or JSON-escaped copy of a token passes. Only the token's holder can encode it, and sending it to the gateway is their own disclosure",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "litellm",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [
+   [
+    "x-litellm-tags",
+    "ccwt%5F0123456789abcdef%5Faaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ],
+   [
+    "user-agent",
+    "Y2N3dF8wMTIzNDU2Nzg5YWJjZGVmX2FhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh"
+   ],
+   [
+    "x-litellm-spend-logs-metadata",
+    "{\"t\":\"ccwt\\u005f0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "injected": {
+   "key": "sk"
+  }
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "x-litellm-tags",
+    "ccwt%5F0123456789abcdef%5Faaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ],
+   [
+    "user-agent",
+    "Y2N3dF8wMTIzNDU2Nzg5YWJjZGVmX2FhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh"
+   ],
+   [
+    "x-litellm-spend-logs-metadata",
+    "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\",\"t\":\"ccwt\\u005f0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}"
+   ],
+   [
+    "Authorization",
+    "Bearer sk"
+   ]
+  ],
+  "dropped": [],
+  "merged_metadata": true
+ }
+}

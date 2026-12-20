@@ -1,0 +1,9 @@
+{
+ "name": "case, trailing slash and a lower-case method",
+ "op": "route",
+ "in": {
+  "method": "post",
+  "path": "/V1/Responses/"
+ },
+ "out": "create"
+}

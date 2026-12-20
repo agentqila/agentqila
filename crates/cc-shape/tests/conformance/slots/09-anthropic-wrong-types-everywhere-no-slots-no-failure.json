@@ -1,0 +1,30 @@
+{
+ "name": "anthropic wrong types everywhere: no slots, no failure",
+ "op": "slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "system": 5,
+   "messages": [
+    7,
+    {
+     "role": 3,
+     "content": {
+      "text": "x"
+     }
+    },
+    {
+     "role": "user",
+     "content": [
+      null,
+      "str",
+      {
+       "type": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": []
+}

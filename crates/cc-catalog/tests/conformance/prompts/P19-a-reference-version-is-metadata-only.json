@@ -1,0 +1,419 @@
+{
+ "name": "a reference version is created from a hash and variables, never text",
+ "request": {
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance"
+   }
+  ],
+  "assets": [
+   {
+    "id": "asset_p1",
+    "namespace": "ns_payroll"
+   },
+   {
+    "id": "asset_p2",
+    "namespace": "ns_tier1"
+   }
+  ],
+  "workspace": "ws_fin",
+  "asset": "asset_p1",
+  "v": 8,
+  "op": "prompt_version",
+  "chain": [
+   {
+    "sub": "ann",
+    "role": "admin",
+    "grants": [],
+    "memberships": [
+     {
+      "workspace": "ws_fin"
+     }
+    ]
+   }
+  ],
+  "state": {
+   "kind": "prompt",
+   "name": "greeter",
+   "asset": {
+    "id": "asset_p1",
+    "namespace": "ns_payroll"
+   },
+   "mode": "reference",
+   "versions": [
+    {
+     "number": 1,
+     "id": "f47dd4e6785a88cc8dc7af72d4c0760ac6a26cbe317832888dbbfd723e17e546",
+     "params": {
+      "variables": [
+       "name"
+      ]
+     },
+     "ref_label": "git:v1",
+     "created_by": "x",
+     "created_at_ms": 1
+    }
+   ],
+   "labels": {
+    "prod": 1
+   }
+  },
+  "content_hash": "abababababababababababababababababababababababababababababababab",
+  "variables": [
+   "topic"
+  ],
+  "ref_label": "git:abc123",
+  "base": 1
+ },
+ "expect": {
+  "ok": true,
+  "allowed": true,
+  "version": {
+   "number": 2,
+   "id": "abababababababababababababababababababababababababababababababab"
+  }
+ },
+ "also": [
+  {
+   "request": {
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance"
+     }
+    ],
+    "assets": [
+     {
+      "id": "asset_p1",
+      "namespace": "ns_payroll"
+     },
+     {
+      "id": "asset_p2",
+      "namespace": "ns_tier1"
+     }
+    ],
+    "workspace": "ws_fin",
+    "asset": "asset_p1",
+    "v": 8,
+    "op": "prompt_version",
+    "chain": [
+     {
+      "sub": "ann",
+      "role": "admin",
+      "grants": [],
+      "memberships": [
+       {
+        "workspace": "ws_fin"
+       }
+      ]
+     }
+    ],
+    "state": {
+     "kind": "prompt",
+     "name": "greeter",
+     "asset": {
+      "id": "asset_p1",
+      "namespace": "ns_payroll"
+     },
+     "mode": "reference",
+     "versions": [
+      {
+       "number": 1,
+       "id": "f47dd4e6785a88cc8dc7af72d4c0760ac6a26cbe317832888dbbfd723e17e546",
+       "params": {
+        "variables": [
+         "name"
+        ]
+       },
+       "ref_label": "git:v1",
+       "created_by": "x",
+       "created_at_ms": 1
+      }
+     ],
+     "labels": {
+      "prod": 1
+     }
+    },
+    "template": "Hi {{name}}",
+    "base": 1
+   },
+   "expect": {
+    "ok": false,
+    "error": "text_in_reference_mode"
+   }
+  },
+  {
+   "request": {
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance"
+     }
+    ],
+    "assets": [
+     {
+      "id": "asset_p1",
+      "namespace": "ns_payroll"
+     },
+     {
+      "id": "asset_p2",
+      "namespace": "ns_tier1"
+     }
+    ],
+    "workspace": "ws_fin",
+    "asset": "asset_p1",
+    "v": 8,
+    "op": "prompt_version",
+    "chain": [
+     {
+      "sub": "ann",
+      "role": "admin",
+      "grants": [],
+      "memberships": [
+       {
+        "workspace": "ws_fin"
+       }
+      ]
+     }
+    ],
+    "state": {
+     "kind": "prompt",
+     "name": "greeter",
+     "asset": {
+      "id": "asset_p1",
+      "namespace": "ns_payroll"
+     },
+     "mode": "reference",
+     "versions": [
+      {
+       "number": 1,
+       "id": "f47dd4e6785a88cc8dc7af72d4c0760ac6a26cbe317832888dbbfd723e17e546",
+       "params": {
+        "variables": [
+         "name"
+        ]
+       },
+       "ref_label": "git:v1",
+       "created_by": "x",
+       "created_at_ms": 1
+      }
+     ],
+     "labels": {
+      "prod": 1
+     }
+    },
+    "content_hash": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+    "variables": [],
+    "base": 1
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_hash"
+   }
+  },
+  {
+   "request": {
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance"
+     }
+    ],
+    "assets": [
+     {
+      "id": "asset_p1",
+      "namespace": "ns_payroll"
+     },
+     {
+      "id": "asset_p2",
+      "namespace": "ns_tier1"
+     }
+    ],
+    "workspace": "ws_fin",
+    "asset": "asset_p1",
+    "v": 8,
+    "op": "prompt_version",
+    "chain": [
+     {
+      "sub": "ann",
+      "role": "admin",
+      "grants": [],
+      "memberships": [
+       {
+        "workspace": "ws_fin"
+       }
+      ]
+     }
+    ],
+    "state": {
+     "kind": "prompt",
+     "name": "greeter",
+     "asset": {
+      "id": "asset_p1",
+      "namespace": "ns_payroll"
+     },
+     "mode": "reference",
+     "versions": [
+      {
+       "number": 1,
+       "id": "f47dd4e6785a88cc8dc7af72d4c0760ac6a26cbe317832888dbbfd723e17e546",
+       "params": {
+        "variables": [
+         "name"
+        ]
+       },
+       "ref_label": "git:v1",
+       "created_by": "x",
+       "created_at_ms": 1
+      }
+     ],
+     "labels": {
+      "prod": 1
+     }
+    },
+    "content_hash": "f47dd4e6785a88cc8dc7af72d4c0760ac6a26cbe317832888dbbfd723e17e546",
+    "variables": [
+     "other"
+    ],
+    "base": 1
+   },
+   "expect": {
+    "ok": false,
+    "error": "hash_conflict"
+   }
+  }
+ ]
+}

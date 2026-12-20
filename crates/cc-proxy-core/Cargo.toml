@@ -1,0 +1,12 @@
+[package]
+name = "cc-proxy-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Proxy hardening decisions in Rust: deadline arithmetic (what timeout the next blocking call may use) and the public error-code map. No I/O, no clock reads: callers pass monotonic milliseconds."
+
+[dependencies]
+serde_json = { version = "1", features = ["raw_value"] }
+serde = { version = "1", features = ["derive"] }
+blake3 = "1"

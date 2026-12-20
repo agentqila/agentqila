@@ -1,0 +1,87 @@
+{
+ "name": "mcp, rag and tool sources reach the guard",
+ "op": "guard_pieces",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "mcp_list_tools",
+     "tools": [
+      {
+       "name": "t",
+       "description": "d"
+      }
+     ]
+    },
+    {
+     "type": "file_search_call",
+     "results": [
+      {
+       "text": "r"
+      }
+     ]
+    },
+    {
+     "type": "code_interpreter_call",
+     "outputs": [
+      {
+       "type": "logs",
+       "logs": "l"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "tools",
+    0,
+    "description"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "mcp",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "d"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "results",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "r"
+  },
+  {
+   "path": [
+    "input",
+    2,
+    "outputs",
+    0,
+    "logs"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "l"
+  }
+ ]
+}

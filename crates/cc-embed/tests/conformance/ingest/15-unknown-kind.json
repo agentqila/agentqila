@@ -1,0 +1,53 @@
+{
+ "name": "unknown-kind",
+ "why": "an unknown kind, a record that is not an object, a kind that is not a string",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "transcript",
+    "text": "x"
+   },
+   1,
+   {
+    "kind": 3
+   },
+   {}
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [],
+  "refused": [
+   {
+    "index": 0,
+    "code": "unknown_kind"
+   },
+   {
+    "index": 1,
+    "code": "unknown_kind"
+   },
+   {
+    "index": 2,
+    "code": "unknown_kind"
+   },
+   {
+    "index": 3,
+    "code": "unknown_kind"
+   }
+  ]
+ },
+ "exact": true
+}

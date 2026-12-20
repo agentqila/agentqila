@@ -1,0 +1,69 @@
+{
+ "name": "the five forwarded methods are forwarded",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendMessage\", \"params\": {}}",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "action": "forward",
+  "method": "SendMessage",
+  "id": 7
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendStreamingMessage\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "method": "SendStreamingMessage"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"GetTask\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "method": "GetTask"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"CancelTask\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "method": "CancelTask"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SubscribeToTask\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "method": "SubscribeToTask"
+   }
+  }
+ ]
+}

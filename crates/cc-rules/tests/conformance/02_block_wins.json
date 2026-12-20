@@ -1,0 +1,15 @@
+{"name": "block and switch_model on the same request: the block wins and the edit is overridden",
+ "rules": [{"id": "opus-switch", "on": "before_request", "scope": "session", "priority": 100,
+            "when": {"all": [{"metric": "request.model", "op": "starts_with", "value": "claude-opus"}]},
+            "then": [{"action": "switch_model", "to": "claude-sonnet-5-5"}]},
+           {"id": "opus-block", "on": "before_request", "scope": "session", "priority": 50,
+            "when": {"all": [{"metric": "request.model", "op": "starts_with", "value": "claude-opus"}]},
+            "then": [{"action": "block", "message": "no opus"}]}],
+ "steps": [
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-b", "root_run_id": "run-b", "turn_seq": 1, "conv": "main", "model": "claude-opus-5-5", "client": "node", "request_id": "r1", "now": 1791779400, "starts_turn": true},
+            "body": {"model": "claude-opus-5-5", "max_tokens": 4096, "messages": [{"role": "user", "content": "hello"}]}},
+   "expect": {"block": {"rule_id": "opus-block"}, "request": null,
+              "edits": [{"action": "switch_model", "rule_id": "opus-switch", "outcome": "overridden"}],
+              "guard": {"block": {"action": "block", "message": {"$prefix": "AgentQila guard: "}}}}}
+ ]}

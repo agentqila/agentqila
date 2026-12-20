@@ -1,0 +1,121 @@
+{
+ "name": "one referenced task of another caller refuses the message",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "x"
+        }
+       ],
+       "referenceTaskIds": [
+        "a2at_T2bbbbbbbbbbbbbbbbbbbb",
+        "a2at_T3cccccccccccccccccccc"
+       ]
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup"
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {
+     "tasks": {
+      "a2at_T2bbbbbbbbbbbbbbbbbbbb": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_alice",
+        "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-2"
+      },
+      "a2at_T3cccccccccccccccccccc": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_bob",
+        "chain_digest": "b9dda0a2043a864038780c1b73b6ed95172bcff45e1dc62a7c2201cf9e161deb",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-3"
+      }
+     }
+    },
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32001,
+      "data": [
+       {
+        "reason": "task_not_found"
+       }
+      ]
+     }
+    },
+    "records": [
+     {
+      "phase": "a2a_call",
+      "key": "a2a__a2a_0123456789abcdef",
+      "reason": "task_not_found",
+      "outcome": "refused"
+     }
+    ]
+   },
+   "lacks": [
+    "up-3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "name": "an empty list does not",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": []
+  }
+ },
+ "out": false
+}

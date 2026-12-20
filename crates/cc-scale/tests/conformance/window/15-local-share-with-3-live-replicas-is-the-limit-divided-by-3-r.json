@@ -1,0 +1,43 @@
+{
+ "name": "local share with 3 live replicas is the limit divided by 3, rounded down",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "live": 3,
+     "totals": []
+    }
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 10,
+    "now": 10.0,
+    "times": 5
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 10,
+    "now": 11.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "ok",
+   {
+    "admitted": 3,
+    "refused": 2
+   },
+   {
+    "retry_after": 49
+   }
+  ]
+ }
+}

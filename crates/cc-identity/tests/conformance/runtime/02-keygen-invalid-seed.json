@@ -1,0 +1,48 @@
+{
+ "name": "a seed that is not standard base64 of exactly 32 bytes is invalid_key",
+ "op": "runtime_keygen",
+ "in": {
+  "seed": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_key"
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_key"
+   }
+  },
+  {
+   "in": {
+    "seed": "not base64!"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_key"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "extra": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {},
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

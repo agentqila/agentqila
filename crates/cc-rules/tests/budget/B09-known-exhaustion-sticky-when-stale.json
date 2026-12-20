@@ -1,0 +1,172 @@
+{
+ "name": "known exhaustion stays blocked when stale, in both modes; raising the limit unblocks",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 10000000
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779401
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "first": true
+   }
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": []
+    },
+    "now": 1791779402
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779402
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "spent_micros": 10000000
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779430
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "stale_s": 28.0
+   }
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "closed",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "10.00",
+       "warn_pct": 80,
+       "enforce": "block"
+      }
+     ]
+    }
+   },
+   "expect": 1
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779431
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted"
+   }
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "closed",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "20.00",
+       "warn_pct": 80,
+       "enforce": "block"
+      }
+     ]
+    }
+   },
+   "expect": 1
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779432
+   },
+   "expect": {
+    "action": "unavailable",
+    "reason": "budget_unavailable"
+   }
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 10000000
+      }
+     ]
+    },
+    "now": 1791779433
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779433
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within",
+    "limit_micros": 20000000,
+    "pct": 50.0
+   }
+  }
+ ]
+}

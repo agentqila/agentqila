@@ -1,0 +1,58 @@
+{
+ "name": "a failed flush restores its deltas",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 1.0,
+    "times": 2
+   },
+   {
+    "op": "take"
+   },
+   {
+    "op": "restore",
+    "deltas": [
+     {
+      "scope": "ws_rpm",
+      "key": "w1",
+      "window_start": 0,
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "op": "take"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "admitted": 2,
+    "refused": 0
+   },
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 0,
+     "delta": 2
+    }
+   ],
+   "ok",
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 0,
+     "delta": 2
+    }
+   ]
+  ]
+ }
+}

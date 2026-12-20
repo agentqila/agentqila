@@ -1,0 +1,45 @@
+{
+ "name": "a tool message answering a Task call is an agent result",
+ "op": "slots",
+ "in": {
+  "family": "cohere_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "t1",
+       "type": "function",
+       "function": {
+        "name": "Task",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "t1",
+     "content": "done"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    1,
+    "content"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "agent",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "done"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "name": "usage-incomplete",
+ "why": "usage without a model or token counts is refused",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": null,
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [],
+  "refused": [
+   {
+    "index": 0,
+    "code": "usage_incomplete"
+   },
+   {
+    "index": 1,
+    "code": "usage_incomplete"
+   },
+   {
+    "index": 2,
+    "code": "usage_incomplete"
+   },
+   {
+    "index": 3,
+    "code": "usage_incomplete"
+   }
+  ]
+ },
+ "exact": true
+}

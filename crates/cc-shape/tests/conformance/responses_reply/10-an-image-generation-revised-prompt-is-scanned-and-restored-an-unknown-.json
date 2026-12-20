@@ -1,0 +1,37 @@
+{
+ "name": "an image generation revised prompt is scanned and restored; an unknown item has no slots",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "output": [
+    {
+     "type": "image_generation_call",
+     "id": "ig",
+     "result": "AAAA",
+     "revised_prompt": "a fox"
+    },
+    {
+     "type": "hologram",
+     "text": "not governed"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "output",
+    0,
+    "revised_prompt"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "a fox"
+  }
+ ]
+}

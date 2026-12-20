@@ -1,0 +1,5 @@
+{"goldens": [
+ {"input": "What is the capital of France?", "expected_output": "Paris", "retrieval_context": ["Paris is the capital of France."], "actual_output": "Paris", "additional_metadata": {"topic": "geo"}},
+ {"name": "weather-1", "input": "Weather in Oslo?", "expected_tools": [{"name": "get_weather", "input_parameters": {"city": "Oslo"}}, "log"], "tools_called": [{"name": "get_weather"}], "comments": "tool task"},
+ {"input": "Say hi", "expected_output": "hi"}
+]}

@@ -1,0 +1,37 @@
+{
+ "name": "a header without alg is unsupported",
+ "request": {
+  "v": 1,
+  "op": "jwt_validate",
+  "token": "eyJ0eXAiOiJKV1QiLCJraWQiOiJrMSJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMTExMTExMTEtMjIyMi0zMzMzLTQ0NDQtNTU1NTU1NTU1NTU1L3YyLjAiLCJhdWQiOiJjYy1jbGllbnQtMSIsImlhdCI6MTc4OTk5OTk5MCwibmJmIjoxNzg5OTk5OTkwLCJleHAiOjE3OTAwMDM2MDAsInN1YiI6InN1Yi1hbGljZSIsIm9pZCI6Im9pZC1hbGljZSIsInRpZCI6IjExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NSIsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiQWxpY2UgRXhhbXBsZSIsInByZWZlcnJlZF91c2VybmFtZSI6ImFsaWNlQGV4YW1wbGUuY29tIiwiZ3JvdXBzIjpbImdycC1maW4iLCJncnAtb3BzIl0sIm5vbmNlIjoibm9uY2UtMSIsInZlciI6IjIuMCJ9.J4OkvwuckjYZAE8st654-2X-eJKbGT77Yi_Ek5E-mSjvNct-_0AjmdMFAMV6XXLC20C6Lac3FHF2Z1qJHF6vKehG8jxOQcFRIibyzNs3rLuLy06m7VAKT5Ojpc4pQ7XIXfLkC26V35sL8pBBFSdBqFNfXPxMffI4WNZ4gzfjxxAxA2ZRmtpEuqbHoGFTd15tUyRBUPxHf9FL6pmcJ2BKJHSENiGyDoltbIs9ngRqGtyCSgJHCY7xvOTtyt4D_YFC7vjkVM396QNXESnqkJDwCWgmOZZc2ehRY21d7sDjqyYq_IvjpaE85VtewVYHXAv7qaWWKyPIS5GofKIiMD8oZw",
+  "jwks": {
+   "keys": [
+    {
+     "kty": "RSA",
+     "use": "sig",
+     "kid": "k1",
+     "alg": "RS256",
+     "n": "xxTqEmEAll5eYGypjFqdopdvUhuSTwmWH8ECK6hXrJFJjr8zXBnLZ4nqe3YWxiMy_pGS5y8SxmAalyz_IphRAnmLPciRoBveUNDY2LzHKx70UAyPTPIB2WHNt6NHNZ2W1icJa2kgerDSgAgXNjAJAkfs2y0CCNx4eOjUOof60HH6VXFgeF2h-jE0J7y0niDHZ5b00ugwrfgTuzyDCNbyUOrhzbGxZF_d-9DJWZGcyUjdbVYzglZK_MYtuCVYSTYm1aJvvZJ-5NCBno9iqBaJpSUBvbvA-nckwL94_S2XcNZNgXLAv4p0vUTOtMipKjcj4i52JDA1uuHuOjqmkegfXw",
+     "e": "AQAB"
+    },
+    {
+     "kty": "RSA",
+     "use": "sig",
+     "kid": "k2",
+     "alg": "RS256",
+     "n": "no7bmjiuyzlm1ynAVGmYSWHdiqyzPZAgudp-pOj0FVag4kkfqnykjLglaRKbT5sclam3vjJShP4KCQYNNAsa4NZw0_gOvNyxQknRUh2d9O8bb5iPFdRCsa54PJyuMbA_wtI39sQtFRVKoN3ZuV75aok__6j2b7_fh_0vEy68_Yd-5DjQ4JNv4T7MoEhuy7CmDCLmCD_UBwHPBsmu4lkCcxt7zRe0ijsdNb7Pm7ne5W0jahx81_9R31GN9YgqRNZKpdI9RvEv8c3rOwzRhnK6myZNVJ4EU98QZkqy2M1o5JM2Q6cS33XrXEkmdcdjG1K1zgqgeugycEaDTSHV8A_oDw",
+     "e": "AQAB"
+    }
+   ]
+  },
+  "issuer": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+  "audience": "cc-client-1",
+  "nonce": "nonce-1",
+  "now": 1790000000
+ },
+ "expect": {
+  "ok": true,
+  "valid": false,
+  "reason": "unsupported_alg"
+ }
+}

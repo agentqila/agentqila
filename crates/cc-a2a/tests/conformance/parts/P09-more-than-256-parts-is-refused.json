@@ -1,0 +1,1566 @@
+{
+ "name": "more than 256 parts is refused",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   },
+   {
+    "text": "a"
+   }
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "too_many_parts"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "parts_classify",
+    "parts": [
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "a"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "total_bytes": 256
+   }
+  }
+ ]
+}

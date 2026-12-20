@@ -1,0 +1,40 @@
+{
+ "name": "a valid lease answers its payload",
+ "op": "runtime_verify",
+ "in": {
+  "token": "ccrt1.lease.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIl0sImVuZm9yY2UiOnRydWUsImlhdCI6MTcwMDAwMDAwMCwiaXNzIjoiaW5zdF9tYWluIiwibGVhc2VfaWQiOiJsc18wMSIsImxpbWl0X21pY3JvcyI6NTAwMDAwMDAsIm1pY3JvcyI6MjAwMDAwMCwic3BlbnRfc25hcHNob3RfbWljcm9zIjoxNTAwMDAsInR0bF9zIjo2MCwid2Fybl9wY3QiOjgwLCJ3b3Jrc3BhY2UiOiJ3c19lbmcifQ.alKcspwMJF6-NthkOXxT5AOnNCaYloUlxkEryZloirXJYXh8S999o7ZgJ9AVqmPNqXCSMADZelllQXwENhv5Cw",
+  "keys": [
+   {
+    "kid": "rk_56475aa75463474c",
+    "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+   }
+  ],
+  "expect": {
+   "kind": "lease",
+   "iss": "inst_main",
+   "aud": [
+    "sp_app"
+   ],
+   "now_server": 1700000005
+  }
+ },
+ "out": {
+  "ok": true,
+  "payload": {
+   "lease_id": "ls_01",
+   "iss": "inst_main",
+   "aud": [
+    "sp_app"
+   ],
+   "workspace": "ws_eng",
+   "micros": 2000000,
+   "spent_snapshot_micros": 150000,
+   "limit_micros": 50000000,
+   "warn_pct": 80,
+   "enforce": true,
+   "iat": 1700000000,
+   "ttl_s": 60
+  },
+  "ttl_s": 55
+ }
+}

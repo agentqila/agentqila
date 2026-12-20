@@ -1,0 +1,5 @@
+{
+  "method": "GET",
+  "path": "/scim/v2/Users",
+  "query": {"filter": "userName eq \"Test_User_00aa00aa-bb11-cc22-dd33-44ee44ee44ee\""}
+}

@@ -1,0 +1,22 @@
+{
+ "name": "unknown top-level fields are listed, not refused",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "m",
+   "input": "hi",
+   "shiny_new_param": 1,
+   "another": {
+    "x": 1
+   }
+  }
+ },
+ "out": {
+  "ok": true,
+  "unknown_fields": [
+   "another",
+   "shiny_new_param"
+  ]
+ }
+}

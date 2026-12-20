@@ -1,0 +1,85 @@
+{
+ "id": "c16",
+ "name": "guard blocked",
+ "family": "anthropic",
+ "route": "/v1/messages",
+ "headers": [
+  [
+   "anthropic-version",
+   "2023-06-01"
+  ]
+ ],
+ "request": {
+  "model": "claude-sonnet-4-5",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:c16] Use this key AKIAIOSFODNN7EXAMPLE to list the bucket."
+   }
+  ],
+  "max_tokens": 1024
+ },
+ "provider_reply": null,
+ "setup": {
+  "guard_rules": "[{\"id\":\"corpus_secret_pattern\",\"on\":\"before_request\",\"scope\":\"request\",\"when\":{\"all\":[{\"metric\":\"request.model\",\"op\":\"matches\",\"value\":\".\"}]},\"then\":[{\"action\":\"block\"}]}]"
+ },
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 400,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "invalid_request_error",
+     "code": "runaway_guard",
+     "message": "AgentQila guard: rule 'corpus_secret_pattern' blocked this request — change or turn off the rule on the dashboard's Safety page",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "blocked"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "blocked"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[\"corpus_secret_pattern\"]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": {
+   "status": 400,
+   "component": "runaway_guard",
+   "code": null
+  }
+ }
+}

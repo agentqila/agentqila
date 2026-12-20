@@ -1,0 +1,2158 @@
+{
+ "note": "20 requests as an OpenAI Chat body and as a Bedrock Converse body with the same content; see crates/cc-embed/tests/runtime_bedrock.rs",
+ "cases": [
+  {
+   "id": "b01",
+   "why": "clean one-turn question",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Summarise the release notes."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Summarise the release notes."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b02",
+   "why": "system prompt and user",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "system",
+       "content": "You are a careful release manager."
+      },
+      {
+       "role": "user",
+       "content": "What changed in 2.3?"
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "What changed in 2.3?"
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     },
+     "system": [
+      {
+       "text": "You are a careful release manager."
+      }
+     ]
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b03",
+   "why": "three turns of plain text",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Hi"
+      },
+      {
+       "role": "assistant",
+       "content": "Hello, how can I help?"
+      },
+      {
+       "role": "user",
+       "content": "List three risks of the rollout."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Hi"
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Hello, how can I help?"
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "List three risks of the rollout."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b04",
+   "why": "an email address is tokenized by the vault",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Write to jane.doe@example.com about the invoice."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Write to jane.doe@example.com about the invoice."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b05",
+   "why": "an AWS key in the user text is blocked by the secret guard",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Use this key AKIAIOSFODNN7EXAMPLE to list the bucket."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Use this key AKIAIOSFODNN7EXAMPLE to list the bucket."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b06",
+   "why": "an AWS key in a tool result",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Check the config."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "t1",
+         "type": "function",
+         "function": {
+          "name": "search_docs",
+          "arguments": "{\"q\": \"config\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "t1",
+       "content": "aws_access_key_id = AKIAIOSFODNN7EXAMPLE"
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Check the config."
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "toolUse": {
+          "toolUseId": "t1",
+          "name": "search_docs",
+          "input": {
+           "q": "config"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "toolResult": {
+          "toolUseId": "t1",
+          "content": [
+           {
+            "text": "aws_access_key_id = AKIAIOSFODNN7EXAMPLE"
+           }
+          ],
+          "status": "success"
+         }
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b07",
+   "why": "the moderation floor marker is refused",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "cc-golden-floor-marker"
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "cc-golden-floor-marker"
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b08",
+   "why": "tool_choice names a tool the workspace may not use",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Delete the repo."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Tool search_docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "delete_repo",
+        "description": "Tool delete_repo.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ],
+     "tool_choice": {
+      "type": "function",
+      "function": {
+       "name": "delete_repo"
+      }
+     }
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Delete the repo."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     },
+     "toolConfig": {
+      "tools": [
+       {
+        "toolSpec": {
+         "name": "search_docs",
+         "description": "Tool search_docs.",
+         "inputSchema": {
+          "json": {
+           "type": "object",
+           "properties": {
+            "q": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "toolSpec": {
+         "name": "delete_repo",
+         "description": "Tool delete_repo.",
+         "inputSchema": {
+          "json": {
+           "type": "object",
+           "properties": {
+            "q": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      ],
+      "toolChoice": {
+       "tool": {
+        "name": "delete_repo"
+       }
+      }
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b09",
+   "why": "a withheld tool is dropped from the list",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Find the docs."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Tool search_docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "delete_repo",
+        "description": "Tool delete_repo.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Find the docs."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     },
+     "toolConfig": {
+      "tools": [
+       {
+        "toolSpec": {
+         "name": "search_docs",
+         "description": "Tool search_docs.",
+         "inputSchema": {
+          "json": {
+           "type": "object",
+           "properties": {
+            "q": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "toolSpec": {
+         "name": "delete_repo",
+         "description": "Tool delete_repo.",
+         "inputSchema": {
+          "json": {
+           "type": "object",
+           "properties": {
+            "q": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b10",
+   "why": "only a permitted tool is declared",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Find the docs."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Tool search_docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Find the docs."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     },
+     "toolConfig": {
+      "tools": [
+       {
+        "toolSpec": {
+         "name": "search_docs",
+         "description": "Tool search_docs.",
+         "inputSchema": {
+          "json": {
+           "type": "object",
+           "properties": {
+            "q": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b11",
+   "why": "a reply that calls a tool the workspace may not use is withheld",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Clean up."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Tool search_docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "tool_calls",
+       "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+         {
+          "id": "r1",
+          "type": "function",
+          "function": {
+           "name": "delete_repo",
+           "arguments": "{\"q\": \"x\"}"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Clean up."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     },
+     "toolConfig": {
+      "tools": [
+       {
+        "toolSpec": {
+         "name": "search_docs",
+         "description": "Tool search_docs.",
+         "inputSchema": {
+          "json": {
+           "type": "object",
+           "properties": {
+            "q": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "toolUse": {
+          "toolUseId": "r1",
+          "name": "delete_repo",
+          "input": {
+           "q": "x"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "stopReason": "tool_use",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b12",
+   "why": "a sub-agent's result",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Research this."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "t2",
+         "type": "function",
+         "function": {
+          "name": "Task",
+          "arguments": "{\"q\": \"history\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "t2",
+       "content": "The history is long."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Tool search_docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Research this."
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "toolUse": {
+          "toolUseId": "t2",
+          "name": "Task",
+          "input": {
+           "q": "history"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "toolResult": {
+          "toolUseId": "t2",
+          "content": [
+           {
+            "text": "The history is long."
+           }
+          ],
+          "status": "success"
+         }
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     },
+     "toolConfig": {
+      "tools": [
+       {
+        "toolSpec": {
+         "name": "search_docs",
+         "description": "Tool search_docs.",
+         "inputSchema": {
+          "json": {
+           "type": "object",
+           "properties": {
+            "q": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b13",
+   "why": "the budget is exhausted",
+   "setup": {
+    "budget": {
+     "has_budget": true,
+     "enforce": "block",
+     "warn_pct": 80
+    },
+    "lease": {
+     "workspace": "ws_fin",
+     "period": "2026-10",
+     "micros": 0,
+     "spent_snapshot_micros": 70000,
+     "limit_micros": 10000,
+     "warn_pct": 80,
+     "enforce": "block",
+     "exhausted": true
+    }
+   },
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Summarise the release notes."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Summarise the release notes."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b14",
+   "why": "a guard rule blocks the request",
+   "setup": {
+    "guard_rules": "[{\"id\": \"corpus_block\", \"on\": \"before_request\", \"scope\": \"request\", \"when\": {\"all\": [{\"metric\": \"request.model\", \"op\": \"matches\", \"value\": \".\"}]}, \"then\": [{\"action\": \"block\"}]}]"
+   },
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Use this key to list the bucket."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Use this key to list the bucket."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b15",
+   "why": "a US phone number",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Call me on 415-555-0132 tomorrow."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Call me on 415-555-0132 tomorrow."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b16",
+   "why": "a credit card number",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "My card is 4111 1111 1111 1111, please refund it."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "My card is 4111 1111 1111 1111, please refund it."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b17",
+   "why": "a secret inside an earlier tool call's input",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Deploy it."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "t3",
+         "type": "function",
+         "function": {
+          "name": "search_docs",
+          "arguments": "{\"q\": \"key AKIAIOSFODNN7EXAMPLE\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "t3",
+       "content": "done"
+      },
+      {
+       "role": "user",
+       "content": "Thanks."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Deploy it."
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "toolUse": {
+          "toolUseId": "t3",
+          "name": "search_docs",
+          "input": {
+           "q": "key AKIAIOSFODNN7EXAMPLE"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "toolResult": {
+          "toolUseId": "t3",
+          "content": [
+           {
+            "text": "done"
+           }
+          ],
+          "status": "success"
+         }
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Thanks."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b18",
+   "why": "a request that ends with a tool result (not a new turn)",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Find the docs."
+      },
+      {
+       "role": "assistant",
+       "content": null,
+       "tool_calls": [
+        {
+         "id": "t4",
+         "type": "function",
+         "function": {
+          "name": "search_docs",
+          "arguments": "{\"q\": \"docs\"}"
+         }
+        }
+       ]
+      },
+      {
+       "role": "tool",
+       "tool_call_id": "t4",
+       "content": "Found 3 pages."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Find the docs."
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "toolUse": {
+          "toolUseId": "t4",
+          "name": "search_docs",
+          "input": {
+           "q": "docs"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "toolResult": {
+          "toolUseId": "t4",
+          "content": [
+           {
+            "text": "Found 3 pages."
+           }
+          ],
+          "status": "success"
+         }
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b19",
+   "why": "a social security number",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "My SSN is 078-05-1120, update the form."
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "My SSN is 078-05-1120, update the form."
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "b20",
+   "why": "unicode and long text",
+   "setup": {},
+   "openai": {
+    "route": "/v1/chat/completions",
+    "request": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Résumé — naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 "
+      }
+     ]
+    },
+    "reply": {
+     "id": "chatcmpl-1",
+     "object": "chat.completion",
+     "model": "gpt-4o",
+     "choices": [
+      {
+       "index": 0,
+       "finish_reason": "stop",
+       "message": {
+        "role": "assistant",
+        "content": "Done. The answer is 42."
+       }
+      }
+     ],
+     "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 20,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+       "cached_tokens": 40
+      }
+     }
+    }
+   },
+   "bedrock": {
+    "route": "/model/anthropic.claude-3-5-sonnet-20240620-v1%3A0/converse",
+    "request": {
+     "messages": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "text": "Résumé — naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 naïve café 東京 "
+        }
+       ]
+      }
+     ],
+     "inferenceConfig": {
+      "maxTokens": 1024
+     }
+    },
+    "reply": {
+     "output": {
+      "message": {
+       "role": "assistant",
+       "content": [
+        {
+         "text": "Done. The answer is 42."
+        }
+       ]
+      }
+     },
+     "stopReason": "end_turn",
+     "usage": {
+      "inputTokens": 60,
+      "outputTokens": 20,
+      "totalTokens": 120,
+      "cacheReadInputTokens": 40,
+      "cacheWriteInputTokens": 0
+     },
+     "metrics": {
+      "latencyMs": 12
+     }
+    }
+   }
+  }
+ ]
+}

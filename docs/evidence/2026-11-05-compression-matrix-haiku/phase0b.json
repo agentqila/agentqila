@@ -1,0 +1,736 @@
+{
+ "label": "SYNTHETIC matrix-v1, measured on the model named",
+ "phase": 0,
+ "dry_run": false,
+ "family": "haiku",
+ "model": "claude-haiku-5-5",
+ "k": 1,
+ "cap_usd": 1.25,
+ "set": {
+  "name": "matrix-v2",
+  "version": 2,
+  "set_hash": "8bd9cd6e2cb5d8e5a1a463f3b6cafc974fe98d413f130d792d2a27f67482afc5"
+ },
+ "estimate": {
+  "usd": 1.0469,
+  "calls": 480,
+  "input_tokens": 8368851
+ },
+ "run": {
+  "status": "completed",
+  "spend_usd": 0.895498,
+  "calls": 480,
+  "calls_reused_identical_prompt": 0,
+  "calls_resumed_from_log": 0
+ },
+ "calibration": [
+  {
+   "type": "J1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "needle": 1.0,
+    "structure": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "needle": [
+      2000,
+      8000
+     ],
+     "structure": [
+      8000,
+      23200
+     ]
+    },
+    "distractors": {
+     "needle": 19,
+     "structure": 19
+    },
+    "position": {
+     "needle": "middle",
+     "structure": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "J2",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 0.95,
+   "by_family": {
+    "aggregate": 0.95,
+    "needle": 0.95
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "in_band",
+   "suggest": {
+    "sizes": {
+     "needle": [
+      1000,
+      4000
+     ],
+     "aggregate": [
+      4000,
+      16000
+     ]
+    },
+    "distractors": {
+     "needle": 3,
+     "aggregate": 3
+    },
+    "position": {
+     "needle": "spread",
+     "aggregate": "spread"
+    }
+   },
+   "note": "ORIGINAL passes 95.0 percent of 40 tasks (about +/- 6.8 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "H1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "attribute": 1.0,
+    "needle": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "needle": [
+      2000,
+      8000
+     ],
+     "attribute": [
+      8000,
+      29800
+     ]
+    },
+    "distractors": {
+     "needle": 19,
+     "attribute": 19
+    },
+    "position": {
+     "needle": "middle",
+     "attribute": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "L1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "exact_token": [
+      2000,
+      8000
+     ],
+     "order": [
+      8000,
+      17300
+     ]
+    },
+    "distractors": {
+     "exact_token": 19,
+     "order": 19
+    },
+    "position": {
+     "exact_token": "middle",
+     "order": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "L2",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "exact_token": [
+      2000,
+      8000
+     ],
+     "order": [
+      8000,
+      18400
+     ]
+    },
+    "distractors": {
+     "exact_token": 19,
+     "order": 19
+    },
+    "position": {
+     "exact_token": "middle",
+     "order": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "T1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "exact_token": [
+      2000,
+      8000
+     ],
+     "order": [
+      8000,
+      22500
+     ]
+    },
+    "distractors": {
+     "exact_token": 19,
+     "order": 19
+    },
+    "position": {
+     "exact_token": "middle",
+     "order": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "C1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "code_understanding": 1.0,
+    "exact_token": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "code_understanding": [
+      2000,
+      8000
+     ],
+     "exact_token": [
+      8000,
+      23900
+     ]
+    },
+    "distractors": {
+     "code_understanding": 19,
+     "exact_token": 19
+    },
+    "position": {
+     "code_understanding": "middle",
+     "exact_token": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "G1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "aggregate": 1.0,
+    "needle": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "needle": [
+      2000,
+      8000
+     ],
+     "aggregate": [
+      8000,
+      20700
+     ]
+    },
+    "distractors": {
+     "needle": 19,
+     "aggregate": 19
+    },
+    "position": {
+     "needle": "middle",
+     "aggregate": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "D1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 0.95,
+   "by_family": {
+    "aggregate": 0.9,
+    "diff_understanding": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "in_band",
+   "suggest": {
+    "sizes": {
+     "diff_understanding": [
+      1000,
+      4000
+     ],
+     "aggregate": [
+      4000,
+      16000
+     ]
+    },
+    "distractors": {
+     "diff_understanding": 3,
+     "aggregate": 3
+    },
+    "position": {
+     "diff_understanding": "spread",
+     "aggregate": "spread"
+    }
+   },
+   "note": "ORIGINAL passes 95.0 percent of 40 tasks (about +/- 6.8 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "B1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "aggregate": 1.0,
+    "structure": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "structure": [
+      2000,
+      8000
+     ],
+     "aggregate": [
+      8000,
+      16700
+     ]
+    },
+    "distractors": {
+     "structure": 19,
+     "aggregate": 19
+    },
+    "position": {
+     "structure": "middle",
+     "aggregate": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "P1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "needle": 1.0,
+    "position": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "needle": [
+      2000,
+      8000
+     ],
+     "position": [
+      8000,
+      32000
+     ]
+    },
+    "distractors": {
+     "needle": 19,
+     "position": 19
+    },
+    "position": {
+     "needle": "middle",
+     "position": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  },
+  {
+   "type": "P2",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "needle": 1.0,
+    "position": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "needle": [
+      2000,
+      8000
+     ],
+     "position": [
+      8000,
+      32000
+     ]
+    },
+    "distractors": {
+     "needle": 19,
+     "position": 19
+    },
+    "position": {
+     "needle": "middle",
+     "position": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  }
+ ],
+ "cells": [],
+ "controls": {},
+ "knobs_proposal": {
+  "J1": {
+   "sizes": {
+    "needle": [
+     2000,
+     8000
+    ],
+    "structure": [
+     8000,
+     23200
+    ]
+   },
+   "distractors": {
+    "needle": 19,
+    "structure": 19
+   },
+   "position": {
+    "needle": "middle",
+    "structure": "middle"
+   }
+  },
+  "H1": {
+   "sizes": {
+    "needle": [
+     2000,
+     8000
+    ],
+    "attribute": [
+     8000,
+     29800
+    ]
+   },
+   "distractors": {
+    "needle": 19,
+    "attribute": 19
+   },
+   "position": {
+    "needle": "middle",
+    "attribute": "middle"
+   }
+  },
+  "L1": {
+   "sizes": {
+    "exact_token": [
+     2000,
+     8000
+    ],
+    "order": [
+     8000,
+     17300
+    ]
+   },
+   "distractors": {
+    "exact_token": 19,
+    "order": 19
+   },
+   "position": {
+    "exact_token": "middle",
+    "order": "middle"
+   }
+  },
+  "L2": {
+   "sizes": {
+    "exact_token": [
+     2000,
+     8000
+    ],
+    "order": [
+     8000,
+     18400
+    ]
+   },
+   "distractors": {
+    "exact_token": 19,
+    "order": 19
+   },
+   "position": {
+    "exact_token": "middle",
+    "order": "middle"
+   }
+  },
+  "T1": {
+   "sizes": {
+    "exact_token": [
+     2000,
+     8000
+    ],
+    "order": [
+     8000,
+     22500
+    ]
+   },
+   "distractors": {
+    "exact_token": 19,
+    "order": 19
+   },
+   "position": {
+    "exact_token": "middle",
+    "order": "middle"
+   }
+  },
+  "C1": {
+   "sizes": {
+    "code_understanding": [
+     2000,
+     8000
+    ],
+    "exact_token": [
+     8000,
+     23900
+    ]
+   },
+   "distractors": {
+    "code_understanding": 19,
+    "exact_token": 19
+   },
+   "position": {
+    "code_understanding": "middle",
+    "exact_token": "middle"
+   }
+  },
+  "G1": {
+   "sizes": {
+    "needle": [
+     2000,
+     8000
+    ],
+    "aggregate": [
+     8000,
+     20700
+    ]
+   },
+   "distractors": {
+    "needle": 19,
+    "aggregate": 19
+   },
+   "position": {
+    "needle": "middle",
+    "aggregate": "middle"
+   }
+  },
+  "B1": {
+   "sizes": {
+    "structure": [
+     2000,
+     8000
+    ],
+    "aggregate": [
+     8000,
+     16700
+    ]
+   },
+   "distractors": {
+    "structure": 19,
+    "aggregate": 19
+   },
+   "position": {
+    "structure": "middle",
+    "aggregate": "middle"
+   }
+  },
+  "P1": {
+   "sizes": {
+    "needle": [
+     2000,
+     8000
+    ],
+    "position": [
+     8000,
+     32000
+    ]
+   },
+   "distractors": {
+    "needle": 19,
+    "position": 19
+   },
+   "position": {
+    "needle": "middle",
+    "position": "middle"
+   }
+  },
+  "P2": {
+   "sizes": {
+    "needle": [
+     2000,
+     8000
+    ],
+    "position": [
+     8000,
+     32000
+    ]
+   },
+   "distractors": {
+    "needle": 19,
+    "position": 19
+   },
+   "position": {
+    "needle": "middle",
+    "position": "middle"
+   }
+  }
+ }
+}

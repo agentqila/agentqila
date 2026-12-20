@@ -1,0 +1,255 @@
+{
+ "name": "a one-link chain answers exactly as the principal alone",
+ "request": {
+  "v": 2,
+  "op": "ws_decide",
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance",
+    "status": "active"
+   },
+   {
+    "id": "ws_sup",
+    "name": "Support",
+    "status": "active"
+   },
+   {
+    "id": "ws_old",
+    "name": "Old finance",
+    "status": "archived"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_legacy",
+    "access": "read_only"
+   },
+   {
+    "workspace": "ws_sup",
+    "catalog": "cat_support",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_old",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   }
+  ],
+  "chain": [
+   {
+    "sub": "fin-analyst",
+    "kind": "user",
+    "role": "operator",
+    "groups": [],
+    "grants": [
+     {
+      "scope": "cat_finance",
+      "privilege": "content",
+      "via": null
+     },
+     {
+      "scope": "cat_legacy",
+      "privilege": "manage",
+      "via": null
+     }
+    ],
+    "memberships": [
+     {
+      "workspace": "ws_fin",
+      "ws_role": "user",
+      "via": null
+     }
+    ]
+   }
+  ],
+  "workspace": "ws_fin",
+  "scope": "ns_payroll",
+  "need": "read"
+ },
+ "expect": {
+  "ok": true,
+  "allowed": true,
+  "reason": "grant",
+  "chain_failed": null,
+  "effective": {
+   "privilege": "content",
+   "capped": false,
+   "source": {
+    "kind": "grant",
+    "on": "cat_finance",
+    "granted": "content"
+   }
+  }
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "ws_decide",
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_legacy",
+      "parent": "org_default",
+      "name": "Legacy"
+     },
+     {
+      "id": "ns_unassigned",
+      "parent": "cat_legacy",
+      "name": "Unassigned"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance",
+      "status": "active"
+     },
+     {
+      "id": "ws_sup",
+      "name": "Support",
+      "status": "active"
+     },
+     {
+      "id": "ws_old",
+      "name": "Old finance",
+      "status": "archived"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_legacy",
+      "access": "read_only"
+     },
+     {
+      "workspace": "ws_sup",
+      "catalog": "cat_support",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_old",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     }
+    ],
+    "principal": {
+     "sub": "fin-analyst",
+     "kind": "user",
+     "role": "operator",
+     "groups": [],
+     "grants": [
+      {
+       "scope": "cat_finance",
+       "privilege": "content",
+       "via": null
+      },
+      {
+       "scope": "cat_legacy",
+       "privilege": "manage",
+       "via": null
+      }
+     ],
+     "memberships": [
+      {
+       "workspace": "ws_fin",
+       "ws_role": "user",
+       "via": null
+      }
+     ]
+    },
+    "workspace": "ws_fin",
+    "scope": "ns_payroll",
+    "need": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "grant",
+    "chain_failed": null,
+    "effective": {
+     "privilege": "content",
+     "capped": false,
+     "source": {
+      "kind": "grant",
+      "on": "cat_finance",
+      "granted": "content"
+     }
+    }
+   }
+  }
+ ]
+}

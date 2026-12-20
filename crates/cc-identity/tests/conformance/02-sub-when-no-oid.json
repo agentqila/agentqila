@@ -1,0 +1,44 @@
+{
+ "name": "the subject key is the oid when present and non-empty, else the sub",
+ "request": {
+  "v": 1,
+  "op": "subject_key",
+  "claims": {
+   "sub": "sub-bob"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "external_id": "sub-bob"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "subject_key",
+    "claims": {
+     "sub": "sub-bob",
+     "oid": ""
+    }
+   },
+   "expect": {
+    "ok": true,
+    "external_id": "sub-bob"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "subject_key",
+    "claims": {
+     "sub": "sub-bob",
+     "oid": "oid-bob"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "external_id": "oid-bob"
+   }
+  }
+ ]
+}

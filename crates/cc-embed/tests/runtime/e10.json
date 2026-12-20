@@ -1,0 +1,275 @@
+{
+ "id": "e10",
+ "name": "openai vault restore, stream",
+ "family": "openai",
+ "route": "/v1/chat/completions",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:e10] mail alice@example.com the logs"
+   }
+  ],
+  "stream": true
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": [
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-000000000000002f",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "delta": {
+        "role": "assistant",
+        "content": "[corpus:e"
+       },
+       "finish_reason": null
+      }
+     ]
+    }
+   },
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-000000000000002f",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "delta": {
+        "content": "10] mail "
+       },
+       "finish_reason": null
+      }
+     ]
+    }
+   },
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-000000000000002f",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "delta": {
+        "content": "gvsxa@jko"
+       },
+       "finish_reason": null
+      }
+     ]
+    }
+   },
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-000000000000002f",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "delta": {
+        "content": "dxgf.tii "
+       },
+       "finish_reason": null
+      }
+     ]
+    }
+   },
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-000000000000002f",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "delta": {
+        "content": "the logs"
+       },
+       "finish_reason": null
+      }
+     ]
+    }
+   },
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-000000000000002f",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [
+      {
+       "index": 0,
+       "delta": {},
+       "finish_reason": "stop"
+      }
+     ]
+    }
+   },
+   {
+    "event": null,
+    "data": {
+     "id": "chatcmpl-000000000000002f",
+     "object": "chat.completion.chunk",
+     "created": 1767225600,
+     "model": "gpt-4o-mini-2024-07-18",
+     "choices": [],
+     "usage": {
+      "prompt_tokens": 120,
+      "completion_tokens": 30,
+      "total_tokens": 150,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     }
+    }
+   },
+   {
+    "event": null,
+    "data": "[DONE]"
+   }
+  ]
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "gpt-4o-mini",
+   "messages": [
+    {
+     "role": "user",
+     "content": "[corpus:e10] mail gvsxa@jkodxgf.tii the logs"
+    }
+   ],
+   "stream": true,
+   "stream_options": {
+    "include_usage": true
+   }
+  },
+  "client_reply": {
+   "status": 200,
+   "body": [
+    {
+     "event": null,
+     "data": {
+      "id": "chatcmpl-000000000000002f",
+      "object": "chat.completion.chunk",
+      "created": 1767225600,
+      "model": "gpt-4o-mini-2024-07-18",
+      "choices": [
+       {
+        "index": 0,
+        "delta": {
+         "role": "assistant",
+         "content": "[corpus:e10] mail alice@example.com the logs"
+        },
+        "finish_reason": null
+       }
+      ]
+     }
+    },
+    {
+     "event": null,
+     "data": {
+      "id": "chatcmpl-000000000000002f",
+      "object": "chat.completion.chunk",
+      "created": 1767225600,
+      "model": "gpt-4o-mini-2024-07-18",
+      "choices": [
+       {
+        "index": 0,
+        "delta": {},
+        "finish_reason": "stop"
+       }
+      ]
+     }
+    },
+    {
+     "event": null,
+     "data": "[DONE]"
+    }
+   ]
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "applied"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "applied"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": null
+ }
+}

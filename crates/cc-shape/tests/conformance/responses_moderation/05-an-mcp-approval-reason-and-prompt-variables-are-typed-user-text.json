@@ -1,0 +1,53 @@
+{
+ "name": "an mcp approval reason and prompt variables are typed user text",
+ "op": "moderation_pieces",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "prompt": {
+    "id": "p",
+    "variables": {
+     "who": "Ada"
+    }
+   },
+   "input": [
+    {
+     "type": "mcp_approval_response",
+     "approval_request_id": "m",
+     "approve": false,
+     "reason": "no"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "reason"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "no"
+  },
+  {
+   "path": [
+    "prompt",
+    "variables",
+    "who"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Ada"
+  }
+ ]
+}

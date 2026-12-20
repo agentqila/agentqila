@@ -1,0 +1,10 @@
+[package]
+name = "cc-trust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Trustworthy token data: invoice reconciliation (table-driven export parsers, per-day per-model comparison, thresholds), trust labels per metric and source, and the sampled shadow-run gate. No I/O, no clock."
+
+[dependencies]
+serde_json = "1"

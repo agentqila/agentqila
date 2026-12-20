@@ -1,0 +1,74 @@
+{
+ "name": "Anthropic reply: the only tool_use is withheld -> a text NOTICE and end_turn",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "reply": {
+  "body": {
+   "id": "msg_1",
+   "type": "message",
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "Refunding."
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_1",
+     "name": "refund_payment",
+     "input": {
+      "amount": 100
+     }
+    }
+   ],
+   "stop_reason": "tool_use"
+  },
+  "expect": {
+   "ok": true,
+   "changed": true,
+   "body": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Refunding."
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: the call to tool \"refund_payment\" was withheld: it is not permitted in this workspace (no_grant)]"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "withheld": [
+    {
+     "key": "refund_payment",
+     "reason": "no_grant"
+    }
+   ]
+  }
+ },
+ "finish": {
+  "replaced": 1,
+  "withheld": [
+   {
+    "key": "refund_payment"
+   }
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "name": "user_token or asserted mode without its header is forwarded_identity_required (401)",
+ "op": "gateway_inbound",
+ "in": {
+  "gateway": {
+   "id": "gw_0123456789abcdef",
+   "inbound": true,
+   "mode": "user_token",
+   "source_cidrs": [],
+   "kind": "litellm"
+  },
+  "key": {
+   "kind": "gateway_key",
+   "principal": "sp_gateway",
+   "workspace": "ws_gw",
+   "member_of": [
+    "ws_gw",
+    "ws_eng"
+   ]
+  },
+  "presented": {
+   "user_token": 0,
+   "assertion": 0
+  },
+  "user": null,
+  "assertion": null,
+  "secret": null,
+  "now": 1700000000,
+  "source_ip": "10.1.2.3",
+  "seen_nonce": false
+ },
+ "out": {
+  "ok": false,
+  "refuse": "forwarded_identity_required",
+  "status": 401
+ },
+ "also": [
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "asserted",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "refuse": "forwarded_identity_required",
+    "status": 401
+   }
+  }
+ ]
+}

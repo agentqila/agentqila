@@ -1,0 +1,25 @@
+{
+ "name": "known configuration fields are not unknown",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "m",
+   "input": "hi",
+   "store": false,
+   "tools": [],
+   "reasoning": {
+    "effort": "low"
+   },
+   "service_tier": "auto",
+   "prompt_cache_key": "k",
+   "safety_identifier": "s",
+   "max_output_tokens": 5,
+   "conversation": "c"
+  }
+ },
+ "out": {
+  "ok": true,
+  "unknown_fields": []
+ }
+}

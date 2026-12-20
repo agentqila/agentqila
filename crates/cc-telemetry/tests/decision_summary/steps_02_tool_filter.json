@@ -1,0 +1,431 @@
+{
+  "cases": [
+    {
+      "identity": null,
+      "name": "passed, allowed keys",
+      "out": [
+        {
+          "action": "passed",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [
+              "search_docs",
+              "lookup"
+            ],
+            "withheld": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "allowed": [
+              "search_docs",
+              "lookup"
+            ],
+            "policy_version": 7,
+            "unregistered": 0,
+            "withheld": []
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[\"lookup\",\"search_docs\"],\"withheld\":[]}}"
+    },
+    {
+      "identity": null,
+      "name": "applied, one withheld",
+      "out": [
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [
+              "search_docs"
+            ],
+            "withheld": [
+              {
+                "key": "delete_repo",
+                "reason": "not_granted"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "allowed": [
+              "search_docs"
+            ],
+            "unregistered": 0,
+            "withheld": [
+              {
+                "asset_id": "as_1",
+                "reason": "not_granted",
+                "tool": "delete_repo"
+              }
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[\"search_docs\"],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"not_granted\"}]}}"
+    },
+    {
+      "identity": null,
+      "name": "withheld keyed by key, missing reason",
+      "out": [
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": [
+              {
+                "key": "k1",
+                "reason": "-"
+              },
+              {
+                "key": "k2",
+                "reason": "-"
+              },
+              {
+                "key": "-",
+                "reason": "-"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "withheld": [
+              {
+                "key": "k1"
+              },
+              {
+                "key": "k2",
+                "reason": "",
+                "tool": ""
+              },
+              {},
+              "junk",
+              3
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"-\",\"reason\":\"-\"},{\"key\":\"k1\",\"reason\":\"-\"},{\"key\":\"k2\",\"reason\":\"-\"}]}}"
+    },
+    {
+      "identity": null,
+      "name": "withheld with integer and boolean names",
+      "out": [
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": [
+              {
+                "key": "12",
+                "reason": "True"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "withheld": [
+              {
+                "reason": true,
+                "tool": 12
+              }
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"12\",\"reason\":\"True\"}]}}"
+    },
+    {
+      "identity": null,
+      "name": "allowed is a count",
+      "out": [
+        {
+          "action": "passed",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": [
+              {
+                "key": "t",
+                "reason": "r"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "allowed": 1,
+            "withheld": [
+              {
+                "reason": "r",
+                "tool": "t"
+              }
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"t\",\"reason\":\"r\"}]}}"
+    },
+    {
+      "identity": null,
+      "name": "allowed with integers",
+      "out": [
+        {
+          "action": "passed",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [
+              "a",
+              "2",
+              "False"
+            ],
+            "withheld": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "allowed": [
+              "a",
+              2,
+              false
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[\"2\",\"False\",\"a\"],\"withheld\":[]}}"
+    },
+    {
+      "identity": null,
+      "name": "refused",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": [
+              {
+                "key": "delete_repo",
+                "reason": "not_granted"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "policy_version": 3,
+            "reason": "tool_not_permitted",
+            "status": 403,
+            "withheld": [
+              {
+                "asset_id": null,
+                "reason": "not_granted",
+                "tool": "delete_repo"
+              }
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"not_granted\"}]}}"
+    },
+    {
+      "identity": null,
+      "name": "refused, no gate",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "reason": "tool_filtering_unsupported_path",
+            "status": 400,
+            "withheld": []
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[]}}"
+    },
+    {
+      "identity": null,
+      "name": "withheld is an object or a string",
+      "out": [
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": []
+          }
+        },
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "withheld": {
+              "a": {
+                "tool": "x"
+              }
+            }
+          }
+        ],
+        [
+          "tool_filter",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "withheld": "abc"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[]}}"
+    },
+    {
+      "identity": null,
+      "name": "no detail",
+      "out": [
+        {
+          "action": "passed",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "passed",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[]}}"
+    },
+    {
+      "identity": null,
+      "name": "detail not an object",
+      "out": [
+        {
+          "action": "passed",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "tool_filter",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          [
+            "x"
+          ]
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[]}}"
+    }
+  ],
+  "name": "steps_02_tool_filter",
+  "note": "expected `out` generated from the Python gateway_upstream.decision_steps (before its move to Rust); `summary` is decision_summary(out)",
+  "op": "decision_steps"
+}

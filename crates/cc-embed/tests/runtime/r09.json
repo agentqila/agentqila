@@ -1,0 +1,204 @@
+{
+ "id": "r09",
+ "name": "responses reply function_call arguments with a secret",
+ "family": "openai_responses",
+ "route": "/v1/responses",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "tools": [
+   {
+    "type": "function",
+    "name": "search_docs",
+    "description": "Search the docs.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "q": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  ],
+  "input": "[corpus:r09] Find the deploy key."
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": {
+   "id": "resp_00000000000000000000006f",
+   "object": "response",
+   "created_at": 1767225600,
+   "model": "gpt-4o-mini-2024-07-18",
+   "output": [
+    {
+     "type": "function_call",
+     "id": "fc_0000000000000070",
+     "call_id": "call_000000000071",
+     "name": "search_docs",
+     "arguments": "{\"q\": \"AKIAIOSFODNN7EXAMPLE\"}",
+     "status": "completed"
+    }
+   ],
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "store": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 1.0,
+   "truncation": "disabled",
+   "error": null,
+   "incomplete_details": null,
+   "metadata": {},
+   "status": "completed",
+   "usage": {
+    "input_tokens": 120,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 30,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 150
+   }
+  }
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "gpt-4o-mini",
+   "tools": [
+    {
+     "type": "function",
+     "name": "search_docs",
+     "description": "Search the docs.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "q": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   ],
+   "input": "[corpus:r09] Find the deploy key."
+  },
+  "client_reply": {
+   "status": 200,
+   "body": {
+    "id": "resp_00000000000000000000006f",
+    "object": "response",
+    "created_at": 1767225600,
+    "model": "gpt-4o-mini-2024-07-18",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_0000000000000070",
+      "call_id": "call_000000000071",
+      "name": "search_docs",
+      "arguments": "{\"withheld_by_content_moderation\":\"secret\"}",
+      "status": "completed"
+     }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "store": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "error": null,
+    "incomplete_details": null,
+    "metadata": {},
+    "status": "completed",
+    "usage": {
+     "input_tokens": 120,
+     "input_tokens_details": {
+      "cached_tokens": 0
+     },
+     "output_tokens": 30,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 150
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "tool_filter",
+    "passed"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "responses_store",
+    "applied"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "blocked"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":{\"allowed\":[\"search_docs\"],\"withheld\":[]}}",
+  "refused": null
+ }
+}

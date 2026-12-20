@@ -1,0 +1,19 @@
+[package]
+name = "cc-identity"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Identity decisions for AgentQila: ID-token validation, SCIM filters and patches, group mappings, secret checks. No I/O; every decision fails closed."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+ring = "0.17"
+base64 = "0.22"
+sha2 = "0.10"
+# Already in the workspace lock: the keyed pairwise ids of the A2A delegation assertion (contract 5).
+blake3 = "1"
+subtle = "2"
+# Already in the workspace lock (via tokenizers): the NFC check for canonical runtime payloads (contract 4).
+unicode-normalization-alignments = "0.1.12"

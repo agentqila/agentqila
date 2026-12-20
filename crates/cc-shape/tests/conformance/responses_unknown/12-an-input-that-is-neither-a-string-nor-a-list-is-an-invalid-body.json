@@ -1,0 +1,16 @@
+{
+ "name": "an input that is neither a string nor a list is an invalid body",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": 7
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "invalid_body"
+  }
+ }
+}

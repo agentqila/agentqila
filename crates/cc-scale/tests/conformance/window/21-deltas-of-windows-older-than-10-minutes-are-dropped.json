@@ -1,0 +1,39 @@
+{
+ "name": "deltas of windows older than 10 minutes are dropped",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 660.0
+   },
+   {
+    "op": "take"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "admit",
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 660,
+     "delta": 1
+    }
+   ]
+  ]
+ }
+}

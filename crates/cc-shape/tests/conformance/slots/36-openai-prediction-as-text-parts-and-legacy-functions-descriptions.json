@@ -1,0 +1,76 @@
+{
+ "name": "openai prediction as text parts and legacy functions descriptions",
+ "op": "slots",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "model": "gpt-4.1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "go"
+    }
+   ],
+   "prediction": {
+    "type": "content",
+    "content": [
+     {
+      "type": "text",
+      "text": "line one"
+     }
+    ]
+   },
+   "functions": [
+    {
+     "name": "f",
+     "description": "Does f."
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "go"
+  },
+  {
+   "path": [
+    "prediction",
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "line one"
+  },
+  {
+   "path": [
+    "functions",
+    0,
+    "description"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Does f."
+  }
+ ]
+}

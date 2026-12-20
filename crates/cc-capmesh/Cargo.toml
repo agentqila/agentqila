@@ -1,0 +1,13 @@
+[package]
+name = "cc-capmesh"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Vendored CapMesh <-> AgentQila integration contract (capmesh-cc-adapter, contract 1): pure mapping functions and serde types, no I/O, no dependency on any capmesh crate. See tests/golden/VENDORED.json."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"

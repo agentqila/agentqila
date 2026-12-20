@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses a zero delta (non-increasing)",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a020500"
+ },
+ "out": {
+  "error": "bad_mask"
+ }
+}

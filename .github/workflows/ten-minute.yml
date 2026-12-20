@@ -1,0 +1,60 @@
+# Ten-minute acceptance (design 2026-12-16-ten-minute-setup, section 2 and 14): on a clean runner, install the wheel into a fresh
+# virtualenv and reach a governed request through `aq`, each step timed against its budget by scripts/ten_minute_acceptance.py.
+# The job fails when any step or the total is over budget. Nothing real is called (a scripted provider is the upstream; no key,
+# no spend) and nothing is published. One job per mode (proxy, embedded, hybrid) per OS, each against its own budget row.
+#
+# OWNER ACTION: this file does nothing until it is pushed to the GitHub repository and the workflow is enabled there. A keyed
+# variant (a real provider call) would use a repository secret the owner sets; none is referenced here.
+name: Ten-minute acceptance
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUST_TOOLCHAIN: "1.97.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  acceptance:
+    name: ${{ matrix.mode }} mode (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-14, ubuntu-24.04]
+        mode: [proxy, embedded, hybrid]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # The wheel is built here, as release.yml builds it (the proxy staged into the package first); the timed steps below then
+      # use only that wheel, in a new virtualenv, with no checkout on the path.
+      - name: Stage the proxy into the package
+        run: python python/build_wheel.py --stage-only
+      - name: Build the wheel
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        env:
+          CC_BUILD_COMMIT: ${{ github.sha }}
+        with:
+          working-directory: python
+          rust-toolchain: ${{ env.RUST_TOOLCHAIN }}
+          args: --release --locked --out ../dist/wheels
+      - name: Timed acceptance (${{ matrix.mode }})
+        run: python scripts/ten_minute_acceptance.py --mode ${{ matrix.mode }} --wheel-dir dist/wheels --out acceptance-times.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: acceptance-times-${{ matrix.mode }}-${{ matrix.os }}
+          path: acceptance-times.json
+          if-no-files-found: warn

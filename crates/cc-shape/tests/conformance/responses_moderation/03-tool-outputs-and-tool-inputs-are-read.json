@@ -1,0 +1,114 @@
+{
+ "name": "tool outputs and tool inputs are read",
+ "op": "moderation_pieces",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "function_call",
+     "call_id": "c",
+     "name": "f",
+     "arguments": "{\"a\": \"in\"}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c",
+     "output": "out"
+    },
+    {
+     "type": "code_interpreter_call",
+     "code": "x=1",
+     "outputs": [
+      {
+       "type": "logs",
+       "logs": "log"
+      }
+     ]
+    },
+    {
+     "type": "mcp_call",
+     "name": "m",
+     "arguments": "{}",
+     "output": "mo"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "arguments"
+   ],
+   "inner": [
+    "a"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "in"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "out"
+  },
+  {
+   "path": [
+    "input",
+    2,
+    "code"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "x=1"
+  },
+  {
+   "path": [
+    "input",
+    2,
+    "outputs",
+    0,
+    "logs"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "log"
+  },
+  {
+   "path": [
+    "input",
+    3,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "mcp",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "mo"
+  }
+ ]
+}

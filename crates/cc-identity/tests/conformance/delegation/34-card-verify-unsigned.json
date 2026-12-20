@@ -1,0 +1,512 @@
+{
+ "name": "a card without a signature in this form is unsigned: none, an empty list, only foreign signatures, or an assertion-typed header",
+ "op": "card_verify",
+ "in": {
+  "card": {
+   "protocolVersions": [
+    "1.0"
+   ],
+   "name": "Billing agent",
+   "description": "Answers \"billing\" questions\n",
+   "version": "2.1.0",
+   "provider": {
+    "organization": "Acme",
+    "url": "https://acme.example"
+   },
+   "supportedInterfaces": [
+    {
+     "url": "https://cc.example.com/a2a/ws_eng/billing",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "extensions": [
+     {
+      "uri": "https://contextcompiler.dev/a2a/ext/delegation/v1",
+      "required": false
+     }
+    ]
+   },
+   "securitySchemes": {
+    "cc": {
+     "httpAuthSecurityScheme": {
+      "scheme": "Bearer",
+      "description": "AgentQila credential"
+     }
+    }
+   },
+   "securityRequirements": [
+    {
+     "schemes": {
+      "cc": {
+       "list": []
+      }
+     }
+    }
+   ],
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "invoice",
+     "name": "Invoices",
+     "description": "Finds an invoice — café",
+     "tags": [
+      "billing"
+     ],
+     "examples": [
+      "Where is invoice 42?"
+     ]
+    }
+   ],
+   "signatures": [
+    {
+     "protected": "eyJhbGciOiJFUzI1NiJ9",
+     "signature": "upstream"
+    }
+   ]
+  },
+  "keys": [
+   {
+    "kid": "rk_56475aa75463474c",
+    "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+   }
+  ]
+ },
+ "out": {
+  "ok": false,
+  "refuse": "unsigned"
+ },
+ "also": [
+  {
+   "in": {
+    "card": {
+     "protocolVersions": [
+      "1.0"
+     ],
+     "name": "Billing agent",
+     "description": "Answers \"billing\" questions\n",
+     "version": "2.1.0",
+     "provider": {
+      "organization": "Acme",
+      "url": "https://acme.example"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://cc.example.com/a2a/ws_eng/billing",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": true,
+      "pushNotifications": false,
+      "extensions": [
+       {
+        "uri": "https://contextcompiler.dev/a2a/ext/delegation/v1",
+        "required": false
+       }
+      ]
+     },
+     "securitySchemes": {
+      "cc": {
+       "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "AgentQila credential"
+       }
+      }
+     },
+     "securityRequirements": [
+      {
+       "schemes": {
+        "cc": {
+         "list": []
+        }
+       }
+      }
+     ],
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "skills": [
+      {
+       "id": "invoice",
+       "name": "Invoices",
+       "description": "Finds an invoice — café",
+       "tags": [
+        "billing"
+       ],
+       "examples": [
+        "Where is invoice 42?"
+       ]
+      }
+     ]
+    },
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "refuse": "unsigned"
+   }
+  },
+  {
+   "in": {
+    "card": {
+     "protocolVersions": [
+      "1.0"
+     ],
+     "name": "Billing agent",
+     "description": "Answers \"billing\" questions\n",
+     "version": "2.1.0",
+     "provider": {
+      "organization": "Acme",
+      "url": "https://acme.example"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://cc.example.com/a2a/ws_eng/billing",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": true,
+      "pushNotifications": false,
+      "extensions": [
+       {
+        "uri": "https://contextcompiler.dev/a2a/ext/delegation/v1",
+        "required": false
+       }
+      ]
+     },
+     "securitySchemes": {
+      "cc": {
+       "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "AgentQila credential"
+       }
+      }
+     },
+     "securityRequirements": [
+      {
+       "schemes": {
+        "cc": {
+         "list": []
+        }
+       }
+      }
+     ],
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "skills": [
+      {
+       "id": "invoice",
+       "name": "Invoices",
+       "description": "Finds an invoice — café",
+       "tags": [
+        "billing"
+       ],
+       "examples": [
+        "Where is invoice 42?"
+       ]
+      }
+     ],
+     "signatures": []
+    },
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "refuse": "unsigned"
+   }
+  },
+  {
+   "in": {
+    "card": {
+     "protocolVersions": [
+      "1.0"
+     ],
+     "name": "Billing agent",
+     "description": "Answers \"billing\" questions\n",
+     "version": "2.1.0",
+     "provider": {
+      "organization": "Acme",
+      "url": "https://acme.example"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://cc.example.com/a2a/ws_eng/billing",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": true,
+      "pushNotifications": false,
+      "extensions": [
+       {
+        "uri": "https://contextcompiler.dev/a2a/ext/delegation/v1",
+        "required": false
+       }
+      ]
+     },
+     "securitySchemes": {
+      "cc": {
+       "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "AgentQila credential"
+       }
+      }
+     },
+     "securityRequirements": [
+      {
+       "schemes": {
+        "cc": {
+         "list": []
+        }
+       }
+      }
+     ],
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "skills": [
+      {
+       "id": "invoice",
+       "name": "Invoices",
+       "description": "Finds an invoice — café",
+       "tags": [
+        "billing"
+       ],
+       "examples": [
+        "Where is invoice 42?"
+       ]
+      }
+     ],
+     "signatures": [
+      {
+       "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6InVwc3RyZWFtIiwidHlwIjoiSk9TRSJ9",
+       "signature": "c2ln",
+       "header": {
+        "jku": "https://acme.example/jwks.json"
+       }
+      }
+     ]
+    },
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "refuse": "unsigned"
+   }
+  },
+  {
+   "in": {
+    "card": {
+     "protocolVersions": [
+      "1.0"
+     ],
+     "name": "Billing agent",
+     "description": "Answers \"billing\" questions\n",
+     "version": "2.1.0",
+     "provider": {
+      "organization": "Acme",
+      "url": "https://acme.example"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://cc.example.com/a2a/ws_eng/billing",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": true,
+      "pushNotifications": false,
+      "extensions": [
+       {
+        "uri": "https://contextcompiler.dev/a2a/ext/delegation/v1",
+        "required": false
+       }
+      ]
+     },
+     "securitySchemes": {
+      "cc": {
+       "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "AgentQila credential"
+       }
+      }
+     },
+     "securityRequirements": [
+      {
+       "schemes": {
+        "cc": {
+         "list": []
+        }
+       }
+      }
+     ],
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "skills": [
+      {
+       "id": "invoice",
+       "name": "Invoices",
+       "description": "Finds an invoice — café",
+       "tags": [
+        "billing"
+       ],
+       "examples": [
+        "Where is invoice 42?"
+       ]
+      }
+     ],
+     "signatures": [
+      {
+       "protected": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ",
+       "signature": "dDNZOB_NkJFHoyScXwF0WzXNINRw0KX0Br6PD9jMhKFZZwMdPvxi2Mo_IOnitK33_oDi45f6ZYDCLKsnX6xqAg"
+      }
+     ]
+    },
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "refuse": "unsigned"
+   }
+  },
+  {
+   "in": {
+    "card": {
+     "protocolVersions": [
+      "1.0"
+     ],
+     "name": "Billing agent",
+     "description": "Answers \"billing\" questions\n",
+     "version": "2.1.0",
+     "provider": {
+      "organization": "Acme",
+      "url": "https://acme.example"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://cc.example.com/a2a/ws_eng/billing",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": true,
+      "pushNotifications": false,
+      "extensions": [
+       {
+        "uri": "https://contextcompiler.dev/a2a/ext/delegation/v1",
+        "required": false
+       }
+      ]
+     },
+     "securitySchemes": {
+      "cc": {
+       "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "AgentQila credential"
+       }
+      }
+     },
+     "securityRequirements": [
+      {
+       "schemes": {
+        "cc": {
+         "list": []
+        }
+       }
+      }
+     ],
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "skills": [
+      {
+       "id": "invoice",
+       "name": "Invoices",
+       "description": "Finds an invoice — café",
+       "tags": [
+        "billing"
+       ],
+       "examples": [
+        "Where is invoice 42?"
+       ]
+      }
+     ],
+     "signatures": [
+      {
+       "protected": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJKT1NFIiwieCI6MX0",
+       "signature": "x"
+      }
+     ]
+    },
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "refuse": "unsigned"
+   }
+  }
+ ]
+}

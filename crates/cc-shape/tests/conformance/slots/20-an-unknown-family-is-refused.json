@@ -1,0 +1,29 @@
+{
+ "name": "an unknown family is refused",
+ "op": "slots",
+ "in": {
+  "family": "mistral_native",
+  "body": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 1024,
+   "system": "You are terse.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is 2+2?"
+    },
+    {
+     "role": "assistant",
+     "content": "4"
+    },
+    {
+     "role": "user",
+     "content": "And 3+3?"
+    }
+   ]
+  }
+ },
+ "out": {
+  "error": "bad_family"
+ }
+}

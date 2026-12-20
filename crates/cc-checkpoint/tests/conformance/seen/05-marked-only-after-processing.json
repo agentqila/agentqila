@@ -1,0 +1,95 @@
+{
+ "name": "marked-only-after-processing",
+ "config": {
+  "max_conversations": 64,
+  "max_pieces": 50000,
+  "max_instances": 8,
+  "enabled": true
+ },
+ "requests": [
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ],
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1.0",
+     "running pytest"
+    ]
+   ],
+   "fail": [
+    "m1.0"
+   ],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ],
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1.0",
+     "running pytest"
+    ],
+    [
+     "m2.0",
+     "3 failed"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  }
+ ],
+ "out": [
+  {
+   "seen_before": [
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "c": 2
+   }
+  },
+  {
+   "seen_before": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "decisions": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 2,
+   "sizes": {
+    "c": 4
+   }
+  }
+ ]
+}

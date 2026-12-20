@@ -1,0 +1,124 @@
+{
+ "name": "set a label",
+ "request": {
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance"
+   }
+  ],
+  "assets": [
+   {
+    "id": "asset_p1",
+    "namespace": "ns_payroll"
+   },
+   {
+    "id": "asset_p2",
+    "namespace": "ns_tier1"
+   }
+  ],
+  "workspace": "ws_fin",
+  "asset": "asset_p1",
+  "v": 8,
+  "op": "prompt_label",
+  "chain": [
+   {
+    "sub": "ann",
+    "role": "admin",
+    "grants": [],
+    "memberships": [
+     {
+      "workspace": "ws_fin"
+     }
+    ]
+   }
+  ],
+  "state": {
+   "kind": "prompt",
+   "name": "greeter",
+   "asset": {
+    "id": "asset_p1",
+    "namespace": "ns_payroll"
+   },
+   "versions": [
+    {
+     "number": 1,
+     "id": "f47dd4e6785a88cc8dc7af72d4c0760ac6a26cbe317832888dbbfd723e17e546",
+     "template": "Hi {{name}}",
+     "params": {
+      "variables": [
+       "name"
+      ]
+     },
+     "created_by": "x",
+     "created_at_ms": 1
+    },
+    {
+     "number": 2,
+     "id": "dd32cf8d185d84881224eb649703c205c4ae4cbf30d58665499eac6fdedb1276",
+     "template": "Yo {{name}}",
+     "params": {
+      "variables": [
+       "name"
+      ]
+     },
+     "created_by": "x",
+     "created_at_ms": 1
+    }
+   ],
+   "labels": {
+    "prod": 2
+   }
+  },
+  "label": "stage",
+  "base": 0,
+  "version": 1
+ },
+ "expect": {
+  "allowed": true,
+  "state": {
+   "labels": {
+    "stage": 1,
+    "prod": 2
+   }
+  },
+  "event": {
+   "action": "prompt_label",
+   "label": "stage",
+   "to": 1
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "name": "a missing version is 0.3 and not supported",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendMessage\", \"params\": {}}",
+  "version": null
+ },
+ "expect": {
+  "ok": true,
+  "action": "refuse",
+  "code": -32009,
+  "reason": "version_not_supported"
+ },
+ "answer_json": {
+  "jsonrpc": "2.0",
+  "id": 7,
+  "error": {
+   "code": -32009,
+   "message": "Version not supported",
+   "data": [
+    {
+     "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+     "reason": "version_not_supported",
+     "domain": "contextcompiler.dev"
+    }
+   ]
+  }
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendMessage\", \"params\": {}}",
+    "version": ""
+   },
+   "expect": {
+    "ok": true,
+    "action": "refuse",
+    "code": -32009
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendMessage\", \"params\": {}}",
+    "version": "0.3"
+   },
+   "expect": {
+    "ok": true,
+    "action": "refuse",
+    "code": -32009
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendMessage\", \"params\": {}}",
+    "version": "1.1"
+   },
+   "expect": {
+    "ok": true,
+    "action": "refuse",
+    "code": -32009
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendMessage\", \"params\": {}}",
+    "version": "1.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "action": "refuse",
+    "code": -32009
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendMessage\", \"params\": {}}",
+    "version": "2.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "refuse",
+    "code": -32009
+   }
+  }
+ ]
+}

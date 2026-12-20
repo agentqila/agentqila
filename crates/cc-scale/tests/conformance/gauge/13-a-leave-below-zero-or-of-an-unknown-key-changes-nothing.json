@@ -1,0 +1,50 @@
+{
+ "name": "a leave below zero or of an unknown key changes nothing",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "leave",
+    "scope": "ws_streams",
+    "key": "w1"
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": null,
+    "now": 0.0
+   },
+   {
+    "op": "leave",
+    "scope": "ws_streams",
+    "key": "w1"
+   },
+   {
+    "op": "leave",
+    "scope": "ws_streams",
+    "key": "w1"
+   },
+   {
+    "op": "leave",
+    "scope": "ws_streams",
+    "key": "w9"
+   },
+   {
+    "op": "leave",
+    "scope": "",
+    "key": "w1"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   false,
+   "admit",
+   true,
+   false,
+   false,
+   false
+  ]
+ }
+}

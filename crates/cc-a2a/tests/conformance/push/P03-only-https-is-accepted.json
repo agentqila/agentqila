@@ -1,0 +1,48 @@
+{
+ "name": "only https is accepted",
+ "request": {
+  "v": 1,
+  "op": "push_url",
+  "url": "http://a.hooks.example.com/cb",
+  "allowed_hosts": [
+   ".hooks.example.com",
+   "push.example.org"
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "push_url_not_https"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "ftp://a.hooks.example.com/cb",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_not_https"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "a.hooks.example.com/cb",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_invalid"
+   }
+  }
+ ]
+}

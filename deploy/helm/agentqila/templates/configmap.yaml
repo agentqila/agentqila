@@ -1,0 +1,28 @@
+{{- $v := .Values -}}
+{{- if not $v.config.trustedProxies }}
+{{- fail "config.trustedProxies is required: the ingress controller / load balancer pod CIDRs (see docs/deployment/kubernetes.md)" }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "aq.fullname" . }}-config
+  labels: {{- include "aq.labels" . | nindent 4 }}
+data:
+  CC_INSTALL_MODE: "shared"
+  CC_UPSTREAM: {{ $v.config.upstream | quote }}
+  CC_DRAIN_S: {{ $v.config.drainSeconds | quote }}
+  CC_DRAIN_INFLIGHT_S: {{ $v.config.drainInflightSeconds | quote }}
+  CC_PROXY_POOL_MAX: {{ $v.config.proxyPoolMax | quote }}
+  CC_DASHBOARD_POOL: {{ $v.config.dashboardPool | quote }}
+  CC_DASHBOARD_RATE_LIMIT_PER_MIN: {{ $v.config.dashboardRateLimitPerMin | quote }}
+  CC_DASHBOARD_ALLOWED_HOSTS: {{ join "," $v.config.dashboardAllowedHosts | quote }}
+  CC_DASHBOARD_PUBLIC_URL: {{ $v.config.dashboardPublicUrl | quote }}
+  CC_TRUSTED_PROXIES: {{ join "," $v.config.trustedProxies | quote }}
+  {{- with $v.config.proxyAllowedHosts }}
+  CC_PROXY_ALLOWED_HOSTS: {{ join "," . | quote }}
+  {{- end }}
+  # The migration hook builds the schema; the pods run no start-up DDL. Without the hook they build it themselves.
+  CC_SCHEMA_AUTO_MIGRATE: {{ if and $v.migrations.enabled (not $v.demoPostgres.enabled) }}"0"{{ else }}"1"{{ end }}
+  {{- range $k, $val := $v.config.extraEnv }}
+  {{ $k }}: {{ $val | quote }}
+  {{- end }}

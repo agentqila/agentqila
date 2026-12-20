@@ -1,0 +1,82 @@
+{
+ "name": "function_call_output output as a string and as a part list",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "function_call_output",
+     "call_id": "a",
+     "output": "plain"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "b",
+     "output": [
+      {
+       "type": "input_text",
+       "text": "part one"
+      },
+      {
+       "type": "input_file",
+       "file_id": "f"
+      },
+      {
+       "type": "input_text",
+       "text": "part two"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "plain"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "output",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "part one"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "output",
+    2,
+    "text"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "part two"
+  }
+ ]
+}

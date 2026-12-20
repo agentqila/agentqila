@@ -1,0 +1,70 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cc-types",
+    "crates/cc-jev",
+    "crates/cc-hir",
+    "crates/cc-frontend",
+    "crates/cc-mir",
+    "crates/cc-middleend",
+    "crates/cc-budget",
+    "crates/cc-lir",
+    "crates/cc-backend",
+    "crates/cc-compiler",
+    "crates/cc-manifest",
+    "crates/cc-safety",
+    "crates/cc-python",
+    "crates/cc-observe",
+    "crates/cc-store",
+    "crates/cc-algebra",
+    "crates/cc-wasm",
+    "crates/cc-gepa",
+    "crates/cc-analytics",
+    "crates/cc-runstate",
+    "crates/cc-policy",
+    "crates/cc-handoff",
+    "crates/cc-runs",
+    "crates/cc-rules",
+    "crates/cc-telemetry",
+    "crates/cc-handoff-gov",
+    "crates/cc-attach",
+    "crates/cc-node",
+    "crates/cc-catalog",
+    "crates/cc-debug",
+    "crates/cc-identity",
+    "crates/cc-embed",
+    "crates/cc-checkpoint",
+    "crates/cc-scale",
+    "crates/cc-a2a",
+    "crates/cc-shape",
+    "crates/cc-baseline",
+    "crates/cc-proxy-core",
+    "crates/cc-capmesh",
+    "crates/cc-integrations",
+    "crates/cc-models",
+    "crates/cc-trust",
+    "crates/cc-ext",
+    "crates/cc-compliance",
+]
+
+[workspace.package]
+version = "0.2.0-alpha.1"
+edition = "2021"
+# The lowest toolchain the lock file can build with: the highest `rust-version` any locked package declares (uuid 1.28
+# and cc-checkpoint's own File::try_lock need 1.89). CI and both Dockerfiles build with a newer pinned toolchain
+# (ci.yml RUST_TOOLCHAIN); that pin is what is tested, this is the floor Cargo enforces.
+rust-version = "1.89.0"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/agentqila/agentqila"
+homepage = "https://github.com/agentqila/agentqila"
+
+# Size-optimised release code for the WASM crate (Cargo ignores profiles in member manifests). cc-rules keeps the
+# default opt-level: it is also the native hot path (_core, the Node addon); wasm-opt -Oz keeps the WASM small.
+[profile.release.package.cc-wasm]
+opt-level = "s"
+
+# Dependencies (regex, aho-corasick, serde_json, ...) are optimised in dev and test builds; workspace crates keep
+# the dev profile (debug assertions, overflow checks). The latency-budget tests (cc-compiler passthrough_test,
+# cc-observe cbe_integration) measure our code, and unoptimised regex/automata builds dominated them.
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,63 @@
+{
+ "name": "anthropic empty rest strings are listed (unchanged behaviour)",
+ "op": "vault_slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "system": [
+    {
+     "type": "text",
+     "text": ""
+    }
+   ],
+   "messages": [
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "t",
+       "name": "f",
+       "input": {
+        "a": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "system",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": ""
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "input",
+    "a"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": ""
+  }
+ ]
+}

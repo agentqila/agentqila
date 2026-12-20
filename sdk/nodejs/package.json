@@ -1,0 +1,78 @@
+{
+  "name": "context-compiler",
+  "version": "0.2.0-alpha.1",
+  "description": "LLVM-inspired semantic compression for LLM context windows, and the guard rule engine",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./rules": { "types": "./rules.d.ts", "default": "./rules.js" },
+    "./catalog": { "types": "./catalog.d.ts", "default": "./catalog.js" },
+    "./a2a": { "types": "./a2a.d.ts", "default": "./a2a.js" },
+    "./handoff": { "types": "./handoff.d.ts", "default": "./handoff.js" },
+    "./telemetry": { "types": "./telemetry.d.ts", "default": "./telemetry.js" },
+    "./debug": { "types": "./debug.d.ts", "default": "./debug.js" },
+    "./identity": { "types": "./identity.d.ts", "default": "./identity.js" },
+    "./embedded": { "types": "./embedded.d.ts", "default": "./embedded.js" },
+    "./embedded-core": { "types": "./embedded-core.d.ts", "default": "./embedded-core.js" },
+    "./embedded-frameworks": { "types": "./embedded-frameworks.d.ts", "default": "./embedded-frameworks.js" },
+    "./embedded-relay": { "types": "./embedded-relay.d.ts", "default": "./embedded-relay.js" },
+    "./embedded/langchain": { "types": "./embedded-langchain.d.ts", "default": "./embedded-langchain.js" },
+    "./embedded/openai-agents": { "types": "./embedded-openai-agents.d.ts", "default": "./embedded-openai-agents.js" },
+    "./embedded/claude-agent": { "types": "./embedded-claude-agent.d.ts", "default": "./embedded-claude-agent.js" },
+    "./embedded/ai-sdk": { "types": "./embedded-ai-sdk.d.ts", "default": "./embedded-ai-sdk.js" },
+    "./embedded/strands": { "types": "./embedded-strands.d.ts", "default": "./embedded-strands.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "rules.js", "rules.d.ts", "rule-host.js", "catalog.js", "catalog.d.ts", "a2a.js", "a2a.d.ts", "handoff.js", "handoff.d.ts", "telemetry.js", "telemetry.d.ts", "debug.js", "debug.d.ts", "identity.js", "identity.d.ts", "embedded.js", "embedded.d.ts", "embedded-core.js", "embedded-core.d.ts", "embedded-frameworks.js", "embedded-frameworks.d.ts", "embedded-relay.js", "embedded-relay.d.ts", "embedded-langchain.js", "embedded-langchain.d.ts", "embedded-openai-agents.js", "embedded-openai-agents.d.ts", "embedded-claude-agent.js", "embedded-claude-agent.d.ts", "embedded-ai-sdk.js", "embedded-ai-sdk.d.ts", "embedded-bedrock.js", "embedded-strands.js", "embedded-strands.d.ts", "native/", "LICENSE-MIT", "LICENSE-APACHE"],
+  "scripts": {
+    "build:native": "node scripts/build-native.js",
+    "test": "node --expose-gc --test --test-timeout=120000 test/rules.test.js test/conformance.test.js test/rule-host.test.js test/catalog.test.js test/catalog-conformance.test.js test/a2a-gate-conformance.test.js test/identity-conformance.test.js test/handoff.test.js test/handoff-gov-conformance.test.js test/telemetry.test.js test/telemetry-conformance.test.js test/budget.test.js test/budget-conformance.test.js test/scale-conformance.test.js test/gateway-conformance.test.js test/embedded-conformance.test.js test/providers-conformance.test.js test/embedded.test.js test/embedded-clients.test.js test/embedded-bedrock.test.js test/embedded-gemini.test.js test/embedded-corpus.test.js test/embedded-compression.test.js test/embedded-run-binding.test.js test/embedded-frameworks.test.js test/embedded-relay.test.js test/debug.test.js",
+    "typecheck": "tsc --noEmit --strict --module commonjs --target es2020 --moduleResolution node test/types-check.ts"
+  },
+  "keywords": ["llm", "compression", "context", "tokens", "ai", "guard", "rules"],
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agentqila/agentqila"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": ">=0.40.0",
+    "openai": ">=4.80.0",
+    "@google/genai": ">=1.0.0",
+    "langchain": ">=1.4.5",
+    "@langchain/core": ">=1.1.49",
+    "@langchain/langgraph": ">=1.4.2",
+    "@langchain/anthropic": ">=1.4.1",
+    "@langchain/openai": ">=1.4.7",
+    "@openai/agents": ">=0.17.1",
+    "@anthropic-ai/claude-agent-sdk": ">=0.3.293",
+    "ai": ">=7.0.0",
+    "@ai-sdk/anthropic": ">=4.0.0",
+    "@ai-sdk/openai": ">=4.0.0",
+    "@strands-agents/sdk": ">=1.23.0"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": { "optional": true },
+    "openai": { "optional": true },
+    "@google/genai": { "optional": true },
+    "langchain": { "optional": true },
+    "@langchain/core": { "optional": true },
+    "@langchain/langgraph": { "optional": true },
+    "@langchain/anthropic": { "optional": true },
+    "@langchain/openai": { "optional": true },
+    "@openai/agents": { "optional": true },
+    "@anthropic-ai/claude-agent-sdk": { "optional": true },
+    "ai": { "optional": true },
+    "@ai-sdk/anthropic": { "optional": true },
+    "@ai-sdk/openai": { "optional": true },
+    "@strands-agents/sdk": { "optional": true }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.1.0",
+    "openai": "^6.49.0",
+    "typescript": "^5.6.0"
+  }
+}

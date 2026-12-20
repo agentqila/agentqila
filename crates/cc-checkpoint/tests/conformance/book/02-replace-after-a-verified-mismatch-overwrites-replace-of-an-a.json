@@ -1,0 +1,73 @@
+{
+ "name": "replace after a verified mismatch overwrites; replace of an absent item does nothing",
+ "op": "book",
+ "in": {
+  "config": {},
+  "steps": [
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a1",
+     "level": 0,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "replace",
+    "scope": "01",
+    "pin": {
+     "item": "a1",
+     "level": 3,
+     "mask": null,
+     "out": "cc",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "replace",
+    "scope": "01",
+    "pin": {
+     "item": "a2",
+     "level": 3,
+     "mask": null,
+     "out": "f2",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1000000
+   },
+   {
+    "op": "stats"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "inserted",
+   true,
+   false,
+   {
+    "item": "a1",
+    "level": 3,
+    "mask": null,
+    "out": "cc",
+    "at": 1000000
+   },
+   {
+    "pins": 1,
+    "pins_replaced": 1
+   }
+  ]
+ }
+}

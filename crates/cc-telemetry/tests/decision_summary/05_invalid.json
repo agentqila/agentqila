@@ -1,0 +1,21 @@
+{
+  "name": "malformed input is refused",
+  "runs": [
+    {
+      "error": "invalid_request",
+      "raw": ""
+    },
+    {
+      "error": "invalid_request",
+      "raw": "{}"
+    },
+    {
+      "error": "invalid_request",
+      "raw": "[1]"
+    },
+    {
+      "error": "invalid_request",
+      "raw": "[{\"component\":\"budget\"}]"
+    }
+  ]
+}

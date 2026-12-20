@@ -1,0 +1,72 @@
+{
+ "name": "the notice joins the last user message's parts",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": "x"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "b"
+      },
+      {
+       "type": "input_image",
+       "image_url": "u"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "[notice]"
+ },
+ "out": {
+  "input": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "input_text",
+      "text": "a"
+     }
+    ]
+   },
+   {
+    "role": "assistant",
+    "content": "x"
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "input_text",
+      "text": "b"
+     },
+     {
+      "type": "input_image",
+      "image_url": "u"
+     },
+     {
+      "type": "input_text",
+      "text": "[notice]"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "name": "reply that is not JSON is refused",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_chat",
+  "raw": "data: {}"
+ },
+ "out": {
+  "error": "bad_body"
+ }
+}

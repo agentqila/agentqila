@@ -1,0 +1,110 @@
+{
+ "name": "invalid inputs refuse and change nothing",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 5,
+    "now": "nan"
+   },
+   {
+    "op": "enter",
+    "scope": "",
+    "key": "w1",
+    "limit": 5,
+    "now": 0.0
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 0,
+    "now": 0.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "replica": "",
+     "live": [],
+     "rows": []
+    }
+   },
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "x\ny"
+     ],
+     "rows": []
+    }
+   },
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "raw": "{\"replica\":\"a\",\"live\":[],\"rows\":[],\"extra\":true}"
+   },
+   {
+    "op": "set_shared",
+    "read_at": "inf",
+    "shared": {
+     "replica": "a",
+     "live": [],
+     "rows": []
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 5,
+    "now": "nan"
+   },
+   {
+    "op": "status",
+    "now": 0.0
+   },
+   {
+    "op": "current"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "retry_after": 1
+   },
+   {
+    "retry_after": 1
+   },
+   {
+    "retry_after": 1
+   },
+   {
+    "error": "bad_replica"
+   },
+   {
+    "error": "bad_replica"
+   },
+   {
+    "error": "bad_input"
+   },
+   {
+    "error": "bad_time"
+   },
+   {
+    "error": "bad_time"
+   },
+   {
+    "mode": "local",
+    "keys": 0
+   },
+   []
+  ]
+ }
+}

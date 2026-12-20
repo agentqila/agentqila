@@ -1,0 +1,9 @@
+{
+ "name": "a path-parameter suffix on a segment is dropped",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/responses;jsessionid=1"
+ },
+ "out": "create"
+}

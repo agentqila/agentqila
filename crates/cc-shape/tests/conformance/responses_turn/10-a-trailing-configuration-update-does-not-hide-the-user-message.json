@@ -1,0 +1,22 @@
+{
+ "name": "a trailing configuration_update does not hide the user message",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "q"
+    },
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "effort": "high"
+     }
+    }
+   ]
+  }
+ },
+ "out": true
+}

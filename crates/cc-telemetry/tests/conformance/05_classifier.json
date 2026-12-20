@@ -1,0 +1,69 @@
+{
+  "name": "classifier: newest turn, precedence, error-gated anchored patterns, command classes, allowlist policy",
+  "classify": [
+    {"client": "claude_code", "version": "2.1.291",
+     "body": {"messages": [
+       {"role": "user", "content": "clean up"},
+       {"role": "assistant", "content": [{"type": "tool_use", "id": "old", "name": "Bash", "input": {"command": "rm x"}}]},
+       {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "old", "is_error": true, "content": "x"}]},
+       {"role": "assistant", "content": [
+         {"type": "tool_use", "id": "t1", "name": "Bash", "input": {"command": "git status -s"}},
+         {"type": "tool_use", "id": "t2", "name": "Bash", "input": {"command": "rm -rf /home/alice/build"}},
+         {"type": "tool_use", "id": "t3", "name": "mcp__github__get_issue", "input": {"repo": "alice/x"}},
+         {"type": "tool_use", "id": "t4", "name": "Bash", "input": {"command": "cargo test"}}]},
+       {"role": "user", "content": [
+         {"type": "tool_result", "tool_use_id": "t1", "content": "ok"},
+         {"type": "tool_result", "tool_use_id": "t2", "is_error": true, "content": "The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file)."},
+         {"type": "tool_result", "tool_use_id": "t3", "content": [{"type": "text", "text": "issue"}]},
+         {"type": "tool_result", "tool_use_id": "t4", "is_error": true, "content": "error[E0425]"},
+         {"type": "text", "text": "[Request interrupted by user for tool use]"}]},
+       {"role": "system", "content": "reminder"}]},
+     "want": {"unclassified_errors": 1, "interrupted": true, "decisions": [
+       {"tool_use_id": "t1", "tool": "Bash", "command_class": "git status", "outcome": "approved", "interrupted": false},
+       {"tool_use_id": "t2", "tool": "Bash", "command_class": "rm", "outcome": "rejected_user", "interrupted": true},
+       {"tool_use_id": "t3", "tool": "mcp__github__get_issue", "command_class": "", "outcome": "approved", "interrupted": false},
+       {"tool_use_id": "t4", "tool": "Bash", "command_class": "cargo", "outcome": "failed", "interrupted": true}]}},
+    {"client": "codex", "version": "",
+     "body": {"messages": [
+       {"role": "assistant", "content": [{"type": "tool_use", "id": "c1", "name": "shell", "input": {}}]},
+       {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "c1", "is_error": true, "content": "The user doesn't want to proceed with this tool use. The tool use was rejected"}]}]},
+     "want": {"unclassified_errors": 1, "interrupted": false, "decisions": [
+       {"tool_use_id": "c1", "tool": "shell", "command_class": "", "outcome": "failed", "interrupted": false}]}},
+    {"client": "claude_code", "version": "2.1.291",
+     "body": {"messages": [
+       {"role": "assistant", "content": [
+         {"type": "tool_use", "id": "q1", "name": "Read", "input": {"file_path": "notes.md"}},
+         {"type": "tool_use", "id": "q2", "name": "Grep", "input": {"pattern": "rejected"}},
+         {"type": "tool_use", "id": "q3", "name": "Bash", "input": {"command": "cat session.log"}}]},
+       {"role": "user", "content": [
+         {"type": "tool_result", "tool_use_id": "q1", "content": "The user doesn't want to proceed with this tool use. The tool use was rejected\n[Request interrupted by user for tool use]"},
+         {"type": "tool_result", "tool_use_id": "q2", "content": [{"type": "text", "text": "[Request interrupted by user]"}]},
+         {"type": "tool_result", "tool_use_id": "q3", "is_error": true, "content": "log: The user doesn't want to proceed with this tool use. The tool use was rejected [Request interrupted by user]"}]}]},
+     "want": {"unclassified_errors": 1, "interrupted": false, "decisions": [
+       {"tool_use_id": "q1", "tool": "Read", "command_class": "", "outcome": "approved", "interrupted": false},
+       {"tool_use_id": "q2", "tool": "Grep", "command_class": "", "outcome": "approved", "interrupted": false},
+       {"tool_use_id": "q3", "tool": "Bash", "command_class": "cat", "outcome": "failed", "interrupted": false}]}}
+  ],
+  "command_class": [["FOO=1 pytest -q", "pytest"], ["C:\\Python312\\python.exe -m pytest", "python"], ["git frobnicate", "git other"],
+                    ["weird --x", "other"]],
+  "allow_entry": [["Bash", "git status", "Bash(git status:*)"], ["Bash", "rm", null], ["Edit", "", null],
+                  ["mcp__github__get_issue", "", "mcp__github__get_issue"], ["mcp__github__create_issue", "", null],
+                  ["Bash", "pytest", null], ["Bash", "git log", null], ["Bash", "git blame", "Bash(git blame:*)"],
+                  ["Bash", "cat", "Bash(cat:*)"], ["Bash", "rg", null], ["Bash", "git diff", null], ["Bash", "git show", null], ["Bash", "sudo", null],
+                  ["Bash", "RM", null], ["Bash", "rm -rf /", null], ["Bash", "npm", null], ["Bash", "cargo", null],
+                  ["Bash", "find", null], ["Bash", "git branch", null], ["Bash", "wget", null], ["Bash", "", null],
+                  ["shell", "", null], ["local_shell", "", null], ["apply_patch", "", null], ["KillShell", "", null],
+                  ["Skill", "", null], ["SlashCommand", "", null], ["BashOutput", "", null], ["WebFetch", "", null],
+                  ["WebSearch", "", "WebSearch"], ["Read", "", null], ["mcp__github__getIssue", "", "mcp__github__getIssue"],
+                  ["mcp__x__getAndDelete", "", null], ["mcp__x__read_write", "", null], ["mcp__x__fetch_and_run", "", null],
+                  ["mcp__x__listen", "", null], ["mcp__x__searchAndDestroy", "", null], ["mcp__x__find_and_replace", "", null],
+                  ["mcp__x__query_db", "", null],
+                  ["mcp__x__get_issue:delete", "", null], ["mcp__x__getIDAndOverwrite", "", null],
+                  ["mcp__x__get_user_overwrite", "", null], ["mcp__x__list_files_unlink", "", null],
+                  ["mcp__x__get_token_revoke", "", null], ["mcp__x__read_mark_seen", "", null],
+                  ["mcp__x__get_lock_acquire", "", null], ["mcp__x__list_items_archive", "", null],
+                  ["mcp__x__search_save", "", null], ["mcp__x__getURL", "", "mcp__x__getURL"],
+                  ["mcp__x__get_*", "", null], ["mcp__*__get_issue", "", null], ["mcp__x__get_issue(*)", "", null],
+                  ["mcp__x__get_іssue", "", null], ["mcp__githуb__get_issue", "", null], ["mcp__x__get issue", "", null],
+                  ["mcp__my server__get_issue", "", null], ["mcp__my-server__get-issue", "", "mcp__my-server__get-issue"]]
+}

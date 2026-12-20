@@ -1,0 +1,21 @@
+{
+ "name": "over the streams quota: retry after 1 s",
+ "op": "quota_check",
+ "in": {
+  "facts": {
+   "workspace_requests_per_min": 0,
+   "workspace_active_streams": 2
+  },
+  "limits": {
+   "rpm": 60,
+   "streams": 2
+  },
+  "streaming": true,
+  "now": 125.5
+ },
+ "out": {
+  "decision": "over",
+  "quota": "streams",
+  "retry_after": 1
+ }
+}

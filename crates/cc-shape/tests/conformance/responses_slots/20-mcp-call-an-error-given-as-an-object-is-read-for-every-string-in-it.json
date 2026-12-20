@@ -1,0 +1,54 @@
+{
+ "name": "mcp_call: an error given as an object is read for every string in it",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "mcp_call",
+     "id": "mc_2",
+     "name": "x",
+     "arguments": "{}",
+     "error": {
+      "type": "http_error",
+      "code": 500,
+      "message": "upstream down"
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "error",
+    "message"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "mcp",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "upstream down"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "error",
+    "type"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "mcp",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "http_error"
+  }
+ ]
+}

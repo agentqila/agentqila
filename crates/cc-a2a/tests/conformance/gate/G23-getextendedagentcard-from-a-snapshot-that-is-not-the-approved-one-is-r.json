@@ -1,0 +1,82 @@
+{
+ "name": "GetExtendedAgentCard from a snapshot that is not the approved one is refused as quarantined",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "GetExtendedAgentCard"
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup"
+   }
+  },
+  {
+   "call": "extended_card",
+   "args": [
+    "{\"capabilities\":{\"extendedAgentCard\":true,\"streaming\":true},\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"description\":\"Plans routes\",\"extended\":{\"capabilities\":{\"streaming\":true},\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"description\":\"Plans routes (extended)\",\"name\":\"Route planner\",\"skills\":[{\"description\":\"Plans\",\"id\":\"plan\",\"name\":\"Plan\",\"tags\":[\"maps\"]},{\"description\":\"Internal\",\"id\":\"secret-plan\",\"name\":\"Secret plan\",\"tags\":[\"maps\"]}],\"supportedInterfaces\":[{\"protocolBinding\":\"JSONRPC\",\"protocolVersion\":\"1.0\",\"url\":\"https://agent.example.com/a2a/v1\"}],\"version\":\"1.0.0\"},\"name\":\"Route planner\",\"skills\":[{\"description\":\"Plans\",\"id\":\"plan\",\"name\":\"Plan\",\"tags\":[\"maps\"]}],\"supportedInterfaces\":[{\"protocolBinding\":\"JSONRPC\",\"protocolVersion\":\"1.0\",\"url\":\"https://agent.example.com/a2a/v1\"}],\"version\":\"1.0.0\"}",
+    "https://cc.example.com/a2a/ws_acme/planner"
+   ],
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32000,
+      "data": [
+       {
+        "reason": "agent_quarantined"
+       }
+      ]
+     }
+    },
+    "records": [
+     {
+      "phase": "a2a_call",
+      "key": "a2a__a2a_0123456789abcdef",
+      "reason": "agent_quarantined",
+      "outcome": "refused"
+     }
+    ]
+   }
+  }
+ ]
+}

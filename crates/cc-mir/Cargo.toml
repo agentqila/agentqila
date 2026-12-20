@@ -1,0 +1,12 @@
+[package]
+name = "cc-mir"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Mid-Level IR (Token Graph) for AgentQila"
+
+[dependencies]
+cc-types = { path = "../cc-types" }
+cc-hir = { path = "../cc-hir" }
+serde = { version = "1", features = ["derive"] }

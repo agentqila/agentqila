@@ -1,0 +1,359 @@
+AgentQila: integrate with any agent framework (scripted provider: no real model call, no spend)
+scratch folder <work>, stub HOME <work>/home, dashboard http://127.0.0.1:18741, proxy http://127.0.0.1:18760, provider http://127.0.0.1:18797
+
+$ aq up --home <work>\up --dashboard-port 18741 --proxy-port 18760 --mode hybrid --upstream http://127.0.0.1:18797 --db-name demo_integrate_t4 --dsn <scratch admin DSN>
+    stack up in 16 s (the proxy forwards to the scripted provider)
+guard rule posted to http://127.0.0.1:18741/api/rules: block any request whose model matches 'blockme'
+
+====================================================================================================
+Anthropic SDK   (2.22.0)   adopter `anthropic-sdk`, proxy mode
+====================================================================================================
+What you run:
+    aq adopt apply anthropic-sdk --mode proxy            # shows this diff, asks, then writes it (undo: aq adopt undo anthropic-sdk)
+      +ANTHROPIC_BASE_URL=http://127.0.0.1:18760
+      +CC_PROXY_TOKEN=<new secret, written on approval>
+What you add to your code (2 lines):
+    from dotenv import load_dotenv; load_dotenv()  # [AgentQila] read the .env that `aq adopt apply` wrote
+    client = anthropic.Anthropic(api_key=os.environ["CC_PROXY_TOKEN"])  # [AgentQila] the proxy token is the API key
+  note: set your SDK's API key to the proxy token (CC_PROXY_TOKEN in .env), for example OpenAI(api_key=os.environ["CC_PROXY_TOKEN"]), so the proxy can attribute the calls (the proxy adds the real provider key)
+  note: your program must load .env itself: the OpenAI / Anthropic SDKs read OPENAI_BASE_URL / ANTHROPIC_BASE_URL from the process environment, not from .env. Call `from dotenv import load_dotenv; load_dotenv()` (pip install python-dotenv) before creating the client, or export the variables; otherwise the c...
+
+$ aq adopt apply anthropic-sdk --mode proxy --yes
+    anthropic-sdk: done; undo with: aq adopt undo anthropic-sdk
+
+$ aq adopt verify          -> anthropic-sdk: routed
+$ aq doctor --wiring       -> OK adopter:anthropic-sdk, verdict ok
+
+$ app.py (model claude-sonnet-4-5)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['claude-sonnet-4-5']
+$ app.py (model claude-blockme)  -> exit 1: anthropic.BadRequestError: 400 AgentQila guard: rule 'demo: block any model named *blockme*' blocked this request — change or turn off the rule on the dashboard
+    the provider received 0 request(s) for claude-blockme: refused before the provider
+
+Dashboard API: application 'demo-anthropic-072649' (app_e097becfac3b4740, client profile embedded_sdk) has 2 run(s):
+    run e1ff15a1  path=proxy  client=unknown  model=  requests=0  blocked=1  tags=[]
+    run efb3a4d6  path=proxy  client=unknown  model=claude-sonnet-4-5  requests=1  blocked=0  tags=[]
+
+$ aq adopt undo anthropic-sdk     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+OpenAI SDK   (3.72.0)   adopter `openai-sdk`, embedded mode
+====================================================================================================
+What you run:
+    aq adopt apply openai-sdk            # shows this diff, asks, then writes it (undo: aq adopt undo openai-sdk)
+      +CC_URL=http://127.0.0.1:18741
+      +CC_WORKSPACE=ws_default
+      +CC_CLIENT_ID=<new client id, written on approval>
+      +CC_CLIENT_SECRET=<new secret, written on approval>
+      +CC_APPLICATION=openai
+      +CC_RUNTIME_ALLOW_LOOPBACK_HTTP=1
+What you add to your code (1 line):
+    from context_compiler.autowire import autowire; cc = autowire()
+
+$ aq adopt apply openai-sdk --yes
+    openai-sdk: done; undo with: aq adopt undo openai-sdk
+
+$ aq adopt verify          -> openai-sdk: routed
+$ aq doctor --wiring       -> OK adopter:openai-sdk, verdict ok
+
+$ app.py (model gpt-4o-mini)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['gpt-4o-mini']
+$ app.py (model gpt-blockme)  -> exit 1: context_compiler.embedded_clients.RefusedBadRequestError: Error code: 400 - AgentQila guard: rule 'demo: block any model named *blockme*' blocked this request —
+    the provider received 0 request(s) for gpt-blockme: refused before the provider
+
+Dashboard API: application 'demo-openai-072649' (app_e111ee92626a04a5, client profile embedded_sdk) has 2 run(s):
+    run df2e44a1  path=embedded  client=embedded_sdk  model=  requests=0  blocked=0  tags=[]
+    run 62d0b90f  path=embedded  client=embedded_sdk  model=gpt-4o-mini  requests=1  blocked=0  tags=[]
+
+$ aq adopt undo openai-sdk     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+LangChain   (1.7.0)   adopter `langchain`, embedded mode
+====================================================================================================
+What you run:
+    aq adopt apply langchain            # shows this diff, asks, then writes it (undo: aq adopt undo langchain)
+      +CC_URL=http://127.0.0.1:18741
+      +CC_WORKSPACE=ws_default
+      +CC_CLIENT_ID=<new client id, written on approval>
+      +CC_CLIENT_SECRET=<new secret, written on approval>
+      +CC_APPLICATION=langchain
+      +CC_RUNTIME_ALLOW_LOOPBACK_HTTP=1
+What you add to your code (1 line):
+    from context_compiler.autowire import autowire; cc = autowire(framework="langchain")
+
+$ aq adopt apply langchain --yes
+    langchain: done; undo with: aq adopt undo langchain
+
+$ aq adopt verify          -> langchain: routed
+$ aq doctor --wiring       -> OK adopter:langchain, verdict ok
+
+$ app.py (model gpt-4o-mini)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['gpt-4o-mini']
+$ app.py (model gpt-blockme)  -> exit 1: context_compiler.embedded_clients.RefusedBadRequestError: Error code: 400 - AgentQila guard: rule 'demo: block any model named *blockme*' blocked this request —
+    the provider received 0 request(s) for gpt-blockme: refused before the provider
+
+Dashboard API: application 'demo-langchain-072649' (app_fd840b2e17e0708e, client profile embedded_sdk) has 2 run(s):
+    run 342d1537  path=embedded  client=embedded_sdk  model=  requests=0  blocked=0  tags=[]
+    run db42f864  path=embedded  client=embedded_sdk  model=gpt-4o-mini  requests=1  blocked=0  tags=['framework:langchain']
+    framework tag framework:langchain: yes
+
+$ aq adopt undo langchain     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+CrewAI   (1.15.52)   adopter `crewai`, embedded mode
+====================================================================================================
+What you run:
+    aq adopt apply crewai            # shows this diff, asks, then writes it (undo: aq adopt undo crewai)
+      +CC_URL=http://127.0.0.1:18741
+      +CC_WORKSPACE=ws_default
+      +CC_CLIENT_ID=<new client id, written on approval>
+      +CC_CLIENT_SECRET=<new secret, written on approval>
+      +CC_APPLICATION=crewai
+      +CC_RUNTIME_ALLOW_LOOPBACK_HTTP=1
+What you add to your code (1 line):
+    from context_compiler.autowire import autowire; cc = autowire(framework="crewai")
+
+$ aq adopt apply crewai --yes
+    crewai: done; undo with: aq adopt undo crewai
+
+$ aq adopt verify          -> crewai: routed
+$ aq doctor --wiring       -> OK adopter:crewai, verdict ok
+
+$ app.py (model gpt-4o-mini)      -> exit 0: View trace? [y/N] (20s timeout): pong from the scripted provider
+    the provider received 1 request(s) for ['gpt-4o-mini']
+$ app.py (model gpt-blockme)  -> exit 1: ERROR:root:OpenAI API call failed: Error code: 400 - {'error': {'code': 'runaway_guard', 'message': "AgentQila guard: rule 'demo: block any model named *blockme
+    the provider received 0 request(s) for gpt-blockme: refused before the provider
+
+Dashboard API: application 'demo-crewai-072649' (app_c257983ddd9938df, client profile embedded_sdk) has 4 run(s):
+    run 3018c108  path=embedded  client=embedded_sdk  model=  requests=0  blocked=0  tags=[]
+    run 93168a04  path=embedded  client=embedded_sdk  model=  requests=0  blocked=0  tags=[]
+    run 2a1ffd15  path=embedded  client=embedded_sdk  model=  requests=0  blocked=0  tags=[]
+    run 77c1b0ef  path=embedded  client=embedded_sdk  model=gpt-4o-mini  requests=1  blocked=0  tags=['framework:crewai']
+    framework tag framework:crewai: yes
+
+$ aq adopt undo crewai     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+OpenAI Agents SDK   (0.27.0)   adopter `openai-agents`, embedded mode
+====================================================================================================
+What you run:
+    aq adopt apply openai-agents            # shows this diff, asks, then writes it (undo: aq adopt undo openai-agents)
+      +CC_URL=http://127.0.0.1:18741
+      +CC_WORKSPACE=ws_default
+      +CC_CLIENT_ID=<new client id, written on approval>
+      +CC_CLIENT_SECRET=<new secret, written on approval>
+      +CC_APPLICATION=openai-agents
+      +CC_RUNTIME_ALLOW_LOOPBACK_HTTP=1
+What you add to your code (1 line):
+    from context_compiler.autowire import autowire; cc = autowire(framework="openai-agents")
+
+$ aq adopt apply openai-agents --yes
+    openai-agents: done; undo with: aq adopt undo openai-agents
+
+$ aq adopt verify          -> openai-agents: routed
+$ aq doctor --wiring       -> OK adopter:openai-agents, verdict ok
+
+$ app.py (model gpt-4o-mini)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['gpt-4o-mini']
+$ app.py (model gpt-blockme)  -> exit 1: context_compiler.embedded_clients.RefusedBadRequestError: Error code: 400 - AgentQila guard: rule 'demo: block any model named *blockme*' blocked this request —
+    the provider received 0 request(s) for gpt-blockme: refused before the provider
+
+Dashboard API: application 'demo-openai-agents-072649' (app_cf88fb7eeda655c7, client profile embedded_sdk) has 2 run(s):
+    run bceda5ef  path=embedded  client=embedded_sdk  model=  requests=0  blocked=0  tags=[]
+    run 431ce28c  path=embedded  client=embedded_sdk  model=gpt-4o-mini  requests=1  blocked=0  tags=['framework:openai-agents']
+    framework tag framework:openai-agents: yes
+
+$ aq adopt undo openai-agents     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+Pydantic AI   (2.82.0)   adopter `pydantic-ai`, embedded mode
+====================================================================================================
+What you run:
+    aq adopt apply pydantic-ai            # shows this diff, asks, then writes it (undo: aq adopt undo pydantic-ai)
+      +CC_URL=http://127.0.0.1:18741
+      +CC_WORKSPACE=ws_default
+      +CC_CLIENT_ID=<new client id, written on approval>
+      +CC_CLIENT_SECRET=<new secret, written on approval>
+      +CC_APPLICATION=pydantic-ai
+      +CC_RUNTIME_ALLOW_LOOPBACK_HTTP=1
+What you add to your code (1 line):
+    from context_compiler.autowire import autowire; cc = autowire(framework="pydantic-ai")
+
+$ aq adopt apply pydantic-ai --yes
+    pydantic-ai: done; undo with: aq adopt undo pydantic-ai
+
+$ aq adopt verify          -> pydantic-ai: routed
+$ aq doctor --wiring       -> OK adopter:pydantic-ai, verdict ok
+
+$ app.py (model gpt-4o-mini)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['gpt-4o-mini']
+$ app.py (model gpt-blockme)  -> exit 1: context_compiler.embedded_clients.RefusedBadRequestError: Error code: 400 - AgentQila guard: rule 'demo: block any model named *blockme*' blocked this request —
+    the provider received 0 request(s) for gpt-blockme: refused before the provider
+
+Dashboard API: application 'demo-pydantic-ai-072649' (app_fd7afca9b10f1772, client profile embedded_sdk) has 2 run(s):
+    run cead8e9b  path=embedded  client=embedded_sdk  model=  requests=0  blocked=0  tags=[]
+    run a2f44b55  path=embedded  client=embedded_sdk  model=gpt-4o-mini  requests=1  blocked=0  tags=['framework:pydantic-ai']
+    framework tag framework:pydantic-ai: yes
+
+$ aq adopt undo pydantic-ai     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+Claude Agent SDK (plain query())   (0.2.199)   adopter `claude-agent`, embedded mode
+====================================================================================================
+What you run:
+    aq adopt apply claude-agent            # shows this diff, asks, then writes it (undo: aq adopt undo claude-agent)
+      +CC_URL=http://127.0.0.1:18741
+      +CC_WORKSPACE=ws_default
+      +CC_CLIENT_ID=<new client id, written on approval>
+      +CC_CLIENT_SECRET=<new secret, written on approval>
+      +CC_APPLICATION=claude-agent
+      +CC_RUNTIME_ALLOW_LOOPBACK_HTTP=1
+What you add to your code (1 line):
+    from context_compiler.autowire import autowire; cc = autowire(framework="claude-agent")
+  note: autowire(framework="claude-agent") governs claude_agent_sdk.query() and ClaudeSDKClient: their options get a local relay (model calls) and a tool hook. Call autowire before the agent runs; a query function saved in a variable before autowire ran is not governed, and a custom transport is refused. go...
+
+$ aq adopt apply claude-agent --yes
+    claude-agent: done; undo with: aq adopt undo claude-agent
+
+$ aq adopt verify          -> claude-agent: routed
+$ aq doctor --wiring       -> OK adopter:claude-agent, verdict ok
+
+$ app.py (model claude-sonnet-4-5)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['claude-sonnet-4-5']
+$ app.py (model claude-blockme)  -> exit 1: raise _refusal(self.rt, self.relay.last_refusal or "refused", status if isinstance(status, int) else 400,
+    the provider received 0 request(s) for claude-blockme: refused before the provider
+
+Dashboard API: application 'demo-claude-agent-072649' (app_8179cad65b6e5253, client profile embedded_sdk) has 2 run(s):
+    run 4194eac9  path=embedded  client=embedded_sdk  model=  requests=0  blocked=0  tags=[]
+    run 6b4461fc  path=embedded  client=embedded_sdk  model=claude-sonnet-4-5  requests=1  blocked=0  tags=['framework:claude-agent']
+    framework tag framework:claude-agent: yes
+
+$ aq adopt undo claude-agent     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+Claude Code (CLI)   (2.1.326 (Claude Code))   adopter `claude-code`, proxy mode
+====================================================================================================
+What you run:
+    aq adopt apply claude-code            # shows this diff, asks, then writes it (undo: aq adopt undo claude-code)
+      +{
+      +  "env": {
+      +    "ANTHROPIC_BASE_URL": "http://127.0.0.1:18760",
+      +    "ANTHROPIC_CUSTOM_HEADERS": "X-CC-Token: <new secret, written on approval>"
+      +  }
+      +}
+What you add to your code: nothing (the CLI reads the settings file above).
+
+$ aq adopt apply claude-code --yes
+    claude-code: done; undo with: aq adopt undo claude-code
+
+$ aq adopt verify          -> claude-code: routed
+$ aq doctor --wiring       -> OK adopter:claude-code, verdict ok
+
+$ claude (model claude-sonnet-4-5)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['claude-sonnet-4-5']
+$ claude (model claude-blockme)  -> exit 1: API Error: 400 AgentQila guard: rule 'demo: block any model named *blockme*' blocked this request — change or turn off the rule on the dashboard's Safety page
+    the provider received 0 request(s) for claude-blockme: refused before the provider
+
+Dashboard API: application 'demo-claude-code-072649' (app_c456e6f1d94c19a4, client profile claude_code) has 2 run(s):
+    run cf214eba  path=proxy  client=claude_code  model=  requests=0  blocked=6  tags=[]
+    run 433d9811  path=proxy  client=claude_code  model=claude-sonnet-4-5  requests=1  blocked=0  tags=[]
+
+$ aq adopt undo claude-code     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+Codex CLI   (codex-cli 0.179.0)   adopter `codex`, proxy mode
+====================================================================================================
+What you run:
+    aq adopt apply codex            # shows this diff, asks, then writes it (undo: aq adopt undo codex)
+      +model_provider = "agentqila"
+      +
+      +[model_providers.agentqila]
+      +name = "AgentQila proxy"
+      +base_url = "http://127.0.0.1:18760/v1"
+      +wire_api = "responses"
+      +http_headers = { "X-CC-Token" = "<new secret, written on approval>" }
+What you add to your code: nothing (the CLI reads the settings file above).
+
+$ aq adopt apply codex --yes
+    codex: done; undo with: aq adopt undo codex
+
+$ aq adopt verify          -> codex: routed
+$ aq doctor --wiring       -> OK adopter:codex, verdict ok
+
+$ codex (model gpt-4o-mini)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['gpt-4o-mini']
+$ codex (model gpt-blockme)  -> exit 1: ERROR: {"error": {"type": "invalid_request_error", "code": "runaway_guard", "message": "AgentQila guard: rule 'demo: block any model named *blockme*' blocked th
+    the provider received 0 request(s) for gpt-blockme: refused before the provider
+
+Dashboard API: application 'demo-codex-072649' (app_ac8c56aac5f86423, client profile codex) has 1 run(s):
+    run 4b6909c7  path=proxy  client=codex  model=gpt-4o-mini  requests=1  blocked=1  tags=[]
+
+$ aq adopt undo codex     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+Any other framework (bare HTTP POST)   (0.29.0)   adopter `openai-sdk`, proxy mode
+====================================================================================================
+What you run:
+    aq adopt apply openai-sdk --mode proxy            # shows this diff, asks, then writes it (undo: aq adopt undo openai-sdk)
+      +OPENAI_BASE_URL=http://127.0.0.1:18760/v1
+      +CC_PROXY_TOKEN=<new secret, written on approval>
+What you add to your code (3 lines):
+    from dotenv import load_dotenv; load_dotenv()  # [AgentQila] read the .env that `aq adopt apply` wrote
+    r = httpx.post(os.environ["OPENAI_BASE_URL"] + "/chat/completions",  # [AgentQila] the proxy URL from .env
+    headers={"Authorization": "Bearer " + os.environ["CC_PROXY_TOKEN"]},  # [AgentQila] the proxy token
+  note: set your SDK's API key to the proxy token (CC_PROXY_TOKEN in .env), for example OpenAI(api_key=os.environ["CC_PROXY_TOKEN"]), so the proxy can attribute the calls (the proxy adds the real provider key)
+  note: your program must load .env itself: the OpenAI / Anthropic SDKs read OPENAI_BASE_URL / ANTHROPIC_BASE_URL from the process environment, not from .env. Call `from dotenv import load_dotenv; load_dotenv()` (pip install python-dotenv) before creating the client, or export the variables; otherwise the c...
+
+$ aq adopt apply openai-sdk --mode proxy --yes
+    openai-sdk: done; undo with: aq adopt undo openai-sdk
+
+$ aq adopt verify          -> openai-sdk: routed
+$ aq doctor --wiring       -> OK adopter:openai-sdk, verdict ok
+
+$ app.py (model gpt-4o-mini)      -> exit 0: pong from the scripted provider
+    the provider received 1 request(s) for ['gpt-4o-mini']
+$ app.py (model gpt-blockme)  -> exit 1: HTTP 400: {"error": {"type": "invalid_request_error", "code": "runaway_guard", "message": "AgentQila guard: rule 'demo: block any model named *blockme*' blocked
+    the provider received 0 request(s) for gpt-blockme: refused before the provider
+
+Dashboard API: application 'demo-any-http-072649' (app_b51a6880dbdb027e, client profile embedded_sdk) has 2 run(s):
+    run f0441fe2  path=proxy  client=unknown  model=  requests=0  blocked=1  tags=[]
+    run 973470ce  path=proxy  client=unknown  model=gpt-4o-mini  requests=1  blocked=0  tags=[]
+
+$ aq adopt undo openai-sdk     -> exit 0; files byte-identical to before: yes
+
+Result: GOVERNED (every check passed)
+
+====================================================================================================
+Summary
+====================================================================================================
+| framework                              | version              | lines added | commands                                     | governed | seconds |
+|----------------------------------------|----------------------|-------------|----------------------------------------------|----------|---------|
+| Anthropic SDK                          | 2.22.0               | 2           | aq adopt apply anthropic-sdk --mode proxy    | yes      | 29      |
+| OpenAI SDK                             | 3.72.0               | 1           | aq adopt apply openai-sdk                    | yes      | 57      |
+| LangChain                              | 1.7.0                | 1           | aq adopt apply langchain                     | yes      | 74      |
+| CrewAI                                 | 1.15.52              | 1           | aq adopt apply crewai                        | yes      | 53      |
+| OpenAI Agents SDK                      | 0.27.0               | 1           | aq adopt apply openai-agents                 | yes      | 42      |
+| Pydantic AI                            | 2.82.0               | 1           | aq adopt apply pydantic-ai                   | yes      | 60      |
+| Claude Agent SDK (plain query())       | 0.2.199              | 1           | aq adopt apply claude-agent                  | yes      | 55      |
+| Claude Code (CLI)                      | 2.1.326 (Claude Code | 0           | aq adopt apply claude-code                   | yes      | 9       |
+| Codex CLI                              | codex-cli 0.179.0    | 0           | aq adopt apply codex                         | yes      | 8       |
+| Any other framework (bare HTTP POST)   | 0.29.0               | 3           | aq adopt apply openai-sdk --mode proxy       | yes      | 8       |
+
+total 415 s; checks per framework: call through, run recorded under the application, guard block before the provider, verify == doctor, undo byte-identical

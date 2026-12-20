@@ -1,0 +1,9 @@
+{
+ "name": "input_items by POST is unsupported",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/responses/resp_abc123/input_items"
+ },
+ "out": "unsupported"
+}

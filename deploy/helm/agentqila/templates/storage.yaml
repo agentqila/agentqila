@@ -1,0 +1,21 @@
+{{- $v := .Values -}}
+{{- if $v.persistence.enabled }}
+{{- range $c := list "proxy" "dashboard" }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "aq.fullname" $ }}-{{ $c }}-state
+  labels: {{- include "aq.labels" $ | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep   # key files and the users file survive `helm uninstall`
+spec:
+  accessModes: {{- toYaml $v.persistence.accessModes | nindent 4 }}
+  {{- with $v.persistence.storageClassName }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ ternary $v.persistence.proxySize $v.persistence.dashboardSize (eq $c "proxy") }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,696 @@
+{
+ "name": "server_filter: a whole MCP server is allowed iff every tool it could expose is; an unregistered server follows the policy even when other tools are registered",
+ "request": {
+  "v": 3,
+  "op": "server_filter",
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance",
+    "status": "active"
+   },
+   {
+    "id": "ws_sup",
+    "name": "Support",
+    "status": "active"
+   },
+   {
+    "id": "ws_old",
+    "name": "Old finance",
+    "status": "archived"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_legacy",
+    "access": "read_only"
+   },
+   {
+    "workspace": "ws_sup",
+    "catalog": "cat_support",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_old",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   }
+  ],
+  "registry": [
+   {
+    "asset_id": "asset_0000000000000001",
+    "kind": "tool",
+    "name": "refund_payment",
+    "namespace": "ns_payroll"
+   },
+   {
+    "asset_id": "asset_0000000000000002",
+    "kind": "mcp_server",
+    "name": "github",
+    "namespace": "ns_tier1"
+   },
+   {
+    "asset_id": "asset_0000000000000003",
+    "kind": "tool",
+    "name": "refund_payment",
+    "namespace": "ns_tier1"
+   }
+  ],
+  "unregistered": "allow",
+  "chain": [
+   {
+    "sub": "sup-agent",
+    "kind": "user",
+    "role": "operator",
+    "groups": [],
+    "grants": [
+     {
+      "scope": "cat_support",
+      "privilege": "read",
+      "via": null
+     }
+    ],
+    "memberships": [
+     {
+      "workspace": "ws_sup",
+      "ws_role": "user",
+      "via": null
+     }
+    ]
+   }
+  ],
+  "workspace": "ws_sup",
+  "servers": [
+   "github",
+   "slack",
+   "a.b"
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "allowed": [
+   "github",
+   "slack"
+  ],
+  "withheld": [
+   {
+    "key": "a.b",
+    "reason": "invalid_tool",
+    "asset_id": null,
+    "chain_failed": null
+   }
+  ],
+  "unregistered": [
+   "slack"
+  ]
+ },
+ "also": [
+  {
+   "request": {
+    "v": 3,
+    "op": "server_filter",
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_legacy",
+      "parent": "org_default",
+      "name": "Legacy"
+     },
+     {
+      "id": "ns_unassigned",
+      "parent": "cat_legacy",
+      "name": "Unassigned"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance",
+      "status": "active"
+     },
+     {
+      "id": "ws_sup",
+      "name": "Support",
+      "status": "active"
+     },
+     {
+      "id": "ws_old",
+      "name": "Old finance",
+      "status": "archived"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_legacy",
+      "access": "read_only"
+     },
+     {
+      "workspace": "ws_sup",
+      "catalog": "cat_support",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_old",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     }
+    ],
+    "registry": [
+     {
+      "asset_id": "asset_0000000000000001",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_payroll"
+     },
+     {
+      "asset_id": "asset_0000000000000002",
+      "kind": "mcp_server",
+      "name": "github",
+      "namespace": "ns_tier1"
+     },
+     {
+      "asset_id": "asset_0000000000000003",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_tier1"
+     }
+    ],
+    "unregistered": "withhold",
+    "chain": [
+     {
+      "sub": "sup-agent",
+      "kind": "user",
+      "role": "operator",
+      "groups": [],
+      "grants": [
+       {
+        "scope": "cat_support",
+        "privilege": "read",
+        "via": null
+       }
+      ],
+      "memberships": [
+       {
+        "workspace": "ws_sup",
+        "ws_role": "user",
+        "via": null
+       }
+      ]
+     }
+    ],
+    "workspace": "ws_sup",
+    "servers": [
+     "github",
+     "slack"
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": [
+     "github"
+    ],
+    "withheld": [
+     {
+      "key": "slack",
+      "reason": "unregistered",
+      "asset_id": null,
+      "chain_failed": null
+     }
+    ],
+    "unregistered": []
+   }
+  },
+  {
+   "request": {
+    "v": 3,
+    "op": "server_filter",
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_legacy",
+      "parent": "org_default",
+      "name": "Legacy"
+     },
+     {
+      "id": "ns_unassigned",
+      "parent": "cat_legacy",
+      "name": "Unassigned"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance",
+      "status": "active"
+     },
+     {
+      "id": "ws_sup",
+      "name": "Support",
+      "status": "active"
+     },
+     {
+      "id": "ws_old",
+      "name": "Old finance",
+      "status": "archived"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_legacy",
+      "access": "read_only"
+     },
+     {
+      "workspace": "ws_sup",
+      "catalog": "cat_support",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_old",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     }
+    ],
+    "registry": [
+     {
+      "asset_id": "asset_0000000000000001",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_payroll"
+     },
+     {
+      "asset_id": "asset_0000000000000002",
+      "kind": "mcp_server",
+      "name": "github",
+      "namespace": "ns_tier1"
+     },
+     {
+      "asset_id": "asset_0000000000000003",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_tier1"
+     },
+     {
+      "asset_id": "asset_0000000000000004",
+      "kind": "tool",
+      "name": "mcp__github__delete_repo",
+      "namespace": "ns_payroll"
+     }
+    ],
+    "unregistered": "allow",
+    "chain": [
+     {
+      "sub": "sup-agent",
+      "kind": "user",
+      "role": "operator",
+      "groups": [],
+      "grants": [
+       {
+        "scope": "cat_support",
+        "privilege": "read",
+        "via": null
+       }
+      ],
+      "memberships": [
+       {
+        "workspace": "ws_sup",
+        "ws_role": "user",
+        "via": null
+       }
+      ]
+     }
+    ],
+    "workspace": "ws_sup",
+    "servers": [
+     "github"
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": [],
+    "withheld": [
+     {
+      "key": "github",
+      "reason": "not_bound",
+      "asset_id": "asset_0000000000000004",
+      "chain_failed": 0
+     }
+    ],
+    "unregistered": []
+   }
+  },
+  {
+   "request": {
+    "v": 3,
+    "op": "server_filter",
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_legacy",
+      "parent": "org_default",
+      "name": "Legacy"
+     },
+     {
+      "id": "ns_unassigned",
+      "parent": "cat_legacy",
+      "name": "Unassigned"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance",
+      "status": "active"
+     },
+     {
+      "id": "ws_sup",
+      "name": "Support",
+      "status": "active"
+     },
+     {
+      "id": "ws_old",
+      "name": "Old finance",
+      "status": "archived"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_legacy",
+      "access": "read_only"
+     },
+     {
+      "workspace": "ws_sup",
+      "catalog": "cat_support",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_old",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     }
+    ],
+    "registry": [
+     {
+      "asset_id": "asset_0000000000000001",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_payroll"
+     },
+     {
+      "asset_id": "asset_0000000000000002",
+      "kind": "mcp_server",
+      "name": "github",
+      "namespace": "ns_tier1"
+     },
+     {
+      "asset_id": "asset_0000000000000003",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_tier1"
+     }
+    ],
+    "unregistered": "allow",
+    "chain": [],
+    "workspace": "ws_sup",
+    "servers": [
+     "github"
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": [],
+    "withheld": [
+     {
+      "key": "github",
+      "reason": "no_principal",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": null
+     }
+    ],
+    "unregistered": []
+   }
+  },
+  {
+   "request": {
+    "v": 3,
+    "op": "server_filter",
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_legacy",
+      "parent": "org_default",
+      "name": "Legacy"
+     },
+     {
+      "id": "ns_unassigned",
+      "parent": "cat_legacy",
+      "name": "Unassigned"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance",
+      "status": "active"
+     },
+     {
+      "id": "ws_sup",
+      "name": "Support",
+      "status": "active"
+     },
+     {
+      "id": "ws_old",
+      "name": "Old finance",
+      "status": "archived"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_legacy",
+      "access": "read_only"
+     },
+     {
+      "workspace": "ws_sup",
+      "catalog": "cat_support",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_old",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     }
+    ],
+    "registry": [
+     {
+      "asset_id": "asset_0000000000000001",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_payroll"
+     },
+     {
+      "asset_id": "asset_0000000000000002",
+      "kind": "mcp_server",
+      "name": "github",
+      "namespace": "ns_tier1"
+     },
+     {
+      "asset_id": "asset_0000000000000003",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_tier1"
+     }
+    ],
+    "unregistered": "allow",
+    "chain": [
+     {
+      "sub": "sup-agent",
+      "kind": "user",
+      "role": "operator",
+      "groups": [],
+      "grants": [
+       {
+        "scope": "cat_support",
+        "privilege": "read",
+        "via": null
+       }
+      ],
+      "memberships": [
+       {
+        "workspace": "ws_sup",
+        "ws_role": "user",
+        "via": null
+       }
+      ]
+     }
+    ],
+    "workspace": "ws_sup"
+   },
+   "expect": {
+    "ok": false,
+    "error": "missing_servers"
+   }
+  }
+ ]
+}

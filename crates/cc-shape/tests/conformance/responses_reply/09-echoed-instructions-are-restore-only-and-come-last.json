@@ -1,0 +1,52 @@
+{
+ "name": "echoed instructions are restore-only and come last",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "instructions": "Be brief.",
+   "output": [
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "ok"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "output",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "ok"
+  },
+  {
+   "path": [
+    "instructions"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "restore_only",
+   "text": "Be brief."
+  }
+ ]
+}

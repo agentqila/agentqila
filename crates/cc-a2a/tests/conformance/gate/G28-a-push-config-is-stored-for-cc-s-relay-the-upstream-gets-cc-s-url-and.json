@@ -1,0 +1,168 @@
+{
+ "name": "a push config is stored for CC's relay; the upstream gets CC's URL and token, the caller its own config back",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": [],
+   "push_allowed_hosts": [
+    ".hooks.example.com"
+   ],
+   "push_relay_url": "https://cc.example.com"
+  },
+  "push_enabled": true
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "CreateTaskPushNotificationConfig",
+     "params": {
+      "taskId": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+      "url": "https://A.hooks.example.com/cb?x=1",
+      "token": "caller-token-SECRET_ARG_MARKER_5c1e",
+      "authentication": {
+       "scheme": "Bearer",
+       "credentials": "caller-webhook-credential-SECRET_ARG_MARKER_5c1e"
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup",
+    "need": {
+     "tasks": [
+      "a2at_T1aaaaaaaaaaaaaaaaaaaa"
+     ],
+     "contexts": [],
+     "refs": []
+    }
+   }
+  },
+  {
+   "call": "push_config",
+   "args": [
+    {
+     "tasks": {
+      "a2at_T1aaaaaaaaaaaaaaaaaaaa": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_alice",
+        "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-task-1"
+      }
+     },
+     "configs": []
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "method": "CreateTaskPushNotificationConfig",
+     "params": {
+      "id": {
+       "$var": "CFG"
+      },
+      "taskId": "up-task-1",
+      "url": {
+       "$var": "RELAY"
+      },
+      "token": {
+       "$var": "CCTOKEN"
+      }
+     }
+    },
+    "store": {
+     "config_id": {
+      "$var": "CFG"
+     },
+     "task": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+     "url": "https://a.hooks.example.com/cb?x=1",
+     "token": "caller-token-SECRET_ARG_MARKER_5c1e",
+     "authentication": {
+      "scheme": "Bearer",
+      "credentials": "caller-webhook-credential-SECRET_ARG_MARKER_5c1e"
+     }
+    },
+    "upstream_config": {
+     "id": {
+      "$var": "CFG"
+     },
+     "url": {
+      "$var": "RELAY"
+     },
+     "token": {
+      "$var": "CCTOKEN"
+     }
+    }
+   }
+  },
+  {
+   "call": "server",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "id": "whatever",
+      "url": "https://cc.example.com/a2a-push/x",
+      "token": "t"
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "message": {
+     "result": {
+      "id": {
+       "$var": "CFG"
+      },
+      "taskId": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+      "url": "https://a.hooks.example.com/cb?x=1",
+      "authentication": {
+       "scheme": "Bearer"
+      },
+      "token": {
+       "$absent": true
+      }
+     }
+    }
+   },
+   "lacks": [
+    "SECRET_ARG_MARKER_5c1e",
+    "a2a-push"
+   ]
+  }
+ ]
+}

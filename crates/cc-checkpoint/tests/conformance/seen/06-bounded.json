@@ -1,0 +1,178 @@
+{
+ "name": "bounded",
+ "config": {
+  "max_conversations": 2,
+  "max_pieces": 3,
+  "max_instances": 8,
+  "enabled": true
+ },
+ "requests": [
+  {
+   "conv": "a",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "b",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "a",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1",
+     "y"
+    ],
+    [
+     "m2",
+     "y"
+    ],
+    [
+     "m3",
+     "y"
+    ],
+    [
+     "m4",
+     "y"
+    ],
+    [
+     "m5",
+     "y"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  }
+ ],
+ "out": [
+  {
+   "seen_before": [
+    false
+   ],
+   "decisions": [
+    true
+   ],
+   "new": 1,
+   "resent": 0,
+   "sizes": {
+    "a": 1,
+    "b": 0,
+    "c": 0
+   }
+  },
+  {
+   "seen_before": [
+    false
+   ],
+   "decisions": [
+    true
+   ],
+   "new": 1,
+   "resent": 0,
+   "sizes": {
+    "a": 1,
+    "b": 1,
+    "c": 0
+   }
+  },
+  {
+   "seen_before": [
+    false
+   ],
+   "decisions": [
+    true
+   ],
+   "new": 1,
+   "resent": 0,
+   "sizes": {
+    "a": 0,
+    "b": 1,
+    "c": 1
+   }
+  },
+  {
+   "seen_before": [
+    false
+   ],
+   "decisions": [
+    true
+   ],
+   "new": 1,
+   "resent": 0,
+   "sizes": {
+    "a": 1,
+    "b": 0,
+    "c": 1
+   }
+  },
+  {
+   "seen_before": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 5,
+   "resent": 1,
+   "sizes": {
+    "a": 1,
+    "b": 0,
+    "c": 3
+   }
+  }
+ ]
+}

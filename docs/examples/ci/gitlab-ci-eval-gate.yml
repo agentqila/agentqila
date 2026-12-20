@@ -1,0 +1,38 @@
+# Block a merge request that makes your prompt, model or agent worse (docs/eval.md "Regression gate").
+# The baseline is pinned in evals/baseline-pin.json, committed to the repository: CI needs no database.
+# Exit codes of the gate: 0 pass, 1 regressed, 2 invalid input or not comparable, 3 a run was capped, 4 too few items.
+# A judge key, when used, is a masked CI/CD variable (JUDGE_API_KEY) named with --judge-key-env; it is never printed.
+eval-gate:
+  stage: test
+  image: python:3.12
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    PYTHONPATH: $CI_PROJECT_DIR
+  before_script:
+    - pip install agentqila pyyaml
+  script:
+    - |
+      agentqila eval run \
+        --dataset evals/golden.jsonl \
+        --target evals.target:answer \
+        --target-label "$CI_COMMIT_REF_NAME@$CI_COMMIT_SHORT_SHA" \
+        --metrics tool_call_correctness,trajectory_match,step_efficiency \
+        --report-json eval-report.json
+    - |
+      agentqila eval gate \
+        --dataset golden \
+        --baseline pinned \
+        --baseline-file evals/baseline-pin.json \
+        --candidate eval-report.json \
+        --policy evals/gate-policy.yml \
+        --out-json eval-gate.json \
+        --out-junit eval-gate-junit.xml \
+        --out-markdown eval-gate.md
+  after_script:
+    - if [ -f eval-gate.md ]; then cat eval-gate.md; fi
+  artifacts:
+    when: always
+    paths: [eval-report.json, eval-gate.json, eval-gate-junit.xml, eval-gate.md]
+    reports:
+      junit: eval-gate-junit.xml

@@ -1,0 +1,111 @@
+{
+ "name": "anthropic tool_use input nested values in key order",
+ "op": "slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "t",
+       "name": "Edit",
+       "input": {
+        "edits": [
+         {
+          "new": "b",
+          "old": "a"
+         },
+         {
+          "new": "",
+          "old": "c"
+         }
+        ],
+        "path": "x.py",
+        "replace_all": false
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "input",
+    "edits",
+    0,
+    "new"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "b"
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "input",
+    "edits",
+    0,
+    "old"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "a"
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "input",
+    "edits",
+    1,
+    "old"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "c"
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "input",
+    "path"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "x.py"
+  }
+ ]
+}

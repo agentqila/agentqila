@@ -1,0 +1,29 @@
+{
+ "name": "size-exhausted",
+ "why": "a blocking budget spent to its limit grants 0: the host refuses budget_exhausted",
+ "op": "lease_size",
+ "in": {
+  "workspace": "ws_a",
+  "period": "2026-10",
+  "limit_micros": 10000000,
+  "warn_pct": 75,
+  "enforce": "block",
+  "spent_micros": 10000000,
+  "reserved_micros": 600000
+ },
+ "out": {
+  "ok": true,
+  "reason": "budget_exhausted",
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 0,
+   "spent_snapshot_micros": 10600000,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "block",
+   "exhausted": true
+  }
+ },
+ "exact": true
+}

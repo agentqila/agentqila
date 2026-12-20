@@ -1,0 +1,285 @@
+{
+  "cases": [
+    {
+      "identity": null,
+      "name": "skipped (count_tokens)",
+      "out": [
+        {
+          "action": "skipped",
+          "component": "budget",
+          "detail": {
+            "reason": null
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "skipped",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"skipped\",\"reason\":null},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "passed, no budget",
+      "out": [
+        {
+          "action": "passed",
+          "component": "budget",
+          "detail": {
+            "reason": "no_budget"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "limit_usd": 0.0,
+            "pct": null,
+            "period": "2026-10",
+            "reason": "no_budget",
+            "spent_usd": 0.0,
+            "stale_s": null,
+            "workspace": "ws_fin"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "passed, within",
+      "out": [
+        {
+          "action": "passed",
+          "component": "budget",
+          "detail": {
+            "reason": "within"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "pct": 10,
+            "reason": "within",
+            "spent_usd": 1.0
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"within\"},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "warned, warning",
+      "out": [
+        {
+          "action": "warned",
+          "component": "budget",
+          "detail": {
+            "reason": "budget_warning"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "pct": 85,
+            "reason": "budget_warning"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"warned\",\"reason\":\"budget_warning\"},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "warned, exceeded",
+      "out": [
+        {
+          "action": "warned",
+          "component": "budget",
+          "detail": {
+            "reason": "budget_exceeded"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "pct": 120,
+            "reason": "budget_exceeded"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"warned\",\"reason\":\"budget_exceeded\"},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "warned, unknown",
+      "out": [
+        {
+          "action": "warned",
+          "component": "budget",
+          "detail": {
+            "reason": "budget_unknown"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "reason": "budget_unknown"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"warned\",\"reason\":\"budget_unknown\"},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "blocked, exhausted",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "budget",
+          "detail": {
+            "reason": "budget_exhausted"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "pct": 101,
+            "reason": "budget_exhausted"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"blocked\",\"reason\":\"budget_exhausted\"},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "blocked, unavailable",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "budget",
+          "detail": {
+            "reason": "budget_unavailable"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "reason": "budget_unavailable"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"blocked\",\"reason\":\"budget_unavailable\"},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "error",
+      "out": [
+        {
+          "action": "error",
+          "component": "budget",
+          "detail": {
+            "reason": "within"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "error",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "reason": "within"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"error\",\"reason\":\"within\"},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "reason not a string",
+      "out": [
+        {
+          "action": "warned",
+          "component": "budget",
+          "detail": {
+            "reason": null
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "reason": 5
+          }
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"warned\",\"reason\":null},\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    }
+  ],
+  "name": "steps_03_budget",
+  "note": "expected `out` generated from the Python gateway_upstream.decision_steps (before its move to Rust); `summary` is decision_summary(out)",
+  "op": "decision_steps"
+}

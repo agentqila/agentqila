@@ -1,0 +1,16 @@
+{
+ "name": "guard: unhealthy and old: check first",
+ "op": "freshness",
+ "in": {
+  "built": true,
+  "listener_healthy": false,
+  "invalidated": false,
+  "confirm_age_s": 9.0,
+  "check": "none",
+  "fail_open": true
+ },
+ "out": {
+  "action": "check",
+  "stale": false
+ }
+}

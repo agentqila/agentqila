@@ -1,0 +1,73 @@
+{
+ "name": "a message: output_text and refusal, in order; annotations are not text",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "id": "resp_1",
+   "object": "response",
+   "output": [
+    {
+     "type": "message",
+     "id": "msg_1",
+     "role": "assistant",
+     "status": "completed",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "Hello",
+       "annotations": [
+        {
+         "type": "url_citation",
+         "url": "https://x",
+         "title": "t",
+         "start_index": 0,
+         "end_index": 5
+        }
+       ],
+       "logprobs": []
+      },
+      {
+       "type": "refusal",
+       "refusal": "Not that."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "output",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Hello"
+  },
+  {
+   "path": [
+    "output",
+    0,
+    "content",
+    1,
+    "refusal"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Not that."
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "id": "e06",
+ "name": "personal project",
+ "family": "anthropic",
+ "route": "/v1/messages",
+ "headers": [
+  [
+   "anthropic-version",
+   "2023-06-01"
+  ],
+  [
+   "X-CC-Project",
+   "prj_personal_fin"
+  ]
+ ],
+ "request": {
+  "model": "claude-sonnet-4-5",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:e06] Summarise the release notes."
+   }
+  ],
+  "max_tokens": 1024
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": {
+   "id": "msg_0000000000000029",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-sonnet-4-5-20250929",
+   "content": [
+    {
+     "type": "text",
+     "text": "ok"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 120,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 30
+   }
+  }
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "[corpus:e06] Summarise the release notes."
+    }
+   ],
+   "max_tokens": 1024
+  },
+  "client_reply": {
+   "status": 200,
+   "body": {
+    "id": "msg_0000000000000029",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-4-5-20250929",
+    "content": [
+     {
+      "type": "text",
+      "text": "ok"
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 120,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "output_tokens": 30
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": null
+ }
+}

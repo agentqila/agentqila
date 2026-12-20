@@ -1,0 +1,57 @@
+{
+ "name": "a function response answering a Task call is an agent result",
+ "op": "slots",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "contents": [
+    {
+     "role": "model",
+     "parts": [
+      {
+       "functionCall": {
+        "id": "t1",
+        "name": "Task",
+        "args": {}
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "functionResponse": {
+        "id": "t1",
+        "name": "Task",
+        "response": {
+         "result": "done"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "contents",
+    1,
+    "parts",
+    0,
+    "functionResponse",
+    "response",
+    "result"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "agent",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "done"
+  }
+ ]
+}

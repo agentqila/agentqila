@@ -1,0 +1,38 @@
+{
+ "name": "anthropic empty user text block is still read (unchanged behaviour)",
+ "op": "moderation_pieces",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": ""
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "name": "a request without A2A-Version is version-not-supported",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    },
+    {}
+   ],
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32009,
+      "data": [
+       {
+        "reason": "version_not_supported"
+       }
+      ]
+     }
+    },
+    "records": [
+     {
+      "phase": "a2a_call",
+      "key": "a2a__a2a_0123456789abcdef",
+      "reason": "version_not_supported",
+      "outcome": "refused"
+     }
+    ]
+   }
+  }
+ ]
+}

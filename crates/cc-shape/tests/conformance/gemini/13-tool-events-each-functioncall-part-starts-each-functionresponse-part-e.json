@@ -1,0 +1,110 @@
+{
+ "name": "tool events: each functionCall part starts, each functionResponse part ends (never an error)",
+ "op": "tool_events",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "systemInstruction": {
+    "parts": [
+     {
+      "text": "You answer briefly."
+     }
+    ]
+   },
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "What is the weather in Oslo?"
+      },
+      {
+       "inlineData": {
+        "mimeType": "image/png",
+        "data": "AAAA"
+       }
+      }
+     ]
+    },
+    {
+     "role": "model",
+     "parts": [
+      {
+       "text": "Let me look."
+      },
+      {
+       "functionCall": {
+        "id": "c1",
+        "name": "get_weather",
+        "args": {
+         "city": "Oslo",
+         "units": "metric",
+         "n": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "functionResponse": {
+        "id": "c1",
+        "name": "get_weather",
+        "response": {
+         "output": "12 degrees and cloudy"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "model",
+     "parts": [
+      {
+       "text": "It is 12 degrees."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "thanks, and tomorrow?"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "functionDeclarations": [
+      {
+       "name": "get_weather",
+       "description": "Weather for a city."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 1,
+   "id": "c1",
+   "name": "get_weather",
+   "input": {
+    "city": "Oslo",
+    "units": "metric",
+    "n": 3
+   }
+  },
+  {
+   "kind": "result",
+   "message": 2,
+   "id": "c1",
+   "is_error": false
+  }
+ ]
+}

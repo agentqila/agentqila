@@ -1,0 +1,545 @@
+{
+ "id": "r06",
+ "name": "responses vault restore, stream",
+ "family": "openai_responses",
+ "route": "/v1/responses",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "input": "[corpus:r06] mail alice@example.com the logs",
+  "stream": true
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": [
+   {
+    "event": "response.created",
+    "data": {
+     "type": "response.created",
+     "sequence_number": 0,
+     "response": {
+      "id": "resp_000000000000000000000062",
+      "object": "response",
+      "created_at": 1767225600,
+      "model": "gpt-4o-mini-2024-07-18",
+      "output": [],
+      "parallel_tool_calls": true,
+      "previous_response_id": null,
+      "store": true,
+      "temperature": 1.0,
+      "tool_choice": "auto",
+      "tools": [],
+      "top_p": 1.0,
+      "truncation": "disabled",
+      "error": null,
+      "incomplete_details": null,
+      "metadata": {},
+      "status": "in_progress",
+      "usage": null
+     }
+    }
+   },
+   {
+    "event": "response.in_progress",
+    "data": {
+     "type": "response.in_progress",
+     "sequence_number": 1,
+     "response": {
+      "id": "resp_000000000000000000000062",
+      "object": "response",
+      "created_at": 1767225600,
+      "model": "gpt-4o-mini-2024-07-18",
+      "output": [],
+      "parallel_tool_calls": true,
+      "previous_response_id": null,
+      "store": true,
+      "temperature": 1.0,
+      "tool_choice": "auto",
+      "tools": [],
+      "top_p": 1.0,
+      "truncation": "disabled",
+      "error": null,
+      "incomplete_details": null,
+      "metadata": {},
+      "status": "in_progress",
+      "usage": null
+     }
+    }
+   },
+   {
+    "event": "response.output_item.added",
+    "data": {
+     "type": "response.output_item.added",
+     "sequence_number": 2,
+     "output_index": 0,
+     "item": {
+      "type": "message",
+      "id": "msg_0000000000000063",
+      "status": "in_progress",
+      "role": "assistant",
+      "content": []
+     }
+    }
+   },
+   {
+    "event": "response.content_part.added",
+    "data": {
+     "type": "response.content_part.added",
+     "sequence_number": 3,
+     "item_id": "msg_0000000000000063",
+     "output_index": 0,
+     "content_index": 0,
+     "part": {
+      "type": "output_text",
+      "text": "",
+      "annotations": [],
+      "logprobs": []
+     }
+    }
+   },
+   {
+    "event": "response.output_text.delta",
+    "data": {
+     "type": "response.output_text.delta",
+     "sequence_number": 4,
+     "item_id": "msg_0000000000000063",
+     "output_index": 0,
+     "content_index": 0,
+     "delta": "[corpus:r",
+     "logprobs": [],
+     "obfuscation": "ob00"
+    }
+   },
+   {
+    "event": "response.output_text.delta",
+    "data": {
+     "type": "response.output_text.delta",
+     "sequence_number": 5,
+     "item_id": "msg_0000000000000063",
+     "output_index": 0,
+     "content_index": 0,
+     "delta": "06] mail ",
+     "logprobs": [],
+     "obfuscation": "ob01"
+    }
+   },
+   {
+    "event": "response.output_text.delta",
+    "data": {
+     "type": "response.output_text.delta",
+     "sequence_number": 6,
+     "item_id": "msg_0000000000000063",
+     "output_index": 0,
+     "content_index": 0,
+     "delta": "gvsxa@jko",
+     "logprobs": [],
+     "obfuscation": "ob02"
+    }
+   },
+   {
+    "event": "response.output_text.delta",
+    "data": {
+     "type": "response.output_text.delta",
+     "sequence_number": 7,
+     "item_id": "msg_0000000000000063",
+     "output_index": 0,
+     "content_index": 0,
+     "delta": "dxgf.tii ",
+     "logprobs": [],
+     "obfuscation": "ob03"
+    }
+   },
+   {
+    "event": "response.output_text.delta",
+    "data": {
+     "type": "response.output_text.delta",
+     "sequence_number": 8,
+     "item_id": "msg_0000000000000063",
+     "output_index": 0,
+     "content_index": 0,
+     "delta": "the logs",
+     "logprobs": [],
+     "obfuscation": "ob04"
+    }
+   },
+   {
+    "event": "response.output_text.done",
+    "data": {
+     "type": "response.output_text.done",
+     "sequence_number": 9,
+     "item_id": "msg_0000000000000063",
+     "output_index": 0,
+     "content_index": 0,
+     "text": "[corpus:r06] mail gvsxa@jkodxgf.tii the logs",
+     "logprobs": []
+    }
+   },
+   {
+    "event": "response.content_part.done",
+    "data": {
+     "type": "response.content_part.done",
+     "sequence_number": 10,
+     "item_id": "msg_0000000000000063",
+     "output_index": 0,
+     "content_index": 0,
+     "part": {
+      "type": "output_text",
+      "text": "[corpus:r06] mail gvsxa@jkodxgf.tii the logs",
+      "annotations": [],
+      "logprobs": []
+     }
+    }
+   },
+   {
+    "event": "response.output_item.done",
+    "data": {
+     "type": "response.output_item.done",
+     "sequence_number": 11,
+     "output_index": 0,
+     "item": {
+      "type": "message",
+      "id": "msg_0000000000000063",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "[corpus:r06] mail gvsxa@jkodxgf.tii the logs",
+        "annotations": [],
+        "logprobs": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "response.completed",
+    "data": {
+     "type": "response.completed",
+     "sequence_number": 12,
+     "response": {
+      "id": "resp_000000000000000000000062",
+      "object": "response",
+      "created_at": 1767225600,
+      "model": "gpt-4o-mini-2024-07-18",
+      "output": [
+       {
+        "type": "message",
+        "id": "msg_0000000000000063",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+         {
+          "type": "output_text",
+          "text": "[corpus:r06] mail gvsxa@jkodxgf.tii the logs",
+          "annotations": [],
+          "logprobs": []
+         }
+        ]
+       }
+      ],
+      "parallel_tool_calls": true,
+      "previous_response_id": null,
+      "store": true,
+      "temperature": 1.0,
+      "tool_choice": "auto",
+      "tools": [],
+      "top_p": 1.0,
+      "truncation": "disabled",
+      "error": null,
+      "incomplete_details": null,
+      "metadata": {},
+      "status": "completed",
+      "usage": {
+       "input_tokens": 120,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 30,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 150
+      }
+     }
+    }
+   }
+  ]
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "gpt-4o-mini",
+   "input": "[corpus:r06] mail gvsxa@jkodxgf.tii the logs",
+   "stream": true
+  },
+  "client_reply": {
+   "status": 200,
+   "body": [
+    {
+     "event": "response.created",
+     "data": {
+      "type": "response.created",
+      "sequence_number": 0,
+      "response": {
+       "id": "resp_000000000000000000000062",
+       "object": "response",
+       "status": "in_progress",
+       "created_at": 1767225600,
+       "error": null,
+       "incomplete_details": null,
+       "metadata": {},
+       "model": "gpt-4o-mini-2024-07-18",
+       "output": [],
+       "parallel_tool_calls": true,
+       "previous_response_id": null,
+       "store": true,
+       "temperature": 1.0,
+       "tool_choice": "auto",
+       "tools": [],
+       "top_p": 1.0,
+       "truncation": "disabled",
+       "usage": null
+      }
+     }
+    },
+    {
+     "event": "response.in_progress",
+     "data": {
+      "type": "response.in_progress",
+      "sequence_number": 1,
+      "response": {
+       "id": "resp_000000000000000000000062",
+       "object": "response",
+       "status": "in_progress",
+       "created_at": 1767225600,
+       "error": null,
+       "incomplete_details": null,
+       "metadata": {},
+       "model": "gpt-4o-mini-2024-07-18",
+       "output": [],
+       "parallel_tool_calls": true,
+       "previous_response_id": null,
+       "store": true,
+       "temperature": 1.0,
+       "tool_choice": "auto",
+       "tools": [],
+       "top_p": 1.0,
+       "truncation": "disabled",
+       "usage": null
+      }
+     }
+    },
+    {
+     "event": "response.output_item.added",
+     "data": {
+      "type": "response.output_item.added",
+      "sequence_number": 2,
+      "output_index": 0,
+      "item": {
+       "type": "message",
+       "id": "msg_0000000000000063",
+       "status": "in_progress",
+       "content": [],
+       "role": "assistant"
+      }
+     }
+    },
+    {
+     "event": "response.content_part.added",
+     "data": {
+      "type": "response.content_part.added",
+      "sequence_number": 3,
+      "item_id": "msg_0000000000000063",
+      "output_index": 0,
+      "content_index": 0,
+      "part": {
+       "type": "output_text",
+       "text": "",
+       "annotations": []
+      }
+     }
+    },
+    {
+     "event": "response.output_text.delta",
+     "data": {
+      "type": "response.output_text.delta",
+      "sequence_number": 4,
+      "item_id": "msg_0000000000000063",
+      "output_index": 0,
+      "content_index": 0,
+      "delta": "[corpus:r06] mail alice@example.com the logs",
+      "logprobs": []
+     }
+    },
+    {
+     "event": "response.output_text.done",
+     "data": {
+      "type": "response.output_text.done",
+      "sequence_number": 5,
+      "item_id": "msg_0000000000000063",
+      "output_index": 0,
+      "content_index": 0,
+      "text": "[corpus:r06] mail alice@example.com the logs",
+      "logprobs": []
+     }
+    },
+    {
+     "event": "response.content_part.done",
+     "data": {
+      "type": "response.content_part.done",
+      "sequence_number": 6,
+      "item_id": "msg_0000000000000063",
+      "output_index": 0,
+      "content_index": 0,
+      "part": {
+       "type": "output_text",
+       "text": "[corpus:r06] mail alice@example.com the logs",
+       "annotations": []
+      }
+     }
+    },
+    {
+     "event": "response.output_item.done",
+     "data": {
+      "type": "response.output_item.done",
+      "sequence_number": 7,
+      "output_index": 0,
+      "item": {
+       "type": "message",
+       "id": "msg_0000000000000063",
+       "status": "completed",
+       "content": [
+        {
+         "type": "output_text",
+         "text": "[corpus:r06] mail alice@example.com the logs",
+         "annotations": []
+        }
+       ],
+       "role": "assistant"
+      }
+     }
+    },
+    {
+     "event": "response.completed",
+     "data": {
+      "type": "response.completed",
+      "sequence_number": 8,
+      "response": {
+       "id": "resp_000000000000000000000062",
+       "object": "response",
+       "status": "completed",
+       "created_at": 1767225600,
+       "error": null,
+       "incomplete_details": null,
+       "metadata": {},
+       "model": "gpt-4o-mini-2024-07-18",
+       "output": [
+        {
+         "type": "message",
+         "id": "msg_0000000000000063",
+         "status": "completed",
+         "content": [
+          {
+           "type": "output_text",
+           "text": "[corpus:r06] mail alice@example.com the logs",
+           "annotations": []
+          }
+         ],
+         "role": "assistant"
+        }
+       ],
+       "parallel_tool_calls": true,
+       "previous_response_id": null,
+       "store": true,
+       "temperature": 1.0,
+       "tool_choice": "auto",
+       "tools": [],
+       "top_p": 1.0,
+       "truncation": "disabled",
+       "usage": {
+        "input_tokens": 120,
+        "input_tokens_details": {
+         "cached_tokens": 0
+        },
+        "output_tokens": 30,
+        "output_tokens_details": {
+         "reasoning_tokens": 0
+        },
+        "total_tokens": 150
+       }
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "responses_store",
+    "applied"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "applied"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "applied"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": null
+ }
+}

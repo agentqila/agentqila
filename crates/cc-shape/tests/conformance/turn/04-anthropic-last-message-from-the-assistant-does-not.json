@@ -1,0 +1,20 @@
+{
+ "name": "anthropic: last message from the assistant does not",
+ "op": "starts_turn",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": "a"
+    },
+    {
+     "role": "assistant",
+     "content": "b"
+    }
+   ]
+  }
+ },
+ "out": false
+}

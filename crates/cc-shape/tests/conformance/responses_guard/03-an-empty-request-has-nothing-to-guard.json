@@ -1,0 +1,11 @@
+{
+ "name": "an empty request has nothing to guard",
+ "op": "guard_pieces",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "gpt-5"
+  }
+ },
+ "out": []
+}

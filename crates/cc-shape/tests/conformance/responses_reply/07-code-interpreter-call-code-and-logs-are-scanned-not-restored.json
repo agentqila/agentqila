@@ -1,0 +1,59 @@
+{
+ "name": "code_interpreter_call: code and logs are scanned, not restored",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "output": [
+    {
+     "type": "code_interpreter_call",
+     "id": "ci_1",
+     "container_id": "c",
+     "code": "print(2)",
+     "outputs": [
+      {
+       "type": "logs",
+       "logs": "2"
+      },
+      {
+       "type": "image",
+       "url": "https://x/i.png"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "output",
+    0,
+    "code"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_no_restore",
+   "text": "print(2)"
+  },
+  {
+   "path": [
+    "output",
+    0,
+    "outputs",
+    0,
+    "logs"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_no_restore",
+   "text": "2"
+  }
+ ]
+}

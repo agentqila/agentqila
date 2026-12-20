@@ -1,0 +1,3 @@
+# The golden recording's moderation lexicon (tests/embedded_golden.py): benign markers, added to the built-in lexicon.
+weapons	cc-golden-warn-marker
+sexual_minors	cc-golden-floor-marker

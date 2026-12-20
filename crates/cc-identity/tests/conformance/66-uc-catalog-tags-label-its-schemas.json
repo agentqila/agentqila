@@ -1,0 +1,100 @@
+{
+ "name": "a catalog's tags become labels on each of its schemas in the request, never on the catalog's name",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [],
+    "tags": [
+     {
+      "key": "PII"
+     },
+     {
+      "key": "class",
+      "value": "Gold"
+     }
+    ]
+   },
+   {
+    "full_name": "main.a",
+    "type": "schema",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.b",
+    "type": "schema",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.a.t",
+    "type": "table",
+    "owner": null,
+    "grants": [],
+    "tags": [
+     {
+      "key": "x"
+     }
+    ]
+   },
+   {
+    "full_name": "other",
+    "type": "catalog",
+    "owner": null,
+    "grants": [],
+    "tags": [
+     {
+      "key": "pii"
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [],
+  "unmatched": [],
+  "labels": [
+   {
+    "full_name": "main.a",
+    "label": "class"
+   },
+   {
+    "full_name": "main.a",
+    "label": "class=gold"
+   },
+   {
+    "full_name": "main.a",
+    "label": "pii"
+   },
+   {
+    "full_name": "main.a.t",
+    "label": "x"
+   },
+   {
+    "full_name": "main.b",
+    "label": "class"
+   },
+   {
+    "full_name": "main.b",
+    "label": "class=gold"
+   },
+   {
+    "full_name": "main.b",
+    "label": "pii"
+   }
+  ]
+ }
+}

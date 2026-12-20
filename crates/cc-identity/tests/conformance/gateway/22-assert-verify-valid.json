@@ -1,0 +1,81 @@
+{
+ "name": "a well-signed assertion within 60 s for the presented gateway is valid and returns its claims",
+ "op": "gateway_assert_verify",
+ "in": {
+  "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ._osA7NRVwNA0PbtNL_8oUZMk9b-OywuN_BllK5AiIes",
+  "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+  "gw": "gw_0123456789abcdef",
+  "now": 1700000000
+ },
+ "out": {
+  "ok": true,
+  "valid": true,
+  "claims": {
+   "gw": "gw_0123456789abcdef",
+   "sub": "pr_alice",
+   "ws": "ws_eng",
+   "iat": 1700000000,
+   "nonce": "AAECAwQFBgcICQoLDA0ODw"
+  }
+ },
+ "also": [
+  {
+   "in": {
+    "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ._osA7NRVwNA0PbtNL_8oUZMk9b-OywuN_BllK5AiIes",
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "gw": "gw_0123456789abcdef",
+    "now": 1700000000,
+    "ws": "ws_eng"
+   },
+   "out": {
+    "ok": true,
+    "valid": true,
+    "claims": {
+     "gw": "gw_0123456789abcdef",
+     "sub": "pr_alice",
+     "ws": "ws_eng",
+     "iat": 1700000000,
+     "nonce": "AAECAwQFBgcICQoLDA0ODw"
+    }
+   }
+  },
+  {
+   "in": {
+    "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ._osA7NRVwNA0PbtNL_8oUZMk9b-OywuN_BllK5AiIes",
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "gw": "gw_0123456789abcdef",
+    "now": 1700000060
+   },
+   "out": {
+    "ok": true,
+    "valid": true,
+    "claims": {
+     "gw": "gw_0123456789abcdef",
+     "sub": "pr_alice",
+     "ws": "ws_eng",
+     "iat": 1700000000,
+     "nonce": "AAECAwQFBgcICQoLDA0ODw"
+    }
+   }
+  },
+  {
+   "in": {
+    "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ._osA7NRVwNA0PbtNL_8oUZMk9b-OywuN_BllK5AiIes",
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "gw": "gw_0123456789abcdef",
+    "now": 1699999940
+   },
+   "out": {
+    "ok": true,
+    "valid": true,
+    "claims": {
+     "gw": "gw_0123456789abcdef",
+     "sub": "pr_alice",
+     "ws": "ws_eng",
+     "iat": 1700000000,
+     "nonce": "AAECAwQFBgcICQoLDA0ODw"
+    }
+   }
+  }
+ ]
+}

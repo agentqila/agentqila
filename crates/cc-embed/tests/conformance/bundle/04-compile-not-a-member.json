@@ -1,0 +1,395 @@
+{
+ "name": "compile-not-a-member",
+ "why": "the runtime principal asks for a workspace it is not a member of",
+ "op": "bundle_compile",
+ "in": {
+  "workspace": "ws_zz_other",
+  "org": "org_default",
+  "chain": [
+   {
+    "sub": "sp_app",
+    "kind": "service_principal",
+    "role": "operator",
+    "grants": [
+     {
+      "scope": "ns_eng",
+      "privilege": "read"
+     },
+     {
+      "scope": "ns_data",
+      "privilege": "read"
+     }
+    ],
+    "memberships": [
+     {
+      "workspace": "ws_a"
+     }
+    ]
+   }
+  ],
+  "issue": {
+   "iss": "inst_main",
+   "aud": [
+    "tok_sp_app"
+   ],
+   "credential_id": "tok_sp_app",
+   "iat": 1793000000,
+   "policy_version": 7,
+   "auth_epoch": 3
+  },
+  "workspace_facts": {
+   "catalog": {
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Default org"
+     },
+     {
+      "id": "cat_eng",
+      "parent": "org_default",
+      "name": "Engineering"
+     },
+     {
+      "id": "ns_eng",
+      "parent": "cat_eng",
+      "name": "Eng"
+     },
+     {
+      "id": "ns_ops",
+      "parent": "cat_eng",
+      "name": "Ops"
+     },
+     {
+      "id": "ns_data",
+      "parent": "cat_eng",
+      "name": "Data"
+     },
+     {
+      "id": "cat_zz_other",
+      "parent": "org_default",
+      "name": "ZZ_OTHER catalog"
+     },
+     {
+      "id": "ns_zz_other",
+      "parent": "cat_zz_other",
+      "name": "ZZ_OTHER namespace"
+     }
+    ],
+    "workspaces": {
+     "workspaces": [
+      {
+       "id": "ws_a",
+       "name": "Alpha"
+      },
+      {
+       "id": "ws_zz_other",
+       "name": "ZZ_OTHER workspace"
+      },
+      {
+       "id": "ws_old",
+       "name": "Old",
+       "status": "archived"
+      }
+     ],
+     "bindings": [
+      {
+       "workspace": "ws_a",
+       "catalog": "cat_eng"
+      },
+      {
+       "workspace": "ws_zz_other",
+       "catalog": "cat_zz_other"
+      }
+     ]
+    },
+    "tools": {
+     "registry": [
+      {
+       "asset_id": "asset_search",
+       "kind": "tool",
+       "name": "search",
+       "namespace": "ns_eng"
+      },
+      {
+       "asset_id": "asset_deploy",
+       "kind": "tool",
+       "name": "deploy",
+       "namespace": "ns_ops"
+      },
+      {
+       "asset_id": "asset_query",
+       "kind": "tool",
+       "name": "query",
+       "namespace": "ns_data"
+      },
+      {
+       "asset_id": "asset_github",
+       "kind": "mcp_server",
+       "name": "github",
+       "namespace": "ns_eng"
+      },
+      {
+       "asset_id": "asset_zz_other_tool",
+       "kind": "tool",
+       "name": "ZZ_OTHER_secret_tool",
+       "namespace": "ns_zz_other"
+      },
+      {
+       "asset_id": "asset_zz_other_srv",
+       "kind": "mcp_server",
+       "name": "ZZ_OTHER_srv",
+       "namespace": "ns_zz_other"
+      }
+     ],
+     "unregistered": "allow"
+    },
+    "projects": {
+     "projects": [
+      {
+       "id": "prj_alpha",
+       "workspace": "ws_a",
+       "name": "Alpha",
+       "kind": "team",
+       "members": [
+        "alice",
+        "sp_app"
+       ]
+      },
+      {
+       "id": "prj_ops",
+       "workspace": "ws_a",
+       "name": "Ops",
+       "kind": "team",
+       "members": [
+        "alice"
+       ]
+      },
+      {
+       "id": "prj_old",
+       "workspace": "ws_a",
+       "name": "Old",
+       "kind": "team",
+       "status": "archived",
+       "members": [
+        "alice",
+        "sp_app"
+       ]
+      },
+      {
+       "id": "prj_alice_home",
+       "workspace": "ws_a",
+       "name": "Alice",
+       "kind": "personal",
+       "owner": "alice"
+      },
+      {
+       "id": "prj_sp_app_home",
+       "workspace": "ws_a",
+       "name": "App",
+       "kind": "personal",
+       "owner": "sp_app"
+      },
+      {
+       "id": "prj_bob_home",
+       "workspace": "ws_a",
+       "name": "Bob",
+       "kind": "personal",
+       "owner": "bob"
+      },
+      {
+       "id": "prj_zz_other",
+       "workspace": "ws_zz_other",
+       "name": "ZZ_OTHER project",
+       "kind": "team",
+       "members": [
+        "alice",
+        "sp_app"
+       ]
+      }
+     ]
+    }
+   },
+   "rules": [
+    {
+     "level": "workspace",
+     "scope": "ws_a",
+     "rule": {
+      "id": "ws-guard",
+      "name": "Alpha over $5",
+      "on": "before_request",
+      "scope": "session",
+      "when": {
+       "all": [
+        {
+         "metric": "session.cost_usd",
+         "op": ">",
+         "value": 5
+        }
+       ]
+      },
+      "then": [
+       {
+        "action": "warn"
+       }
+      ]
+     }
+    },
+    {
+     "level": "install",
+     "rule": {
+      "id": "spend-warn",
+      "name": "Session over $1",
+      "on": "before_request",
+      "scope": "session",
+      "when": {
+       "all": [
+        {
+         "metric": "session.cost_usd",
+         "op": ">",
+         "value": 1
+        }
+       ]
+      },
+      "then": [
+       {
+        "action": "warn"
+       }
+      ]
+     }
+    },
+    {
+     "level": "org",
+     "scope": "org_default",
+     "rule": {
+      "id": "spend-warn",
+      "name": "Session over $2.50",
+      "on": "before_request",
+      "scope": "session",
+      "when": {
+       "all": [
+        {
+         "metric": "session.cost_usd",
+         "op": ">",
+         "value": 2.5
+        }
+       ]
+      },
+      "then": [
+       {
+        "action": "warn"
+       }
+      ]
+     }
+    },
+    {
+     "level": "org",
+     "scope": "org_zz_other",
+     "rule": {
+      "id": "ZZ_OTHER_org_rule",
+      "name": "ZZ_OTHER org",
+      "on": "before_request",
+      "scope": "session",
+      "when": {
+       "all": [
+        {
+         "metric": "session.cost_usd",
+         "op": ">",
+         "value": 9
+        }
+       ]
+      },
+      "then": [
+       {
+        "action": "warn"
+       }
+      ]
+     }
+    },
+    {
+     "level": "workspace",
+     "scope": "ws_zz_other",
+     "rule": {
+      "id": "ZZ_OTHER_ws_rule",
+      "name": "ZZ_OTHER ws",
+      "on": "before_request",
+      "scope": "session",
+      "when": {
+       "all": [
+        {
+         "metric": "session.cost_usd",
+         "op": ">",
+         "value": 7
+        }
+       ]
+      },
+      "then": [
+       {
+        "action": "warn"
+       }
+      ]
+     }
+    }
+   ],
+   "budgets": [
+    {
+     "workspace": "ws_a",
+     "limit_usd": "10.00",
+     "warn_pct": 75,
+     "enforce": "block"
+    },
+    {
+     "workspace": "ws_zz_other",
+     "limit_usd": "99.00"
+    }
+   ],
+   "settings": {
+    "install": {
+     "proxy_urls": [
+      "https://cc.example.internal"
+     ]
+    },
+    "workspaces": [
+     {
+      "workspace": "ws_a",
+      "placement": "proxy_or_embedded",
+      "ttl_s": 90,
+      "compression_level": 2,
+      "guard_fail": "closed",
+      "vault": {
+       "enabled": true,
+       "types": [
+        "email",
+        "phone"
+       ]
+      },
+      "redact_pii": true,
+      "on_secrets": "block",
+      "decision_summary_stored": true
+     },
+     {
+      "workspace": "ws_zz_other",
+      "placement": "proxy_or_embedded",
+      "ttl_s": 300,
+      "vault": {
+       "types": [
+        "zz_other_type"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "out": {
+  "ok": false,
+  "refuse": "workspace_not_permitted",
+  "status": 403
+ },
+ "exact": true,
+ "absent": [
+  "zz_other",
+  "org_zz_other",
+  "99.00",
+  "ZZ_OTHER"
+ ]
+}

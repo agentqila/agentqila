@@ -1,0 +1,12 @@
+{
+ "name": "no input at all",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "gpt-5",
+   "previous_response_id": "resp_1"
+  }
+ },
+ "out": []
+}

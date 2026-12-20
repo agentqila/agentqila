@@ -1,0 +1,54 @@
+{
+ "name": "one membership per workspace, the highest role, via the lowest group id",
+ "request": {
+  "v": 1,
+  "op": "mapped_memberships",
+  "groups": [
+   "grp-c",
+   "grp-b",
+   "grp-a"
+  ],
+  "mappings": [
+   {
+    "group": "grp-b",
+    "workspace": "ws_fin",
+    "ws_role": "user"
+   },
+   {
+    "group": "grp-c",
+    "workspace": "ws_fin",
+    "ws_role": "admin"
+   },
+   {
+    "group": "grp-a",
+    "workspace": "ws_fin",
+    "ws_role": "admin"
+   },
+   {
+    "group": "grp-a",
+    "workspace": "ws_eng",
+    "ws_role": "user"
+   },
+   {
+    "group": "grp-z",
+    "workspace": "ws_hr",
+    "ws_role": "admin"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "memberships": [
+   {
+    "workspace": "ws_eng",
+    "ws_role": "operator",
+    "via": "grp-a"
+   },
+   {
+    "workspace": "ws_fin",
+    "ws_role": "admin",
+    "via": "grp-a"
+   }
+  ]
+ }
+}

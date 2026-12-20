@@ -1,0 +1,78 @@
+{
+ "name": "openai chat: tool_calls are starts, tool messages results",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "model": "gpt-4.1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "developer",
+     "content": [
+      {
+       "type": "text",
+       "text": "Answer in English."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "What is in this image and what is the weather?"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "https://example.com/cat.png",
+        "detail": "low"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"location\": \"Paris\", \"unit\": \"celsius\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "18C and sunny"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 3,
+   "id": "call_1",
+   "name": "get_weather",
+   "input": {
+    "location": "Paris",
+    "unit": "celsius"
+   }
+  },
+  {
+   "kind": "result",
+   "message": 4,
+   "id": "call_1",
+   "is_error": false
+  }
+ ]
+}

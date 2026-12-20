@@ -1,0 +1,1 @@
+import{aJ as o,bu as e,u as r}from"./index-CO3vUB-y.js";import{a as n}from"./vendor-router-DEYdxfKy.js";function c(){const t=r(a=>a.catalogContext);return t?t.mode==="shared"&&!t.org_wide?"limited":"ok":"wait"}function m(){const{pathname:t}=n(),a=o(t);return s=>a?e(a.ws,s):s}export{c as a,m as u};

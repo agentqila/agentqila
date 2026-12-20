@@ -1,0 +1,69 @@
+{
+ "name": "a tool message with document blocks: its data strings are retrieved text",
+ "op": "slots",
+ "in": {
+  "family": "cohere_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "tool",
+     "tool_call_id": "c1",
+     "content": [
+      {
+       "type": "document",
+       "document": {
+        "id": "x",
+        "data": {
+         "snippet": "alpha",
+         "n": 3,
+         "nested": {
+          "k": "beta"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "document",
+    "data",
+    "nested",
+    "k"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "beta"
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "document",
+    "data",
+    "snippet"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "rag",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "alpha"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "name": "a tool name that does not make a valid key (bad characters, over 128 bytes) is refused invalid_tool, shown key-shaped",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": true,
+  "reason": "grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "method": "tools/call",
+     "params": {
+      "name": "bad name/SEC",
+      "arguments": {}
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "error": {
+      "code": -32003,
+      "message": "invalid_tool"
+     }
+    },
+    "method": "tools/call",
+    "records": [
+     {
+      "key": "mcp__github__bad_name_SEC",
+      "reason": "invalid_tool",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "method": "tools/call",
+     "params": {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "arguments": {}
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": -32003,
+      "message": "invalid_tool"
+     }
+    },
+    "method": "tools/call",
+    "records": [
+     {
+      "key": "mcp__github__xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "reason": "invalid_tool",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  }
+ ]
+}

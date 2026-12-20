@@ -1,0 +1,103 @@
+{
+ "name": "replace active false deactivates (Entra's string 'False' too)",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "User",
+  "current": {
+   "userName": "alice@example.com",
+   "externalId": "oid-alice",
+   "displayName": "Alice Example",
+   "email": "alice@example.com",
+   "active": true
+  },
+  "operations": [
+   {
+    "op": "replace",
+    "path": "active",
+    "value": false
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "next": {
+   "userName": "alice@example.com",
+   "externalId": "oid-alice",
+   "displayName": "Alice Example",
+   "email": "alice@example.com",
+   "active": false
+  },
+  "added_members": [],
+  "removed_members": []
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "alice@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice Example",
+     "email": "alice@example.com",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "Replace",
+      "path": "active",
+      "value": "False"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "next": {
+     "userName": "alice@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice Example",
+     "email": "alice@example.com",
+     "active": false
+    }
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "alice@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice Example",
+     "email": "alice@example.com",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "path": "emails[type eq \"work\"].value",
+      "value": "a2@example.com"
+     },
+     {
+      "op": "Add",
+      "path": "displayName",
+      "value": "Alice B"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "next": {
+     "userName": "alice@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice B",
+     "email": "a2@example.com",
+     "active": true
+    }
+   }
+  }
+ ]
+}

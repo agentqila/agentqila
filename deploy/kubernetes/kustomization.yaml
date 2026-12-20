@@ -1,0 +1,14 @@
+# Apply with:  kubectl apply -k deploy/kubernetes   (README.md in this folder says what to create first)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: agentqila
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - storage.yaml
+  - proxy.yaml
+  - dashboard.yaml
+  - dashboard-live.yaml
+  - services.yaml
+  - pdb.yaml
+  - hpa.yaml

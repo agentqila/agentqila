@@ -1,0 +1,45 @@
+{
+ "name": "openai chat: python-only argument text (NaN, repeated key) still parses",
+ "op": "slots",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "a",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": "{\"q\":\"one\",\"x\":NaN,\"q\":\"two\"}"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [
+    "q"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "two"
+  }
+ ]
+}

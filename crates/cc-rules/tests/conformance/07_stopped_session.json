@@ -1,0 +1,14 @@
+{"name": "a stopped session's requests are blocked by builtin.stopped",
+ "rules": [],
+ "steps": [
+  {"call": "set_stops", "args": {"ids": ["run-s"]}},
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-s", "root_run_id": "run-s", "turn_seq": 3, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r1", "now": 1791779400, "starts_turn": true},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 100, "messages": [{"role": "user", "content": "go on"}]}},
+   "expect": {"block": {"rule_id": "builtin.stopped"}, "request": null}},
+  {"call": "set_stops", "args": {"ids": []}},
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-s", "root_run_id": "run-s", "turn_seq": 4, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r2", "now": 1791779401, "starts_turn": true},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 100, "messages": [{"role": "user", "content": "go on"}]}},
+   "expect": {"block": null}}
+ ]}

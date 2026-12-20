@@ -1,0 +1,212 @@
+{
+ "name": "loopback mapped NAT64 ULA link-local and special IPv6 ranges are not public",
+ "request": {
+  "v": 1,
+  "op": "address_public",
+  "address": "::"
+ },
+ "expect": {
+  "ok": true,
+  "public": false
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "::ffff:8.8.8.8"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "::ffff:127.0.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "::ffff:169.254.169.254"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "::127.0.0.1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "64:ff9b::a9fe:a9fe"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "64:ff9b::808:808"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "64:ff9b:1::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "100::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "2001::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "2001:db8::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "2002:a9fe:a9fe::"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "3fff::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "fc00::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "fd00:ec2::254"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "fe80::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "fec0::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "address_public",
+    "address": "ff02::1"
+   },
+   "expect": {
+    "ok": true,
+    "public": false
+   }
+  }
+ ]
+}

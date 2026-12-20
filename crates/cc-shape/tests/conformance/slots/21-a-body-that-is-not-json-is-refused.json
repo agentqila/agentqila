@@ -1,0 +1,11 @@
+{
+ "name": "a body that is not JSON is refused",
+ "op": "slots",
+ "in": {
+  "family": "openai_chat",
+  "raw": "{\"messages\": ["
+ },
+ "out": {
+  "error": "bad_body"
+ }
+}

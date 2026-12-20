@@ -1,0 +1,39 @@
+{
+ "name": "an unsupported contract version, a missing version or an unknown field is an error",
+ "request": {
+  "v": 8,
+  "op": "secret_check",
+  "secret": "scim-token-for-tests-only",
+  "hash": "d9ef4d0e98b534c30422ff869bc36cbb47f5818e420370e0a2fc3fab53716fe4"
+ },
+ "expect": {
+  "ok": false,
+  "error": "unsupported_version"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "secret_check",
+    "secret": "scim-token-for-tests-only",
+    "hash": "d9ef4d0e98b534c30422ff869bc36cbb47f5818e420370e0a2fc3fab53716fe4",
+    "extra": 1
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "op": "secret_check",
+    "secret": "scim-token-for-tests-only",
+    "hash": "d9ef4d0e98b534c30422ff869bc36cbb47f5818e420370e0a2fc3fab53716fe4"
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

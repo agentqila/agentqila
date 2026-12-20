@@ -1,0 +1,63 @@
+{
+ "name": "a group member is its own key <group>|<member>",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "h1",
+    "limit": 2,
+    "now": 0.0,
+    "times": 3
+   },
+   {
+    "op": "hit_in",
+    "scope": "rt_route",
+    "group": "cred",
+    "member": "h2",
+    "limit": 2,
+    "now": 1.0
+   },
+   {
+    "op": "view",
+    "scope": "rt_route",
+    "key": "cred|h1",
+    "limit": 2,
+    "now": 1.0
+   },
+   {
+    "op": "take"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "admitted": 2,
+    "refused": 1
+   },
+   "admit",
+   {
+    "count": 2,
+    "limit": 2,
+    "mode": "local"
+   },
+   [
+    {
+     "scope": "rt_route",
+     "key": "cred|h1",
+     "window_start": 0,
+     "delta": 2
+    },
+    {
+     "scope": "rt_route",
+     "key": "cred|h2",
+     "window_start": 0,
+     "delta": 1
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "name": "provider-executed calls resent as history are not counted",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "web_search_call",
+     "id": "ws",
+     "action": {
+      "query": "q"
+     }
+    },
+    {
+     "type": "mcp_call",
+     "id": "mc",
+     "name": "m",
+     "arguments": "{}"
+    },
+    {
+     "type": "reasoning",
+     "id": "rs"
+    }
+   ]
+  }
+ },
+ "out": []
+}

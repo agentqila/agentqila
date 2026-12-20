@@ -1,0 +1,12 @@
+{
+ "name": "separator inside the namespace is refused",
+ "op": "scope",
+ "in": {
+  "ns": "\u001f",
+  "ws": "",
+  "conv": "c"
+ },
+ "out": {
+  "error": "bad_scope"
+ }
+}

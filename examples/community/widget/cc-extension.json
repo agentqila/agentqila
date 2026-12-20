@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "example.cost-card",
+  "name": "Cost card",
+  "version": "0.1.0",
+  "description": "Example widget pack: a stat widget for total spend and a bar widget for spend by model.",
+  "license": "Apache-2.0",
+  "publisher": { "id": "example", "name": "Example Publisher" },
+  "kind": "pack",
+  "maturity": "experimental",
+  "compat": { "context_compiler": ">=0.2 <1.0" },
+  "permissions": ["data.read:cost", "ui.widget"],
+  "provides": {
+    "widgets": [
+      { "id": "spend-total", "spec": { "id": "spend-total", "kind": "stat", "metric": "spend", "title": "Spend" } },
+      { "id": "spend-by-model", "spec": { "id": "spend-by-model", "kind": "bar", "metric": "spend", "dimension": "model", "title": "Spend by model" } }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "name": "a reply with no message has no slots",
+ "op": "reply_slots",
+ "in": {
+  "family": "cohere_chat",
+  "reply": {
+   "id": "x",
+   "finish_reason": "ERROR"
+  }
+ },
+ "out": []
+}

@@ -1,0 +1,27 @@
+# In-cluster names. `dashboard-live` is the name the proxies use for CC_DASHBOARD_URL (proxy.yaml).
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxy
+spec:
+  selector: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: proxy}
+  ports:
+    - {name: http, port: 8760, targetPort: http}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dashboard
+spec:
+  selector: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: dashboard}
+  ports:
+    - {name: http, port: 8741, targetPort: http}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dashboard-live
+spec:
+  selector: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: dashboard-live}
+  ports:
+    - {name: http, port: 8741, targetPort: http}

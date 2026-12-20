@@ -1,0 +1,9 @@
+{
+ "name": "conversations: the conversation itself is not an item path",
+ "op": "route",
+ "in": {
+  "method": "GET",
+  "path": "/v1/conversations/conv_1"
+ },
+ "out": "other"
+}

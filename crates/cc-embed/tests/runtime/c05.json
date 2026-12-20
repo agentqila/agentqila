@@ -1,0 +1,259 @@
+{
+ "id": "c05",
+ "name": "anthropic 1h cache write, stream",
+ "family": "anthropic",
+ "route": "/v1/messages",
+ "headers": [
+  [
+   "anthropic-beta",
+   "extended-cache-ttl-2025-04-11"
+  ],
+  [
+   "anthropic-version",
+   "2023-06-01"
+  ]
+ ],
+ "request": {
+  "model": "claude-haiku-4-5",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:c05] Summarise the release notes."
+   }
+  ],
+  "max_tokens": 1024,
+  "stream": true
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": [
+   {
+    "event": "message_start",
+    "data": {
+     "type": "message_start",
+     "message": {
+      "id": "msg_0000000000000009",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-haiku-4-5-20251001",
+      "content": [],
+      "stop_reason": null,
+      "usage": {
+       "input_tokens": 90,
+       "cache_creation_input_tokens": 5000,
+       "cache_read_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 5000
+       },
+       "output_tokens": 1
+      }
+     }
+    }
+   },
+   {
+    "event": "content_block_start",
+    "data": {
+     "type": "content_block_start",
+     "index": 0,
+     "content_block": {
+      "type": "text",
+      "text": ""
+     }
+    }
+   },
+   {
+    "event": "content_block_delta",
+    "data": {
+     "type": "content_block_delta",
+     "index": 0,
+     "delta": {
+      "type": "text_delta",
+      "text": "ok"
+     }
+    }
+   },
+   {
+    "event": "content_block_stop",
+    "data": {
+     "type": "content_block_stop",
+     "index": 0
+    }
+   },
+   {
+    "event": "message_delta",
+    "data": {
+     "type": "message_delta",
+     "delta": {
+      "stop_reason": "end_turn",
+      "stop_sequence": null
+     },
+     "usage": {
+      "output_tokens": 200
+     }
+    }
+   },
+   {
+    "event": "message_stop",
+    "data": {
+     "type": "message_stop"
+    }
+   }
+  ]
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "claude-haiku-4-5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "[corpus:c05] Summarise the release notes."
+    }
+   ],
+   "max_tokens": 1024,
+   "stream": true
+  },
+  "client_reply": {
+   "status": 200,
+   "body": [
+    {
+     "event": "message_start",
+     "data": {
+      "type": "message_start",
+      "message": {
+       "id": "msg_0000000000000009",
+       "type": "message",
+       "role": "assistant",
+       "model": "claude-haiku-4-5-20251001",
+       "content": [],
+       "stop_reason": null,
+       "usage": {
+        "input_tokens": 90,
+        "cache_creation_input_tokens": 5000,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 5000
+        },
+        "output_tokens": 1
+       }
+      }
+     }
+    },
+    {
+     "event": "content_block_start",
+     "data": {
+      "type": "content_block_start",
+      "index": 0,
+      "content_block": {
+       "type": "text",
+       "text": ""
+      }
+     }
+    },
+    {
+     "event": "content_block_delta",
+     "data": {
+      "type": "content_block_delta",
+      "index": 0,
+      "delta": {
+       "type": "text_delta",
+       "text": "ok"
+      }
+     }
+    },
+    {
+     "event": "content_block_stop",
+     "data": {
+      "type": "content_block_stop",
+      "index": 0
+     }
+    },
+    {
+     "event": "message_delta",
+     "data": {
+      "type": "message_delta",
+      "delta": {
+       "stop_reason": "end_turn",
+       "stop_sequence": null
+      },
+      "usage": {
+       "output_tokens": 200
+      }
+     }
+    },
+    {
+     "event": "message_stop",
+     "data": {
+      "type": "message_stop"
+     }
+    }
+   ]
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": null
+ }
+}

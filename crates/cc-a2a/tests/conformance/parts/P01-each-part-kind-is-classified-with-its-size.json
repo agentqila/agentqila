@@ -1,0 +1,78 @@
+{
+ "name": "each part kind is classified with its size",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "text": "héllo"
+   },
+   {
+    "data": {
+     "a": [
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "raw": "aGVsbG8=",
+    "mediaType": "text/plain; charset=utf-8"
+   },
+   {
+    "raw": "iVBORw0KGgo=",
+    "mediaType": "image/png",
+    "filename": "a.png"
+   },
+   {
+    "url": "https://files.example.com/a.pdf"
+   },
+   {
+    "data": {
+     "package": 1
+    },
+    "mediaType": "application/vnd.contextcompiler.governed-package+json"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "total_bytes": 74,
+  "parts": [
+   {
+    "kind": "text",
+    "bytes": 6,
+    "media_type": null
+   },
+   {
+    "kind": "data",
+    "bytes": 11,
+    "media_type": null
+   },
+   {
+    "kind": "raw_text",
+    "bytes": 5,
+    "media_type": "text/plain"
+   },
+   {
+    "kind": "raw_binary",
+    "bytes": 8,
+    "media_type": "image/png"
+   },
+   {
+    "kind": "url",
+    "bytes": 31,
+    "media_type": null
+   },
+   {
+    "kind": "package",
+    "bytes": 13,
+    "media_type": "application/vnd.contextcompiler.governed-package+json"
+   }
+  ]
+ },
+ "not_contains": [
+  "hello",
+  "aGVsbG8"
+ ]
+}

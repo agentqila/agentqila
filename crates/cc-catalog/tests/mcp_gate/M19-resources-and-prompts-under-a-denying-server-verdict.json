@@ -1,0 +1,429 @@
+{
+ "name": "with the server-level verdict denying, resource and prompt lists answer empty (one withheld record) and reads, gets and completions are refused",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "servers": {
+  "github": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  }
+ },
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "resources/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "result": {
+      "resources": []
+     }
+    },
+    "method": "resources/list",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_list",
+      "outcome": "withheld"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "method": "resources/templates/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "resourceTemplates": []
+     }
+    },
+    "method": "resources/templates/list",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_list",
+      "outcome": "withheld"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "method": "prompts/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "prompts": []
+     }
+    },
+    "method": "prompts/list",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_list",
+      "outcome": "withheld"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "list": {
+     "id": 3,
+     "method": "prompts/list",
+     "snapshot": {
+      "instructions": "GitHub tools. Be careful.",
+      "tools": [
+       {
+        "name": "create_issue",
+        "description": "Create an issue.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "title": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       {
+        "name": "delete_repo",
+        "description": "Delete a repository.",
+        "inputSchema": {
+         "type": "object"
+        },
+        "annotations": {
+         "destructiveHint": true
+        }
+       },
+       {
+        "name": "zeta_tool",
+        "description": "Last by name.",
+        "inputSchema": {
+         "type": "object"
+        }
+       }
+      ],
+      "prompts": [
+       {
+        "name": "triage",
+        "description": "Triage an issue.",
+        "arguments": [
+         {
+          "name": "issue"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "quarantine": null,
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "result": {
+      "prompts": []
+     }
+    },
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_list",
+      "outcome": "withheld"
+     }
+    ]
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "method": "resources/read",
+     "params": {
+      "uri": "repo://a"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "error": {
+      "code": -32003,
+      "message": "no_grant"
+     }
+    },
+    "method": "resources/read",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "method": "resources/subscribe",
+     "params": {
+      "uri": "repo://a"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "error": {
+      "code": -32003,
+      "message": "no_grant"
+     }
+    },
+    "method": "resources/subscribe",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "method": "prompts/get",
+     "params": {
+      "name": "triage"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": -32003,
+      "message": "no_grant"
+     }
+    },
+    "method": "prompts/get",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "method": "completion/complete",
+     "params": {
+      "ref": {
+       "type": "ref/prompt",
+       "name": "triage"
+      }
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "error": {
+      "code": -32003,
+      "message": "no_grant"
+     }
+    },
+    "method": "completion/complete",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "no_grant",
+      "asset_id": "asset_0000000000000002",
+      "chain_failed": 0,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/resources/updated",
+     "params": {
+      "uri": "repo://a"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "withheld"
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/resources/list_changed"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "withheld"
+   }
+  }
+ ]
+}

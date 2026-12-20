@@ -1,0 +1,59 @@
+{
+  "name": "matrix-spec",
+  "version": 1,
+  "plan": "docs/superpowers/plans/2026-11-05-compression-matrix.md",
+  "label": "SYNTHETIC: the cells of the compression matrix, as data. Savings and quality are measured on machine-generated inputs only.",
+  "sizes": {"1k": 1000, "4k": 4000, "16k": 16000},
+  "n_full": 60,
+  "n_cheap": 20,
+  "cell_codes": {"F": "full cell, n_full tasks", "c": "cheap check, n_cheap tasks, no-op expected", ".": "not run", "L": "later phase"},
+  "types": {
+    "J1": {"name": "JSON, pretty", "tool": "Read", "detects": ["json"], "families": ["needle", "structure"], "query": "what is the code for the record with id 0a1b2c3d4e5f"},
+    "J2": {"name": "JSON array of records", "tool": "Bash", "detects": ["json_records"], "families": ["needle", "aggregate"], "query": "how many records have status failed"},
+    "H1": {"name": "HTML page", "tool": "WebFetch", "detects": ["html"], "families": ["needle", "attribute"], "query": "what is the access code in the page"},
+    "L1": {"name": "Log with repeats", "tool": "Bash", "detects": ["log_repeats"], "families": ["exact_token", "order"], "query": "which transaction failed and with what code"},
+    "L2": {"name": "Log with unique lines", "tool": "Bash", "detects": ["log_unique"], "families": ["exact_token", "order"], "query": "which transaction failed and with what code"},
+    "T1": {"name": "Stack trace", "tool": "Bash", "detects": ["stack_trace"], "families": ["exact_token", "order"], "query": "which request id failed with the timeout"},
+    "C1": {"name": "Source code", "tool": "Read", "detects": ["code"], "families": ["code_understanding", "exact_token"], "query": "what does the function return"},
+    "G1": {"name": "Grep hits", "tool": "Grep", "detects": ["grep_hits"], "families": ["needle", "aggregate"], "query": "which file defines the constant"},
+    "D1": {"name": "Diff", "tool": "Bash", "detects": ["diff"], "families": ["diff_understanding", "aggregate"], "query": "what new value is assigned in the diff"},
+    "B1": {"name": "Table (CSV)", "tool": "Read", "detects": ["table"], "families": ["structure", "aggregate"], "query": "what is the amount for the row with the given id"},
+    "P1": {"name": "Prose document", "tool": "Read", "detects": ["text", "document"], "families": ["needle", "position"], "query": "what is the retention period"},
+    "P2": {"name": "Filler-heavy prose", "tool": "Read", "detects": ["filler_prose"], "families": ["needle", "position"], "query": "what is the retention period"},
+    "K1": {"name": "History turns (session)", "tool": "Read", "detects": [], "families": ["history_old", "history_recent"], "query": "what is the value of the fact"}
+  },
+  "techniques": {
+    "Z0": {"name": "whitespace / minify", "class": "lossless", "lossless": true, "recipe": "process", "args": {"source_type": "llm_call", "level": "O1", "dict": false, "shorthand": false}, "note": "compiler O1, text path"},
+    "Z1": {"name": "JSON to TOON", "class": "lossless", "lossless": true, "recipe": "process", "args": {"source_type": "tool", "level": "O0", "dict": false, "shorthand": false}, "expect_extract": "toon", "note": "structural extraction; the extractor is chosen by content type"},
+    "Z2": {"name": "exact and near dedup", "class": "lossless", "lossless": true, "recipe": "process", "args": {"source_type": "llm_call", "level": "O2", "dict": false, "shorthand": false}, "note": "compiler O2, text path"},
+    "Z3": {"name": "log collapse", "class": "lossless", "lossless": true, "recipe": "process", "args": {"source_type": "tool", "level": "O0", "dict": false, "shorthand": false}, "expect_extract": "log_collapse", "note": "collapses only progress-noise classes (passing tests, build steps, downloads, 2xx requests)"},
+    "Z4": {"name": "HTML extract", "class": "lossless_ish", "lossless": false, "recipe": "process", "args": {"source_type": "tool", "level": "O0", "dict": false, "shorthand": false}, "expect_extract": "html_extract", "note": "drops markup and attributes: lossy for link and attribute tasks"},
+    "X1": {"name": "BM25 selection", "class": "lossy_extractive", "lossless": false, "needs_query": true, "recipe": "process", "args": {"source_type": "tool", "level": "O0", "dict": false, "shorthand": false, "budgets": {"tool": {"*": 1000}}, "use_query": true}, "note": "query = the question; the tool budget is set to 1000 tokens so selection fires at 4k and 16k"},
+    "X2": {"name": "textrank", "class": "lossy_extractive", "lossless": false, "recipe": "process", "args": {"source_type": "llm_call", "level": "O3", "dict": false, "shorthand": false}, "note": "compiler O3, text path"},
+    "X3": {"name": "head and tail truncation", "class": "lossy_extractive", "lossless": false, "recipe": "truncate", "args": {"recent_turns": 0, "threshold_bytes": 2048, "keep_bytes": 200}, "note": "the stale-truncation step on one block: first and last 200 bytes with a marker"},
+    "R1": {"name": "dictionary and shorthand", "class": "lossy_rewrite", "lossless": false, "recipe": "process", "args": {"source_type": "llm_call", "level": "O2", "dict": true, "shorthand": true}, "note": "text path"},
+    "S1": {"name": "stale-result truncation", "class": "structural", "lossless": false, "recipe": "session", "args": {}, "note": "the real step on a forced cold cache, last 4 assistant turns kept"},
+    "N0": {"name": "positive control: delete the needed span", "class": "control", "lossless": false, "recipe": "control", "args": {}, "note": "removes the span the answer needs; must show a loss of at least 80 points"}
+  },
+  "technique_order": ["Z0", "Z1", "Z2", "Z3", "Z4", "X1", "X2", "X3", "R1", "S1"],
+  "cells": {
+    "J1": {"Z0": "F", "Z1": "F", "Z2": ".", "Z3": ".", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "J2": {"Z0": "c", "Z1": "F", "Z2": ".", "Z3": ".", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "H1": {"Z0": "c", "Z1": ".", "Z2": ".", "Z3": ".", "Z4": "F", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "L1": {"Z0": "c", "Z1": ".", "Z2": "F", "Z3": "F", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "L2": {"Z0": "c", "Z1": ".", "Z2": "c", "Z3": "c", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "T1": {"Z0": "c", "Z1": ".", "Z2": "F", "Z3": "F", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "C1": {"Z0": "F", "Z1": ".", "Z2": "c", "Z3": ".", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "G1": {"Z0": "c", "Z1": ".", "Z2": "F", "Z3": ".", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "D1": {"Z0": "F", "Z1": ".", "Z2": "c", "Z3": ".", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "B1": {"Z0": "F", "Z1": "F", "Z2": ".", "Z3": ".", "Z4": ".", "X1": "F", "X2": ".", "X3": "F", "R1": ".", "S1": "."},
+    "P1": {"Z0": "F", "Z1": ".", "Z2": "c", "Z3": ".", "Z4": ".", "X1": "F", "X2": "F", "X3": "F", "R1": "L", "S1": "."},
+    "P2": {"Z0": "c", "Z1": ".", "Z2": ".", "Z3": ".", "Z4": ".", "X1": "F", "X2": "F", "X3": ".", "R1": "F", "S1": "."},
+    "K1": {"Z0": ".", "Z1": ".", "Z2": ".", "Z3": ".", "Z4": ".", "X1": ".", "X2": ".", "X3": ".", "R1": ".", "S1": "F"}
+  },
+  "difficulty": {
+    "_doc": "Defaults of the per-family knobs. sizes: token sizes cycled over a type's tasks; distractors: look-alike units planted next to the needle; position: needle place as a share of the input (0 head, 1 tail), 'spread' cycles 0.1 to 0.9. Phase 0 proposes new values from the ORIGINAL pass rate; a new set version is then written with --knobs.",
+    "default": {"sizes": [1000, 4000, 4000, 16000], "distractors": 3, "position": "spread"},
+    "per_type": {}
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "name": "parse-not-json",
+ "why": "not JSON",
+ "op": "bundle_parse",
+ "in": {
+  "payload": "{"
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_bundle"
+ },
+ "exact": true
+}

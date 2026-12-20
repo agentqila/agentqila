@@ -1,0 +1,12 @@
+{
+ "name": "local scope",
+ "op": "scope",
+ "in": {
+  "ns": "proxy",
+  "ws": "",
+  "conv": "c1"
+ },
+ "out": {
+  "scope": "proxy\u001f\u001fc1"
+ }
+}

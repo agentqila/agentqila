@@ -1,0 +1,334 @@
+{
+ "name": "a row that breaks its invariants (audience is the last link, 2 to 8 distinct links, depth 1 to the chain length) is refused, never repaired",
+ "op": "ticket_admit",
+ "in": {
+  "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+  "credential": {
+   "principal": "asset_agent_b",
+   "workspace": "ws_eng"
+  },
+  "row": {
+   "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+   "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+   "workspace_id": "ws_eng",
+   "chain": [
+    "usr_alice",
+    "asset_agent_a",
+    "asset_agent_b"
+   ],
+   "depth": 2,
+   "audience": "asset_agent_a",
+   "expires_at": 1700000600,
+   "ended_at": null,
+   "epoch": 41
+  },
+  "epoch": 41,
+  "now": 1700000000
+ },
+ "out": {
+  "ok": false,
+  "reason": "ticket_invalid",
+  "status": 401
+ },
+ "also": [
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 0,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 4,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "asset_agent_b"
+     ],
+     "depth": 1,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "asset_0",
+      "asset_1",
+      "asset_2",
+      "asset_3",
+      "asset_4",
+      "asset_5",
+      "asset_6",
+      "asset_7",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "asset_0",
+      "asset_1",
+      "asset_2",
+      "asset_3",
+      "asset_4",
+      "asset_5",
+      "asset_6",
+      "asset_agent_b"
+     ],
+     "depth": 8,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "chain": [
+     "asset_0",
+     "asset_1",
+     "asset_2",
+     "asset_3",
+     "asset_4",
+     "asset_5",
+     "asset_6",
+     "asset_agent_b"
+    ],
+    "depth": 8,
+    "task": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+    "workspace": "ws_eng"
+   }
+  }
+ ]
+}

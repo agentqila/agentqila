@@ -1,0 +1,9 @@
+{
+ "name": "messages are not a Responses route",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/messages"
+ },
+ "out": "other"
+}

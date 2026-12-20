@@ -1,0 +1,119 @@
+{
+ "id": "c18",
+ "name": "gateway fallback to another model",
+ "family": "anthropic",
+ "route": "/v1/messages",
+ "headers": [
+  [
+   "anthropic-version",
+   "2023-06-01"
+  ]
+ ],
+ "request": {
+  "model": "claude-sonnet-4-5",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:c18] Summarise the release notes."
+   }
+  ],
+  "max_tokens": 1024
+ },
+ "provider_reply": {
+  "status": 529,
+  "body": {
+   "type": "error",
+   "error": {
+    "type": "overloaded_error",
+    "message": "Overloaded"
+   }
+  }
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "claude-sonnet-4-5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "[corpus:c18] Summarise the release notes."
+    }
+   ],
+   "max_tokens": 1024
+  },
+  "client_reply": {
+   "status": 529,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "overloaded_error",
+     "message": "Overloaded"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "warned"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "skipped"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": null
+ }
+}

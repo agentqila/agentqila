@@ -1,0 +1,282 @@
+{
+ "name": "mcp_diff answers added, removed and changed names and whether the instructions changed, never a definition",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_diff",
+     "old": {
+      "instructions": "Old.",
+      "tools": [
+       {
+        "name": "edit",
+        "description": "before"
+       },
+       {
+        "name": "gone",
+        "description": "x"
+       },
+       {
+        "name": "keep",
+        "description": "same"
+       }
+      ],
+      "prompts": [
+       {
+        "name": "p1"
+       }
+      ]
+     },
+     "new": {
+      "instructions": "Old.",
+      "tools": [
+       {
+        "name": "new",
+        "description": "y"
+       },
+       {
+        "name": "keep",
+        "description": "same",
+        "_meta": {
+         "v": 2
+        }
+       },
+       {
+        "name": "edit",
+        "description": "after SECRET_DEF_TEXT"
+       }
+      ],
+      "prompts": [
+       {
+        "name": "p2"
+       },
+       {
+        "name": "p1",
+        "description": "now described"
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "tools": {
+     "added": [
+      "new"
+     ],
+     "removed": [
+      "gone"
+     ],
+     "changed": [
+      "edit"
+     ]
+    },
+    "prompts": {
+     "added": [
+      "p2"
+     ],
+     "removed": [],
+     "changed": [
+      "p1"
+     ]
+    },
+    "instructions_changed": false
+   },
+   "raw_lacks": "SECRET_DEF_TEXT"
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_diff",
+     "old": {
+      "instructions": "Old.",
+      "tools": [
+       {
+        "name": "edit",
+        "description": "before"
+       },
+       {
+        "name": "gone",
+        "description": "x"
+       },
+       {
+        "name": "keep",
+        "description": "same"
+       }
+      ],
+      "prompts": [
+       {
+        "name": "p1"
+       }
+      ]
+     },
+     "new": {
+      "instructions": "New.",
+      "tools": [
+       {
+        "name": "edit",
+        "description": "before"
+       },
+       {
+        "name": "gone",
+        "description": "x"
+       },
+       {
+        "name": "keep",
+        "description": "same"
+       }
+      ],
+      "prompts": [
+       {
+        "name": "p1"
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "tools": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "prompts": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "instructions_changed": true
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_diff",
+     "old": null,
+     "new": {
+      "instructions": "Old.",
+      "tools": [
+       {
+        "name": "edit",
+        "description": "before"
+       },
+       {
+        "name": "gone",
+        "description": "x"
+       },
+       {
+        "name": "keep",
+        "description": "same"
+       }
+      ],
+      "prompts": [
+       {
+        "name": "p1"
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "tools": {
+     "added": [
+      "edit",
+      "gone",
+      "keep"
+     ],
+     "removed": [],
+     "changed": []
+    },
+    "prompts": {
+     "added": [
+      "p1"
+     ],
+     "removed": [],
+     "changed": []
+    },
+    "instructions_changed": true
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_diff",
+     "new": {
+      "tools": [
+       {
+        "name": "a"
+       },
+       {
+        "name": "a"
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_snapshot"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_diff",
+     "old": null
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

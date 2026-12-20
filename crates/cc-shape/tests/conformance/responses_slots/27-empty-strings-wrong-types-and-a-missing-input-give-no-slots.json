@@ -1,0 +1,29 @@
+{
+ "name": "empty strings, wrong types and a missing input give no slots",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "instructions": "",
+   "input": [
+    {
+     "role": "user",
+     "content": ""
+    },
+    {
+     "role": "user",
+     "content": null
+    },
+    {
+     "type": "function_call",
+     "arguments": 5
+    },
+    {
+     "type": "reasoning",
+     "summary": "nope"
+    }
+   ]
+  }
+ },
+ "out": []
+}

@@ -1,0 +1,132 @@
+{
+ "name": "every server-to-client request (sampling, elicitation, roots, ping) is dropped and counted",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": "s1",
+     "method": "sampling/createMessage",
+     "params": {
+      "messages": [
+       {
+        "role": "user",
+        "content": {
+         "type": "text",
+         "text": "hi"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "server_request"
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": "s2",
+     "method": "elicitation/create",
+     "params": {
+      "message": "password?"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "server_request"
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": 9,
+     "method": "roots/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "server_request"
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "id": 10,
+     "method": "ping"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "server_request"
+   }
+  }
+ ]
+}

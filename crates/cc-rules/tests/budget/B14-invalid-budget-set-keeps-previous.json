@@ -1,0 +1,199 @@
+{
+ "name": "an invalid budget set keeps the previous one",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "open",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "10.00",
+       "warn_pct": 0,
+       "enforce": "block"
+      }
+     ]
+    }
+   },
+   "expect_error": true
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "open",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "0.00",
+       "warn_pct": 80,
+       "enforce": "block"
+      }
+     ]
+    }
+   },
+   "expect_error": true
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "open",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "10.001",
+       "warn_pct": 80,
+       "enforce": "block"
+      }
+     ]
+    }
+   },
+   "expect_error": true
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "open",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "10000000.01",
+       "warn_pct": 80,
+       "enforce": "block"
+      }
+     ]
+    }
+   },
+   "expect_error": true
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "open",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "10.00",
+       "warn_pct": 80,
+       "enforce": "stop"
+      }
+     ]
+    }
+   },
+   "expect_error": true
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "fail": "open",
+     "budgets": [],
+     "extra": 1
+    }
+   },
+   "expect_error": true
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "fail": "open",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "10.00",
+       "warn_pct": 80,
+       "enforce": "block"
+      },
+      {
+       "workspace": "ws_support",
+       "limit_usd": "5.00",
+       "warn_pct": 80,
+       "enforce": "block"
+      }
+     ]
+    }
+   },
+   "expect_error": true
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 1000000
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779401
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within",
+    "limit_micros": 10000000
+   }
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "open",
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": "10000000",
+       "warn_pct": 80,
+       "enforce": "block"
+      }
+     ]
+    }
+   },
+   "expect": 1
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779402
+   },
+   "expect": {
+    "limit_micros": 10000000000000
+   }
+  }
+ ]
+}

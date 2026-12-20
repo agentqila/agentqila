@@ -1,0 +1,15 @@
+{
+ "name": "check failed, unhealthy, confirmed 0.5 s ago: deny",
+ "op": "freshness",
+ "in": {
+  "built": true,
+  "listener_healthy": false,
+  "invalidated": false,
+  "confirm_age_s": 0.5,
+  "check": "failed"
+ },
+ "out": {
+  "action": "deny",
+  "stale": false
+ }
+}

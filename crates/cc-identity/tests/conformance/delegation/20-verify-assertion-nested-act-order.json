@@ -1,0 +1,94 @@
+{
+ "name": "the verified chain reads the actors innermost first: a reordered act nesting is another (signed) chain, never the same one",
+ "op": "verify_assertion",
+ "in": {
+  "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsiYWN0Ijp7ImFjdCI6eyJzdWIiOiJjY3BfNTNlcmtpZ3BjY3BoZ2Y1ZmFlcjdrb3ozeHoifSwic3ViIjoiY2NwX2JiZW1zYXhob3pzdmZxbGxieGNnNGk2bG95In0sInN1YiI6ImNjcF9jNGVkN3FidmgzYzV4bmVvMmlqMnhzbzc0MiJ9LCJhdWQiOiJhMmFfMDAwMDAwMDAwMDAwMDBiMiIsImV4cCI6MTcwMDAwMDA2MCwiaWF0IjoxNzAwMDAwMDAwLCJpc3MiOiJodHRwczovL2NjLmV4YW1wbGUuY29tL2EyYSIsImp0aSI6Imp0aS0wMDAxIiwic3ViIjoiY2NwX3didXBub2txanhxNG5qbXJpMmdmN3RxcjJjIiwidGFzayI6ImEyYXRfQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiJ9.J7op5kMzv3DuTyMA7MreU4fT4taHgq7ZF0vR1d3gQreiHRNrXPzz57mWLvoUVuVwUd7N8JXWc4jZqYiYWBujCQ",
+  "keys": [
+   {
+    "kid": "rk_56475aa75463474c",
+    "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+   }
+  ],
+  "expect": {
+   "iss": "https://cc.example.com/a2a",
+   "aud": "a2a_00000000000000b2",
+   "now": 1700000010
+  }
+ },
+ "out": {
+  "ok": true,
+  "claims": {
+   "iss": "https://cc.example.com/a2a",
+   "aud": "a2a_00000000000000b2",
+   "iat": 1700000000,
+   "exp": 1700000060,
+   "jti": "jti-0001",
+   "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+   "sub": "ccp_wbupnokqjxq4njmri2gf7tqr2c",
+   "act": {
+    "sub": "ccp_c4ed7qbvh3c5xneo2ij2xso742",
+    "act": {
+     "sub": "ccp_bbemsaxhozsvfqllbxcg4i6loy",
+     "act": {
+      "sub": "ccp_53erkigpccphgf5faer7koz3xz"
+     }
+    }
+   }
+  },
+  "chain": [
+   "ccp_wbupnokqjxq4njmri2gf7tqr2c",
+   "ccp_53erkigpccphgf5faer7koz3xz",
+   "ccp_bbemsaxhozsvfqllbxcg4i6loy",
+   "ccp_c4ed7qbvh3c5xneo2ij2xso742"
+  ],
+  "ttl_s": 50,
+  "kid": "rk_56475aa75463474c"
+ },
+ "also": [
+  {
+   "in": {
+    "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsiYWN0Ijp7ImFjdCI6eyJzdWIiOiJjY3BfYzRlZDdxYnZoM2M1eG5lbzJpajJ4c283NDIifSwic3ViIjoiY2NwX2JiZW1zYXhob3pzdmZxbGxieGNnNGk2bG95In0sInN1YiI6ImNjcF81M2Vya2lncGNjcGhnZjVmYWVyN2tvejN4eiJ9LCJhdWQiOiJhMmFfMDAwMDAwMDAwMDAwMDBiMiIsImV4cCI6MTcwMDAwMDA2MCwiaWF0IjoxNzAwMDAwMDAwLCJpc3MiOiJodHRwczovL2NjLmV4YW1wbGUuY29tL2EyYSIsImp0aSI6Imp0aS0wMDAxIiwic3ViIjoiY2NwX3didXBub2txanhxNG5qbXJpMmdmN3RxcjJjIiwidGFzayI6ImEyYXRfQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiJ9.qNBJ_ou_KRcsoxRhNf6OtLivhh4Yfe5XtuQSa_D5SKJSiY8X3PSs75GnNPmvRKM9JirsSrtcc8sIfCugFAruDw",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ],
+    "expect": {
+     "iss": "https://cc.example.com/a2a",
+     "aud": "a2a_00000000000000b2",
+     "now": 1700000010
+    }
+   },
+   "out": {
+    "ok": true,
+    "claims": {
+     "iss": "https://cc.example.com/a2a",
+     "aud": "a2a_00000000000000b2",
+     "iat": 1700000000,
+     "exp": 1700000060,
+     "jti": "jti-0001",
+     "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+     "sub": "ccp_wbupnokqjxq4njmri2gf7tqr2c",
+     "act": {
+      "sub": "ccp_53erkigpccphgf5faer7koz3xz",
+      "act": {
+       "sub": "ccp_bbemsaxhozsvfqllbxcg4i6loy",
+       "act": {
+        "sub": "ccp_c4ed7qbvh3c5xneo2ij2xso742"
+       }
+      }
+     }
+    },
+    "chain": [
+     "ccp_wbupnokqjxq4njmri2gf7tqr2c",
+     "ccp_c4ed7qbvh3c5xneo2ij2xso742",
+     "ccp_bbemsaxhozsvfqllbxcg4i6loy",
+     "ccp_53erkigpccphgf5faer7koz3xz"
+    ],
+    "ttl_s": 50,
+    "kid": "rk_56475aa75463474c"
+   }
+  }
+ ]
+}

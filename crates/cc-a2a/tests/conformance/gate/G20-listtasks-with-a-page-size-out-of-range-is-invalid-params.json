@@ -1,0 +1,74 @@
+{
+ "name": "ListTasks with a page size out of range is invalid params",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "ListTasks",
+     "params": {
+      "pageSize": 0
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32602,
+      "data": [
+       {
+        "reason": "invalid_params"
+       }
+      ]
+     }
+    },
+    "records": [
+     {
+      "phase": "a2a_call",
+      "key": "a2a__a2a_0123456789abcdef",
+      "reason": "invalid_params",
+      "outcome": "refused"
+     }
+    ]
+   }
+  }
+ ]
+}

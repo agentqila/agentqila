@@ -1,0 +1,67 @@
+{
+ "name": "a part with two contents or none is invalid",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "text": "a"
+   },
+   {
+    "text": "a",
+    "data": 1
+   }
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_part",
+  "index": 1
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "parts_classify",
+    "parts": [
+     {
+      "metadata": {}
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_part",
+    "index": 0
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "parts_classify",
+    "parts": [
+     "text"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_part",
+    "index": 0
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "parts_classify",
+    "parts": {
+     "text": "a"
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_part",
+    "index": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "name": "a string input and no input have no events",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": "hi"
+  }
+ },
+ "out": []
+}

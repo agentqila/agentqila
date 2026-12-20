@@ -1,0 +1,107 @@
+{
+ "name": "pending deltas count between the flush and the read, and the read absorbs them",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "live": 2,
+     "totals": []
+    }
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 20,
+    "now": 1.0,
+    "times": 2
+   },
+   {
+    "op": "set_shared",
+    "read_at": 1.0,
+    "shared": {
+     "live": 2,
+     "totals": [
+      {
+       "scope": "ws_rpm",
+       "key": "w1",
+       "window_start": 0,
+       "total": 5
+      }
+     ]
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 20,
+    "now": 1.0
+   },
+   {
+    "op": "take"
+   },
+   {
+    "op": "view",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 20,
+    "now": 2.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 2.0,
+    "shared": {
+     "live": 2,
+     "totals": [
+      {
+       "scope": "ws_rpm",
+       "key": "w1",
+       "window_start": 0,
+       "total": 7
+      }
+     ]
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 20,
+    "now": 2.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "ok",
+   {
+    "admitted": 2,
+    "refused": 0
+   },
+   "ok",
+   {
+    "count": 7,
+    "mode": "shared"
+   },
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 0,
+     "delta": 2
+    }
+   ],
+   {
+    "count": 7
+   },
+   "ok",
+   {
+    "count": 7
+   }
+  ]
+ }
+}

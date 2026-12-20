@@ -1,0 +1,17 @@
+{
+ "name": "metadata outside CC's namespace is kept",
+ "request": {
+  "v": 1,
+  "op": "strip_metadata",
+  "value": {
+   "metadata": {
+    "https://contextcompiler.dev.evil.com/x": 1,
+    "contextcompiler.dev/x": 2
+   }
+  }
+ },
+ "expect": {
+  "ok": true,
+  "removed": 0
+ }
+}

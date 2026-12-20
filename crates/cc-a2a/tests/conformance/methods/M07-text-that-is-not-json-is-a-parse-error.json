@@ -1,0 +1,15 @@
+{
+ "name": "text that is not JSON is a parse error",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\":\"2.0\",",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "action": "refuse",
+  "code": -32700,
+  "reason": "parse_error"
+ }
+}

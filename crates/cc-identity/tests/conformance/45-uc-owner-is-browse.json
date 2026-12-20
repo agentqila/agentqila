@@ -1,0 +1,45 @@
+{
+ "name": "the owner of a securable gets browse on it (metadata, not data); a group owner too",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": "alice@x.com",
+    "grants": []
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": "data-eng",
+    "grants": []
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "grp_eng",
+    "full_name": "main.sales",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.orders",
+    "privilege": "browse"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

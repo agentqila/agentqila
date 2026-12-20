@@ -1,0 +1,77 @@
+{
+ "name": "managed LiteLLM replies keep only x-litellm-call-id and -model-id of the gateway's headers; key spend, budget and cost headers are dropped",
+ "op": "gateway_reply_headers",
+ "in": {
+  "kind": "litellm",
+  "mode": "managed",
+  "headers": [
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "anthropic-ratelimit-requests-remaining",
+    "10"
+   ],
+   [
+    "request-id",
+    "req_1"
+   ],
+   [
+    "x-litellm-call-id",
+    "c1"
+   ],
+   [
+    "X-LiteLLM-Model-Id",
+    "m1"
+   ],
+   [
+    "x-litellm-key-spend",
+    "12.5"
+   ],
+   [
+    "x-litellm-key-max-budget",
+    "100"
+   ],
+   [
+    "x-litellm-response-cost",
+    "0.01"
+   ],
+   [
+    "x-portkey-trace-id",
+    "t"
+   ]
+  ]
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "anthropic-ratelimit-requests-remaining",
+    "10"
+   ],
+   [
+    "request-id",
+    "req_1"
+   ],
+   [
+    "x-litellm-call-id",
+    "c1"
+   ],
+   [
+    "X-LiteLLM-Model-Id",
+    "m1"
+   ]
+  ],
+  "dropped": [
+   "x-litellm-key-max-budget",
+   "x-litellm-key-spend",
+   "x-litellm-response-cost",
+   "x-portkey-trace-id"
+  ]
+ }
+}

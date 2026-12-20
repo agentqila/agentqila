@@ -1,0 +1,37 @@
+[package]
+name = "cc-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Node.js binding of the guard rule engine, the C3 catalog, the embedded SDK runtime, governed handoffs and governed telemetry (napi-rs). Thin: cc-rules, cc-catalog, cc-handoff-gov and cc-telemetry do the work."
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+# The Node-API symbols resolve only inside node.exe: a test binary would not link (`cargo test --workspace`).
+test = false
+doctest = false
+
+[dependencies]
+cc-rules = { path = "../cc-rules" }
+cc-policy = { path = "../cc-policy" }
+cc-catalog = { path = "../cc-catalog" }
+cc-debug = { path = "../cc-debug" }
+cc-a2a = { path = "../cc-a2a" }
+cc-identity = { path = "../cc-identity" }
+cc-embed = { path = "../cc-embed" }
+cc-safety = { path = "../cc-safety" }
+cc-handoff-gov = { path = "../cc-handoff-gov" }
+cc-telemetry = { path = "../cc-telemetry" }
+cc-scale = { path = "../cc-scale" }
+cc-shape = { path = "../cc-shape" }
+cc-compiler = { path = "../cc-compiler" }
+serde = "1"
+serde_json = "1"
+# default features kept: on Windows they resolve the Node-API symbols from the running node.exe at load time
+napi = { version = "2", features = ["napi4"] }
+napi-derive = "2"
+
+[build-dependencies]
+napi-build = "2"

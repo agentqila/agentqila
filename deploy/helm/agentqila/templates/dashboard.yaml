@@ -1,0 +1,60 @@
+{{- $v := .Values -}}
+{{- if and (not $v.persistence.enabled) (or (gt (int $v.dashboard.replicas) 1) $v.dashboardLive.enabled) }}
+{{- fail "persistence.enabled=false gives each dashboard pod its own users file and session secret: use dashboard.replicas=1 and dashboardLive.enabled=false, or enable persistence (ReadWriteMany)" }}
+{{- end }}
+{{- if and $v.persistence.enabled (or (gt (int $v.dashboard.replicas) 1) $v.dashboardLive.enabled) (not (has "ReadWriteMany" $v.persistence.accessModes)) (not $v.persistence.allowSingleNodeRWO) }}
+{{- fail "more than one dashboard pod (dashboard.replicas > 1, or dashboard-live beside it, sharing one volume) needs persistence.accessModes to include ReadWriteMany" }}
+{{- end }}
+{{- range $c := list "dashboard" "dashboard-live" }}
+{{- if or (eq $c "dashboard") $v.dashboardLive.enabled }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "aq.fullname" $ }}-{{ $c }}
+  labels: {{- include "aq.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $c }}
+spec:
+  {{- if eq $c "dashboard" }}
+  replicas: {{ $v.dashboard.replicas }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  {{- else }}
+  replicas: 1   # EXACTLY one: the live stream is in one process's memory. Recreate, never two side by side.
+  strategy: {type: Recreate}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "aq.selector" (dict "ctx" $ "component" $c) | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "aq.selector" (dict "ctx" $ "component" $c) | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") $ | sha256sum }}
+        {{- with $v.dashboard.podAnnotations }}{{ toYaml . | nindent 8 }}{{- end }}
+    spec:
+      serviceAccountName: {{ include "aq.serviceAccountName" $ }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- with $v.image.pullSecrets }}
+      imagePullSecrets: {{- range . }}
+        - name: {{ . }}{{- end }}
+      {{- end }}
+      terminationGracePeriodSeconds: 30
+      securityContext: {{- toYaml $v.podSecurityContext | nindent 8 }}
+      {{- if eq $c "dashboard" }}
+      {{- include "aq.affinity" (dict "ctx" $ "svc" $v.dashboard "component" $c) | nindent 6 }}
+      {{- end }}
+      containers:
+        {{- include "aq.dashboardContainer" (dict "ctx" $ "resources" (ternary $v.dashboard.resources $v.dashboardLive.resources (eq $c "dashboard"))) | nindent 8 }}
+      volumes:
+        {{- include "aq.secretVolume" (dict "ctx" $ "names" (list "dsn" "secretKey" "adminPassword" "pushToken" "encryptionKey")) | nindent 8 }}
+        {{- include "aq.writableVolumes" $ | nindent 8 }}
+        - name: state
+          {{- if $v.persistence.enabled }}
+          persistentVolumeClaim: {claimName: {{ include "aq.fullname" $ }}-dashboard-state}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+{{- end }}
+{{- end }}

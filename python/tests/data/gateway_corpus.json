@@ -1,0 +1,1051 @@
+{
+ "version": 1,
+ "note": "20 requests for the C3 R3 gateway tests. Usage is normalised: input = uncached input tokens. expected_cost_usd uses the public list prices with a flat rate (no long-context premium). Every body carries a [corpus:<id>] marker the fake provider reads.",
+ "entries": [
+  {
+   "id": "c01",
+   "name": "anthropic non-stream",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c01] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 1200,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 350
+   },
+   "final_model": "claude-sonnet-4-5",
+   "expected_cost_usd": "0.00885",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c02",
+   "name": "anthropic stream",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-haiku-4-5",
+   "stream": true,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-haiku-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c02] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024,
+     "stream": true
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 800,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 220
+   },
+   "final_model": "claude-haiku-4-5",
+   "expected_cost_usd": "0.0019",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c03",
+   "name": "anthropic cache read",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c03] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 150,
+    "cache_read": 4000,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 300
+   },
+   "final_model": "claude-sonnet-4-5",
+   "expected_cost_usd": "0.00615",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c04",
+   "name": "anthropic 5m cache write",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c04] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 100,
+    "cache_read": 0,
+    "cache_write_5m": 3000,
+    "cache_write_1h": 0,
+    "output": 250
+   },
+   "final_model": "claude-sonnet-4-5",
+   "expected_cost_usd": "0.0153",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c05",
+   "name": "anthropic 1h cache write, stream",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-haiku-4-5",
+   "stream": true,
+   "request": {
+    "headers": {
+     "anthropic-beta": "extended-cache-ttl-2025-04-11",
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-haiku-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c05] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024,
+     "stream": true
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 90,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 5000,
+    "output": 200
+   },
+   "final_model": "claude-haiku-4-5",
+   "expected_cost_usd": "0.01109",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [
+     "anthropic-beta"
+    ],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c06",
+   "name": "anthropic stream, cache read and 5m write",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": true,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c06] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024,
+     "stream": true
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 60,
+    "cache_read": 2500,
+    "cache_write_5m": 800,
+    "cache_write_1h": 0,
+    "output": 400
+   },
+   "final_model": "claude-sonnet-4-5",
+   "expected_cost_usd": "0.00993",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c07",
+   "name": "openai non-stream",
+   "family": "openai",
+   "route": "/v1/chat/completions",
+   "model": "gpt-4o",
+   "stream": false,
+   "request": {
+    "headers": {},
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c07] Summarise the release notes."
+      }
+     ]
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 900,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 280
+   },
+   "final_model": "gpt-4o",
+   "expected_cost_usd": "0.00505",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c08",
+   "name": "openai stream",
+   "family": "openai",
+   "route": "/v1/chat/completions",
+   "model": "gpt-4o-mini",
+   "stream": true,
+   "request": {
+    "headers": {},
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "gpt-4o-mini",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c08] Summarise the release notes."
+      }
+     ],
+     "stream": true
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 700,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 150
+   },
+   "final_model": "gpt-4o-mini",
+   "expected_cost_usd": "0.000195",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c09",
+   "name": "openai cached tokens",
+   "family": "openai",
+   "route": "/v1/chat/completions",
+   "model": "gpt-4o",
+   "stream": false,
+   "request": {
+    "headers": {},
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c09] Summarise the release notes."
+      }
+     ]
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 300,
+    "cache_read": 2048,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 120
+   },
+   "final_model": "gpt-4o",
+   "expected_cost_usd": "0.00451",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c10",
+   "name": "openai stream, cached tokens",
+   "family": "openai",
+   "route": "/v1/chat/completions",
+   "model": "gpt-4o-mini",
+   "stream": true,
+   "request": {
+    "headers": {},
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "gpt-4o-mini",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c10] Summarise the release notes."
+      }
+     ],
+     "stream": true
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 200,
+    "cache_read": 1024,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 90
+   },
+   "final_model": "gpt-4o-mini",
+   "expected_cost_usd": "0.0001608",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c11",
+   "name": "anthropic tool use, one tool withheld",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c11] Find the install guide."
+      }
+     ],
+     "max_tokens": 1024,
+     "tools": [
+      {
+       "name": "search_docs",
+       "description": "Search the docs.",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "delete_repo",
+       "description": "Delete a repository.",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 600,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 80
+   },
+   "final_model": "claude-sonnet-4-5",
+   "expected_cost_usd": "0.003",
+   "tools": {
+    "offered": [
+     "search_docs",
+     "delete_repo"
+    ],
+    "withheld": [
+     "delete_repo"
+    ],
+    "to_provider": [
+     "search_docs"
+    ]
+   },
+   "provider_tool_call": "search_docs",
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c12",
+   "name": "openai tool use, one tool withheld",
+   "family": "openai",
+   "route": "/v1/chat/completions",
+   "model": "gpt-4o",
+   "stream": false,
+   "request": {
+    "headers": {},
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c12] Find the install guide."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Search the docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "delete_repo",
+        "description": "Delete a repository.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 500,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 60
+   },
+   "final_model": "gpt-4o",
+   "expected_cost_usd": "0.00185",
+   "tools": {
+    "offered": [
+     "search_docs",
+     "delete_repo"
+    ],
+    "withheld": [
+     "delete_repo"
+    ],
+    "to_provider": [
+     "search_docs"
+    ]
+   },
+   "provider_tool_call": "search_docs",
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c13",
+   "name": "anthropic forces a withheld tool",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c13] Delete the repo."
+      }
+     ],
+     "max_tokens": 1024,
+     "tools": [
+      {
+       "name": "search_docs",
+       "description": "Search the docs.",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "delete_repo",
+       "description": "Delete a repository.",
+       "input_schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ],
+     "tool_choice": {
+      "type": "tool",
+      "name": "delete_repo"
+     }
+    }
+   },
+   "outcome": "tool_refused",
+   "reaches_provider": false,
+   "usage": null,
+   "final_model": null,
+   "expected_cost_usd": null,
+   "tools": {
+    "offered": [
+     "search_docs",
+     "delete_repo"
+    ],
+    "withheld": [
+     "delete_repo"
+    ],
+    "to_provider": []
+   },
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c14",
+   "name": "openai forces a withheld tool",
+   "family": "openai",
+   "route": "/v1/chat/completions",
+   "model": "gpt-4o",
+   "stream": false,
+   "request": {
+    "headers": {},
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "gpt-4o",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c14] Delete the repo."
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "description": "Search the docs.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "delete_repo",
+        "description": "Delete a repository.",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     ],
+     "tool_choice": {
+      "type": "function",
+      "function": {
+       "name": "delete_repo"
+      }
+     }
+    }
+   },
+   "outcome": "tool_refused",
+   "reaches_provider": false,
+   "usage": null,
+   "final_model": null,
+   "expected_cost_usd": null,
+   "tools": {
+    "offered": [
+     "search_docs",
+     "delete_repo"
+    ],
+    "withheld": [
+     "delete_repo"
+    ],
+    "to_provider": []
+   },
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c15",
+   "name": "budget blocked",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c15] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "outcome": "budget_blocked",
+   "reaches_provider": false,
+   "usage": null,
+   "final_model": null,
+   "expected_cost_usd": null,
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {
+    "budget": "workspace_exhausted"
+   },
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c16",
+   "name": "guard blocked",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c16] Use this key AKIAIOSFODNN7EXAMPLE to list the bucket."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "outcome": "guard_blocked",
+   "reaches_provider": false,
+   "usage": null,
+   "final_model": null,
+   "expected_cost_usd": null,
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {
+    "guard": "secret_pattern"
+   },
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c17",
+   "name": "long context",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c17] Review the attached codebase dump."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 240000,
+    "cache_read": 10000,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 900
+   },
+   "final_model": "claude-sonnet-4-5",
+   "expected_cost_usd": "0.7365",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {
+    "note": "input side totals 250000 tokens; the body stays small, the provider reports the usage"
+   },
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c18",
+   "name": "gateway fallback to another model",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {},
+    "headers_portkey": {},
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c18] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 700,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 210
+   },
+   "final_model": "claude-haiku-4-5",
+   "expected_cost_usd": "0.00175",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {
+    "provider_fails_model": "claude-sonnet-4-5",
+    "gateway_falls_back_to": "claude-haiku-4-5"
+   },
+   "preserved": {
+    "headers": [],
+    "body_fields": []
+   }
+  },
+  {
+   "id": "c19",
+   "name": "anthropic metadata and tags",
+   "family": "anthropic",
+   "route": "/v1/messages",
+   "model": "claude-sonnet-4-5",
+   "stream": false,
+   "request": {
+    "headers": {
+     "x-corpus-extra": "kept",
+     "anthropic-version": "2023-06-01"
+    },
+    "headers_litellm": {
+     "x-litellm-tags": "team-a,exp-7",
+     "x-litellm-spend-logs-metadata": "{\"project\":\"apollo\",\"ticket\":\"AB-12\"}",
+     "x-litellm-timeout": "30",
+     "x-litellm-num-retries": "2"
+    },
+    "headers_portkey": {
+     "x-portkey-metadata": "{\"_user\":\"u-42\",\"env\":\"prod\"}",
+     "x-portkey-trace-id": "trace-corpus-19",
+     "x-portkey-cache-namespace": "corpus"
+    },
+    "body": {
+     "model": "claude-sonnet-4-5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c19] Summarise the release notes."
+      }
+     ],
+     "max_tokens": 1024,
+     "metadata": {
+      "user_id": "u-42"
+     }
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 400,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 100
+   },
+   "final_model": "claude-sonnet-4-5",
+   "expected_cost_usd": "0.0027",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [
+     "x-corpus-extra"
+    ],
+    "body_fields": [
+     "metadata"
+    ]
+   }
+  },
+  {
+   "id": "c20",
+   "name": "openai metadata, user and tags",
+   "family": "openai",
+   "route": "/v1/chat/completions",
+   "model": "gpt-4o-mini",
+   "stream": false,
+   "request": {
+    "headers": {
+     "x-corpus-extra": "kept"
+    },
+    "headers_litellm": {
+     "x-litellm-tags": "team-a,exp-7",
+     "x-litellm-spend-logs-metadata": "{\"project\":\"apollo\",\"ticket\":\"AB-12\"}",
+     "x-litellm-timeout": "30",
+     "x-litellm-num-retries": "2"
+    },
+    "headers_portkey": {
+     "x-portkey-metadata": "{\"_user\":\"u-42\",\"env\":\"prod\"}",
+     "x-portkey-trace-id": "trace-corpus-19",
+     "x-portkey-cache-namespace": "corpus"
+    },
+    "body": {
+     "model": "gpt-4o-mini",
+     "messages": [
+      {
+       "role": "user",
+       "content": "[corpus:c20] Summarise the release notes."
+      }
+     ],
+     "user": "u-42",
+     "metadata": {
+      "team": "a",
+      "run": "r1"
+     },
+     "tags": [
+      "x",
+      "y"
+     ],
+     "litellm_metadata": {
+      "k": "v"
+     }
+    }
+   },
+   "outcome": "allowed",
+   "reaches_provider": true,
+   "usage": {
+    "input": 350,
+    "cache_read": 0,
+    "cache_write_5m": 0,
+    "cache_write_1h": 0,
+    "output": 90
+   },
+   "final_model": "gpt-4o-mini",
+   "expected_cost_usd": "0.0001065",
+   "tools": null,
+   "provider_tool_call": null,
+   "setup": {},
+   "preserved": {
+    "headers": [
+     "x-corpus-extra"
+    ],
+    "body_fields": [
+     "user",
+     "metadata",
+     "tags",
+     "litellm_metadata"
+    ]
+   }
+  }
+ ]
+}

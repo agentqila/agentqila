@@ -1,0 +1,3 @@
+{"id": "ex-1", "inputs": {"question": "Capital of Japan?"}, "outputs": {"answer": "Tokyo"}, "metadata": {"split": "dev"}}
+{"inputs": {"a": 1, "b": 2}, "outputs": {"sum": 3}}
+{"inputs": {"input": "Hello"}}

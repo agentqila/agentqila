@@ -1,0 +1,17 @@
+{
+ "name": "a body that is not an object is an invalid body",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": [
+   1,
+   2
+  ]
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "invalid_body"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "name": "scopes and keys count separately",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 1,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "rt_route",
+    "key": "w1",
+    "limit": 1,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w2",
+    "limit": 1,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 1,
+    "now": 0.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "admit",
+   "admit",
+   {
+    "retry_after": 60
+   }
+  ]
+ }
+}

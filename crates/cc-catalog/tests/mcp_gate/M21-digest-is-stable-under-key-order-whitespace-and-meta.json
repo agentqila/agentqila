@@ -1,0 +1,151 @@
+{
+ "name": "mcp_snapshot sorts tools and prompts by name, sorts keys, drops _meta: key order, whitespace and _meta never change the digest",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "instructions": "Hello.",
+     "tools": [
+      {
+       "name": "b_tool",
+       "description": "B",
+       "inputSchema": {
+        "type": "object",
+        "required": [
+         "x"
+        ],
+        "properties": {
+         "x": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "a_tool",
+       "description": "A",
+       "inputSchema": {
+        "type": "object"
+       },
+       "annotations": {
+        "readOnlyHint": true
+       }
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p",
+       "description": "P"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "digest": "f9011ce45606eb6b453095952af27020eca089db0fe1b5faddd411ac1dad783b",
+    "snapshot": {
+     "instructions": "Hello.",
+     "tools": [
+      {
+       "name": "a_tool",
+       "description": "A",
+       "inputSchema": {
+        "type": "object"
+       },
+       "annotations": {
+        "readOnlyHint": true
+       }
+      },
+      {
+       "name": "b_tool",
+       "description": "B",
+       "inputSchema": {
+        "type": "object",
+        "required": [
+         "x"
+        ],
+        "properties": {
+         "x": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p",
+       "description": "P"
+      }
+     ]
+    },
+    "tools": [
+     "a_tool",
+     "b_tool"
+    ],
+    "prompts": [
+     "p"
+    ]
+   }
+  },
+  {
+   "in": {
+    "op": "{ \"v\" : 6 , \"op\" : \"mcp_snapshot\" ,\n  \"prompts\" : [ { \"description\" : \"P\", \"name\" : \"p\", \"_meta\": {\"etag\": \"1\"} } ],\n  \"tools\" : [\n    { \"annotations\" : { \"readOnlyHint\" : true }, \"inputSchema\" : { \"type\" : \"object\" }, \"name\" : \"a_tool\", \"description\" : \"A\", \"_meta\" : { \"ui\" : { \"icon\" : \"x\" } } },\n    { \"inputSchema\" : { \"properties\" : { \"x\" : { \"type\" : \"string\" } }, \"required\" : [ \"x\" ], \"type\" : \"object\" }, \"description\" : \"B\", \"name\" : \"b_tool\" }\n  ],\n  \"instructions\" : \"Hello.\" }"
+   },
+   "out": {
+    "ok": true,
+    "digest": "f9011ce45606eb6b453095952af27020eca089db0fe1b5faddd411ac1dad783b",
+    "tools": [
+     "a_tool",
+     "b_tool"
+    ],
+    "prompts": [
+     "p"
+    ]
+   }
+  }
+ ]
+}

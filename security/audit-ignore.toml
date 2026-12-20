@@ -1,0 +1,12 @@
+# Advisories CI is told to tolerate. Every entry needs a reason and an expiry date (YYYY-MM-DD, at most 180 days out);
+# scripts/audit_deps.py validate fails the build on a missing field or an expired entry, so nothing is ignored forever.
+# tool: "cargo" (RUSTSEC id), "npm" (GHSA id) or "pip" (PYSEC / GHSA / CVE id as pip-audit prints it).
+#
+# [[ignore]]
+# tool = "cargo"
+# id = "RUSTSEC-0000-0000"
+# reason = "why it does not apply here, or what blocks the fix"
+# expires = "2026-12-31"
+#
+# Empty on purpose: every vulnerability advisory known on 2026-11-04 is fixed (docs/security-dependencies.md).
+# Warnings (unmaintained / yanked, e.g. RUSTSEC-2024-0436 paste) do not fail cargo audit and are not listed here.

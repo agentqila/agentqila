@@ -1,0 +1,128 @@
+{
+ "name": "the dirty cap drops the oldest pins, which stay usable in memory",
+ "op": "book",
+ "in": {
+  "config": {
+   "shards": 1,
+   "max_dirty": 3
+  },
+  "steps": [
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a1",
+     "level": 0,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a2",
+     "level": 0,
+     "mask": null,
+     "out": "f2",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a3",
+     "level": 0,
+     "mask": null,
+     "out": "f3",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a4",
+     "level": 0,
+     "mask": null,
+     "out": "f4",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "drain",
+    "max": 100
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1000000
+   },
+   {
+    "op": "stats"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "inserted",
+   "inserted",
+   "inserted",
+   "inserted",
+   [
+    {
+     "scope": "01",
+     "ws": "",
+     "last_used": 1000000,
+     "expires": 1007200,
+     "pins": [
+      {
+       "item": "a2",
+       "level": 0,
+       "mask": null,
+       "out": "f2",
+       "at": 1000000
+      },
+      {
+       "item": "a3",
+       "level": 0,
+       "mask": null,
+       "out": "f3",
+       "at": 1000000
+      },
+      {
+       "item": "a4",
+       "level": 0,
+       "mask": null,
+       "out": "f4",
+       "at": 1000000
+      }
+     ]
+    }
+   ],
+   {
+    "item": "a1",
+    "level": 0,
+    "mask": null,
+    "out": "f1",
+    "at": 1000000
+   },
+   {
+    "pins": 4,
+    "pins_dropped": 1,
+    "dirty": 0
+   }
+  ]
+ }
+}

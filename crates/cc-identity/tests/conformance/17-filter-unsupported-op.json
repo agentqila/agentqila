@@ -1,0 +1,69 @@
+{
+ "name": "operators other than eq, or, unknown attributes and unquoted values are invalid",
+ "request": {
+  "v": 1,
+  "op": "scim_filter",
+  "filter": "userName co \"alice\""
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_filter"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_filter",
+    "filter": "userName eq \"a\" or userName eq \"b\""
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_filter"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_filter",
+    "filter": "emails eq \"a@b.c\""
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_filter"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_filter",
+    "filter": "userName eq alice"
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_filter"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_filter",
+    "filter": "userName eq \"alice"
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_filter"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_filter",
+    "filter": ""
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_filter"
+   }
+  }
+ ]
+}

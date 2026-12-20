@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "error": "invalid_request",
+      "identity": null,
+      "name": "a step with one element",
+      "steps": [
+        [
+          "forward"
+        ]
+      ]
+    },
+    {
+      "error": "invalid_request",
+      "identity": null,
+      "name": "a step that is a number",
+      "steps": [
+        5
+      ]
+    },
+    {
+      "error": "invalid_request",
+      "identity": null,
+      "name": "withheld is a number",
+      "steps": [
+        [
+          "tool_filter",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "withheld": 5
+          }
+        ]
+      ]
+    },
+    {
+      "error": "invalid_request",
+      "identity": [
+        "fin"
+      ],
+      "name": "identity is a list",
+      "steps": []
+    }
+  ],
+  "name": "steps_06_invalid",
+  "note": "expected `out` generated from the Python gateway_upstream.decision_steps (before its move to Rust); `summary` is decision_summary(out)",
+  "op": "decision_steps"
+}

@@ -1,0 +1,12 @@
+{
+ "name": "card text with a repeated key is an invalid card",
+ "request": {
+  "v": 1,
+  "op": "card_snapshot",
+  "card": "{\"name\":\"a\",\"name\":\"b\",\"skills\":[],\"supportedInterfaces\":[]}"
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_card"
+ }
+}

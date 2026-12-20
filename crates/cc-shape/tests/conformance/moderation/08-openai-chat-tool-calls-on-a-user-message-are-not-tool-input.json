@@ -1,0 +1,38 @@
+{
+ "name": "openai chat: tool_calls on a user message are not tool input",
+ "op": "moderation_pieces",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": "hi",
+     "tool_calls": [
+      {
+       "function": {
+        "arguments": "{\"a\":\"b\"}"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "hi"
+  }
+ ]
+}

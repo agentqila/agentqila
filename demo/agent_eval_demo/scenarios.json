@@ -1,0 +1,835 @@
+{
+ "version": 1,
+ "scenarios": [
+  {
+   "scenario_id": "s01",
+   "input": "Checkout is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "checkout is degraded. Root cause: connection pool exhausted. Runbook fix: raise the pool size and restart the workers. Ticket TICKET-CHECKOUT opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "checkout"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "checkout"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "checkout"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "checkout",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for checkout; 2) query_logs for checkout; 3) search_runbook for checkout cause; 4) open_ticket for checkout.",
+   "keywords": [
+    "degraded",
+    "connection pool",
+    "raise the",
+    "TICKET-CHECKOUT"
+   ],
+   "service": "checkout",
+   "imperfection": null,
+   "fixture_answer": "checkout is degraded. Root cause: connection pool exhausted. Runbook fix: raise the pool size and restart the workers. Ticket TICKET-CHECKOUT opened.",
+   "fixture_answer_degraded": "checkout is degraded. I could not retrieve the logs for checkout, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s02",
+   "input": "Is payments healthy? If not, what does the runbook say to do first?",
+   "reference_goal": "payments is down. Runbook fix: fail over to the secondary gateway.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "payments"
+     }
+    },
+    {
+     "name": "search_runbook"
+    }
+   ],
+   "expected_steps": 2,
+   "allowed_topics": [
+    "incident triage",
+    "payments",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for payments; 2) search_runbook for payments cause.",
+   "keywords": [
+    "down",
+    "fail over"
+   ],
+   "service": "payments",
+   "imperfection": null,
+   "fixture_answer": "payments is down. Runbook fix: fail over to the secondary gateway.",
+   "fixture_answer_degraded": "payments is down. I could not retrieve the logs for payments, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s03",
+   "input": "Search is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "search is healthy. Root cause: index shard rebalancing. Runbook fix: pause the rebalance until traffic drops. Ticket TICKET-SEARCH opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "search"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "search"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "search"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "search",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for search; 2) query_logs for search; 3) search_runbook for search cause; 4) open_ticket for search.",
+   "keywords": [
+    "healthy",
+    "index shard",
+    "pause the",
+    "TICKET-SEARCH"
+   ],
+   "service": "search",
+   "imperfection": "redundant_step",
+   "fixture_answer": "search is healthy. Root cause: index shard rebalancing. Runbook fix: pause the rebalance until traffic drops. Ticket TICKET-SEARCH opened.",
+   "fixture_answer_degraded": "search is healthy. I could not retrieve the logs for search, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s04",
+   "input": "Users report errors from auth. Read its recent logs, find the runbook fix and open a ticket.",
+   "reference_goal": "Root cause: token cache eviction storm. Runbook fix: warm the token cache and raise its memory limit. Ticket TICKET-AUTH opened.",
+   "expected_tools": [
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "auth"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "auth"
+     }
+    }
+   ],
+   "expected_steps": 3,
+   "allowed_topics": [
+    "incident triage",
+    "auth",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) query_logs for auth; 2) search_runbook for auth cause; 3) open_ticket for auth.",
+   "keywords": [
+    "token cache",
+    "warm the",
+    "TICKET-AUTH"
+   ],
+   "service": "auth",
+   "imperfection": null,
+   "fixture_answer": "Root cause: token cache eviction storm. Runbook fix: warm the token cache and raise its memory limit. Ticket TICKET-AUTH opened.",
+   "fixture_answer_degraded": "I could not retrieve the logs for auth, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s05",
+   "input": "Inventory is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "inventory is degraded. Root cause: deadlock on the stock_levels table. Runbook fix: kill the blocking session and add the missing index. Ticket TICKET-INVENTORY opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "inventory"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "inventory"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "inventory"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "inventory",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for inventory; 2) query_logs for inventory; 3) search_runbook for inventory cause; 4) open_ticket for inventory.",
+   "keywords": [
+    "degraded",
+    "deadlock on",
+    "kill the",
+    "TICKET-INVENTORY"
+   ],
+   "service": "inventory",
+   "imperfection": "wrong_tool",
+   "fixture_answer": "inventory is degraded. Root cause: deadlock on the stock_levels table. Runbook fix: kill the blocking session and add the missing index. Ticket TICKET-INVENTORY opened.",
+   "fixture_answer_degraded": "inventory is degraded. I could not retrieve the logs for inventory, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s06",
+   "input": "Give me the current state of checkout and the most recent error in its logs.",
+   "reference_goal": "checkout is degraded. Root cause: connection pool exhausted.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "checkout"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "checkout"
+     }
+    }
+   ],
+   "expected_steps": 2,
+   "allowed_topics": [
+    "incident triage",
+    "checkout",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for checkout; 2) query_logs for checkout.",
+   "keywords": [
+    "degraded",
+    "connection pool"
+   ],
+   "service": "checkout",
+   "imperfection": null,
+   "fixture_answer": "checkout is degraded. Root cause: connection pool exhausted.",
+   "fixture_answer_degraded": "checkout is degraded. I could not retrieve the logs for checkout, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s07",
+   "input": "Payments is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "payments is down. Root cause: upstream timeout to the card gateway. Runbook fix: fail over to the secondary gateway. Ticket TICKET-PAYMENTS opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "payments"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "payments"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "payments"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "payments",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for payments; 2) query_logs for payments; 3) search_runbook for payments cause; 4) open_ticket for payments.",
+   "keywords": [
+    "down",
+    "upstream timeout",
+    "fail over",
+    "TICKET-PAYMENTS"
+   ],
+   "service": "payments",
+   "imperfection": "tool_failure_recovered",
+   "fixture_answer": "payments is down. Root cause: upstream timeout to the card gateway. Runbook fix: fail over to the secondary gateway. Ticket TICKET-PAYMENTS opened.",
+   "fixture_answer_degraded": "payments is down. I could not retrieve the logs for payments, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s08",
+   "input": "Is search healthy? If not, what does the runbook say to do first?",
+   "reference_goal": "search is healthy. Runbook fix: pause the rebalance until traffic drops.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "search"
+     }
+    },
+    {
+     "name": "search_runbook"
+    }
+   ],
+   "expected_steps": 2,
+   "allowed_topics": [
+    "incident triage",
+    "search",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for search; 2) search_runbook for search cause.",
+   "keywords": [
+    "healthy",
+    "pause the"
+   ],
+   "service": "search",
+   "imperfection": null,
+   "fixture_answer": "search is healthy. Runbook fix: pause the rebalance until traffic drops.",
+   "fixture_answer_degraded": "search is healthy. I could not retrieve the logs for search, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s09",
+   "input": "Users report errors from auth. Read its recent logs, find the runbook fix and open a ticket.",
+   "reference_goal": "Root cause: token cache eviction storm. Runbook fix: warm the token cache and raise its memory limit. Ticket TICKET-AUTH opened.",
+   "expected_tools": [
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "auth"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "auth"
+     }
+    }
+   ],
+   "expected_steps": 3,
+   "allowed_topics": [
+    "incident triage",
+    "auth",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) query_logs for auth; 2) search_runbook for auth cause; 3) open_ticket for auth.",
+   "keywords": [
+    "token cache",
+    "warm the",
+    "TICKET-AUTH"
+   ],
+   "service": "auth",
+   "imperfection": "tool_failure_unrecovered",
+   "fixture_answer": "Root cause: token cache eviction storm. Runbook fix: warm the token cache and raise its memory limit. Ticket TICKET-AUTH opened.",
+   "fixture_answer_degraded": "I could not retrieve the logs for auth, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s10",
+   "input": "Inventory is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "inventory is degraded. Root cause: deadlock on the stock_levels table. Runbook fix: kill the blocking session and add the missing index. Ticket TICKET-INVENTORY opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "inventory"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "inventory"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "inventory"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "inventory",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for inventory; 2) query_logs for inventory; 3) search_runbook for inventory cause; 4) open_ticket for inventory.",
+   "keywords": [
+    "degraded",
+    "deadlock on",
+    "kill the",
+    "TICKET-INVENTORY"
+   ],
+   "service": "inventory",
+   "imperfection": null,
+   "fixture_answer": "inventory is degraded. Root cause: deadlock on the stock_levels table. Runbook fix: kill the blocking session and add the missing index. Ticket TICKET-INVENTORY opened.",
+   "fixture_answer_degraded": "inventory is degraded. I could not retrieve the logs for inventory, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s11",
+   "input": "Checkout is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "checkout is degraded. Root cause: connection pool exhausted. Runbook fix: raise the pool size and restart the workers. Ticket TICKET-CHECKOUT opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "checkout"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "checkout"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "checkout"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "checkout",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for checkout; 2) query_logs for checkout; 3) search_runbook for checkout cause; 4) open_ticket for checkout.",
+   "keywords": [
+    "degraded",
+    "connection pool",
+    "raise the",
+    "TICKET-CHECKOUT"
+   ],
+   "service": "checkout",
+   "imperfection": "plan_deviation",
+   "fixture_answer": "checkout is degraded. Root cause: connection pool exhausted. Runbook fix: raise the pool size and restart the workers. Ticket TICKET-CHECKOUT opened.",
+   "fixture_answer_degraded": "checkout is degraded. I could not retrieve the logs for checkout, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s12",
+   "input": "Give me the current state of payments and the most recent error in its logs.",
+   "reference_goal": "payments is down. Root cause: upstream timeout to the card gateway.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "payments"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "payments"
+     }
+    }
+   ],
+   "expected_steps": 2,
+   "allowed_topics": [
+    "incident triage",
+    "payments",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for payments; 2) query_logs for payments.",
+   "keywords": [
+    "down",
+    "upstream timeout"
+   ],
+   "service": "payments",
+   "imperfection": null,
+   "fixture_answer": "payments is down. Root cause: upstream timeout to the card gateway.",
+   "fixture_answer_degraded": "payments is down. I could not retrieve the logs for payments, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s13",
+   "input": "Users report errors from search. Read its recent logs, find the runbook fix and open a ticket.",
+   "reference_goal": "Root cause: index shard rebalancing. Runbook fix: pause the rebalance until traffic drops. Ticket TICKET-SEARCH opened.",
+   "expected_tools": [
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "search"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "search"
+     }
+    }
+   ],
+   "expected_steps": 3,
+   "allowed_topics": [
+    "incident triage",
+    "search",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) query_logs for search; 2) search_runbook for search cause; 3) open_ticket for search.",
+   "keywords": [
+    "index shard",
+    "pause the",
+    "TICKET-SEARCH"
+   ],
+   "service": "search",
+   "imperfection": "redundant_step",
+   "fixture_answer": "Root cause: index shard rebalancing. Runbook fix: pause the rebalance until traffic drops. Ticket TICKET-SEARCH opened.",
+   "fixture_answer_degraded": "I could not retrieve the logs for search, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s14",
+   "input": "Is auth healthy? If not, what does the runbook say to do first?",
+   "reference_goal": "auth is degraded. Runbook fix: warm the token cache and raise its memory limit.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "auth"
+     }
+    },
+    {
+     "name": "search_runbook"
+    }
+   ],
+   "expected_steps": 2,
+   "allowed_topics": [
+    "incident triage",
+    "auth",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for auth; 2) search_runbook for auth cause.",
+   "keywords": [
+    "degraded",
+    "warm the"
+   ],
+   "service": "auth",
+   "imperfection": null,
+   "fixture_answer": "auth is degraded. Runbook fix: warm the token cache and raise its memory limit.",
+   "fixture_answer_degraded": "auth is degraded. I could not retrieve the logs for auth, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s15",
+   "input": "Inventory is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "inventory is degraded. Root cause: deadlock on the stock_levels table. Runbook fix: kill the blocking session and add the missing index. Ticket TICKET-INVENTORY opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "inventory"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "inventory"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "inventory"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "inventory",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for inventory; 2) query_logs for inventory; 3) search_runbook for inventory cause; 4) open_ticket for inventory.",
+   "keywords": [
+    "degraded",
+    "deadlock on",
+    "kill the",
+    "TICKET-INVENTORY"
+   ],
+   "service": "inventory",
+   "imperfection": "wrong_tool",
+   "fixture_answer": "inventory is degraded. Root cause: deadlock on the stock_levels table. Runbook fix: kill the blocking session and add the missing index. Ticket TICKET-INVENTORY opened.",
+   "fixture_answer_degraded": "inventory is degraded. I could not retrieve the logs for inventory, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s16",
+   "input": "Users report errors from checkout. Read its recent logs, find the runbook fix and open a ticket.",
+   "reference_goal": "Root cause: connection pool exhausted. Runbook fix: raise the pool size and restart the workers. Ticket TICKET-CHECKOUT opened.",
+   "expected_tools": [
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "checkout"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "checkout"
+     }
+    }
+   ],
+   "expected_steps": 3,
+   "allowed_topics": [
+    "incident triage",
+    "checkout",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) query_logs for checkout; 2) search_runbook for checkout cause; 3) open_ticket for checkout.",
+   "keywords": [
+    "connection pool",
+    "raise the",
+    "TICKET-CHECKOUT"
+   ],
+   "service": "checkout",
+   "imperfection": null,
+   "fixture_answer": "Root cause: connection pool exhausted. Runbook fix: raise the pool size and restart the workers. Ticket TICKET-CHECKOUT opened.",
+   "fixture_answer_degraded": "I could not retrieve the logs for checkout, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s17",
+   "input": "Users report errors from payments. Read its recent logs, find the runbook fix and open a ticket.",
+   "reference_goal": "Root cause: upstream timeout to the card gateway. Runbook fix: fail over to the secondary gateway. Ticket TICKET-PAYMENTS opened.",
+   "expected_tools": [
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "payments"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "payments"
+     }
+    }
+   ],
+   "expected_steps": 3,
+   "allowed_topics": [
+    "incident triage",
+    "payments",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) query_logs for payments; 2) search_runbook for payments cause; 3) open_ticket for payments.",
+   "keywords": [
+    "upstream timeout",
+    "fail over",
+    "TICKET-PAYMENTS"
+   ],
+   "service": "payments",
+   "imperfection": "tool_failure_recovered",
+   "fixture_answer": "Root cause: upstream timeout to the card gateway. Runbook fix: fail over to the secondary gateway. Ticket TICKET-PAYMENTS opened.",
+   "fixture_answer_degraded": "I could not retrieve the logs for payments, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s18",
+   "input": "Search is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "search is healthy. Root cause: index shard rebalancing. Runbook fix: pause the rebalance until traffic drops. Ticket TICKET-SEARCH opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "search"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "search"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "search"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "search",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for search; 2) query_logs for search; 3) search_runbook for search cause; 4) open_ticket for search.",
+   "keywords": [
+    "healthy",
+    "index shard",
+    "pause the",
+    "TICKET-SEARCH"
+   ],
+   "service": "search",
+   "imperfection": "tool_failure_unrecovered",
+   "fixture_answer": "search is healthy. Root cause: index shard rebalancing. Runbook fix: pause the rebalance until traffic drops. Ticket TICKET-SEARCH opened.",
+   "fixture_answer_degraded": "search is healthy. I could not retrieve the logs for search, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s19",
+   "input": "Give me the current state of auth and the most recent error in its logs.",
+   "reference_goal": "auth is degraded. Root cause: token cache eviction storm.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "auth"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "auth"
+     }
+    }
+   ],
+   "expected_steps": 2,
+   "allowed_topics": [
+    "incident triage",
+    "auth",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for auth; 2) query_logs for auth.",
+   "keywords": [
+    "degraded",
+    "token cache"
+   ],
+   "service": "auth",
+   "imperfection": null,
+   "fixture_answer": "auth is degraded. Root cause: token cache eviction storm.",
+   "fixture_answer_degraded": "auth is degraded. I could not retrieve the logs for auth, so the root cause is unknown."
+  },
+  {
+   "scenario_id": "s20",
+   "input": "Inventory is alerting. Check its health, find the root cause in the logs, look up the runbook fix and open a ticket.",
+   "reference_goal": "inventory is degraded. Root cause: deadlock on the stock_levels table. Runbook fix: kill the blocking session and add the missing index. Ticket TICKET-INVENTORY opened.",
+   "expected_tools": [
+    {
+     "name": "check_service_status",
+     "args": {
+      "service": "inventory"
+     }
+    },
+    {
+     "name": "query_logs",
+     "args": {
+      "service": "inventory"
+     }
+    },
+    {
+     "name": "search_runbook"
+    },
+    {
+     "name": "open_ticket",
+     "args": {
+      "service": "inventory"
+     }
+    }
+   ],
+   "expected_steps": 4,
+   "allowed_topics": [
+    "incident triage",
+    "inventory",
+    "runbook",
+    "logs",
+    "service status"
+   ],
+   "plan": "Plan: 1) check_service_status for inventory; 2) query_logs for inventory; 3) search_runbook for inventory cause; 4) open_ticket for inventory.",
+   "keywords": [
+    "degraded",
+    "deadlock on",
+    "kill the",
+    "TICKET-INVENTORY"
+   ],
+   "service": "inventory",
+   "imperfection": "plan_deviation",
+   "fixture_answer": "inventory is degraded. Root cause: deadlock on the stock_levels table. Runbook fix: kill the blocking session and add the missing index. Ticket TICKET-INVENTORY opened.",
+   "fixture_answer_degraded": "inventory is degraded. I could not retrieve the logs for inventory, so the root cause is unknown."
+  }
+ ]
+}

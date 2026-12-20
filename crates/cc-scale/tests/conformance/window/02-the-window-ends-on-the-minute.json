@@ -1,0 +1,48 @@
+{
+ "name": "the window ends on the minute",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 1,
+    "now": 59.9
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 1,
+    "now": 59.95
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 1,
+    "now": 60.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 1,
+    "now": 61.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   {
+    "retry_after": 1
+   },
+   "admit",
+   {
+    "retry_after": 59
+   }
+  ]
+ }
+}

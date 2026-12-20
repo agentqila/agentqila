@@ -1,0 +1,12 @@
+{
+ "name": "a minted task id has the gateway shape",
+ "request": {
+  "v": 1,
+  "op": "id_mint",
+  "kind": "task"
+ },
+ "expect": {
+  "ok": true
+ },
+ "id_kind": "task"
+}

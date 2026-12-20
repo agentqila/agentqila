@@ -1,0 +1,91 @@
+{
+ "name": "principals-with-at",
+ "why": "the runtime's and the person's principals are user names with '@'",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "chain": [
+     "alice.smith@corp.example",
+     "app@corp.example"
+    ]
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "app@corp.example",
+   "chain": [
+    "app@corp.example"
+   ],
+   "user_chain": [
+    "alice.smith@corp.example",
+    "app@corp.example"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "app@corp.example",
+    "chain": [
+     "app@corp.example"
+    ],
+    "index": 0
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "alice.smith@corp.example",
+    "chain": [
+     "alice.smith@corp.example",
+     "app@corp.example"
+    ],
+    "index": 1
+   }
+  ],
+  "refused": []
+ },
+ "exact": true
+}

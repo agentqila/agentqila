@@ -1,0 +1,152 @@
+{
+ "name": "a refused stream event leaves no id mapping behind",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendStreamingMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "go"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup",
+    "new_task": {
+     "$var": "NEW"
+    }
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {},
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward"
+   }
+  },
+  {
+   "call": "event",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "statusUpdate": {
+       "taskId": "up-first",
+       "contextId": "up-c1"
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "pass",
+    "data": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32000,
+      "data": [
+       {
+        "reason": "upstream_invalid_response"
+       }
+      ]
+     }
+    },
+    "created": []
+   }
+  },
+  {
+   "call": "event",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "task": {
+       "id": "up-second",
+       "status": {
+        "state": "TASK_STATE_WORKING"
+       },
+       "contextId": "up-c2"
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "pass",
+    "data": {
+     "result": {
+      "task": {
+       "id": {
+        "$var": "NEW"
+       }
+      }
+     }
+    },
+    "created": [
+     {
+      "gateway_id": {
+       "$var": "NEW"
+      },
+      "upstream_id": "up-second",
+      "kind": "task"
+     },
+     {
+      "upstream_id": "up-c2",
+      "kind": "context"
+     }
+    ]
+   }
+  }
+ ]
+}

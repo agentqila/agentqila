@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses an empty record",
+ "op": "pin_decode",
+ "in": {
+  "hex": ""
+ },
+ "out": {
+  "error": "truncated"
+ }
+}

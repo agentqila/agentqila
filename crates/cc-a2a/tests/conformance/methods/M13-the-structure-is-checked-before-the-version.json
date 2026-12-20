@@ -1,0 +1,13 @@
+{
+ "name": "the structure is checked before the version",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"SendMessage\"}]",
+  "version": null
+ },
+ "expect": {
+  "ok": true,
+  "code": -32600
+ }
+}

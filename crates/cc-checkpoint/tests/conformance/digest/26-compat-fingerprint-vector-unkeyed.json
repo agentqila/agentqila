@@ -1,0 +1,13 @@
+{
+ "name": "compat fingerprint vector (unkeyed)",
+ "op": "compat",
+ "in": {
+  "parts": [
+   "0.2.0-alpha.1",
+   "1"
+  ]
+ },
+ "out": {
+  "compat": "ddf644b56d44d9b39be1cb465d2952e4"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "name": "mcp: call arguments restorable; output and error are scanned, never restored; approval request arguments",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "output": [
+    {
+     "type": "mcp_call",
+     "id": "mc_1",
+     "name": "search",
+     "arguments": "{\"q\": \"x\"}",
+     "output": "found",
+     "error": null
+    },
+    {
+     "type": "mcp_approval_request",
+     "id": "mar_1",
+     "name": "del",
+     "arguments": "{\"id\": \"7\"}"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "output",
+    0,
+    "arguments"
+   ],
+   "inner": [
+    "q"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "x"
+  },
+  {
+   "path": [
+    "output",
+    0,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "mcp",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_no_restore",
+   "text": "found"
+  },
+  {
+   "path": [
+    "output",
+    1,
+    "arguments"
+   ],
+   "inner": [
+    "id"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "7"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+# Gate a pull request on an outcome evaluation (docs/eval.md).
+#
+# Job `eval` needs no model and no key: it scores outputs your system already recorded against reference checks in the
+# golden dataset, compares them with the baseline report committed on the main branch, and fails the build on a real
+# regression. Job `eval-judged` adds an LLM judge; it runs by hand or nightly, never on a fork's pull request.
+#
+# Exit codes of `agentqila eval run`: 0 passed, 1 quality gate failed, 2 configuration or privacy refusal,
+# 3 capped by the budget before completion.
+name: eval
+
+on:
+  pull_request:
+    paths: ["evals/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install agentqila
+      - name: Score recorded outputs and gate
+        run: >
+          agentqila eval run
+          --dataset evals/golden.jsonl
+          --target recorded:evals/outputs.jsonl
+          --target-label "${{ github.sha }}"
+          --metrics reference_check
+          --fail-under 0.8
+          --baseline evals/baseline-report.json
+          --max-regression 0.02
+          --report-json eval-report.json
+          --junit eval-junit.xml
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: |
+            eval-report.json
+            eval-junit.xml
+
+  eval-judged:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install agentqila
+      - name: Judge with your own model, through the proxy, under a spend cap
+        env:
+          CC_EVAL_JUDGE_CONTENT: "on"
+          JUDGE_API_KEY: ${{ secrets.JUDGE_API_KEY }}
+        run: >
+          agentqila eval run
+          --dataset evals/golden.jsonl
+          --target recorded:evals/outputs.jsonl
+          --metrics reference_check,answer_correctness
+          --judge anthropic:your-judge-model
+          --judge-base-url https://proxy.example.internal
+          --judge-key-env JUDGE_API_KEY
+          --judge-price-in 1.0
+          --judge-price-out 5.0
+          --budget-usd 2
+          --model-under-test your-model-under-test
+          --fail-under 0.7
+          --baseline evals/baseline-report.json
+          --max-regression 0.03
+          --report-json eval-judged-report.json
+          --junit eval-judged-junit.xml

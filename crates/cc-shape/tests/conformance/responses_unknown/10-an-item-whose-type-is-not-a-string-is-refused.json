@@ -1,0 +1,22 @@
+{
+ "name": "an item whose type is not a string is refused",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": 7,
+     "content": "x"
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "other"
+  }
+ }
+}

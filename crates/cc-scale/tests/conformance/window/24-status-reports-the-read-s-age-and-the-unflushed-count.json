@@ -1,0 +1,63 @@
+{
+ "name": "status reports the read's age and the unflushed count",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 10.0,
+    "times": 3
+   },
+   {
+    "op": "set_shared",
+    "read_at": 10.0,
+    "shared": {
+     "live": 2,
+     "totals": []
+    }
+   },
+   {
+    "op": "take"
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 11.0
+   },
+   {
+    "op": "status",
+    "now": 12.5
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "admitted": 3,
+    "refused": 0
+   },
+   "ok",
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 0,
+     "delta": 3
+    }
+   ],
+   "admit",
+   {
+    "mode": "shared",
+    "age_s": 2.5,
+    "live": 2,
+    "keys": 1,
+    "unflushed": 4
+   }
+  ]
+ }
+}

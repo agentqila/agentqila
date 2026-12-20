@@ -1,0 +1,66 @@
+{
+ "name": "mcp_call: arguments are a tool input; output and error are mcp text",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "mcp_call",
+     "id": "mc_1",
+     "server_label": "docs",
+     "name": "search",
+     "arguments": "{\"q\": \"limits\"}",
+     "output": "3 results",
+     "error": "partial failure"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "arguments"
+   ],
+   "inner": [
+    "q"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "limits"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "mcp",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "3 results"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "error"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "mcp",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "partial failure"
+  }
+ ]
+}

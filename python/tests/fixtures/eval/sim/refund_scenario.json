@@ -1,0 +1,7 @@
+{
+  "scenario_id": "refund-01",
+  "persona": "A customer, Ada, who bought a kettle (order 4412) that arrived broken and wants her money back.",
+  "role": "a polite customer support agent for an online shop",
+  "goals": ["state the order number", "get a refund confirmed"],
+  "max_turns": 6
+}

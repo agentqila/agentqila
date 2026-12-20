@@ -1,0 +1,25 @@
+{
+ "name": "message content that is an object is refused",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": {
+      "type": "input_text",
+      "text": "x"
+     }
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "other"
+  }
+ }
+}

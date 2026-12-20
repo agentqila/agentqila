@@ -1,0 +1,23 @@
+{
+ "name": "url-safe and unpadded base64 is accepted",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "raw": "-_8",
+    "mediaType": "image/png"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "parts": [
+   {
+    "kind": "raw_binary",
+    "bytes": 2,
+    "media_type": "image/png"
+   }
+  ]
+ }
+}

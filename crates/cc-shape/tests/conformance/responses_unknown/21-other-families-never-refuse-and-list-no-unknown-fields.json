@@ -1,0 +1,36 @@
+{
+ "name": "other families never refuse and list no unknown fields",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": "x"
+    }
+   ],
+   "shiny_new_param": 1
+  }
+ },
+ "out": {
+  "ok": true,
+  "unknown_fields": [],
+  "slots": [
+   {
+    "path": [
+     "messages",
+     0,
+     "content"
+    ],
+    "inner": null,
+    "role": "user",
+    "source": "llm_call",
+    "typed": true,
+    "tool_input": false,
+    "mode": "compress",
+    "text": "x"
+   }
+  ]
+ }
+}

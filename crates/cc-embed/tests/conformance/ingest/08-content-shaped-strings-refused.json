@@ -1,0 +1,115 @@
+{
+ "name": "content-shaped-strings-refused",
+ "why": "a string with content's shape in an id or label field is refused",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "step",
+    "request_id": "r",
+    "ts": 1,
+    "component": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word",
+    "action": "passed"
+   },
+   {
+    "kind": "step",
+    "request_id": "r",
+    "ts": 1,
+    "component": "tool  filter",
+    "action": "passed"
+   },
+   {
+    "kind": "step",
+    "request_id": "r",
+    "ts": 1,
+    "component": "guard",
+    "action": "line\nbreak"
+   },
+   {
+    "kind": "tool_decision",
+    "request_id": "r",
+    "ts": 1,
+    "key": "hello world",
+    "outcome": "allowed",
+    "reason": "grant",
+    "direction": "request"
+   },
+   {
+    "kind": "usage",
+    "request_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude sonnet",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "event",
+    "ts": 1,
+    "family": "guard",
+    "action": "blocked",
+    "rule_id": " lead"
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [],
+  "refused": [
+   {
+    "index": 0,
+    "code": "invalid_field"
+   },
+   {
+    "index": 1,
+    "code": "invalid_field"
+   },
+   {
+    "index": 2,
+    "code": "invalid_field"
+   },
+   {
+    "index": 3,
+    "code": "invalid_field"
+   },
+   {
+    "index": 4,
+    "code": "invalid_field"
+   },
+   {
+    "index": 5,
+    "code": "invalid_field"
+   },
+   {
+    "index": 6,
+    "code": "invalid_field"
+   }
+  ]
+ },
+ "exact": true
+}

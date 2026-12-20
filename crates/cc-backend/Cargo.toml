@@ -1,0 +1,13 @@
+[package]
+name = "cc-backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Back-end packer and formatter for AgentQila"
+
+[dependencies]
+cc-types = { path = "../cc-types" }
+cc-mir = { path = "../cc-mir" }
+cc-lir = { path = "../cc-lir" }
+cc-budget = { path = "../cc-budget" }

@@ -1,0 +1,52 @@
+{
+ "name": "openai chat: parts list gains the notice after an image",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "u"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c",
+     "content": "x"
+    }
+   ]
+  },
+  "text": "[AgentQila: some content was redacted]"
+ },
+ "out": {
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "image_url",
+      "image_url": {
+       "url": "u"
+      }
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: some content was redacted]"
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "c",
+    "content": "x"
+   }
+  ]
+ }
+}

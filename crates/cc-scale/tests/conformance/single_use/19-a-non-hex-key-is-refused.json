@@ -1,0 +1,12 @@
+{
+ "name": "a non-hex key is refused",
+ "op": "single_use_digest",
+ "in": {
+  "key": "zz0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "kind": "nonce",
+  "value": "x"
+ },
+ "out": {
+  "error": "bad_secret"
+ }
+}

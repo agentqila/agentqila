@@ -1,0 +1,22 @@
+{
+ "name": "a type name outside [a-z0-9_.] is shown as other",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "Evil-Type<script>",
+     "text": "x"
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "other"
+  }
+ }
+}

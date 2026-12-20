@@ -1,0 +1,121 @@
+{
+ "name": "an assertion in user_token mode, a user token in asserted mode, or asserted mode on Portkey is not permitted",
+ "op": "gateway_inbound",
+ "in": {
+  "gateway": {
+   "id": "gw_0123456789abcdef",
+   "inbound": true,
+   "mode": "user_token",
+   "source_cidrs": [],
+   "kind": "litellm"
+  },
+  "key": {
+   "kind": "gateway_key",
+   "principal": "sp_gateway",
+   "workspace": "ws_gw",
+   "member_of": [
+    "ws_gw",
+    "ws_eng"
+   ]
+  },
+  "presented": {
+   "user_token": 0,
+   "assertion": 1
+  },
+  "user": null,
+  "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ._osA7NRVwNA0PbtNL_8oUZMk9b-OywuN_BllK5AiIes",
+  "secret": null,
+  "now": 1700000000,
+  "source_ip": "10.1.2.3",
+  "seen_nonce": false
+ },
+ "out": {
+  "ok": false,
+  "refuse": "forwarded_identity_not_permitted",
+  "status": 403
+ },
+ "also": [
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "asserted",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 1,
+     "assertion": 0
+    },
+    "user": {
+     "principal": "pr_alice",
+     "workspace": "ws_eng",
+     "member_of": [
+      "ws_eng"
+     ]
+    },
+    "assertion": null,
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "refuse": "forwarded_identity_not_permitted",
+    "status": 403
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "asserted",
+     "source_cidrs": [],
+     "kind": "portkey"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 1
+    },
+    "user": {
+     "principal": "pr_alice",
+     "workspace": null,
+     "member_of": [
+      "ws_eng"
+     ]
+    },
+    "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ._osA7NRVwNA0PbtNL_8oUZMk9b-OywuN_BllK5AiIes",
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "refuse": "forwarded_identity_not_permitted",
+    "status": 403
+   }
+  }
+ ]
+}

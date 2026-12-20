@@ -1,0 +1,55 @@
+{
+ "name": "anthropic: string content becomes blocks plus the notice",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 1024,
+   "system": "You are terse.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is 2+2?"
+    },
+    {
+     "role": "assistant",
+     "content": "4"
+    },
+    {
+     "role": "user",
+     "content": "And 3+3?"
+    }
+   ]
+  },
+  "text": "[AgentQila: some content was redacted]"
+ },
+ "out": {
+  "model": "claude-haiku-4-5",
+  "max_tokens": 1024,
+  "system": "You are terse.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is 2+2?"
+   },
+   {
+    "role": "assistant",
+    "content": "4"
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "And 3+3?"
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: some content was redacted]"
+     }
+    ]
+   }
+  ]
+ }
+}

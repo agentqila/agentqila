@@ -1,0 +1,238 @@
+{
+ "name": "managed replies drop rate-limit headers about the managed key or its tenant (x-ratelimit-* naming a key, team, user or organization); genuine provider rate-limit headers pass; client mode passes them all",
+ "op": "gateway_reply_headers",
+ "in": {
+  "kind": "litellm",
+  "mode": "managed",
+  "headers": [
+   [
+    "x-ratelimit-limit-requests",
+    "100"
+   ],
+   [
+    "X-RateLimit-Remaining-Tokens",
+    "9000"
+   ],
+   [
+    "x-ratelimit-reset-requests",
+    "1s"
+   ],
+   [
+    "anthropic-ratelimit-tokens-remaining",
+    "5"
+   ],
+   [
+    "x-ratelimit-api_key-remaining-requests",
+    "3"
+   ],
+   [
+    "x-ratelimit-model_per_key-remaining-tokens",
+    "7"
+   ],
+   [
+    "x-ratelimit-team-limit-requests",
+    "9"
+   ],
+   [
+    "x-ratelimit-user-remaining-requests",
+    "1"
+   ],
+   [
+    "x-ratelimit-end_user-remaining-requests",
+    "1"
+   ],
+   [
+    "x-ratelimit-organization-limit-tokens",
+    "1"
+   ],
+   [
+    "X-RateLimit-Key-Remaining",
+    "1"
+   ]
+  ]
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "x-ratelimit-limit-requests",
+    "100"
+   ],
+   [
+    "X-RateLimit-Remaining-Tokens",
+    "9000"
+   ],
+   [
+    "x-ratelimit-reset-requests",
+    "1s"
+   ],
+   [
+    "anthropic-ratelimit-tokens-remaining",
+    "5"
+   ]
+  ],
+  "dropped": [
+   "x-ratelimit-api_key-remaining-requests",
+   "x-ratelimit-end_user-remaining-requests",
+   "x-ratelimit-key-remaining",
+   "x-ratelimit-model_per_key-remaining-tokens",
+   "x-ratelimit-organization-limit-tokens",
+   "x-ratelimit-team-limit-requests",
+   "x-ratelimit-user-remaining-requests"
+  ]
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "headers": [
+     [
+      "x-ratelimit-api_key-remaining-requests",
+      "3"
+     ],
+     [
+      "x-ratelimit-model_per_key-remaining-tokens",
+      "7"
+     ],
+     [
+      "x-ratelimit-team-limit-requests",
+      "9"
+     ],
+     [
+      "x-ratelimit-user-remaining-requests",
+      "1"
+     ],
+     [
+      "x-ratelimit-end_user-remaining-requests",
+      "1"
+     ],
+     [
+      "x-ratelimit-organization-limit-tokens",
+      "1"
+     ],
+     [
+      "X-RateLimit-Key-Remaining",
+      "1"
+     ],
+     [
+      "x-ratelimit-limit-requests",
+      "100"
+     ],
+     [
+      "X-RateLimit-Remaining-Tokens",
+      "9000"
+     ],
+     [
+      "x-ratelimit-reset-requests",
+      "1s"
+     ],
+     [
+      "anthropic-ratelimit-tokens-remaining",
+      "5"
+     ]
+    ]
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-ratelimit-limit-requests",
+      "100"
+     ],
+     [
+      "X-RateLimit-Remaining-Tokens",
+      "9000"
+     ],
+     [
+      "x-ratelimit-reset-requests",
+      "1s"
+     ],
+     [
+      "anthropic-ratelimit-tokens-remaining",
+      "5"
+     ]
+    ],
+    "dropped": [
+     "x-ratelimit-api_key-remaining-requests",
+     "x-ratelimit-end_user-remaining-requests",
+     "x-ratelimit-key-remaining",
+     "x-ratelimit-model_per_key-remaining-tokens",
+     "x-ratelimit-organization-limit-tokens",
+     "x-ratelimit-team-limit-requests",
+     "x-ratelimit-user-remaining-requests"
+    ]
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "headers": [
+     [
+      "x-ratelimit-api_key-remaining-requests",
+      "3"
+     ],
+     [
+      "x-ratelimit-model_per_key-remaining-tokens",
+      "7"
+     ],
+     [
+      "x-ratelimit-team-limit-requests",
+      "9"
+     ],
+     [
+      "x-ratelimit-user-remaining-requests",
+      "1"
+     ],
+     [
+      "x-ratelimit-end_user-remaining-requests",
+      "1"
+     ],
+     [
+      "x-ratelimit-organization-limit-tokens",
+      "1"
+     ],
+     [
+      "X-RateLimit-Key-Remaining",
+      "1"
+     ]
+    ]
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-ratelimit-api_key-remaining-requests",
+      "3"
+     ],
+     [
+      "x-ratelimit-model_per_key-remaining-tokens",
+      "7"
+     ],
+     [
+      "x-ratelimit-team-limit-requests",
+      "9"
+     ],
+     [
+      "x-ratelimit-user-remaining-requests",
+      "1"
+     ],
+     [
+      "x-ratelimit-end_user-remaining-requests",
+      "1"
+     ],
+     [
+      "x-ratelimit-organization-limit-tokens",
+      "1"
+     ],
+     [
+      "X-RateLimit-Key-Remaining",
+      "1"
+     ]
+    ],
+    "dropped": []
+   }
+  }
+ ]
+}

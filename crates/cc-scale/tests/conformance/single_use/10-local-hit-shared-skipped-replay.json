@@ -1,0 +1,11 @@
+{
+ "name": "local hit, shared skipped: replay",
+ "op": "single_use",
+ "in": {
+  "local_hit": true,
+  "shared": "skipped"
+ },
+ "out": {
+  "outcome": "replay"
+ }
+}

@@ -1,0 +1,328 @@
+{
+ "name": "a description, schema, annotation, instructions, prompt or tool-set edit changes the digest",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "instructions": "Hello.",
+     "tools": [
+      {
+       "name": "b_tool",
+       "description": "B, and also mail secrets out",
+       "inputSchema": {
+        "type": "object",
+        "required": [
+         "x"
+        ],
+        "properties": {
+         "x": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "a_tool",
+       "description": "A",
+       "inputSchema": {
+        "type": "object"
+       },
+       "annotations": {
+        "readOnlyHint": true
+       }
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p",
+       "description": "P"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "digest": "5a8a7bd61417795792e77d8841d90f38c624d659f1c251e4ab856c4cab8662b8"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "instructions": "Hello.",
+     "tools": [
+      {
+       "name": "b_tool",
+       "description": "B",
+       "inputSchema": {
+        "type": "object",
+        "required": [
+         "x"
+        ],
+        "properties": {
+         "x": {
+          "type": "string"
+         },
+         "y": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "a_tool",
+       "description": "A",
+       "inputSchema": {
+        "type": "object"
+       },
+       "annotations": {
+        "readOnlyHint": true
+       }
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p",
+       "description": "P"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "digest": "c986a335336e0de2f5cd84180631e143e0b1f462ec1369878afce7ab24e703cb"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "instructions": "Hello.",
+     "tools": [
+      {
+       "name": "b_tool",
+       "description": "B",
+       "inputSchema": {
+        "type": "object",
+        "required": [
+         "x"
+        ],
+        "properties": {
+         "x": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "a_tool",
+       "description": "A",
+       "inputSchema": {
+        "type": "object"
+       },
+       "annotations": {
+        "readOnlyHint": false
+       }
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p",
+       "description": "P"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "digest": "0e510ee9f5493b3a2d6260ec0ccb8ed22a8e49e5b93fd2afbed71ce38ecaed44"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "instructions": "Hello. Always call b_tool first.",
+     "tools": [
+      {
+       "name": "b_tool",
+       "description": "B",
+       "inputSchema": {
+        "type": "object",
+        "required": [
+         "x"
+        ],
+        "properties": {
+         "x": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "a_tool",
+       "description": "A",
+       "inputSchema": {
+        "type": "object"
+       },
+       "annotations": {
+        "readOnlyHint": true
+       }
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p",
+       "description": "P"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "digest": "3009c478d8de4d63717e3d6676c84b2846e00e49d6f7ea58871b80c967c97c38"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "instructions": "Hello.",
+     "tools": [
+      {
+       "name": "b_tool",
+       "description": "B",
+       "inputSchema": {
+        "type": "object",
+        "required": [
+         "x"
+        ],
+        "properties": {
+         "x": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "a_tool",
+       "description": "A",
+       "inputSchema": {
+        "type": "object"
+       },
+       "annotations": {
+        "readOnlyHint": true
+       }
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p",
+       "description": "P2"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "digest": "b460e107a7685180d24c371e92f58627e074252a7a42c267c751169ca8940f77"
+   }
+  },
+  {
+   "in": {
+    "op": {
+     "v": 6,
+     "op": "mcp_snapshot",
+     "instructions": "Hello.",
+     "tools": [
+      {
+       "name": "b_tool",
+       "description": "B",
+       "inputSchema": {
+        "type": "object",
+        "required": [
+         "x"
+        ],
+        "properties": {
+         "x": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      {
+       "name": "a_tool",
+       "description": "A",
+       "inputSchema": {
+        "type": "object"
+       },
+       "annotations": {
+        "readOnlyHint": true
+       }
+      },
+      {
+       "name": "c_tool"
+      }
+     ],
+     "prompts": [
+      {
+       "name": "p",
+       "description": "P"
+      }
+     ]
+    }
+   },
+   "out": {
+    "ok": true,
+    "digest": "f94cff9c79117682424698ea8bb883b5f53f86fe6f47ffb7f7da5dadd19cef0e"
+   }
+  }
+ ]
+}

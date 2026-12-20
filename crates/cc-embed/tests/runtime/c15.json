@@ -1,0 +1,79 @@
+{
+ "id": "c15",
+ "name": "budget blocked",
+ "family": "anthropic",
+ "route": "/v1/messages",
+ "headers": [
+  [
+   "anthropic-version",
+   "2023-06-01"
+  ]
+ ],
+ "request": {
+  "model": "claude-sonnet-4-5",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:c15] Summarise the release notes."
+   }
+  ],
+  "max_tokens": 1024
+ },
+ "provider_reply": null,
+ "setup": {
+  "budget": {
+   "has_budget": true,
+   "enforce": "block",
+   "warn_pct": 80
+  },
+  "lease": {
+   "workspace": "ws_fin",
+   "period": "2026-10",
+   "micros": 0,
+   "spent_snapshot_micros": 70000,
+   "limit_micros": 10000,
+   "warn_pct": 80,
+   "enforce": "block",
+   "exhausted": true
+  }
+ },
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 400,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "invalid_request_error",
+     "code": "budget_exhausted",
+     "message": "AgentQila: budget_exhausted — workspace \"Finance\" has spent $0.07 of its $0.01 budget for <period>; it resets <period_end> 00:00 UTC. An org admin can raise it in Account › Cost.",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "blocked"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"blocked\",\"reason\":\"budget_exhausted\"},\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}",
+  "refused": {
+   "status": 400,
+   "component": "budget",
+   "code": "budget_exhausted"
+  }
+ }
+}

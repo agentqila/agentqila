@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentQila — AI control plane</title>
+</head>
+<body class="bg-cc-bg text-gray-200 min-h-screen">
+  <script>
+    /* before first paint: the saved theme (the modern shell's own choice), else the system's; main.jsx clears it once the app has drawn */
+    (function () {
+      var t = null
+      try { var v = JSON.parse(localStorage.getItem('cc.modern-theme')); t = v === 'light' || v === 'dark' ? v : null } catch (e) { try { var r = localStorage.getItem('cc.modern-theme'); t = r === 'light' || r === 'dark' ? r : null } catch (e2) {} }
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      document.documentElement.setAttribute('data-cc-boot', t)
+    })()
+  </script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

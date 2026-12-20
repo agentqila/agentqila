@@ -1,0 +1,48 @@
+{
+  "schema": "cc-scale-report/1",
+  "k": 3,
+  "seed": 20261025,
+  "started_at": 0.0,
+  "passed": true,
+  "gates": [
+    {
+      "gate": "G1",
+      "name": "decision corpus: k = 3 equals k = 1 per request",
+      "value": 1.0,
+      "threshold": "100 % of (status, reason, forwarded body SHA-256) equal",
+      "passed": true,
+      "method": "example only: per request id, the client's status and refusal code and the fake provider's SHA-256 of the forwarded body, k = 1 vs k = 3 on fresh databases, same seed",
+      "unit": "",
+      "detail": {
+        "requests": 3000,
+        "equal": 3000,
+        "forwarded": 2892,
+        "mismatches": []
+      }
+    }
+  ],
+  "per_replica": {
+    "k3": {
+      "px_scale_0": 1000,
+      "px_scale_1": 1000,
+      "px_scale_2": 1000
+    }
+  },
+  "throughput": {
+    "k1": {
+      "requests": 3000,
+      "seconds": 60.0,
+      "rps": 50.0
+    }
+  },
+  "honesty": {
+    "G1": {
+      "failed_without_shared_state": true,
+      "value": 0.9
+    }
+  },
+  "notes": [
+    "example only"
+  ],
+  "errors": []
+}

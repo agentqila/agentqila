@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "0.1.0",
+  "description": "A widget pack: one stat widget, drawn by the app from a schema (no script runs).",
+  "license": "Apache-2.0",
+  "publisher": { "id": "{{publisher}}", "name": "{{publisher}}" },
+  "kind": "pack",
+  "maturity": "experimental",
+  "compat": { "context_compiler": ">=0.2 <1.0" },
+  "permissions": ["data.read:cost", "ui.widget"],
+  "provides": {
+    "widgets": [
+      {
+        "id": "spend-total",
+        "spec": { "id": "spend-total", "kind": "stat", "metric": "spend", "title": "Spend" }
+      }
+    ]
+  }
+}

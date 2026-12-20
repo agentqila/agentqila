@@ -1,0 +1,43 @@
+{
+ "name": "user-chain-claim-without-user-token",
+ "why": "without the person's token on upload the person's chain is a mismatch",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "chain": [
+     "alice",
+     "sp_app"
+    ]
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [],
+  "refused": [
+   {
+    "index": 0,
+    "code": "record_scope_mismatch"
+   }
+  ]
+ },
+ "exact": true
+}

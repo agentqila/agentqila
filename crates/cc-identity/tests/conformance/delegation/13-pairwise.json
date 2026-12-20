@@ -1,0 +1,92 @@
+{
+ "name": "a pairwise id is keyed by the install and scoped by the agent: one principal has unrelated ids at two agents and under two installs (two pairwise keys)",
+ "op": "pairwise",
+ "in": {
+  "key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+  "agent": "a2a_00000000000000a1",
+  "principal": "usr_alice"
+ },
+ "out": {
+  "ok": true,
+  "id": "ccp_ap4hf4qtv3spe7vmdmszmcohkk"
+ },
+ "also": [
+  {
+   "in": {
+    "key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "agent": "a2a_00000000000000a2",
+    "principal": "usr_alice"
+   },
+   "out": {
+    "ok": true,
+    "id": "ccp_rxyah3jduw34vtmfnitnlad5sq"
+   }
+  },
+  {
+   "in": {
+    "key": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk=",
+    "agent": "a2a_00000000000000a1",
+    "principal": "usr_alice"
+   },
+   "out": {
+    "ok": true,
+    "id": "ccp_tzezbr4ukkrjusrjnlmpc3xzj7"
+   }
+  },
+  {
+   "in": {
+    "key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "agent": "a2a_00000000000000a1",
+    "principal": "usr_bob"
+   },
+   "out": {
+    "ok": true,
+    "id": "ccp_pnq7xyxbqyin5qy6ttmk4dr6jd"
+   }
+  },
+  {
+   "in": {
+    "key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "agent": "ab",
+    "principal": "c"
+   },
+   "out": {
+    "ok": true,
+    "id": "ccp_mla7ejuvugzanfqdpxm6lmoilu"
+   }
+  },
+  {
+   "in": {
+    "key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "agent": "a",
+    "principal": "bc"
+   },
+   "out": {
+    "ok": true,
+    "id": "ccp_qmk5k5lucykqy2yasqerjrlhwx"
+   }
+  },
+  {
+   "in": {
+    "key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "agent": "é",
+    "principal": "Zoë"
+   },
+   "out": {
+    "ok": true,
+    "id": "ccp_yefziyt5hcugz7sgosfssd4it7"
+   }
+  },
+  {
+   "in": {
+    "key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "agent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "principal": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+   },
+   "out": {
+    "ok": true,
+    "id": "ccp_bbu2r2gesdip5pu3mtdcmijmwu"
+   }
+  }
+ ]
+}

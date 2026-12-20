@@ -1,0 +1,11 @@
+pii:
+  - name: ssn
+    pattern: "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+  - name: drivers_license
+    pattern: "\\b[A-Z]\\d{7,8}\\b"
+  - name: us_phone
+    pattern: "\\b(?:\\+?1[-\\s]?)?\\(?[2-9]\\d{2}\\)?[-\\s]?\\d{3}[-\\s]?\\d{4}\\b"
+  - name: ein
+    pattern: "\\b\\d{2}-\\d{7}\\b"
+  - name: medicare
+    pattern: "\\b\\d{4}-\\d{3}-\\d{4}\\b"

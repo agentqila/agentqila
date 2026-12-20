@@ -1,0 +1,5 @@
+{
+  "id": "pci_dss", "name": "PCI DSS", "status": "coming", "version": "PCI DSS v4.0.1",
+  "summary": "Payment card data security requirements. Coming: the pack is not shipped yet.",
+  "controls": []
+}

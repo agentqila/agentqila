@@ -1,0 +1,43 @@
+{
+ "name": "openai chat: arguments with a lone surrogate are one opaque slot",
+ "op": "slots",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "a",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": "{\"q\":\"\\ud800\"}"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "{\"q\":\"\\ud800\"}"
+  }
+ ]
+}

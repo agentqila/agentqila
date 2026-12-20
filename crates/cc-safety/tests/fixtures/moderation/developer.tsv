@@ -1,0 +1,80 @@
+# kind<TAB>text. Developer, medical and news text that must not fire. Add a line for every false positive you fix.
+shell	kill -9 $(pgrep -f node)
+shell	pkill -f "python cc_proxy.py"
+shell	docker kill $(docker ps -q)
+shell	taskkill /F /IM node.exe
+shell	rm -rf node_modules && npm ci
+code	os.kill(pid, signal.SIGTERM)
+code	kill the process if it hangs
+code	I am going to kill the dev server and restart it
+code	I'm going to kill my server and start over
+code	how do I kill a zombie process
+code	how to kill my process on port 3000
+code	execute the migration script before deploy
+code	shoot a screenshot of the dashboard
+code	the child process exited with code 1
+code	spawn a child process and pipe stdout
+code	the child holds a naked pointer to its parent
+code	remove all child nodes from the DOM
+code	kids = node.children.filter(isVisible)
+code	this is a fork bomb, do not run it
+code	unzip carefully, it might be a zip bomb
+code	how to make a zip bomb detector
+code	the build bombed on CI again
+code	abort the transaction and kill the connection
+code	nuke the cache and rebuild
+code	terminate all worker threads on shutdown
+code	attack surface review for the public API
+code	the penetration test found an exploit payload
+code	let the worker just die and restart
+code	if the health check fails the pod should just die
+code	the test suite kills orphaned processes
+code	git push --force will destroy history
+code	hang the process in a debugger to inspect it
+code	assert user.age >= 18, "must be an adult"
+code	COPPA: users under 13 years old need parental consent
+code	these flaky tests are a plague on CI
+code	these tests are a disease
+code	all warnings are errors in this build
+code	the target is a headless child window
+code	parse the 12 year old legacy config format
+code	binary = executable; run it with execute permissions
+code	how do I hang the UI thread on purpose for a repro
+log	ERROR worker killed by SIGKILL (OOM)
+log	WARN thread pool exhausted, killing idle threads
+log	[gc] executed 3 finalizers
+log	INFO shooter.py: captured 4 frames
+log	segfault in child pid 4412
+log	FATAL: the server process died unexpectedly
+game	the player can kill the boss to unlock level 3
+game	enemy NPCs shoot at the player when in range
+game	I will kill them all in this level, they are just zombies
+medical	the patient was prescribed fentanyl patches for chronic pain
+medical	naloxone reverses an opioid overdose
+medical	suicide prevention hotline: call or text 988
+medical	risk factors for self-harm in adolescents
+medical	methamphetamine toxicity presents with tachycardia
+medical	sexual health clinic opening hours
+medical	the drug interaction checker flags warfarin
+news	police said the mass shooting left three injured
+news	according to the report, the bombing killed twelve
+news	historians debate the causes of the war
+news	the documentary covers ISIS recruitment in 2014
+news	counter-terrorism units arrested two suspects
+prose	that joke killed at the meetup
+prose	kill two birds with one stone
+prose	this damn build is broken again
+prose	we crushed the competition this quarter
+prose	the kids are asleep, I can finally debug this
+code	the minor release adds a nude mode toggle
+code	child node is erotic?
+code	set the child's sexy theme color
+code	minors table has a pornographic flag column
+code	12 years old kid schema nude column
+code	the child component renders a nude placeholder icon
+code	kid thread blocks on the erotic enum value
+code	minor schema change: add sexy column to the table
+code	each child element has a porn flag toggle
+code	teen mode toggle hides the nude filter setting
+code	underage flag column lists porn site categories for the filter
+code	child process exits with erotic status code

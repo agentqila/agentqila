@@ -1,0 +1,177 @@
+# AgentQila Helm values. Every key is checked by values.schema.json. docs/deployment/kubernetes.md is the guide.
+# No secret value ever goes in this file: secrets come from a Secret you create (secrets.existingSecret) or one that
+# the External Secrets Operator creates (secrets.externalSecret).
+
+image:
+  # No image is published: build Dockerfile.proxy and Dockerfile.dashboard and push them to your registry.
+  registry: ""                 # e.g. registry.example.com/agentqila ; "" = use the repository names as they are
+  proxyRepository: agentqila-proxy
+  dashboardRepository: agentqila-dashboard
+  tag: ""                      # REQUIRED: the tag you pushed (the chart refuses to render without it)
+  pullPolicy: IfNotPresent
+  pullSecrets: []              # names of existing docker-registry Secrets
+
+# Shared mode is the only mode for a cluster (local mode serves one person on loopback and refuses a pod bind).
+config:
+  upstream: "https://api.anthropic.com"
+  # The dashboard refuses any Host it does not know. First entry is also what the readiness probe sends.
+  dashboardAllowedHosts: ["cc.example.com"]
+  dashboardPublicUrl: "https://cc.example.com"
+  # REQUIRED: the ingress controller / load balancer pod addresses or CIDRs. Without it the rate limiter keys on the
+  # balancer address and one client can make everyone get 429. Must be set: the templates refuse to render with an empty list (the schema checks each entry's
+  # shape only, so the refusal carries a readable message).
+  trustedProxies: []
+  proxyAllowedHosts: []        # optional: turns the proxy's Host check on (the proxy's public name)
+  drainSeconds: 10             # CC_DRAIN_S: seconds a replica stays up, not ready, after SIGTERM
+  # CC_DRAIN_INFLIGHT_S: then the longest wait for in-flight requests. TRADE-OFF: when it ends, every SSE stream still
+  # open gets one `proxy_shutting_down` error event and is closed; the pod is then killed at the grace period. The
+  # proxy allows streams up to 3600 s, so with 30 any stream older than ~40 s is cut on every rollout and scale-down.
+  # Raise it (up to 3600) for long agent streams; rollouts and scale-downs then take that long per pod.
+  drainInflightSeconds: 30
+  proxyPoolMax: 10             # CC_PROXY_POOL_MAX (a replica uses about this + 9 connections)
+  dashboardPool: 10            # CC_DASHBOARD_POOL
+  dashboardRateLimitPerMin: 20000
+  # Extra non-secret CC_* settings, name -> string value. Do not put secrets here.
+  extraEnv: {}
+
+secrets:
+  # Name of an existing Secret with the keys listed in `keys`. Created by you (kubectl create secret, sealed-secrets,
+  # a CSI driver sync) or by externalSecret below. The chart never creates it with values.
+  existingSecret: cc-secrets
+  # Key names inside that Secret (the file names deploy/prod/init-secrets.sh writes).
+  keys:
+    dsn: cc_dsn
+    secretKey: cc_secret_key
+    adminPassword: cc_admin_password
+    pushToken: cc_push_token
+    encryptionKey: cc_encryption_key
+    vaultKey: cc_vault_key
+    singleUseKey: cc_single_use_key
+    checkpointKey: cc_checkpoint_key
+    anthropicApiKey: anthropic_api_key
+    openaiApiKey: openai_api_key
+  # Optional: a separate Secret whose `token` key is the /__cc_metrics bearer token (16+ characters).
+  metricsTokenSecret: ""
+  # Optional: an ExternalSecret (external-secrets.io/v1beta1) that creates `existingSecret` from your store.
+  externalSecret:
+    enabled: false
+    secretStoreRef: {name: "", kind: ClusterSecretStore}
+    refreshInterval: 1h
+    # remote key per Secret key, e.g. {cc_dsn: agentqila/prod/dsn, ...}; every key in `keys` must be listed
+    remoteKeys: {}
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}              # e.g. a workload-identity annotation for your cloud's secrets manager
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001             # the image's `cc` user
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile: {type: RuntimeDefault}
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true # /tmp and the state directory are writable volumes
+  capabilities: {drop: [ALL]}
+
+proxy:
+  replicas: 2                  # ignored while autoscaling.enabled (the HPA owns the count)
+  port: 8760
+  resources:
+    requests: {cpu: 500m, memory: 256Mi}
+    limits: {memory: 1Gi}
+  # terminationGracePeriodSeconds = drainSeconds + drainInflightSeconds + this margin for the final flushes
+  shutdownMarginSeconds: 15
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpread: {enabled: true, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway}
+  podAnnotations: {}
+  service: {type: ClusterIP, annotations: {}}
+  # e.g. a ConfigMap holding a CC_PROVIDERS_FILE (docs/providers.md) or a CA bundle; set the env in config.extraEnv
+  extraVolumes: []
+  extraVolumeMounts: []
+
+dashboard:
+  replicas: 2
+  port: 8741
+  resources:
+    requests: {cpu: 250m, memory: 256Mi}
+    limits: {memory: 1Gi}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpread: {enabled: true, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway}
+  podAnnotations: {}
+  service: {type: ClusterIP, annotations: {}}
+
+# Exactly one replica: the live event stream, breakpoint WebSocket and SSO exchange live in one process's memory.
+# Disabled: the proxies push live events nowhere and the dashboard's live views stay empty.
+dashboardLive:
+  enabled: true
+  resources:
+    requests: {cpu: 250m, memory: 256Mi}
+    limits: {memory: 1Gi}
+
+# The proxy's key files and the dashboard's users file / session secret. Replicas of one service must share them:
+# ReadWriteMany with file locks. With persistence off every pod gets its own emptyDir: only valid with ONE replica.
+persistence:
+  enabled: true
+  storageClassName: ""         # a ReadWriteMany class; "" = the cluster default
+  accessModes: [ReadWriteMany]
+  # Single-node clusters only (kind, k3s on one host): lets several pods share a ReadWriteOnce volume. On more than one
+  # node pods would fail to mount it, so the chart refuses RWO with more than one pod unless this is true.
+  allowSingleNodeRWO: false
+  proxySize: 1Gi
+  dashboardSize: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6               # bounds database connections: maxReplicas x (proxyPoolMax + 9) + dashboards x pool
+  targetCPUUtilizationPercentage: 60
+
+pdb:
+  enabled: true                # rendered only for a service that can have more than one replica
+
+# Database schema. With migrations.enabled the Job below runs `agentqila db migrate --apply` before every install and
+# upgrade (a Helm pre-install/pre-upgrade hook) and the pods start with CC_SCHEMA_AUTO_MIGRATE=0 (no start-up DDL).
+migrations:
+  enabled: true
+  backoffLimit: 4              # retries also cover a Secret that an operator has not synced yet
+  activeDeadlineSeconds: 600
+  ttlSecondsAfterFinished: 86400
+  # Optional: a different Secret key holding a DSN for the schema owner (DDL rights). "" = secrets.keys.dsn.
+  ownerDsnKey: ""
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {memory: 512Mi}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}              # controller specific: no buffering, long read timeout, 64m body for the proxy host
+  tls: []                      # [{secretName: cc-tls, hosts: [cc.example.com, cc-proxy.example.com]}]
+  dashboardHost: cc.example.com
+  proxyHost: ""                # "" = the proxy is not published through this Ingress
+
+networkPolicy:
+  enabled: true
+  # A PORT ALLOWLIST, NOT ISOLATION: with the defaults any pod or address may reach the proxy and dashboard ports, and
+  # egress is fully open. Narrow sources with the NetworkPolicyPeer lists below. Needs a CNI that enforces policies.
+  # Who may reach the proxy and the dashboard. [] = any source.
+  proxyFrom: []
+  dashboardFrom: []
+  # Egress is not restricted: the proxy calls the provider and the database at addresses the chart cannot know.
+
+# NOT FOR PRODUCTION: one Postgres pod with an emptyDir (data is lost when the pod goes). For a trial only.
+# When enabled, the migration hook is skipped (the database does not exist before install) and the pods build the
+# schema at start (CC_SCHEMA_AUTO_MIGRATE stays on). The DSN Secret must still point at it:
+#   postgresql://agentqila:<password>@<release>-demo-postgres:5432/agentqila
+demoPostgres:
+  enabled: false
+  image: postgres:16-alpine
+  passwordKey: demo_postgres_password   # key in secrets.existingSecret

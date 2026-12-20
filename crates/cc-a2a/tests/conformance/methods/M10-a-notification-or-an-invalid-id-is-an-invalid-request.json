@@ -1,0 +1,65 @@
+{
+ "name": "a notification or an invalid id is an invalid request",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\":\"2.0\",\"method\":\"SendMessage\",\"params\":{}}",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "action": "refuse",
+  "code": -32600,
+  "reason": "invalid_request"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\":\"2.0\",\"id\":null,\"method\":\"SendMessage\"}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32600
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\":\"2.0\",\"id\":1.5,\"method\":\"SendMessage\"}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32600
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\":\"2.0\",\"id\":{\"a\":1},\"method\":\"SendMessage\"}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32600
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"method\": \"SendMessage\"}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32600
+   }
+  }
+ ]
+}

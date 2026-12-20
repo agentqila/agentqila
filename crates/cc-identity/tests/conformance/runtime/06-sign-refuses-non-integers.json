@@ -1,0 +1,88 @@
+{
+ "name": "a float anywhere in the payload is invalid_payload (integers only)",
+ "op": "runtime_sign",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "kid": "rk_56475aa75463474c",
+  "kind": "bundle",
+  "payload": {
+   "v": 1,
+   "iss": "inst_main",
+   "aud": [
+    "sp_app",
+    "tok_alice"
+   ],
+   "sub": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "org": "org_acme",
+   "workspace": "ws_eng",
+   "policy_version": 7,
+   "auth_epoch": 3,
+   "iat": 1700000000,
+   "ttl_s": 120,
+   "body": {
+    "warn_pct": 0.8
+   }
+  }
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_payload"
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "lease",
+    "payload": {
+     "lease_id": "ls_01",
+     "iss": "inst_main",
+     "aud": [
+      "sp_app"
+     ],
+     "workspace": "ws_eng",
+     "micros": 1.0,
+     "spent_snapshot_micros": 150000,
+     "limit_micros": 50000000,
+     "warn_pct": 80,
+     "enforce": true,
+     "iat": 1700000000,
+     "ttl_s": 60
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "lease",
+    "payload": {
+     "lease_id": "ls_01",
+     "iss": "inst_main",
+     "aud": [
+      "sp_app"
+     ],
+     "workspace": "ws_eng",
+     "micros": 1000.0,
+     "spent_snapshot_micros": 150000,
+     "limit_micros": 50000000,
+     "warn_pct": 80,
+     "enforce": true,
+     "iat": 1700000000,
+     "ttl_s": 60
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "id": "agentic_posture",
+ "title": "Agentic security posture",
+ "source_note": "Mapped to the OWASP Top 10 for Agentic Applications 2026 (paraphrased from the OWASP GenAI Security Project landing page; verify against the official document)",
+ "risks": [
+  {
+   "id": "ASI01",
+   "title": "Agent goal hijack"
+  },
+  {
+   "id": "ASI02",
+   "title": "Tool misuse and exploitation"
+  },
+  {
+   "id": "ASI03",
+   "title": "Identity and privilege abuse"
+  },
+  {
+   "id": "ASI04",
+   "title": "Agentic supply chain vulnerabilities"
+  },
+  {
+   "id": "ASI05",
+   "title": "Unexpected code execution (RCE)"
+  },
+  {
+   "id": "ASI06",
+   "title": "Memory and context poisoning"
+  },
+  {
+   "id": "ASI07",
+   "title": "Insecure inter-agent communication"
+  },
+  {
+   "id": "ASI08",
+   "title": "Cascading failures"
+  },
+  {
+   "id": "ASI09",
+   "title": "Human-agent trust exploitation"
+  },
+  {
+   "id": "ASI10",
+   "title": "Rogue agents"
+  }
+ ],
+ "areas": [
+  {
+   "id": "tools",
+   "title": "Tools"
+  },
+  {
+   "id": "identity",
+   "title": "Identity"
+  },
+  {
+   "id": "agent_traffic",
+   "title": "Agent traffic"
+  },
+  {
+   "id": "spend",
+   "title": "Spend"
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring"
+  },
+  {
+   "id": "content",
+   "title": "Content"
+  },
+  {
+   "id": "human_oversight",
+   "title": "Human oversight"
+  },
+  {
+   "id": "code_execution",
+   "title": "Code execution"
+  },
+  {
+   "id": "memory",
+   "title": "Memory"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "agentic.tools.unregistered_withheld",
+   "area": "tools",
+   "statement": "Calls to unregistered tools are withheld",
+   "check": "automatic",
+   "evidence": "tools.unregistered_policy",
+   "pass": {
+    "op": "eq",
+    "value": "withhold"
+   },
+   "severity": "high",
+   "fix": "tools",
+   "risks": [
+    "ASI02",
+    "ASI04"
+   ],
+   "why_pass": "Tools that are not in the registry are withheld from the model, so only named, registered tools are offered.",
+   "why_fail": "Tools that are not in the registry are still passed through. Set the tool policy to withhold unregistered tools."
+  },
+  {
+   "id": "agentic.content.secret_guard",
+   "area": "content",
+   "statement": "The secret guard is in the request path",
+   "check": "automatic",
+   "evidence": "guard.secret_scan",
+   "pass": {
+    "op": "true"
+   },
+   "severity": "medium",
+   "fix": "configuration",
+   "risks": [
+    "ASI02"
+   ],
+   "why_pass": "The secret guard scans requests, which limits credentials leaving through a permitted tool.",
+   "why_fail": "The secret guard is not part of the request path in this build."
+  },
+  {
+   "id": "agentic.content.injection_guard",
+   "area": "content",
+   "statement": "The injection guard is in the request path",
+   "check": "automatic",
+   "evidence": "guard.injection_scan",
+   "pass": {
+    "op": "true"
+   },
+   "severity": "high",
+   "fix": "configuration",
+   "risks": [
+    "ASI01"
+   ],
+   "why_pass": "The prompt-injection guard is part of the request path and scans content for injection attempts. It does not by itself verify an action against the user's intent.",
+   "why_fail": "The prompt-injection guard is not available in this build."
+  },
+  {
+   "id": "agentic.identity.owner",
+   "area": "identity",
+   "statement": "Every agent has an accountable owner",
+   "check": "automatic",
+   "evidence": "identity.agents_with_owner_pct",
+   "pass": {
+    "op": "gte",
+    "value": 100
+   },
+   "partial": {
+    "op": "gte",
+    "value": 50
+   },
+   "severity": "high",
+   "fix": "agents",
+   "risks": [
+    "ASI03",
+    "ASI10"
+   ],
+   "why_pass": "Every registered agent has a named owner.",
+   "why_fail": "Some registered agents have no named owner, so nobody is accountable for their identity and privileges."
+  },
+  {
+   "id": "agentic.identity.token_required",
+   "area": "identity",
+   "statement": "Requests without a workspace token are refused",
+   "check": "automatic",
+   "evidence": "access.token_enforcement",
+   "pass": {
+    "op": "eq",
+    "value": "require_token"
+   },
+   "severity": "medium",
+   "fix": "identity",
+   "risks": [
+    "ASI03"
+   ],
+   "why_pass": "A request without a workspace token is refused, so every call is tied to a governed identity.",
+   "why_fail": "A request without a workspace token is still accepted and only attributed. Require a token."
+  },
+  {
+   "id": "agentic.supply.no_quarantine",
+   "area": "tools",
+   "statement": "No MCP server or agent is quarantined for a changed digest",
+   "check": "automatic",
+   "evidence": "gateways.quarantined_count",
+   "pass": {
+    "op": "lte",
+    "value": 0
+   },
+   "severity": "high",
+   "fix": "gateways",
+   "risks": [
+    "ASI04"
+   ],
+   "why_pass": "Tool servers and agents are approved against a pinned digest, and none is quarantined for having changed since approval.",
+   "why_fail": "One or more tool servers or agents changed since they were approved and are quarantined. Review and re-approve or remove them."
+  },
+  {
+   "id": "agentic.traffic.a2a_credential",
+   "area": "agent_traffic",
+   "statement": "Agent-to-agent calls need a credential",
+   "check": "automatic",
+   "evidence": "a2a.agents_without_credential",
+   "pass": {
+    "op": "lte",
+    "value": 0
+   },
+   "severity": "medium",
+   "fix": "gateways",
+   "risks": [
+    "ASI07",
+    "ASI03"
+   ],
+   "why_pass": "Every agent behind the agent-to-agent gateway is called with a stored credential.",
+   "why_fail": "Some agents behind the agent-to-agent gateway are called without a credential."
+  },
+  {
+   "id": "agentic.spend.two_levels",
+   "area": "spend",
+   "statement": "Spend is capped at two or more levels",
+   "check": "automatic",
+   "evidence": "budgets.configured_levels",
+   "pass": {
+    "op": "gte",
+    "value": 2
+   },
+   "partial": {
+    "op": "gte",
+    "value": 1
+   },
+   "severity": "medium",
+   "fix": "cost",
+   "risks": [
+    "ASI08",
+    "ASI10"
+   ],
+   "why_pass": "Spend limits are set at two or more levels, which caps what a runaway chain can cost.",
+   "why_fail": "Spend limits are set at fewer than two levels. Budgets cap a runaway chain but do not validate agent output."
+  },
+  {
+   "id": "agentic.monitoring.detector",
+   "area": "monitoring",
+   "statement": "The incident detector is on",
+   "check": "automatic",
+   "evidence": "monitoring.anomaly_enabled",
+   "pass": {
+    "op": "true"
+   },
+   "severity": "medium",
+   "fix": "incident-detector",
+   "enable": {"setting": "CC_ANOMALY", "value": "on", "label": "Turn on the incident detector"},
+   "risks": [
+    "ASI10",
+    "ASI08"
+   ],
+   "why_pass": "The incident detector is on and raises anomalies in agent behaviour.",
+   "why_fail": "The incident detector is off, so drifting agents are not flagged."
+  },
+  {
+   "id": "agentic.code.egress_allowlist",
+   "area": "code_execution",
+   "statement": "Outbound calls from embedded code are limited to an allowlist",
+   "check": "automatic",
+   "evidence": "egress.strict",
+   "pass": {
+    "op": "true"
+   },
+   "severity": "medium",
+   "fix": "configuration",
+   "risks": [
+    "ASI05"
+   ],
+   "why_pass": "Embedded code can only call allowlisted destinations, which limits what code an agent runs can reach. It does not sandbox the code itself.",
+   "why_fail": "Embedded code may call any destination. Turn on strict egress."
+  },
+  {
+   "id": "agentic.oversight.high_impact_review",
+   "area": "human_oversight",
+   "statement": "A person reviews high-impact agent recommendations before they are acted on",
+   "check": "manual",
+   "severity": "medium",
+   "fix": "agentic-posture",
+   "risks": [
+    "ASI09"
+   ],
+   "why_fail": "Gap: the gateway cannot observe whether people verify agent output independently. A person must attest that high-impact recommendations are reviewed.",
+   "legacy_ids": [
+    "owasp.asi09"
+   ]
+  },
+  {
+   "id": "agentic.code.sandboxed",
+   "area": "code_execution",
+   "statement": "Code an agent runs is reviewed and sandboxed",
+   "check": "manual",
+   "severity": "high",
+   "fix": "agentic-posture",
+   "risks": [
+    "ASI05"
+   ],
+   "why_fail": "Gap: the gateway does not sandbox or review code an agent runs on its own host, and it has no evidence to read for this. A person must attest that code execution is reviewed and sandboxed.",
+   "legacy_ids": [
+    "owasp.asi05"
+   ]
+  },
+  {
+   "id": "agentic.memory.write_validation",
+   "area": "memory",
+   "statement": "Writes to agent memory and retrieval stores are validated",
+   "check": "manual",
+   "severity": "medium",
+   "fix": "agentic-posture",
+   "risks": [
+    "ASI06"
+   ],
+   "why_fail": "Gap: the gateway does not see or validate an agent's memory or retrieval store writes, and it has no evidence to read for this. A person must attest that memory writes are validated.",
+   "legacy_ids": [
+    "owasp.asi06"
+   ]
+  }
+ ]
+}

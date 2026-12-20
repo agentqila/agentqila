@@ -1,0 +1,27 @@
+{
+ "name": "batch-not-array",
+ "why": "a batch that is not an array",
+ "op": "ingest_check",
+ "in": {
+  "batch": {
+   "records": []
+  },
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_batch"
+ },
+ "exact": true
+}

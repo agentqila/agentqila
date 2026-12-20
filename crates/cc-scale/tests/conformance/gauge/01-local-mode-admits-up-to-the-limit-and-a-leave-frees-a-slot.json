@@ -1,0 +1,57 @@
+{
+ "name": "local mode admits up to the limit and a leave frees a slot",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 0.0,
+    "times": 3
+   },
+   {
+    "op": "leave",
+    "scope": "ws_streams",
+    "key": "w1"
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 1.0
+   },
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 2,
+    "now": 1.0
+   },
+   {
+    "op": "status",
+    "now": 1.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "admitted": 2,
+    "refused": 1
+   },
+   true,
+   "admit",
+   {
+    "retry_after": 1
+   },
+   {
+    "mode": "local",
+    "age_s": null,
+    "level": 2
+   }
+  ]
+ }
+}

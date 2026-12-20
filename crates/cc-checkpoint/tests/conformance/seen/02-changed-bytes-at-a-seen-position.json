@@ -1,0 +1,105 @@
+{
+ "name": "changed-bytes-at-a-seen-position",
+ "config": {
+  "max_conversations": 64,
+  "max_pieces": 50000,
+  "max_instances": 8,
+  "enabled": true
+ },
+ "requests": [
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ],
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1.0",
+     "running pytest"
+    ],
+    [
+     "m2.0",
+     "3 failed"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     "sys prompt"
+    ],
+    [
+     "m0",
+     "fix the tests"
+    ],
+    [
+     "m1.0",
+     "running pytest -x"
+    ],
+    [
+     "m2.0",
+     "3 failed"
+    ],
+    [
+     "m3",
+     "next"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  }
+ ],
+ "out": [
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 4,
+   "resent": 0,
+   "sizes": {
+    "c": 4
+   }
+  },
+  {
+   "seen_before": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "decisions": [
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "new": 2,
+   "resent": 3,
+   "sizes": {
+    "c": 6
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+[package]
+name = "cc-lir"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Low-Level IR (Token Stream) for AgentQila"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

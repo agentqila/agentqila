@@ -1,0 +1,9 @@
+{
+ "name": "percent-encoded letters and a double-encoded slash",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/%72esponses%252Finput_tokens"
+ },
+ "out": "count"
+}

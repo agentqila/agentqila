@@ -1,0 +1,118 @@
+{
+ "name": "a metadata header that is not a JSON object passes unchanged and is not merged",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "portkey",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [
+   [
+    "x-portkey-metadata",
+    "[1,2]"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "injected": {
+   "key": "pk"
+  }
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "x-portkey-metadata",
+    "[1,2]"
+   ],
+   [
+    "x-portkey-api-key",
+    "pk"
+   ]
+  ],
+  "dropped": [],
+  "merged_metadata": false
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-metadata",
+      "not json"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk"
+    }
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-portkey-metadata",
+      "not json"
+     ],
+     [
+      "x-portkey-api-key",
+      "pk"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": false
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-litellm-spend-logs-metadata",
+      "\"s\""
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-litellm-spend-logs-metadata",
+      "\"s\""
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": false
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-litellm-spend-logs-metadata",
+      "{\"a\":1} x"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-litellm-spend-logs-metadata",
+      "{\"a\":1} x"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": false
+   }
+  }
+ ]
+}

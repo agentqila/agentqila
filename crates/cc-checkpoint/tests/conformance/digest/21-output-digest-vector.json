@@ -1,0 +1,13 @@
+{
+ "name": "output digest vector",
+ "op": "out_digest",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "scope_id": "b0e9097136f846baed6d808f71d88560",
+  "item": "8b4c904d5795fd564509a3a8e126b31c",
+  "output": "hello world"
+ },
+ "out": {
+  "digest": "6654a707e08062a716a74503f7e5345f"
+ }
+}

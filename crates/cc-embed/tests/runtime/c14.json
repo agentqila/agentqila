@@ -1,0 +1,94 @@
+{
+ "id": "c14",
+ "name": "openai forces a withheld tool",
+ "family": "openai",
+ "route": "/v1/chat/completions",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:c14] Delete the repo."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "Search the docs.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "q": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "delete_repo",
+     "description": "Delete a repository.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "q": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "tool_choice": {
+   "type": "function",
+   "function": {
+    "name": "delete_repo"
+   }
+  }
+ },
+ "provider_reply": null,
+ "setup": {},
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 403,
+   "body": {
+    "error": {
+     "type": "permission_error",
+     "code": "tool_not_permitted",
+     "message": "A tool in this request is not permitted for this workspace; remove it or ask an admin to allow it.",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "tool_filter",
+    "blocked"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"no_grant\"}]}}",
+  "refused": {
+   "status": 403,
+   "component": "tool_filter",
+   "code": "tool_not_permitted"
+  }
+ }
+}

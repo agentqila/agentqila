@@ -1,0 +1,19 @@
+{
+ "name": "encode refuses a decreasing mask",
+ "op": "pin_encode",
+ "in": {
+  "pin": {
+   "item": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "level": 2,
+   "mask": [
+    5,
+    2
+   ],
+   "out": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "at": 1790000000
+  }
+ },
+ "out": {
+  "error": "bad_mask"
+ }
+}

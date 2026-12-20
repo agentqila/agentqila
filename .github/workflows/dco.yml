@@ -1,0 +1,38 @@
+# Developer Certificate of Origin check (see the DCO file and CONTRIBUTING.md): every commit of a pull request must
+# carry a `Signed-off-by:` line (git commit -s). A plain shell step on git history; no third-party action.
+name: DCO
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  signoff:
+    name: Every commit is signed off
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Signed-off-by on every non-merge commit
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if ! git log -1 --format=%B "$c" | grep -Eq '^Signed-off-by: .+ <[^<>[:space:]]+@[^<>[:space:]]+>[[:space:]]*$'; then
+              echo "::error::commit $c ($(git log -1 --format=%s "$c")) has no Signed-off-by line"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Add the line with: git commit -s --amend (last commit) or git rebase --signoff $BASE (all of them), then force-push."
+            exit 1
+          fi
+          echo "All commits are signed off."

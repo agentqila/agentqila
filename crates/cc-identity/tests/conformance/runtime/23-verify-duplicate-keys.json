@@ -1,0 +1,76 @@
+{
+ "name": "a validly signed payload with a repeated key is invalid_bundle",
+ "op": "runtime_verify",
+ "in": {
+  "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsiYnVkZ2V0Ijp7ImVuZm9yY2UiOnRydWUsImhhc19idWRnZXQiOnRydWUsIndhcm5fcGN0Ijo4MH0sIm5hbWUiOiJab8OrIENhZsOpIiwibm90ZSI6bnVsbCwicHJvamVjdHMiOlsicHJqX2EiLCJwcmpfYiJdLCJyb2xlIjoibWVtYmVyIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3Rfb3RoZXIiLCJpc3MiOiJpbnN0X21haW4iLCJvcmciOiJvcmdfYWNtZSIsInBvbGljeV92ZXJzaW9uIjo3LCJzdWIiOiJzcF9hcHAiLCJ0dGxfcyI6MTIwLCJ2IjoxLCJ3b3Jrc3BhY2UiOiJ3c19lbmcifQ.4qkUiK9OMc7tdCotq2FV8MTy_E2oY7E5faRUyXAamfy7ktt6wr9fJHIt76XlapQzJA9UQwvCWBbXJ-dFMWCCAg",
+  "keys": [
+   {
+    "kid": "rk_56475aa75463474c",
+    "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+   }
+  ],
+  "expect": {
+   "kind": "bundle",
+   "iss": "inst_main",
+   "aud": [
+    "tok_alice",
+    "sp_app"
+   ],
+   "now_server": 1700000005
+  }
+ },
+ "out": {
+  "ok": false,
+  "refuse": "invalid_bundle"
+ },
+ "also": [
+  {
+   "in": {
+    "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsiYnVkZ2V0Ijp7ImVuZm9yY2UiOnRydWUsImhhc19idWRnZXQiOnRydWUsIndhcm5fcGN0Ijo4MH0sIm5hbWUiOiJab8OrIENhZsOpIiwibm90ZSI6bnVsbCwicHJvamVjdHMiOlsicHJqX2EiLCJwcmpfYiJdLCJyb2xlIjoibWVtYmVyIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3RfbWFpbiIsImlzcyI6Imluc3RfbWFpbiIsIm9yZyI6Im9yZ19hY21lIiwicG9saWN5X3ZlcnNpb24iOjcsInN1YiI6InNwX2FwcCIsInR0bF9zIjoxMjAsInYiOjEsIndvcmtzcGFjZSI6IndzX2VuZyJ9.DKk8-mnV79hfhlgbOY6FlfaWeOZPidp4STaRmkUU646OaWpn24DhPeoKYoiqc0SotEU3ZuN9BJ_PTsAvU1LxBQ",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ],
+    "expect": {
+     "kind": "bundle",
+     "iss": "inst_main",
+     "aud": [
+      "tok_alice",
+      "sp_app"
+     ],
+     "now_server": 1700000005
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_bundle"
+   }
+  },
+  {
+   "in": {
+    "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsiYnVkZ2V0Ijp7ImVuZm9yY2UiOnRydWUsImhhc19idWRnZXQiOnRydWUsIndhcm5fcGN0Ijo4MH0sIm5hbWUiOiJab8OrIENhZsOpIiwibm90ZSI6bnVsbCwicHJvamVjdHMiOlsicHJqX2EiLCJwcmpfYiJdLCJyb2xlIjoibWVtYmVyIiwicm9sZSI6ImFkbWluIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3RfbWFpbiIsIm9yZyI6Im9yZ19hY21lIiwicG9saWN5X3ZlcnNpb24iOjcsInN1YiI6InNwX2FwcCIsInR0bF9zIjoxMjAsInYiOjEsIndvcmtzcGFjZSI6IndzX2VuZyJ9.KzBDHsDUA_GhXQajFwAS0Q2hPpcE-iCwq6efk0HmtXJ8WWxVW51xhZRB-gwzq6i9M_BxeVX1hwOFDw3bOgmVDg",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ],
+    "expect": {
+     "kind": "bundle",
+     "iss": "inst_main",
+     "aud": [
+      "tok_alice",
+      "sp_app"
+     ],
+     "now_server": 1700000005
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_bundle"
+   }
+  }
+ ]
+}

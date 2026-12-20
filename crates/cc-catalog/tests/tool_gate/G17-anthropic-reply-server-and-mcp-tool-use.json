@@ -1,0 +1,155 @@
+{
+ "name": "Anthropic reply: server_tool_use decided by name, mcp_tool_use as mcp__<server_name>__<name>; a withheld call's result block becomes its notice (one record)",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "web_search": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_ws",
+   "chain_failed": 0
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_gh",
+   "chain_failed": 0
+  },
+  "mcp__github__list_repos": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  }
+ },
+ "reply": {
+  "body": {
+   "id": "m",
+   "type": "message",
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "Looking."
+    },
+    {
+     "type": "server_tool_use",
+     "id": "srv_1",
+     "name": "web_search",
+     "input": {
+      "query": "SECRET"
+     }
+    },
+    {
+     "type": "web_search_tool_result",
+     "tool_use_id": "srv_1",
+     "content": [
+      {
+       "type": "web_search_result",
+       "title": "SECRET",
+       "url": "https://x"
+      }
+     ]
+    },
+    {
+     "type": "mcp_tool_use",
+     "id": "mcp_1",
+     "name": "delete_repo",
+     "server_name": "github",
+     "input": {
+      "repo": "SECRET"
+     }
+    },
+    {
+     "type": "mcp_tool_result",
+     "tool_use_id": "mcp_1",
+     "is_error": false,
+     "content": [
+      {
+       "type": "text",
+       "text": "SECRET"
+      }
+     ]
+    },
+    {
+     "type": "mcp_tool_use",
+     "id": "mcp_2",
+     "name": "list_repos",
+     "server_name": "github",
+     "input": {}
+    },
+    {
+     "type": "mcp_tool_result",
+     "tool_use_id": "mcp_2",
+     "is_error": false,
+     "content": [
+      {
+       "type": "text",
+       "text": "repos"
+      }
+     ]
+    }
+   ],
+   "stop_reason": "end_turn"
+  },
+  "expect": {
+   "ok": true,
+   "changed": true,
+   "body": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Looking."
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: the call to tool \"web_search\" was withheld: it is not permitted in this workspace (no_grant)]"
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: the call to tool \"web_search\" was withheld: it is not permitted in this workspace (no_grant)]"
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: the call to tool \"mcp__github__delete_repo\" was withheld: it is not permitted in this workspace (no_grant)]"
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: the call to tool \"mcp__github__delete_repo\" was withheld: it is not permitted in this workspace (no_grant)]"
+     },
+     {
+      "type": "mcp_tool_use",
+      "id": "mcp_2",
+      "name": "list_repos",
+      "server_name": "github",
+      "input": {}
+     },
+     {
+      "type": "mcp_tool_result",
+      "tool_use_id": "mcp_2"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "withheld": [
+    {
+     "key": "web_search",
+     "reason": "no_grant",
+     "asset_id": "asset_ws",
+     "chain_failed": 0
+    },
+    {
+     "key": "mcp__github__delete_repo",
+     "reason": "no_grant",
+     "asset_id": "asset_gh",
+     "chain_failed": 0
+    }
+   ]
+  }
+ },
+ "finish": {
+  "replaced": 2
+ }
+}

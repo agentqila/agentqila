@@ -1,0 +1,101 @@
+{
+ "name": "an assertion at or after exp is refused; one issued more than 60 s after now is not yet valid",
+ "op": "verify_assertion",
+ "in": {
+  "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsic3ViIjoiY2NwXzUzZXJraWdwY2NwaGdmNWZhZXI3a296M3h6In0sImF1ZCI6ImEyYV8wMDAwMDAwMDAwMDAwMGIyIiwiZXhwIjoxNzAwMDAwMDYwLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imh0dHBzOi8vY2MuZXhhbXBsZS5jb20vYTJhIiwianRpIjoianRpLTAwMDEiLCJzdWIiOiJjY3Bfd2J1cG5va3FqeHE0bmptcmkyZ2Y3dHFyMmMiLCJ0YXNrIjoiYTJhdF9CQkJCQkJCQkJCQkJCQkJCQkJCQkJCIn0.eeJcCG7g5U5HT7HIEREclCMHSw5J34oWQoCtA5yvWGQ29vryGK0WBJvBApEWWCQETcR91pSb0JThyGZy9UeKBQ",
+  "keys": [
+   {
+    "kid": "rk_56475aa75463474c",
+    "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+   }
+  ],
+  "expect": {
+   "iss": "https://cc.example.com/a2a",
+   "aud": "a2a_00000000000000b2",
+   "now": 1700000060
+  }
+ },
+ "out": {
+  "ok": false,
+  "refuse": "assertion_expired"
+ },
+ "also": [
+  {
+   "in": {
+    "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsic3ViIjoiY2NwXzUzZXJraWdwY2NwaGdmNWZhZXI3a296M3h6In0sImF1ZCI6ImEyYV8wMDAwMDAwMDAwMDAwMGIyIiwiZXhwIjoxNzAwMDAwMDYwLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imh0dHBzOi8vY2MuZXhhbXBsZS5jb20vYTJhIiwianRpIjoianRpLTAwMDEiLCJzdWIiOiJjY3Bfd2J1cG5va3FqeHE0bmptcmkyZ2Y3dHFyMmMiLCJ0YXNrIjoiYTJhdF9CQkJCQkJCQkJCQkJCQkJCQkJCQkJCIn0.eeJcCG7g5U5HT7HIEREclCMHSw5J34oWQoCtA5yvWGQ29vryGK0WBJvBApEWWCQETcR91pSb0JThyGZy9UeKBQ",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ],
+    "expect": {
+     "iss": "https://cc.example.com/a2a",
+     "aud": "a2a_00000000000000b2",
+     "now": 1700003600
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "assertion_expired"
+   }
+  },
+  {
+   "in": {
+    "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsic3ViIjoiY2NwXzUzZXJraWdwY2NwaGdmNWZhZXI3a296M3h6In0sImF1ZCI6ImEyYV8wMDAwMDAwMDAwMDAwMGIyIiwiZXhwIjoxNzAwMDAwMDYwLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imh0dHBzOi8vY2MuZXhhbXBsZS5jb20vYTJhIiwianRpIjoianRpLTAwMDEiLCJzdWIiOiJjY3Bfd2J1cG5va3FqeHE0bmptcmkyZ2Y3dHFyMmMiLCJ0YXNrIjoiYTJhdF9CQkJCQkJCQkJCQkJCQkJCQkJCQkJCIn0.eeJcCG7g5U5HT7HIEREclCMHSw5J34oWQoCtA5yvWGQ29vryGK0WBJvBApEWWCQETcR91pSb0JThyGZy9UeKBQ",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ],
+    "expect": {
+     "iss": "https://cc.example.com/a2a",
+     "aud": "a2a_00000000000000b2",
+     "now": 1699999939
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "assertion_not_yet_valid"
+   }
+  },
+  {
+   "in": {
+    "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsic3ViIjoiY2NwXzUzZXJraWdwY2NwaGdmNWZhZXI3a296M3h6In0sImF1ZCI6ImEyYV8wMDAwMDAwMDAwMDAwMGIyIiwiZXhwIjoxNzAwMDAwMDYwLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imh0dHBzOi8vY2MuZXhhbXBsZS5jb20vYTJhIiwianRpIjoianRpLTAwMDEiLCJzdWIiOiJjY3Bfd2J1cG5va3FqeHE0bmptcmkyZ2Y3dHFyMmMiLCJ0YXNrIjoiYTJhdF9CQkJCQkJCQkJCQkJCQkJCQkJCQkJCIn0.eeJcCG7g5U5HT7HIEREclCMHSw5J34oWQoCtA5yvWGQ29vryGK0WBJvBApEWWCQETcR91pSb0JThyGZy9UeKBQ",
+    "keys": [
+     {
+      "kid": "rk_56475aa75463474c",
+      "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+     }
+    ],
+    "expect": {
+     "iss": "https://cc.example.com/a2a",
+     "aud": "a2a_00000000000000b2",
+     "now": 1699999940
+    }
+   },
+   "out": {
+    "ok": true,
+    "claims": {
+     "iss": "https://cc.example.com/a2a",
+     "aud": "a2a_00000000000000b2",
+     "iat": 1700000000,
+     "exp": 1700000060,
+     "jti": "jti-0001",
+     "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+     "sub": "ccp_wbupnokqjxq4njmri2gf7tqr2c",
+     "act": {
+      "sub": "ccp_53erkigpccphgf5faer7koz3xz"
+     }
+    },
+    "chain": [
+     "ccp_wbupnokqjxq4njmri2gf7tqr2c",
+     "ccp_53erkigpccphgf5faer7koz3xz"
+    ],
+    "ttl_s": 60,
+    "kid": "rk_56475aa75463474c"
+   }
+  }
+ ]
+}

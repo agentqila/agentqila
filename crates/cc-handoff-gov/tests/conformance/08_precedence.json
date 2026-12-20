@@ -1,0 +1,16 @@
+{
+  "about": "Precedence: the Claude Code client default leaves PII alone and a project rule allows it, but a mandatory org rule redacts it; the record names the org rule and its version.",
+  "config": {"project": "local", "deployment": "local", "client": "claude_code", "provider": "anthropic", "roles": {}},
+  "key_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+  "policy": {"id": "acme", "version": 4, "rules": [
+    {"id": "org.pii_always", "version": 3, "tier": "org", "control": "pii", "when": {"all": []}, "then": "redact"},
+    {"id": "project.pii_ok", "version": 1, "tier": "project", "control": "pii", "when": {"all": []}, "then": "allow"}
+  ]},
+  "steps": [
+    {"seal": {"package_id": "p1", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "i1", "content": "Mail bob.jones@example.org the draft."}]}, "now": 100, "as": "p1"},
+    {"import": "p1", "recipient": "agent-b", "now": 101,
+     "expect": {"verdict": "redact", "reasons": ["control.pii"], "rules": ["org.pii_always@3"],
+                "released_contains": ["[EMAIL_1]"], "released_excludes": ["bob.jones"], "record_excludes": ["bob.jones"]}}
+  ]
+}

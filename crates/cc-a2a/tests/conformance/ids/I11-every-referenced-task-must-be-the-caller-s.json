@@ -1,0 +1,41 @@
+{
+ "name": "every referenced task must be the caller's",
+ "request": {
+  "v": 1,
+  "op": "id_check",
+  "caller": {
+   "workspace": "ws_ops",
+   "origin": "alice",
+   "chain_digest": "18fa15c442adf6103060e7577e202b4581b185ac52897931ab76233cc5aecb0b",
+   "agent": "a2a_00112233445566aa"
+  },
+  "items": [
+   {
+    "kind": "task",
+    "id": "a2at_AAECAwQFBgcICQoLDA0ODw",
+    "row": {
+     "workspace": "ws_ops",
+     "origin": "alice",
+     "chain_digest": "18fa15c442adf6103060e7577e202b4581b185ac52897931ab76233cc5aecb0b",
+     "agent": "a2a_00112233445566aa"
+    }
+   },
+   {
+    "kind": "task",
+    "id": "a2at_ZZZZZZZZZZZZZZZZZZZZZZ",
+    "row": {
+     "workspace": "ws_hr",
+     "origin": "alice",
+     "chain_digest": "18fa15c442adf6103060e7577e202b4581b185ac52897931ab76233cc5aecb0b",
+     "agent": "a2a_00112233445566aa"
+    }
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "found": false,
+  "index": 1,
+  "code": -32001
+ }
+}

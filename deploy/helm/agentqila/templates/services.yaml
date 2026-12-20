@@ -1,0 +1,22 @@
+{{- $v := .Values -}}
+{{- range $c := list "proxy" "dashboard" "dashboard-live" }}
+{{- if or (ne $c "dashboard-live") $v.dashboardLive.enabled }}
+{{- $svc := ternary $v.proxy.service $v.dashboard.service (eq $c "proxy") }}
+{{- $port := ternary $v.proxy.port $v.dashboard.port (eq $c "proxy") }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "aq.fullname" $ }}-{{ $c }}
+  labels: {{- include "aq.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $c }}
+  {{- with $svc.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ ternary "ClusterIP" $svc.type (eq $c "dashboard-live") }}
+  selector: {{- include "aq.selector" (dict "ctx" $ "component" $c) | nindent 4 }}
+  ports:
+    - {name: http, port: {{ $port }}, targetPort: http}
+{{- end }}
+{{- end }}

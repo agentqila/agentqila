@@ -1,0 +1,23 @@
+{
+ "name": "admit-exhausted-warn-lease-invalid",
+ "why": "a warn-only budget is never exhausted: such a lease is refused",
+ "op": "lease_admit",
+ "in": {
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 0,
+   "spent_snapshot_micros": 0,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "warn",
+   "exhausted": true
+  },
+  "now": 1792756800.0
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_lease"
+ },
+ "exact": true
+}

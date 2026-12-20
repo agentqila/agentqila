@@ -1,0 +1,123 @@
+{
+ "name": "EXECUTE on a schema is read on each function and registered model under it, not on the schema or tables",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE CATALOG"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE SCHEMA",
+       "EXECUTE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.hr",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE SCHEMA"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.sales.t2",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "EXECUTE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.vol",
+    "type": "volume",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "EXECUTE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.f",
+    "type": "function",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.sales.m",
+    "type": "registered_model",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.hr.g",
+    "type": "function",
+    "owner": null,
+    "grants": []
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.f",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.m",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

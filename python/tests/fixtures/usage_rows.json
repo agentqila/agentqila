@@ -1,0 +1,660 @@
+{
+ "_comment": "Provider usage objects and the cc_llm_usage token fields they normalize to, with the micro-dollars each row costs at the bundled price of `model` (hand-computed: tokens x $/M, RM4). Every figure is a whole number of micro-dollars, so no rounding mode is involved. Read by python/tests/test_llm_usage.py (_core.usage_row and cost_of), crates/cc-rules/tests/usage.rs (UsageRow::from_usage, from_usage_family and Prices::cost) and sdk/nodejs/test/budget.test.js (BudgetBook.charge). `family` names the shape; every row also maps identically by shape alone.",
+ "cases": [
+  {
+   "name": "anthropic plain",
+   "family": "anthropic",
+   "model": "claude-opus-5-5",
+   "usage": {
+    "input_tokens": 120,
+    "cache_read_input_tokens": 9000,
+    "cache_creation_input_tokens": 300,
+    "output_tokens": 45
+   },
+   "row": {
+    "input_tokens": 120,
+    "cache_read_tokens": 9000,
+    "cache_write_tokens": 300,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 45
+   },
+   "micros": 4680
+  },
+  {
+   "name": "anthropic 1h split",
+   "family": "anthropic",
+   "model": "claude-opus-5-5",
+   "usage": {
+    "input_tokens": 100,
+    "cache_read_input_tokens": 1000,
+    "cache_creation_input_tokens": 1000,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 600,
+     "ephemeral_1h_input_tokens": 400
+    },
+    "output_tokens": 10
+   },
+   "row": {
+    "input_tokens": 100,
+    "cache_read_tokens": 1000,
+    "cache_write_tokens": 1000,
+    "cache_write_1h_tokens": 400,
+    "output_tokens": 10
+   },
+   "micros": 7000
+  },
+  {
+   "name": "anthropic split larger than total",
+   "family": "anthropic",
+   "model": "claude-opus-5-5",
+   "usage": {
+    "input_tokens": 5,
+    "cache_creation_input_tokens": 100,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 80,
+     "ephemeral_1h_input_tokens": 70
+    },
+    "output_tokens": 1
+   },
+   "row": {
+    "input_tokens": 5,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 150,
+    "cache_write_1h_tokens": 70,
+    "output_tokens": 1
+   },
+   "micros": 1000
+  },
+  {
+   "name": "anthropic no cache fields",
+   "family": "anthropic",
+   "model": "claude-opus-5-5",
+   "usage": {
+    "input_tokens": 1000,
+    "output_tokens": 200
+   },
+   "row": {
+    "input_tokens": 1000,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 200
+   },
+   "micros": 8000
+  },
+  {
+   "name": "anthropic output only",
+   "family": "anthropic",
+   "model": "claude-opus-5-5",
+   "usage": {
+    "output_tokens": 77
+   },
+   "row": {
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 77
+   },
+   "micros": 1540
+  },
+  {
+   "name": "anthropic negative clamps to zero",
+   "family": "anthropic",
+   "model": "claude-opus-5-5",
+   "usage": {
+    "input_tokens": -5,
+    "cache_read_input_tokens": 10,
+    "output_tokens": 3
+   },
+   "row": {
+    "input_tokens": 0,
+    "cache_read_tokens": 10,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 3
+   },
+   "micros": 62
+  },
+  {
+   "name": "anthropic string numbers",
+   "family": "anthropic",
+   "model": "claude-opus-5-5",
+   "usage": {
+    "input_tokens": "12",
+    "cache_read_input_tokens": "30",
+    "output_tokens": "4"
+   },
+   "row": {
+    "input_tokens": 12,
+    "cache_read_tokens": 30,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 4
+   },
+   "micros": 134
+  },
+  {
+   "name": "openai with cached prompt tokens",
+   "family": "openai_chat",
+   "model": "gpt-4o",
+   "usage": {
+    "prompt_tokens": 2006,
+    "completion_tokens": 300,
+    "total_tokens": 2306,
+    "prompt_tokens_details": {
+     "cached_tokens": 1920,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "row": {
+    "input_tokens": 86,
+    "cache_read_tokens": 1920,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 300
+   },
+   "micros": 5615
+  },
+  {
+   "name": "openai without details",
+   "family": "openai_chat",
+   "model": "gpt-4o",
+   "usage": {
+    "prompt_tokens": 50,
+    "completion_tokens": 7
+   },
+   "row": {
+    "input_tokens": 50,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 7
+   },
+   "micros": 195
+  },
+  {
+   "name": "openai cached larger than prompt is capped",
+   "family": "openai_chat",
+   "model": "gpt-4o",
+   "usage": {
+    "prompt_tokens": 8,
+    "completion_tokens": 2,
+    "prompt_tokens_details": {
+     "cached_tokens": 99
+    }
+   },
+   "row": {
+    "input_tokens": 0,
+    "cache_read_tokens": 8,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 2
+   },
+   "micros": 30
+  },
+  {
+   "name": "openai null details",
+   "family": "openai_chat",
+   "model": "gpt-4o",
+   "usage": {
+    "prompt_tokens": 40,
+    "completion_tokens": 5,
+    "prompt_tokens_details": null
+   },
+   "row": {
+    "input_tokens": 40,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 5
+   },
+   "micros": 150
+  },
+  {
+   "name": "openai fully cached",
+   "family": "openai_chat",
+   "model": "gpt-4o",
+   "usage": {
+    "prompt_tokens": 1024,
+    "completion_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024
+    }
+   },
+   "row": {
+    "input_tokens": 0,
+    "cache_read_tokens": 1024,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 1
+   },
+   "micros": 1290
+  },
+  {
+   "name": "openai reasoning tokens inside completion",
+   "family": "openai_chat",
+   "model": "gpt-4o",
+   "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 900,
+    "completion_tokens_details": {
+     "reasoning_tokens": 800
+    }
+   },
+   "row": {
+    "input_tokens": 100,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 900
+   },
+   "micros": 9250
+  },
+  {
+   "name": "openai large",
+   "family": "openai_chat",
+   "model": "gpt-4o",
+   "usage": {
+    "prompt_tokens": 1000000,
+    "completion_tokens": 50000,
+    "prompt_tokens_details": {
+     "cached_tokens": 600000
+    }
+   },
+   "row": {
+    "input_tokens": 400000,
+    "cache_read_tokens": 600000,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 50000
+   },
+   "micros": 2250000
+  },
+  {
+   "name": "empty",
+   "family": "anthropic",
+   "model": "claude-opus-5-5",
+   "usage": {},
+   "row": {
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 0
+   },
+   "micros": 0
+  },
+  {
+   "name": "responses cached share",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 2006,
+    "input_tokens_details": {
+     "cached_tokens": 1920
+    },
+    "output_tokens": 300,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 2306
+   },
+   "row": {
+    "input_tokens": 86,
+    "cache_read_tokens": 1920,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 300
+   },
+   "micros": 5615
+  },
+  {
+   "name": "responses no cached share",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 500,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 120,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 620
+   },
+   "row": {
+    "input_tokens": 500,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 120
+   },
+   "micros": 2450
+  },
+  {
+   "name": "responses reasoning is not added",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 100,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 900,
+    "output_tokens_details": {
+     "reasoning_tokens": 800
+    },
+    "total_tokens": 1000
+   },
+   "row": {
+    "input_tokens": 100,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 900
+   },
+   "micros": 9250
+  },
+  {
+   "name": "responses cached and reasoning",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 4096,
+    "input_tokens_details": {
+     "cached_tokens": 3584
+    },
+    "output_tokens": 1500,
+    "output_tokens_details": {
+     "reasoning_tokens": 1024
+    },
+    "total_tokens": 5596
+   },
+   "row": {
+    "input_tokens": 512,
+    "cache_read_tokens": 3584,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 1500
+   },
+   "micros": 20760
+  },
+  {
+   "name": "responses fully cached",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 2048,
+    "input_tokens_details": {
+     "cached_tokens": 2048
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "row": {
+    "input_tokens": 0,
+    "cache_read_tokens": 2048,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 10
+   },
+   "micros": 2660
+  },
+  {
+   "name": "responses cached larger than input is capped",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 8,
+    "input_tokens_details": {
+     "cached_tokens": 99
+    },
+    "output_tokens": 2,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "row": {
+    "input_tokens": 0,
+    "cache_read_tokens": 8,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 2
+   },
+   "micros": 30
+  },
+  {
+   "name": "responses null details",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 40,
+    "input_tokens_details": null,
+    "output_tokens": 5,
+    "output_tokens_details": null
+   },
+   "row": {
+    "input_tokens": 40,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 5
+   },
+   "micros": 150
+  },
+  {
+   "name": "responses missing details",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 60,
+    "output_tokens": 9,
+    "total_tokens": 69
+   },
+   "row": {
+    "input_tokens": 60,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 9
+   },
+   "micros": 240
+  },
+  {
+   "name": "responses details without cached_tokens",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 60,
+    "input_tokens_details": {},
+    "output_tokens": 9
+   },
+   "row": {
+    "input_tokens": 60,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 9
+   },
+   "micros": 240
+  },
+  {
+   "name": "responses negative cached is zero",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 30,
+    "input_tokens_details": {
+     "cached_tokens": -4
+    },
+    "output_tokens": 1
+   },
+   "row": {
+    "input_tokens": 30,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 1
+   },
+   "micros": 85
+  },
+  {
+   "name": "responses string numbers",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": "200",
+    "input_tokens_details": {
+     "cached_tokens": "152"
+    },
+    "output_tokens": "20"
+   },
+   "row": {
+    "input_tokens": 48,
+    "cache_read_tokens": 152,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 20
+   },
+   "micros": 510
+  },
+  {
+   "name": "responses large",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 1000000,
+    "input_tokens_details": {
+     "cached_tokens": 900000
+    },
+    "output_tokens": 100000,
+    "output_tokens_details": {
+     "reasoning_tokens": 60000
+    }
+   },
+   "row": {
+    "input_tokens": 100000,
+    "cache_read_tokens": 900000,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 100000
+   },
+   "micros": 2375000
+  },
+  {
+   "name": "responses output details only",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 70,
+    "output_tokens": 30,
+    "output_tokens_details": {
+     "reasoning_tokens": 10
+    }
+   },
+   "row": {
+    "input_tokens": 70,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 30
+   },
+   "micros": 475
+  },
+  {
+   "name": "responses zero usage",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 0
+   },
+   "row": {
+    "input_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 0
+   },
+   "micros": 0
+  },
+  {
+   "name": "responses incomplete with partial output",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 3000,
+    "input_tokens_details": {
+     "cached_tokens": 2500
+    },
+    "output_tokens": 16,
+    "output_tokens_details": {
+     "reasoning_tokens": 16
+    },
+    "total_tokens": 3016
+   },
+   "row": {
+    "input_tokens": 500,
+    "cache_read_tokens": 2500,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 16
+   },
+   "micros": 4535
+  },
+  {
+   "name": "responses mini model",
+   "family": "openai_responses",
+   "model": "gpt-4o-mini",
+   "usage": {
+    "input_tokens": 10000,
+    "input_tokens_details": {
+     "cached_tokens": 8000
+    },
+    "output_tokens": 400
+   },
+   "row": {
+    "input_tokens": 2000,
+    "cache_read_tokens": 8000,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 400
+   },
+   "micros": 1140
+  },
+  {
+   "name": "responses cached tokens as float",
+   "family": "openai_responses",
+   "model": "gpt-4o",
+   "usage": {
+    "input_tokens": 100,
+    "input_tokens_details": {
+     "cached_tokens": 40.0
+    },
+    "output_tokens": 10
+   },
+   "row": {
+    "input_tokens": 60,
+    "cache_read_tokens": 40,
+    "cache_write_tokens": 0,
+    "cache_write_1h_tokens": 0,
+    "output_tokens": 10
+   },
+   "micros": 300
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{{- $v := .Values -}}
+{{- if $v.ingress.enabled }}
+{{- $fn := include "aq.fullname" . -}}
+{{- $live := ternary (printf "%s-dashboard-live" $fn) (printf "%s-dashboard" $fn) $v.dashboardLive.enabled -}}
+{{- if not $v.ingress.tls }}
+{{- fail "ingress.enabled needs ingress.tls: the proxy and dashboard carry credentials and must not be served over plain HTTP" }}
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fn }}
+  labels: {{- include "aq.labels" . | nindent 4 }}
+  {{- with $v.ingress.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $v.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  tls: {{- toYaml $v.ingress.tls | nindent 4 }}
+  rules:
+    - host: {{ $v.ingress.dashboardHost | quote }}
+      http:
+        paths:
+          # live stream, breakpoints and SSO exchange go to the single dashboard-live pod
+          {{- range $p := list "/api/events" "/api/breakpoints/" "/auth/oidc/" "/api/auth/oidc/" }}
+          - path: {{ $p }}
+            pathType: Prefix
+            backend: {service: {name: {{ $live }}, port: {name: http}}}
+          {{- end }}
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: {{ $fn }}-dashboard, port: {name: http}}}
+    {{- if $v.ingress.proxyHost }}
+    - host: {{ $v.ingress.proxyHost | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: {{ $fn }}-proxy, port: {name: http}}}
+    {{- end }}
+{{- end }}

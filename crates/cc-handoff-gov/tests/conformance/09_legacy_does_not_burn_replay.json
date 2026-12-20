@@ -1,0 +1,21 @@
+{
+  "about": "Ruling T4-6: an unverified (legacy) import never enters the replay set, so a legacy package whose id is p1 cannot burn the slot of a sealed package p1 for the same recipient.",
+  "config": {"project": "local", "deployment": "local", "client": "sdk", "provider": "generic", "roles": {}},
+  "key_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+  "policy": null,
+  "steps": [
+    {"import": {"raw": {"package_id": "p1", "source_agent_id": "default", "span_id": "span-1", "created_at": 1760000000.5,
+                        "entries": [{"packet_id": "k1", "source_type": "tool", "source_name": "fetch",
+                                     "compressed_text": "Release notes: two fixes.", "tokens": 6}],
+                        "total_tokens": 6,
+                        "compression_summary": {"original_tokens": 9, "compressed_tokens": 6, "ratio": 0.6667, "pii_redacted": 0}}},
+     "recipient": "agent-b", "now": 110,
+     "expect": {"verdict": "allow", "verified": false, "reasons": ["control.unverified"], "rules": ["client_default.unverified@1"],
+                "record_excludes": ["Release notes"]}},
+    {"seal": {"package_id": "p1", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "i1", "content": "Standup moved to 10:00."}]}, "now": 111, "as": "p1"},
+    {"import": "p1", "recipient": "agent-b", "now": 112,
+     "expect": {"verdict": "allow", "verified": true, "reasons": [], "rules": [],
+                "released_contains": ["Standup moved to 10:00."], "record_excludes": ["Standup"]}}
+  ]
+}

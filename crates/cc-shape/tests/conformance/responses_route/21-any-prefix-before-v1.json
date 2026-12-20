@@ -1,0 +1,9 @@
+{
+ "name": "any prefix before /v1/",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/openai/proxy/v1/responses"
+ },
+ "out": "create"
+}

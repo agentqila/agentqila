@@ -1,0 +1,26 @@
+{
+ "name": "a parts list is kept as it is",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "q"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "type": "input_text",
+   "text": "q"
+  }
+ ]
+}

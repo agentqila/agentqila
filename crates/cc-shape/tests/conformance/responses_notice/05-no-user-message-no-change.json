@@ -1,0 +1,24 @@
+{
+ "name": "no user message, no change",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "assistant",
+     "content": "a"
+    }
+   ]
+  },
+  "text": "[notice]"
+ },
+ "out": {
+  "input": [
+   {
+    "role": "assistant",
+    "content": "a"
+   }
+  ]
+ }
+}

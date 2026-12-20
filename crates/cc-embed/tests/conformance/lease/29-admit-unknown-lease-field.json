@@ -1,0 +1,24 @@
+{
+ "name": "admit-unknown-lease-field",
+ "why": "a lease with an unknown field",
+ "op": "lease_admit",
+ "in": {
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 700000,
+   "spent_snapshot_micros": 3000000,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "block",
+   "exhausted": false,
+   "kid": "rk_x"
+  },
+  "now": 1792756800.0
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_request"
+ },
+ "exact": true
+}

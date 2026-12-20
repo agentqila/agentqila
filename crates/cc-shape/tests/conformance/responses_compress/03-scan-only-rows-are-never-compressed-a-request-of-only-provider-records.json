@@ -1,0 +1,27 @@
+{
+ "name": "scan-only rows are never compressed: a request of only provider records compresses nothing",
+ "op": "compress_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "web_search_call",
+     "action": {
+      "query": "q"
+     }
+    },
+    {
+     "type": "reasoning",
+     "summary": [
+      {
+       "type": "summary_text",
+       "text": "r"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": []
+}

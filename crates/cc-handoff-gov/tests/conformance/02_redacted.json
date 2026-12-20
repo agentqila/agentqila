@@ -1,0 +1,20 @@
+{
+  "about": "Transfer 2: PII is redacted (the client default for an SDK client) and an item labelled restricted is withheld from a recipient without the restricted role; the rest is released.",
+  "config": {"project": "local", "deployment": "local", "client": "sdk", "provider": "generic", "roles": {}},
+  "key_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+  "policy": null,
+  "steps": [
+    {"seal": {"package_id": "p1", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "i1", "source_type": "tool", "source_name": "crm", "content": "Contact alice.smith@acme-corp.example about invoice 4471."},
+                        {"id": "i2", "source_type": "doc", "source_name": "minutes", "content": "Board minutes: the merger closes Friday.",
+                         "restrictions": {"labels": ["restricted"]}}]},
+     "now": 100, "as": "p1"},
+    {"import": "p1", "recipient": "agent-b", "now": 110,
+     "expect": {"verdict": "redact", "verified": true,
+                "reasons": ["control.label.restricted", "control.pii"],
+                "rules": ["org.restricted_withheld@1", "client_default.pii@1"],
+                "released_contains": ["[EMAIL_1]", "about invoice 4471.", "[WITHHELD label=restricted]"],
+                "released_excludes": ["alice.smith", "merger"],
+                "record_excludes": ["alice.smith", "acme-corp", "merger", "invoice"]}}
+  ]
+}

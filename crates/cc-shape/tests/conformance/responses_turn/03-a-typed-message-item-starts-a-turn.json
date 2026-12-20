@@ -1,0 +1,17 @@
+{
+ "name": "a typed message item starts a turn",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": "q"
+    }
+   ]
+  }
+ },
+ "out": true
+}

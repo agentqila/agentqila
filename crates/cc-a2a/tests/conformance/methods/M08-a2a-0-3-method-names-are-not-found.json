@@ -1,0 +1,95 @@
+{
+ "name": "A2A 0.3 method names are not found",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"message/send\", \"params\": {}}",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "action": "refuse",
+  "code": -32601,
+  "reason": "a2a_0_3_method"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"message/stream\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32601,
+    "reason": "a2a_0_3_method"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tasks/get\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32601,
+    "reason": "a2a_0_3_method"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tasks/cancel\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32601,
+    "reason": "a2a_0_3_method"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tasks/resubscribe\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32601,
+    "reason": "a2a_0_3_method"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tasks/pushNotificationConfig/set\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32601,
+    "reason": "a2a_0_3_method"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"agent/getAuthenticatedExtendedCard\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32601,
+    "reason": "a2a_0_3_method"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "the key is case-insensitive and trimmed",
+ "op": "single_use_digest",
+ "in": {
+  "key": "  000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F\n",
+  "kind": "nonce",
+  "value": "n-0001"
+ },
+ "out": {
+  "digest": "baead2e8cf6d02bfe0bcddb46ecb44f9"
+ }
+}

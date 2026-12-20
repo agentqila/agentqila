@@ -1,0 +1,240 @@
+{
+ "name": "reconcile inbound: unmatched gateway cache hits never reached CC; left out of the gateway-side share and counted; an inbound cache hit is never a fingerprint candidate (it would make a group ambiguous)",
+ "steps": [
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": false
+     },
+     {
+      "request_id": "r2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779800000,
+      "merged_metadata": false
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "g1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779400100
+     },
+     {
+      "gw_id": "h1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 0,
+      "cache_hit": true,
+      "at_ms": 1791779600000
+     },
+     {
+      "gw_id": "h2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 0,
+      "cache_hit": true,
+      "at_ms": 1791779700000
+     },
+     {
+      "gw_id": "g2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779800100
+     },
+     {
+      "gw_id": "h3",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 0,
+      "cache_hit": true,
+      "at_ms": 1791779800200
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    },
+    "params": {
+     "inbound": true
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 24000,
+     "gw_micros": 24000,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 2,
+    "matched_by": {
+     "cc_request_id": 0,
+     "call_id": 0,
+     "fingerprint": 2
+    },
+    "unmatched_cc": 0,
+    "unmatched_gw": 0,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [],
+    "unmatched_gw_ids": [],
+    "inbound_cache_hits": 3,
+    "verdict": "ok"
+   }
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": false
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "g1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791779400100
+     },
+     {
+      "gw_id": "h1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 0,
+      "cache_hit": true,
+      "at_ms": 1791779600000
+     },
+     {
+      "gw_id": "h2",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 0,
+      "cache_hit": true,
+      "at_ms": 1791779700000
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 12000,
+     "gw_micros": 12000,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 1,
+    "matched_by": {
+     "cc_request_id": 0,
+     "call_id": 0,
+     "fingerprint": 1
+    },
+    "unmatched_cc": 0,
+    "unmatched_gw": 2,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [],
+    "unmatched_gw_ids": [
+     "h1",
+     "h2"
+    ],
+    "verdict": "drift"
+   }
+  }
+ ]
+}

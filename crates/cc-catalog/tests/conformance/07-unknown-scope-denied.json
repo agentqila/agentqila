@@ -1,0 +1,3 @@
+{"name":"an unknown scope is denied, admins included",
+ "request":{"v":1,"op":"decide","mode":"shared","nodes":[{"id":"org_default","name":"Acme"},{"id":"cat_legacy","parent":"org_default","name":"Legacy"},{"id":"ns_unassigned","parent":"cat_legacy","name":"Unassigned"},{"id":"cat_finance","parent":"org_default","name":"Finance"},{"id":"ns_payroll","parent":"cat_finance","name":"Payroll"},{"id":"cat_support","parent":"org_default","name":"Support"},{"id":"ns_tier1","parent":"cat_support","name":"Tier 1"}],"principal":{"sub":"admin","role":"admin"},"scope":"ns_deleted","need":"read"},
+ "expect":{"ok":true,"allowed":false,"reason":"unknown_scope"}}

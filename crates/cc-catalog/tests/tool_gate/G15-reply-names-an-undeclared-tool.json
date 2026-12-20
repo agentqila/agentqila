@@ -1,0 +1,69 @@
+{
+ "name": "a reply naming a tool the request never declared is decided by the same rules",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "unregistered",
+  "unregistered": true
+ },
+ "request": {
+  "fields": {
+   "tools": [
+    {
+     "name": "lookup_order"
+    }
+   ]
+  },
+  "expect": {
+   "changed": false
+  }
+ },
+ "reply": {
+  "body": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "t",
+     "name": "delete_everything",
+     "input": {}
+    }
+   ],
+   "stop_reason": "tool_use"
+  },
+  "expect": {
+   "changed": true,
+   "body": {
+    "content": [
+     {
+      "type": "text",
+      "text": "[AgentQila: the call to tool \"delete_everything\" was withheld: it is not permitted in this workspace (unregistered)]"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "withheld": [
+    {
+     "key": "delete_everything",
+     "reason": "unregistered"
+    }
+   ]
+  }
+ }
+}

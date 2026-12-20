@@ -1,0 +1,90 @@
+{
+ "name": "a thought text is scan only; code and its result are read; media is never read",
+ "op": "slots",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "contents": [
+    {
+     "role": "model",
+     "parts": [
+      {
+       "text": "thinking",
+       "thought": true
+      },
+      {
+       "executableCode": {
+        "language": "PYTHON",
+        "code": "print(1)"
+       }
+      },
+      {
+       "codeExecutionResult": {
+        "outcome": "OUTCOME_OK",
+        "output": "1"
+       }
+      },
+      {
+       "fileData": {
+        "mimeType": "application/pdf",
+        "fileUri": "gs://b/o"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "contents",
+    0,
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "thinking"
+  },
+  {
+   "path": [
+    "contents",
+    0,
+    "parts",
+    1,
+    "executableCode",
+    "code"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "print(1)"
+  },
+  {
+   "path": [
+    "contents",
+    0,
+    "parts",
+    2,
+    "codeExecutionResult",
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "1"
+  }
+ ]
+}

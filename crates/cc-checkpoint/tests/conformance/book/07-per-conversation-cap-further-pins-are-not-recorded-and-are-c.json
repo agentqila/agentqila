@@ -1,0 +1,78 @@
+{
+ "name": "per-conversation cap: further pins are not recorded and are counted",
+ "op": "book",
+ "in": {
+  "config": {
+   "max_pins_per_conversation": 2
+  },
+  "steps": [
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a1",
+     "level": 0,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a2",
+     "level": 0,
+     "mask": null,
+     "out": "f2",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a3",
+     "level": 0,
+     "mask": null,
+     "out": "f3",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "02",
+    "ws": "",
+    "pin": {
+     "item": "a3",
+     "level": 0,
+     "mask": null,
+     "out": "f3",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "stats"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "inserted",
+   "inserted",
+   "capped",
+   "inserted",
+   {
+    "pins": 3,
+    "pins_capped": 1
+   }
+  ]
+ }
+}

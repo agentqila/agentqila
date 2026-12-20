@@ -1,0 +1,23 @@
+AgentQila
+Copyright (c) 2026 AgentQila contributors
+
+This product is dual-licensed under either of
+
+  * the MIT license (LICENSE-MIT), or
+  * the Apache License, Version 2.0 (LICENSE-APACHE)
+
+at your option (SPDX: MIT OR Apache-2.0).
+
+Third-party software
+--------------------
+
+The distributed artefacts (the Python wheel, the Node addon, the container images and the dashboard bundle)
+contain third-party software under its own licences, including code under the Mozilla Public License 2.0 and the
+Unicode License v3. See THIRD-PARTY-LICENSES.md for what is redistributed, where its source is available, and
+how the full per-package list is generated for each release.
+
+Generated data
+--------------
+
+The English compression dictionary in crates/cc-middleend/src/dict_english.rs was generated with the Gemma 3
+model and then curated by hand.

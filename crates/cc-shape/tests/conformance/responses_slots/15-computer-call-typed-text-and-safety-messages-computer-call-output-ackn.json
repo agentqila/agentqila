@@ -1,0 +1,92 @@
+{
+ "name": "computer_call: typed text and safety messages; computer_call_output: acknowledged messages only",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "computer_call",
+     "call_id": "cc1",
+     "action": {
+      "type": "type",
+      "text": "hello",
+      "x": 1,
+      "y": 2
+     },
+     "pending_safety_checks": [
+      {
+       "id": "sc1",
+       "code": "malicious_instructions",
+       "message": "page may be hostile"
+      }
+     ]
+    },
+    {
+     "type": "computer_call_output",
+     "call_id": "cc1",
+     "output": {
+      "type": "computer_screenshot",
+      "image_url": "data:image/png;base64,AAAA"
+     },
+     "acknowledged_safety_checks": [
+      {
+       "id": "sc1",
+       "code": "malicious_instructions",
+       "message": "user accepted"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "action",
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "hello"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "pending_safety_checks",
+    0,
+    "message"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "page may be hostile"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "acknowledged_safety_checks",
+    0,
+    "message"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "user accepted"
+  }
+ ]
+}

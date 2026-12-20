@@ -1,0 +1,622 @@
+{
+  "cases": [
+    {
+      "identity": null,
+      "name": "guard passed with kind",
+      "out": [
+        {
+          "action": "passed",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "day_usd": 0.0,
+            "kind": "x"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard skipped with kind",
+      "out": [
+        {
+          "action": "skipped",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "skipped",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "x"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"skipped\",\"rules\":[]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard blocked by a rule",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "guard",
+          "detail": {
+            "rules": [
+              "corpus_secret_pattern"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "corpus_secret_pattern",
+            "session_usd": 0.0
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[\"corpus_secret_pattern\"]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard warned by a limit",
+      "out": [
+        {
+          "action": "warned",
+          "component": "guard",
+          "detail": {
+            "rules": [
+              "session_usd_limit"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "session_usd_limit"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"warned\",\"rules\":[\"session_usd_limit\"]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard blocked, empty kind",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": ""
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard blocked, no detail",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard explicit rules win",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "guard",
+          "detail": {
+            "rules": [
+              "r2",
+              "r1",
+              "3"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "k",
+            "rules": [
+              "r2",
+              "r1",
+              3
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[\"3\",\"r1\",\"r2\"]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard rule_ids",
+      "out": [
+        {
+          "action": "warned",
+          "component": "guard",
+          "detail": {
+            "rules": [
+              "a"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "k",
+            "rule_ids": [
+              "a"
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"warned\",\"rules\":[\"a\"]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard empty rules fall to rule_ids",
+      "out": [
+        {
+          "action": "warned",
+          "component": "guard",
+          "detail": {
+            "rules": [
+              "b"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "rule_ids": [
+              "b"
+            ],
+            "rules": []
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"warned\",\"rules\":[\"b\"]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "guard rules not a list",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "guard",
+          "detail": {
+            "rules": [
+              "k"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "k",
+            "rules": "x"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[\"k\"]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "moderation passed",
+      "out": [
+        {
+          "action": "passed",
+          "component": "moderation",
+          "detail": {
+            "rules": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "content_moderation",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {}
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "moderation skipped (off)",
+      "out": [
+        {
+          "action": "skipped",
+          "component": "moderation",
+          "detail": {
+            "rules": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "content_moderation",
+          "skipped",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":{\"action\":\"skipped\",\"rules\":[]},\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "moderation warned",
+      "out": [
+        {
+          "action": "warned",
+          "component": "moderation",
+          "detail": {
+            "rules": [
+              "builtin.moderation.hate"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "content_moderation",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "hate": {
+              "action": "warned",
+              "rule": "builtin.moderation.hate@v1",
+              "severity": "low"
+            }
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":{\"action\":\"warned\",\"rules\":[\"builtin.moderation.hate\"]},\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "moderation floor block",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "moderation",
+          "detail": {
+            "rules": [
+              "builtin.moderation.hate",
+              "builtin.moderation.weapons"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "content_moderation",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "hate": {
+              "action": "warned",
+              "rule": "builtin.moderation.hate@v1",
+              "severity": "low"
+            },
+            "self_harm": {
+              "action": "blocked",
+              "rule": "builtin.moderation.weapons@v3",
+              "severity": "high"
+            },
+            "weapons": {
+              "action": "blocked",
+              "rule": "builtin.moderation.weapons@v3",
+              "severity": "high"
+            }
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":{\"action\":\"blocked\",\"rules\":[\"builtin.moderation.hate\",\"builtin.moderation.weapons\"]},\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "moderation redacted, rules without version and with two @v",
+      "out": [
+        {
+          "action": "applied",
+          "component": "moderation",
+          "detail": {
+            "rules": [
+              "a@vb",
+              "custom.mod"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "content_moderation",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "c": "s",
+            "n": 3,
+            "pii": {
+              "rule": "custom.mod"
+            },
+            "x": {
+              "rule": "a@vb@v2"
+            },
+            "y": {
+              "rule": ""
+            },
+            "z": {
+              "rule": 4
+            }
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":{\"action\":\"applied\",\"rules\":[\"a@vb\",\"custom.mod\"]},\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "moderation explicit rules",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "moderation",
+          "detail": {
+            "rules": [
+              "m1"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "content_moderation",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "hate": {
+              "rule": "h@v1"
+            },
+            "rules": [
+              "m1"
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":{\"action\":\"blocked\",\"rules\":[\"m1\"]},\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "moderation failed closed, no detail",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "moderation",
+          "detail": {
+            "rules": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "content_moderation",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":{\"action\":\"blocked\",\"rules\":[]},\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "repeated guard and moderation",
+      "out": [
+        {
+          "action": "warned",
+          "component": "guard",
+          "detail": {
+            "rules": [
+              "a"
+            ]
+          }
+        },
+        {
+          "action": "blocked",
+          "component": "guard",
+          "detail": {
+            "rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "action": "warned",
+          "component": "moderation",
+          "detail": {
+            "rules": [
+              "m"
+            ]
+          }
+        },
+        {
+          "action": "blocked",
+          "component": "moderation",
+          "detail": {
+            "rules": [
+              "n"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "runaway_guard",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "a"
+          }
+        ],
+        [
+          "runaway_guard",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "b"
+          }
+        ],
+        [
+          "content_moderation",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "x": {
+              "rule": "m@v1"
+            }
+          }
+        ],
+        [
+          "content_moderation",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "y": {
+              "rule": "n@v2"
+            }
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[\"a\",\"b\"]},\"identify\":null,\"moderation\":{\"action\":\"blocked\",\"rules\":[\"m\",\"n\"]},\"tools\":null}"
+    }
+  ],
+  "name": "steps_04_guard_moderation",
+  "note": "expected `out` generated from the Python gateway_upstream.decision_steps (before its move to Rust); `summary` is decision_summary(out)",
+  "op": "decision_steps"
+}

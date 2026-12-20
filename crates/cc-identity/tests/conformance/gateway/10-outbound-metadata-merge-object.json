@@ -1,0 +1,61 @@
+{
+ "name": "a JSON-object metadata header keeps every client key and gains cc_request_id; a client cc_request_id is overwritten, nothing else",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "portkey",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [
+   [
+    "x-portkey-metadata",
+    "{\"team\": \"a\", \"_user\": \"u1\", \"cc_request_id\": \"client-set\"}"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "injected": {
+   "key": "pk"
+  }
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "x-portkey-metadata",
+    "{\"_user\":\"u1\",\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\",\"team\":\"a\"}"
+   ],
+   [
+    "x-portkey-api-key",
+    "pk"
+   ]
+  ],
+  "dropped": [],
+  "merged_metadata": true
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "X-LiteLLM-Spend-Logs-Metadata",
+      "{\"n\":{\"d\":[1,2]}}"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "X-LiteLLM-Spend-Logs-Metadata",
+      "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\",\"n\":{\"d\":[1,2]}}"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": true
+   }
+  }
+ ]
+}

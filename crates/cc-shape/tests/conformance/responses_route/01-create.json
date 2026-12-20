@@ -1,0 +1,9 @@
+{
+ "name": "create",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/responses"
+ },
+ "out": "create"
+}

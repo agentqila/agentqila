@@ -1,0 +1,45 @@
+{
+ "name": "the public JWK (RFC 8037) of the install's A2A signing key",
+ "op": "a2a_jwk",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+ },
+ "out": {
+  "ok": true,
+  "jwk": {
+   "alg": "EdDSA",
+   "crv": "Ed25519",
+   "kid": "rk_56475aa75463474c",
+   "kty": "OKP",
+   "use": "sig",
+   "x": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg"
+  }
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc="
+   },
+   "out": {
+    "ok": true,
+    "jwk": {
+     "alg": "EdDSA",
+     "crv": "Ed25519",
+     "kid": "rk_fe812c12f3ab4ce6",
+     "kty": "OKP",
+     "use": "sig",
+     "x": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw"
+    }
+   }
+  },
+  {
+   "in": {
+    "seed": "x"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_key"
+   }
+  }
+ ]
+}

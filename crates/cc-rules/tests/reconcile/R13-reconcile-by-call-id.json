@@ -1,0 +1,156 @@
+{
+ "name": "reconcile by call id",
+ "steps": [
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": false,
+      "gateway_call_id": "c-1"
+     },
+     {
+      "request_id": "r2",
+      "model": "m-a",
+      "input_tokens": 20000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": false,
+      "gateway_call_id": "trace-shared"
+     },
+     {
+      "request_id": "r3",
+      "model": "m-a",
+      "input_tokens": 30000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": false,
+      "gateway_call_id": "trace-shared"
+     },
+     {
+      "request_id": "r4",
+      "model": "m-a",
+      "input_tokens": 40000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "at_ms": 1791779400000,
+      "merged_metadata": true,
+      "gateway_call_id": "c-4"
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "c-1",
+      "call_id": "c-1",
+      "model": "m-a",
+      "input_tokens": 10000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 12000,
+      "cache_hit": false,
+      "at_ms": 1791780000000
+     },
+     {
+      "gw_id": "g2",
+      "call_id": "trace-shared",
+      "model": "m-a",
+      "input_tokens": 21000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "g4",
+      "call_id": "c-9",
+      "cc_request_id": "r4",
+      "model": "m-a",
+      "input_tokens": 41000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1000,
+      "cost_micros": 1,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 12000,
+     "gw_micros": 12000,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 1,
+    "matched_by": {
+     "cc_request_id": 0,
+     "call_id": 1,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 3,
+    "unmatched_gw": 2,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [
+     "r2",
+     "r3",
+     "r4"
+    ],
+    "unmatched_gw_ids": [
+     "g2",
+     "g4"
+    ],
+    "verdict": "drift"
+   }
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "name": "ListTasks is answered from the caller's rows, newest first, other callers' rows ignored",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "ListTasks",
+     "params": {}
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup",
+    "method": "ListTasks"
+   }
+  },
+  {
+   "call": "list_tasks",
+   "args": [
+    [
+     {
+      "binding": {
+       "workspace": "ws_acme",
+       "origin": "p_alice",
+       "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+       "agent": "a2a_0123456789abcdef"
+      },
+      "id": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+      "state": "TASK_STATE_COMPLETED",
+      "context": "a2ac_C1aaaaaaaaaaaaaaaaaaaa",
+      "updated_at": "2026-10-24T10:00:00Z"
+     },
+     {
+      "binding": {
+       "workspace": "ws_acme",
+       "origin": "p_alice",
+       "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+       "agent": "a2a_0123456789abcdef"
+      },
+      "id": "a2at_T2bbbbbbbbbbbbbbbbbbbb",
+      "state": "TASK_STATE_WORKING",
+      "updated_at": "2026-10-24T11:00:00Z"
+     },
+     {
+      "binding": {
+       "workspace": "ws_acme",
+       "origin": "p_bob",
+       "chain_digest": "b9dda0a2043a864038780c1b73b6ed95172bcff45e1dc62a7c2201cf9e161deb",
+       "agent": "a2a_0123456789abcdef"
+      },
+      "id": "a2at_T3cccccccccccccccccccc",
+      "state": "TASK_STATE_WORKING",
+      "updated_at": "2026-10-24T12:00:00Z"
+     }
+    ]
+   ],
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "answer": {
+     "result": {
+      "tasks": [
+       {
+        "id": "a2at_T2bbbbbbbbbbbbbbbbbbbb",
+        "status": {
+         "state": "TASK_STATE_WORKING",
+         "timestamp": "2026-10-24T11:00:00Z"
+        },
+        "contextId": {
+         "$absent": true
+        }
+       },
+       {
+        "id": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+        "status": {
+         "state": "TASK_STATE_COMPLETED"
+        },
+        "contextId": "a2ac_C1aaaaaaaaaaaaaaaaaaaa"
+       }
+      ],
+      "nextPageToken": "",
+      "pageSize": 50,
+      "totalSize": 2
+     }
+    }
+   },
+   "lacks": [
+    "a2at_T3cccccccccccccccccccc"
+   ]
+  }
+ ]
+}

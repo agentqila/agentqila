@@ -1,0 +1,12 @@
+{
+ "name": "the conversation id is keyed by workspace",
+ "op": "conversation_digest",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "workspace": "ws_a",
+  "conversation": "0123456789abcdef"
+ },
+ "out": {
+  "digest": "8e3d1d711ec52421"
+ }
+}

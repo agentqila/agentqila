@@ -1,0 +1,3 @@
+{"name":"local mode: one person, no scope filter",
+ "request":{"v":1,"op":"visible","mode":"local","nodes":[],"principal":{"sub":"admin","role":"admin"},"scope":"org_default","need":"read"},
+ "expect":{"ok":true,"all":true,"namespaces":[]}}

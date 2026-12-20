@@ -1,0 +1,10 @@
+[package]
+name = "cc-runstate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Run-state reducer rules for the AgentQila (stall detection shared by stuck alerts and the ops queue)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

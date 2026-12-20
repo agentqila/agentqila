@@ -1,0 +1,108 @@
+{
+ "name": "READ VOLUME and EXECUTE are read under the same USE rule; READ_VOLUME (REST spelling) too",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE CATALOG"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "USE CATALOG"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.ml",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE SCHEMA"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "USE SCHEMA"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.ml.files",
+    "type": "volume",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "READ VOLUME"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "READ_VOLUME"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.ml.score",
+    "type": "function",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "EXECUTE"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.ml.files",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.ml.files",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.ml.score",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

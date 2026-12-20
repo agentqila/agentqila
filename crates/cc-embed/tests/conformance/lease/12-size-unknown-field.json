@@ -1,0 +1,20 @@
+{
+ "name": "size-unknown-field",
+ "why": "an unknown field",
+ "op": "lease_size",
+ "in": {
+  "workspace": "ws_a",
+  "period": "2026-10",
+  "limit_micros": 10000000,
+  "warn_pct": 75,
+  "enforce": "block",
+  "spent_micros": 2000000,
+  "reserved_micros": 1000000,
+  "cost": 1
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_request"
+ },
+ "exact": true
+}

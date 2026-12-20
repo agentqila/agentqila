@@ -1,0 +1,82 @@
+{
+ "name": "anthropic simple",
+ "op": "guard_pieces",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 1024,
+   "system": "You are terse.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is 2+2?"
+    },
+    {
+     "role": "assistant",
+     "content": "4"
+    },
+    {
+     "role": "user",
+     "content": "And 3+3?"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "system"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "You are terse."
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "What is 2+2?"
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "4"
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "And 3+3?"
+  }
+ ]
+}

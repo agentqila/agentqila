@@ -1,0 +1,19 @@
+{
+ "name": "a string id is echoed in the refusal",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\":\"2.0\",\"id\":\"req-1\",\"method\":\"nope\"}",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "code": -32601
+ },
+ "answer_json": {
+  "id": "req-1",
+  "error": {
+   "message": "Method not found"
+  }
+ }
+}

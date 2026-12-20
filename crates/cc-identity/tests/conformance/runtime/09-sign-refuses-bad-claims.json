@@ -1,0 +1,664 @@
+{
+ "name": "iss, aud, iat and ttl_s are required and typed; kid and kind belong to the signed header, not the payload",
+ "op": "runtime_sign",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "kid": "rk_56475aa75463474c",
+  "kind": "bundle",
+  "payload": {
+   "v": 1,
+   "iss": "inst_main",
+   "sub": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "org": "org_acme",
+   "workspace": "ws_eng",
+   "policy_version": 7,
+   "auth_epoch": 3,
+   "iat": 1700000000,
+   "ttl_s": 120,
+   "body": {
+    "role": "member",
+    "projects": [
+     "prj_a",
+     "prj_b"
+    ],
+    "name": "Zoë Café",
+    "budget": {
+     "has_budget": true,
+     "enforce": true,
+     "warn_pct": 80
+    },
+    "note": null
+   }
+  }
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_payload"
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": "sp_app",
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      5
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "sp_app"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": -1,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": "1",
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 0,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     },
+     "kid": "rk_56475aa75463474c"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     },
+     "kind": "bundle"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": [
+     {
+      "v": 1,
+      "iss": "inst_main",
+      "aud": [
+       "sp_app",
+       "tok_alice"
+      ],
+      "sub": "sp_app",
+      "chain": [
+       "sp_app"
+      ],
+      "org": "org_acme",
+      "workspace": "ws_eng",
+      "policy_version": 7,
+      "auth_epoch": 3,
+      "iat": 1700000000,
+      "ttl_s": 120,
+      "body": {
+       "role": "member",
+       "projects": [
+        "prj_a",
+        "prj_b"
+       ],
+       "name": "Zoë Café",
+       "budget": {
+        "has_budget": true,
+        "enforce": true,
+        "warn_pct": 80
+       },
+       "note": null
+      }
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": "x"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "policy",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "role": "member",
+      "projects": [
+       "prj_a",
+       "prj_b"
+      ],
+      "name": "Zoë Café",
+      "budget": {
+       "has_budget": true,
+       "enforce": true,
+       "warn_pct": 80
+      },
+      "note": null
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "name": "text-like raw media types are scanned",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "raw": "e30=",
+    "mediaType": "application/json"
+   },
+   {
+    "raw": "e30=",
+    "mediaType": "application/ld+json"
+   },
+   {
+    "raw": "e30=",
+    "mediaType": "application/xml"
+   },
+   {
+    "raw": "e30=",
+    "mediaType": "image/svg+xml"
+   },
+   {
+    "raw": "e30=",
+    "mediaType": "application/yaml"
+   },
+   {
+    "raw": "e30=",
+    "mediaType": "text/csv"
+   },
+   {
+    "raw": "e30=",
+    "mediaType": "TEXT/MARKDOWN"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "parts": [
+   {
+    "kind": "raw_text",
+    "bytes": 2,
+    "media_type": "application/json"
+   },
+   {
+    "kind": "raw_text",
+    "bytes": 2,
+    "media_type": "application/ld+json"
+   },
+   {
+    "kind": "raw_text",
+    "bytes": 2,
+    "media_type": "application/xml"
+   },
+   {
+    "kind": "raw_text",
+    "bytes": 2,
+    "media_type": "image/svg+xml"
+   },
+   {
+    "kind": "raw_text",
+    "bytes": 2,
+    "media_type": "application/yaml"
+   },
+   {
+    "kind": "raw_text",
+    "bytes": 2,
+    "media_type": "text/csv"
+   },
+   {
+    "kind": "raw_text",
+    "bytes": 2,
+    "media_type": "text/markdown"
+   }
+  ]
+ }
+}

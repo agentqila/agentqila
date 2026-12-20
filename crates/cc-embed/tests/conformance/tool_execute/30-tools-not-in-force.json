@@ -1,0 +1,35 @@
+{
+ "name": "tools-not-in-force",
+ "why": "a workspace with no registrations and the allow policy: every tool executes, the record is kept",
+ "op": "tool_execute",
+ "in": {
+  "payload": "{\"aud\":[\"tok_sp_app\",\"tok_alice\"],\"auth_epoch\":3,\"body\":{\"budget\":{\"enforce\":\"block\",\"has_budget\":true,\"warn_pct\":75},\"compression_level\":2,\"decision_summary_stored\":true,\"guard\":{\"fail\":\"closed\",\"rules\":\"[{\\\"id\\\":\\\"spend-warn\\\",\\\"name\\\":\\\"Session over $2.50\\\",\\\"on\\\":\\\"before_request\\\",\\\"scope\\\":\\\"session\\\",\\\"then\\\":[{\\\"action\\\":\\\"warn\\\"}],\\\"when\\\":{\\\"all\\\":[{\\\"metric\\\":\\\"session.cost_usd\\\",\\\"op\\\":\\\">\\\",\\\"value\\\":2.5}]}},{\\\"id\\\":\\\"ws-guard\\\",\\\"name\\\":\\\"Alpha over $5\\\",\\\"on\\\":\\\"before_request\\\",\\\"scope\\\":\\\"session\\\",\\\"then\\\":[{\\\"action\\\":\\\"warn\\\"}],\\\"when\\\":{\\\"all\\\":[{\\\"metric\\\":\\\"session.cost_usd\\\",\\\"op\\\":\\\">\\\",\\\"value\\\":5}]}}]\"},\"moderation\":{\"fail\":\"open\"},\"projects\":{\"enter\":[{\"id\":\"prj_alice_home\",\"status\":\"active\"},{\"id\":\"prj_alpha\",\"status\":\"active\"},{\"id\":\"prj_old\",\"status\":\"archived\"},{\"id\":\"prj_ops\",\"status\":\"active\"}],\"personal\":\"prj_alice_home\"},\"provider\":{\"on_secrets\":\"block\",\"redact_pii\":false},\"proxy_urls\":[\"https://cc.example.internal\"],\"role\":\"operator\",\"tools\":{\"exact\":{},\"in_force\":false,\"policy\":\"allow\",\"servers\":{},\"whole\":{}},\"vault\":{\"enabled\":true,\"types\":[\"email\",\"phone\"]}},\"chain\":[\"alice\",\"sp_app\"],\"credential_id\":\"tok_sp_app\",\"iat\":1793000000,\"iss\":\"inst_main\",\"org\":\"org_default\",\"policy_version\":7,\"sub\":\"alice\",\"ttl_s\":90,\"v\":1,\"workspace\":\"ws_a\"}",
+  "request_id": "req_x1",
+  "run_id": "fw_0123456789abcdef0123456789abcdef",
+  "key": "anything",
+  "now": 1793000000.5
+ },
+ "out": {
+  "ok": true,
+  "outcome": "allowed",
+  "reason": "unregistered",
+  "records": [
+   {
+    "kind": "tool_decision",
+    "request_id": "req_x1",
+    "key": "anything",
+    "outcome": "allowed",
+    "reason": "unregistered",
+    "direction": "execute",
+    "policy_version": 7,
+    "run_id": "fw_0123456789abcdef0123456789abcdef",
+    "ts": 1793000000500,
+    "chain": [
+     "alice",
+     "sp_app"
+    ]
+   }
+  ]
+ },
+ "exact": true
+}

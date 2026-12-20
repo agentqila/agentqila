@@ -1,0 +1,254 @@
+{
+ "name": "litellm log call id column",
+ "steps": [
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": [
+      {
+       "request_id": "chatcmpl-abc",
+       "spend": 0.001,
+       "prompt_tokens": 10,
+       "completion_tokens": 2,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00+00:00",
+       "cache_hit": "False",
+       "litellm_call_id": "call-1"
+      },
+      {
+       "request_id": "chatcmpl-abc_cache_hit1760243400.123",
+       "spend": 0,
+       "prompt_tokens": 10,
+       "completion_tokens": 2,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00+00:00",
+       "cache_hit": "True",
+       "litellm_call_id": "call-2"
+      },
+      {
+       "request_id": "chatcmpl-def",
+       "spend": 0.001,
+       "prompt_tokens": 10,
+       "completion_tokens": 2,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "litellm_call_id": "call-3"
+       }
+      },
+      {
+       "request_id": "chatcmpl-ghi",
+       "spend": 0.001,
+       "prompt_tokens": 10,
+       "completion_tokens": 2,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00+00:00",
+       "cache_hit": "False",
+       "litellm_call_id": "call-4",
+       "metadata": {
+        "litellm_call_id": "call-other"
+       }
+      },
+      {
+       "request_id": "chatcmpl-jkl",
+       "spend": 0.001,
+       "prompt_tokens": 10,
+       "completion_tokens": 2,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00+00:00",
+       "cache_hit": "False",
+       "litellm_call_id": "has space",
+       "metadata": {
+        "litellm_call_id": "call-5"
+       }
+      },
+      {
+       "request_id": "chatcmpl-mno",
+       "spend": 0.001,
+       "prompt_tokens": 10,
+       "completion_tokens": 2,
+       "model": "m-a",
+       "startTime": "2026-10-12T04:30:00+00:00",
+       "cache_hit": "False"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "rows": [
+     {
+      "gw_id": "chatcmpl-abc",
+      "call_id": "call-1",
+      "model": "m-a",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2,
+      "cost_micros": 1000,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "chatcmpl-abc_cache_hit1760243400.123",
+      "call_id": "call-2",
+      "model": "m-a",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2,
+      "cost_micros": 0,
+      "cache_hit": true,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "chatcmpl-def",
+      "call_id": "call-3",
+      "model": "m-a",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2,
+      "cost_micros": 1000,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "chatcmpl-ghi",
+      "call_id": "call-4",
+      "model": "m-a",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2,
+      "cost_micros": 1000,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "chatcmpl-jkl",
+      "call_id": "call-5",
+      "model": "m-a",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2,
+      "cost_micros": 1000,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     },
+     {
+      "gw_id": "chatcmpl-mno",
+      "model": "m-a",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2,
+      "cost_micros": 1000,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     }
+    ],
+    "rejected": {},
+    "page": null,
+    "total_pages": null
+   }
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "m-a",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2,
+      "at_ms": 1791779400000,
+      "merged_metadata": false,
+      "gateway_call_id": "call-2"
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "chatcmpl-abc_cache_hit1760243400.123",
+      "call_id": "call-2",
+      "model": "m-a",
+      "input_tokens": 10,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2,
+      "cost_micros": 0,
+      "cache_hit": true,
+      "at_ms": 1791780000000
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "m-a",
+       {
+        "input": 1.0,
+        "output": 2.0,
+        "cached_input": 0.1
+       }
+      ],
+      [
+       "m-b",
+       {
+        "input": 3.0,
+        "output": 15.0,
+        "cached_input": 0.3
+       }
+      ]
+     ],
+     "default": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 0,
+     "gw_micros": 0,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 1,
+    "matched_by": {
+     "cc_request_id": 0,
+     "call_id": 1,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 0,
+    "unmatched_gw": 0,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 1,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [
+     {
+      "cc_request_id": "r1",
+      "gw_id": "chatcmpl-abc_cache_hit1760243400.123",
+      "class": "gateway_cache_hit",
+      "cc_micros": 14,
+      "gw_micros": 0
+     }
+    ],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [],
+    "unmatched_gw_ids": [],
+    "verdict": "ok"
+   }
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "name": "ALL PRIVILEGES is read only under the USE rule; MANAGE is browse; nothing is ever manage",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "ALL PRIVILEGES"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "MANAGE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.returns",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "carol@x.com",
+      "privileges": [
+       "ALL_PRIVILEGES"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_bob",
+    "full_name": "main.sales.orders",
+    "privilege": "browse"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "owner": null,
+      "grants": [
+       {
+        "principal": "alice@x.com",
+        "privileges": [
+         "USE CATALOG"
+        ]
+       },
+       {
+        "principal": "bob@x.com",
+        "privileges": [
+         "USE CATALOG",
+         "MANAGE"
+        ]
+       }
+      ]
+     },
+     {
+      "full_name": "main.sales",
+      "type": "schema",
+      "owner": null,
+      "grants": [
+       {
+        "principal": "alice@x.com",
+        "privileges": [
+         "USE SCHEMA"
+        ]
+       },
+       {
+        "principal": "bob@x.com",
+        "privileges": [
+         "USE SCHEMA",
+         "MANAGE"
+        ]
+       }
+      ]
+     },
+     {
+      "full_name": "main.sales.orders",
+      "type": "table",
+      "owner": null,
+      "grants": [
+       {
+        "principal": "alice@x.com",
+        "privileges": [
+         "ALL PRIVILEGES"
+        ]
+       },
+       {
+        "principal": "bob@x.com",
+        "privileges": [
+         "MANAGE"
+        ]
+       }
+      ]
+     }
+    ],
+    "principals": {
+     "alice@x.com": "usr_alice",
+     "bob@x.com": "usr_bob",
+     "carol@x.com": "usr_carol",
+     "dave@x.com": "usr_dave",
+     "data-eng": "grp_eng"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "grants": [
+     {
+      "principal": "usr_bob",
+      "full_name": "main.sales",
+      "privilege": "browse"
+     },
+     {
+      "principal": "usr_alice",
+      "full_name": "main.sales.orders",
+      "privilege": "read"
+     },
+     {
+      "principal": "usr_bob",
+      "full_name": "main.sales.orders",
+      "privilege": "browse"
+     }
+    ],
+    "labels": [],
+    "unmatched": []
+   }
+  }
+ ]
+}

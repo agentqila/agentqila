@@ -1,0 +1,35 @@
+{
+ "name": "openai chat: missing fields are empty",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {}
+     ]
+    },
+    {
+     "role": "tool"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 0,
+   "id": "",
+   "name": "",
+   "input": null
+  },
+  {
+   "kind": "result",
+   "message": 1,
+   "id": "",
+   "is_error": false
+  }
+ ]
+}

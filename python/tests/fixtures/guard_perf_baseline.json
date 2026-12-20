@@ -1,0 +1,9 @@
+{
+ "calls": 500,
+ "history_bytes": 3073500,
+ "history_pieces": 1500,
+ "p50_ms": 0.0548,
+ "p95_ms": 0.1471,
+ "python": "3.12.3",
+ "warmup": 5
+}

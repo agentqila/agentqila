@@ -1,0 +1,52 @@
+{
+ "name": "tool_choice forcing a withheld tool is refused; nothing is forwarded",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "request": {
+  "fields": {
+   "tools": [
+    {
+     "name": "lookup_order"
+    },
+    {
+     "name": "refund_payment"
+    }
+   ],
+   "tool_choice": {
+    "type": "tool",
+    "name": "refund_payment"
+   }
+  },
+  "expect": {
+   "ok": true,
+   "changed": false,
+   "refuse": "tool_not_permitted",
+   "set": {},
+   "remove": [],
+   "report": {
+    "withheld": [
+     {
+      "key": "refund_payment",
+      "reason": "no_grant"
+     }
+    ]
+   }
+  }
+ }
+}

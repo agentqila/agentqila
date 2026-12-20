@@ -1,0 +1,113 @@
+{
+ "name": "ALL PRIVILEGES on a catalog is read on every leaf under it; its schemas get browse only with BROWSE held",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "ALL PRIVILEGES"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "ALL_PRIVILEGES",
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.s",
+    "type": "schema",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.e",
+    "type": "schema",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.s.t",
+    "type": "table",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.s.vol",
+    "type": "volume",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.s.f",
+    "type": "function",
+    "owner": null,
+    "grants": []
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_bob",
+    "full_name": "main.e",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.s",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.s.f",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.s.f",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.s.t",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.s.t",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.s.vol",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.s.vol",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

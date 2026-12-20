@@ -1,0 +1,47 @@
+ID                           PILLAR         EDITION     STATE  WHY
+compression_pipeline         Compression    community   on     
+runs_traces                  Observability  community   on     
+system_map                   Observability  community   on     
+control_tower                Observability  community   on     
+debug_replay                 Observability  community   on     
+incident_detector            Observability  community   off    flag_off
+proxy_debug                  Observability  community   off    flag_off
+widget_dashboards            Platform       community   off    flag_off
+modern_ui                    Platform       community   off    flag_off
+telemetry_export             Observability  community   off    flag_off
+cost_finops                  FinOps         community   on     
+quality_monitor              Evaluation     community   on     
+judges_rules                 Evaluation     community   off    flag_off
+judge_governance             Evaluation     community   off    needs:judges_rules
+evaluation_judging           Evaluation     community   on     
+async_eval_coverage          Evaluation     community   off    flag_off
+prompt_clarity_judge         Evaluation     community   on     
+shadow_runs                  Evaluation     community   off    flag_off
+invoice_reconciliation       FinOps         community   on     
+comparison                   Comparison     community   on     
+safety_overview              SecOps         community   on     
+audit_viewer                 Compliance     community   on     
+content_capture              Compliance     community   off    flag_off
+enforcement_coverage         Governance     community   on     
+rule_statistics              Governance     community   on     
+compliance_frameworks        Compliance     enterprise  off    flag_off
+local_workspaces             Governance     community   on     
+workspace_token_enforcement  Governance     community   off    flag_off
+token_lifetime               Governance     community   on     
+dashboard_cors               Platform       community   on     
+role_views                   Governance     community   off    shared_only
+capmesh_registry             Governance     enterprise  off    shared_only
+databricks_connector         Governance     enterprise  off    flag_off
+automatic_identity           Governance     enterprise  off    shared_only
+organization_tree            Governance     community   on     
+a2a_gateway                  Governance     community   off    shared_only
+mcp_gateway                  Governance     community   off    flag_off
+extensions                   Platform       community   off    flag_off
+extensions_remote            Platform       community   off    flag_off
+connect_apps                 Platform       community   on     
+catalog_explorer             Platform       community   on     
+workspace_settings           Platform       community   on     
+admin_console                Platform       community   on     
+model_connections            Platform       community   on     
+connectors                   Platform       community   on     
+feature_map                  Platform       community   on     

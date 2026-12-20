@@ -1,0 +1,726 @@
+{
+ "name": "a ticket is live only while every ticket of its own lineage is live: an ancestor ended, expired, of a closed task, or not found ends it; the lineage is checked as part of the row",
+ "op": "ticket_admit",
+ "in": {
+  "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+  "credential": {
+   "principal": "asset_agent_b",
+   "workspace": "ws_eng"
+  },
+  "row": {
+   "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+   "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+   "workspace_id": "ws_eng",
+   "chain": [
+    "usr_alice",
+    "asset_agent_a",
+    "asset_agent_x",
+    "asset_agent_b"
+   ],
+   "depth": 3,
+   "audience": "asset_agent_b",
+   "expires_at": 1700000600,
+   "ended_at": null,
+   "epoch": 41,
+   "lineage": [
+    "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+    "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+   ]
+  },
+  "epoch": 41,
+  "now": 1700000000,
+  "ancestors": [
+   {
+    "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+    "expires_at": 1700000600,
+    "ended_at": null,
+    "task_open": true
+   },
+   {
+    "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+    "expires_at": 1700000600,
+    "ended_at": null,
+    "task_open": true
+   }
+  ]
+ },
+ "out": {
+  "ok": true,
+  "chain": [
+   "usr_alice",
+   "asset_agent_a",
+   "asset_agent_x",
+   "asset_agent_b"
+  ],
+  "depth": 3,
+  "task": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+  "workspace": "ws_eng"
+ },
+ "also": [
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": true,
+    "chain": [
+     "usr_alice",
+     "asset_agent_a",
+     "asset_agent_x",
+     "asset_agent_b"
+    ],
+    "depth": 3,
+    "task": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+    "workspace": "ws_eng"
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": 1699999995,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_ended",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": false
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_ended",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000000,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_ended",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_ended",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_ended",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": 1,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": true,
+    "chain": [
+     "usr_alice",
+     "asset_agent_a",
+     "asset_agent_b"
+    ],
+    "depth": 2,
+    "task": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+    "workspace": "ws_eng"
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01C6B2A0E7F9FE4C44D52D5A1B766F7DE6FC7FD3EDC8EB321D987435C1E6DEA7"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_invalid",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 1,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": 1699999995,
+      "task_open": true
+     },
+     {
+      "ticket_hash": "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_ended",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "ended_at": null,
+      "task_open": true,
+      "x": 1
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_b",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_x",
+      "asset_agent_b"
+     ],
+     "depth": 3,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41,
+     "lineage": [
+      "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "537c04314eef6a6ccb5dbe0f5397f0a64876ab7e831eb07ff40fb68b4b4d01c1"
+     ]
+    },
+    "epoch": 41,
+    "now": 1700000000,
+    "ancestors": [
+     {
+      "ticket_hash": "01c6b2a0e7f9fe4c44d52d5a1b766f7de6fc7fd3edc8eb321d987435c1e6dea7",
+      "expires_at": 1700000600,
+      "task_open": true
+     }
+    ]
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

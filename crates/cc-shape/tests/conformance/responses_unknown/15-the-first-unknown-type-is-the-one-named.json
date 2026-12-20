@@ -1,0 +1,24 @@
+{
+ "name": "the first unknown type is the one named",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "zeta"
+    },
+    {
+     "type": "alpha"
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "zeta"
+  }
+ }
+}

@@ -1,0 +1,2936 @@
+{
+"DELETE /api/account/a2a-agents/{agent_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/budgets/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/connectors/{connector_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/gateways/{gateway_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/gateways/{gateway_id}/keys/{token_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/gateways/{gateway_id}/workspace-keys/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/groups/{group_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"DELETE /api/account/groups/{group_id}/members/{principal_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"DELETE /api/account/identity/break-glass/{username}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/identity/group-mappings/{group_id}/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"DELETE /api/account/identity/role-mappings/{group_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"DELETE /api/account/identity/service-principals/{client_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"DELETE /api/account/mcp-servers/{server_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/tokens/{token_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"DELETE /api/account/tools/{asset_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/account/workspaces/{workspace_id}/bindings/{catalog_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/admin/catalog/grants": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"DELETE /api/auth/users/{username}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"DELETE /api/datasets/{dataset_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"DELETE /api/guard/settings/{scope}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/guard/stops/{run_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"DELETE /api/playground/templates/{template_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"DELETE /api/rules/channels/{cid}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/rules/{rule_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"DELETE /api/spans/{span_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'delete'",
+"operator": "403 forbidden: role 'operator' lacks 'delete'",
+"push_token": "403 forbidden: role 'pusher' lacks 'delete'",
+"viewer": "403 forbidden: role 'viewer' lacks 'delete'"
+},
+"DELETE /api/w/{workspace_id}/members/{principal_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"DELETE /api/w/{workspace_id}/projects/{project_id}/catalogs/{catalog_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"DELETE /api/w/{workspace_id}/projects/{project_id}/members/{principal_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"DELETE /api/w/{workspace_id}/tokens/{token_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'token'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'token'",
+"viewer": "200"
+},
+"DELETE /scim/v2/Groups/{group_id}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"DELETE /scim/v2/Users/{user_id}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /api/ab-tests": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/ab/summary": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/account/a2a-agents": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/a2a-agents/{agent_id}/card": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/account/attribution": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/budgets": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/connectors": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/connectors/{connector_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/connectors/{connector_id}/runs": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/connectors/{connector_id}/unmatched": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/cost": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/cost-settings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/cost/reconciliation": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/cost/reconciliation/{gateway_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/cost/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/dataplane": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/gateways": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/gateways/{gateway_id}/config-snippet": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/gateways/{gateway_id}/reconcile": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/gateways/{gateway_id}/workspace-keys/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/groups": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/account/groups/{group_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/account/identity/break-glass": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/identity/group-mappings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/account/identity/role-mappings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/account/identity/service-principals": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/account/identity/settings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/mcp-servers": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/mcp-servers/{server_id}/snapshot": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/account/principals": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/account/settings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/tokens": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/account/tool-access": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/tool-policy": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/tools": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/workspaces": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/workspaces/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/workspaces/{workspace_id}/quotas": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/workspaces/{workspace_id}/runtime": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/account/workspaces/{workspace_id}/runtime/hosts": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/admin/catalog/effective": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/admin/catalog/grants": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/advisor/actions": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/advisor/top": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/agent-analytics": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/agents": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/analytics/lineage": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/analytics/tools": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/annotations/{span_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/anomalies": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/ask-first": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/attachments/summary": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/attention-map/{span_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/audit": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'audit'",
+"operator": "403 forbidden: role 'operator' lacks 'audit'",
+"push_token": "403 forbidden: role 'pusher' lacks 'audit'",
+"viewer": "403 forbidden: role 'viewer' lacks 'audit'"
+},
+"GET /api/auth/audit": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'audit'",
+"operator": "403 forbidden: role 'operator' lacks 'audit'",
+"push_token": "403 forbidden: role 'pusher' lacks 'audit'",
+"viewer": "403 forbidden: role 'viewer' lacks 'audit'"
+},
+"GET /api/auth/me": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/auth/sso": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /api/auth/users": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"GET /api/breakpoints/events": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/budget": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/budget-scope": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/budget/{span_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/cache-misses": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/capabilities": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/catalog/assets/{asset_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/catalog/context": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/catalog/effective/{node_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/catalog/nodes/{node_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/catalog/nodes/{node_id}/grants": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/catalog/nodes/{node_id}/home": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/catalog/search": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/catalog/tree": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/compliance": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/compliance-scope": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/compliance/frameworks": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/compliance/report": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/compliance/scan": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/compression-breakdown": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/compression-savings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/compression-scope": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/config": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/config/otel": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/config/overview": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/config/telemetry-catalog": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/content-storage": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/content/{packet_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/context-analytics": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/cost": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/data-handled": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/datasets": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/datasets/{dataset_id}/compare": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/datasets/{dataset_id}/rows": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/datasets/{dataset_id}/runs/{run_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/dictionary": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/eval/redteam/schema": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/eval/simulate/schema": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/evaluation": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/events": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/features": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/guard/events": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/guard/restart": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/guard/settings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/guard/stops": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/guard/summary": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/guardrails/config": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"GET /api/handoffs/session/{project}/{session_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/handoffs/sessions": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/health": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/lineage": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/lineage/{span_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/llm-usage": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/llm-usage/cache-health": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/llm-usage/calls": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/moderation": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/overview": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/playground/templates": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/prompt-optimizer/{span_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/prompt-scores": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/quality-alerts": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/reliability": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/rules": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/rules/analytics": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/rules/catalogue": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/rules/channels": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/rules/firings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/rules/templates": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/by-span/{span_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/advisor": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/agents": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/context": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/guard": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/handoffs": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/runs/{run_id}/health": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/lineage": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/quality": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/requests": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/timeline": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/tool-graph": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/warnings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runs/{run_id}/warnings/{component}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/runtime/epoch": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /api/runtime/keys": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /api/runtime/policy": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /api/safety": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/scope/lineage": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/scope/runs": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/scope/runs-behind": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/scope/sessions": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/scope/summary": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/series": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/sessions": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/spans": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/spans/{span_id}/aggregates": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/spans/{span_id}/calls": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/spans/{span_id}/enriched-calls": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/spans/{span_id}/messages": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"GET /api/sse-clients": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/stats": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/telemetry": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/telemetry/timeseries": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/tool-decisions": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/tool-decisions/summary": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/trace/fired": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/trace/graph": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/trace/request/{request_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/users": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/version": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/agents": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/budget": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/context-budgets": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/mcp-servers": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/members": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/projects": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/projects/{project_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/responses-policy": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/summary": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/tokens": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'token'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'token'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/tokens/all": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/tool-access": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/w/{workspace_id}/tools": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /api/workspaces": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /auth/oidc/callback": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /auth/oidc/start": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /scim/v2/Groups": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /scim/v2/Groups/{group_id}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /scim/v2/ResourceTypes": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /scim/v2/Schemas": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /scim/v2/ServiceProviderConfig": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /scim/v2/Users": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /scim/v2/Users/{user_id}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"GET /v1/debug/breakpoints": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /v1/debug/paused": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"GET /{path:path}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"PATCH /api/account/a2a-agents/{agent_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PATCH /api/account/connectors/{connector_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PATCH /api/account/gateways/{gateway_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PATCH /api/account/groups/{group_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"PATCH /api/account/mcp-servers/{server_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PATCH /api/account/workspaces/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PATCH /api/auth/users/{username}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"PATCH /scim/v2/Groups/{group_id}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"PATCH /scim/v2/Users/{user_id}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /api/ab/reset": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/a2a-agents": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/a2a-agents/{agent_id}/approve": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/account/a2a-agents/{agent_id}/caller": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/a2a-agents/{agent_id}/probe": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/account/connectors": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/connectors/{connector_id}/sync": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/gateways": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/gateways/{gateway_id}/keys": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/gateways/{gateway_id}/reconcile": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/groups": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"POST /api/account/identity/scim-token": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/identity/service-principals": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"POST /api/account/mcp-servers": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/mcp-servers/{server_id}/approve": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/account/mcp-servers/{server_id}/probe": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/account/tools": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/account/workspaces": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/admin/catalog/assets": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/admin/catalog/catalogs": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/admin/catalog/namespaces": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/admin/catalog/namespaces/{namespace_id}/runs": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/admin/purge": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'delete'",
+"operator": "403 forbidden: role 'operator' lacks 'delete'",
+"push_token": "403 forbidden: role 'pusher' lacks 'delete'",
+"viewer": "403 forbidden: role 'viewer' lacks 'delete'"
+},
+"POST /api/advisor/actions": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/analytics/chart": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/annotations": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/auth/login": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /api/auth/logout": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /api/auth/oidc/exchange": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /api/auth/users": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"POST /api/breakpoints/configure": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/compliance/attest": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/compliance/frameworks": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/compliance/scan": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/compliance/verify": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'restore'",
+"operator": "403 forbidden: role 'operator' lacks 'restore'",
+"push_token": "403 forbidden: role 'pusher' lacks 'restore'",
+"viewer": "403 forbidden: role 'viewer' lacks 'restore'"
+},
+"POST /api/content/{packet_id}/restore": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'restore'",
+"operator": "403 forbidden: role 'operator' lacks 'restore'",
+"push_token": "403 forbidden: role 'pusher' lacks 'restore'",
+"viewer": "403 forbidden: role 'viewer' lacks 'restore'"
+},
+"POST /api/context-analytics/compress-piece": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'content'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'content'",
+"viewer": "403 forbidden: role 'viewer' lacks 'content'"
+},
+"POST /api/context-analytics/simulate": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/datasets": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/datasets/{dataset_id}/rows": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/datasets/{dataset_id}/run": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/guard/stops": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/oauth/device/approve": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'token'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'token'",
+"viewer": "200"
+},
+"POST /api/playground/compress": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/playground/decompress": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/playground/templates": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /api/push": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'push'",
+"operator": "403 forbidden: role 'operator' lacks 'push'",
+"push_token": "200",
+"viewer": "403 forbidden: role 'viewer' lacks 'push'"
+},
+"POST /api/rules": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/rules/channels": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/rules/channels/{cid}/test": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/rules/describe": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/rules/preview": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/rules/repeat-view": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/rules/validate": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/rules/{rule_id}/reset": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"POST /api/runtime/lease": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /api/runtime/records": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /api/w/{workspace_id}/projects": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"POST /api/w/{workspace_id}/tokens": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'token'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'token'",
+"viewer": "200"
+},
+"POST /oauth/device": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /oauth/token": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /scim/v2/Groups": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /scim/v2/Users": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"POST /v1/debug/breakpoints": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"POST /v1/debug/paused/{held_id}/{action}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+},
+"PUT /api/account/budgets/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/cost-settings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/gateways/{gateway_id}/workspace-keys/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/groups/{group_id}/members/{principal_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"PUT /api/account/identity/break-glass/{username}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/identity/group-mappings/{group_id}/{workspace_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"PUT /api/account/identity/role-mappings/{group_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"PUT /api/account/identity/settings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/settings": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/tool-policy": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/workspaces/{workspace_id}/bindings/{catalog_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/workspaces/{workspace_id}/quotas": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/account/workspaces/{workspace_id}/runtime": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/admin/catalog/grants": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'users'",
+"operator": "403 forbidden: role 'operator' lacks 'users'",
+"push_token": "403 forbidden: role 'pusher' lacks 'users'",
+"viewer": "403 forbidden: role 'viewer' lacks 'users'"
+},
+"PUT /api/admin/catalog/namespaces/{namespace_id}/budget": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/admin/catalog/nodes/{node_id}/name": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/guard/settings/{scope}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'config'",
+"operator": "403 forbidden: role 'operator' lacks 'config'",
+"push_token": "403 forbidden: role 'pusher' lacks 'config'",
+"viewer": "403 forbidden: role 'viewer' lacks 'config'"
+},
+"PUT /api/w/{workspace_id}/context-budgets": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"PUT /api/w/{workspace_id}/members/{principal_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"PUT /api/w/{workspace_id}/projects/{project_id}/catalogs/{catalog_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"PUT /api/w/{workspace_id}/projects/{project_id}/members/{principal_id}": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"PUT /api/w/{workspace_id}/responses-policy": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'read'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'read'",
+"viewer": "200"
+},
+"PUT /scim/v2/Groups/{group_id}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"PUT /scim/v2/Users/{user_id}": {
+"admin": "200",
+"anonymous": "200",
+"api_key": "200",
+"nobody": "200",
+"operator": "200",
+"push_token": "200",
+"viewer": "200"
+},
+"WS /api/breakpoints/ws": {
+"admin": "200",
+"anonymous": "401",
+"api_key": "200",
+"nobody": "403 forbidden: role 'nobody' lacks 'write'",
+"operator": "200",
+"push_token": "403 forbidden: role 'pusher' lacks 'write'",
+"viewer": "403 forbidden: role 'viewer' lacks 'write'"
+}
+}

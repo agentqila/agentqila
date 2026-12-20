@@ -1,0 +1,97 @@
+{
+ "name": "a ticket presented with another agent's credential is refused (a ticket alone is useless)",
+ "op": "ticket_admit",
+ "in": {
+  "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+  "credential": {
+   "principal": "asset_agent_c",
+   "workspace": "ws_eng"
+  },
+  "row": {
+   "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+   "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+   "workspace_id": "ws_eng",
+   "chain": [
+    "usr_alice",
+    "asset_agent_a",
+    "asset_agent_b"
+   ],
+   "depth": 2,
+   "audience": "asset_agent_b",
+   "expires_at": 1700000600,
+   "ended_at": null,
+   "epoch": 41
+  },
+  "epoch": 41,
+  "now": 1700000000
+ },
+ "out": {
+  "ok": false,
+  "reason": "ticket_audience_mismatch",
+  "status": 401
+ },
+ "also": [
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "asset_agent_a",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_audience_mismatch",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "presented": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "credential": {
+     "principal": "usr_alice",
+     "workspace": "ws_eng"
+    },
+    "row": {
+     "ticket_hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49",
+     "task_id": "a2at_AAAAAAAAAAAAAAAAAAAAAA",
+     "workspace_id": "ws_eng",
+     "chain": [
+      "usr_alice",
+      "asset_agent_a",
+      "asset_agent_b"
+     ],
+     "depth": 2,
+     "audience": "asset_agent_b",
+     "expires_at": 1700000600,
+     "ended_at": null,
+     "epoch": 41
+    },
+    "epoch": 41,
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "reason": "ticket_audience_mismatch",
+    "status": 401
+   }
+  }
+ ]
+}

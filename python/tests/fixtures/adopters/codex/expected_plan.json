@@ -1,0 +1,53 @@
+{
+  "code_line": null,
+  "edits": [
+    {
+      "key_path": [
+        "model_provider"
+      ],
+      "target": "codex_config",
+      "value": "agentqila"
+    },
+    {
+      "key_path": [
+        "model_providers",
+        "agentqila",
+        "name"
+      ],
+      "target": "codex_config",
+      "value": "AgentQila proxy"
+    },
+    {
+      "key_path": [
+        "model_providers",
+        "agentqila",
+        "base_url"
+      ],
+      "target": "codex_config",
+      "value": "http://127.0.0.1:8760/v1"
+    },
+    {
+      "key_path": [
+        "model_providers",
+        "agentqila",
+        "wire_api"
+      ],
+      "target": "codex_config",
+      "value": "responses"
+    },
+    {
+      "key_path": [
+        "model_providers",
+        "agentqila",
+        "http_headers",
+        "X-CC-Token"
+      ],
+      "secret": true,
+      "source": "proxy_token",
+      "target": "codex_config"
+    }
+  ],
+  "id": "codex",
+  "mode": "proxy",
+  "notes": []
+}

@@ -1,0 +1,10 @@
+{
+ "name": "fingerprint of another key",
+ "op": "fingerprint",
+ "in": {
+  "key": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+ },
+ "out": {
+  "fp": "f1f77570"
+ }
+}

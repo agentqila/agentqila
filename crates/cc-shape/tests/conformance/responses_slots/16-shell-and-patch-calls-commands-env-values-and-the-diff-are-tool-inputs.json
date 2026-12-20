@@ -1,0 +1,160 @@
+{
+ "name": "shell and patch calls: commands, env values and the diff are tool inputs",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "local_shell_call",
+     "call_id": "l1",
+     "action": {
+      "type": "exec",
+      "command": [
+       "ls",
+       "-la"
+      ],
+      "env": {
+       "TOKEN": "abc",
+       "N": "1"
+      },
+      "working_directory": "/repo"
+     }
+    },
+    {
+     "type": "shell_call",
+     "call_id": "s1",
+     "action": {
+      "commands": [
+       "echo hi",
+       "pwd"
+      ],
+      "timeout_ms": 100
+     }
+    },
+    {
+     "type": "apply_patch_call",
+     "call_id": "p1",
+     "operation": {
+      "type": "update_file",
+      "path": "a.py",
+      "diff": "@@ -1 +1 @@\n-a\n+b"
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "action",
+    "command",
+    0
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "ls"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "action",
+    "command",
+    1
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "-la"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "action",
+    "env",
+    "N"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "1"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "action",
+    "env",
+    "TOKEN"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "abc"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "action",
+    "commands",
+    0
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "echo hi"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "action",
+    "commands",
+    1
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "pwd"
+  },
+  {
+   "path": [
+    "input",
+    2,
+    "operation",
+    "diff"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "@@ -1 +1 @@\n-a\n+b"
+  }
+ ]
+}

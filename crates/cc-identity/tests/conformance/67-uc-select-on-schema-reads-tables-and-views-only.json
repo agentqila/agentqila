@@ -1,0 +1,121 @@
+{
+ "name": "SELECT on a schema is read on its tables and views only, never its volumes, functions, models or itself; SELECT on a volume gives nothing; ALL PRIVILEGES on a leaf is read on it",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE CATALOG"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.s",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE SCHEMA",
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.s.t",
+    "type": "table",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.s.v",
+    "type": "view",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.s.vol",
+    "type": "volume",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.s.f",
+    "type": "function",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.s.m",
+    "type": "registered_model",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.s.vol2",
+    "type": "volume",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.s.f2",
+    "type": "function",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "ALL PRIVILEGES"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.s.f2",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.s.t",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.s.v",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "note": "VENDORED FROM C:/capmesh-rust (branch rust-core) crates/capmesh-cc-adapter/src and tests/golden/cc_adapter/*.json. Do not edit by hand: re-copy from CapMesh and re-run `cargo test -p cc-capmesh` when CapMesh changes the contract.",
+  "capmesh_commit": "303d2be02346e1530cd1ab9ee84d2ea4c00b5fb9",
+  "contract": 1,
+  "source_crate": "capmesh-cc-adapter",
+  "files": ["approvals.json", "asset.json", "facts.json", "feed.json", "topology.json", "use_verdict.json"]
+}

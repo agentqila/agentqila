@@ -1,0 +1,102 @@
+{
+ "name": "ALL PRIVILEGES on a parent satisfies USE there and is read on its leaves under the USE rule, never on the schema",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "ALL PRIVILEGES"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "USE CATALOG",
+       "USE SCHEMA"
+      ]
+     },
+     {
+      "principal": "carol@x.com",
+      "privileges": [
+       "USE CATALOG"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "carol@x.com",
+      "privileges": [
+       "ALL_PRIVILEGES"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     },
+     {
+      "principal": "carol@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.orders",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.sales.orders",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_carol",
+    "full_name": "main.sales.orders",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

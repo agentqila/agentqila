@@ -1,0 +1,12 @@
+{
+ "name": "a string input is the key input",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "instructions": "i",
+   "input": "hello"
+  }
+ },
+ "out": "hello"
+}

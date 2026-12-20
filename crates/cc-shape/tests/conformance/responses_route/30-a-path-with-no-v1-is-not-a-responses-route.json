@@ -1,0 +1,9 @@
+{
+ "name": "a path with no v1 is not a Responses route",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/responses"
+ },
+ "out": "other"
+}

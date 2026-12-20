@@ -1,0 +1,72 @@
+{
+ "name": "invalid times and names refuse for a whole window",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": "nan"
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": "inf"
+   },
+   {
+    "op": "hit",
+    "scope": "",
+    "key": "w1",
+    "limit": 9,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "a\nb",
+    "limit": 9,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "sssssssssssssssssssssssssssssssss",
+    "key": "k",
+    "limit": 9,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+    "limit": 9,
+    "now": 0.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 60
+   },
+   {
+    "retry_after": 60
+   }
+  ]
+ }
+}

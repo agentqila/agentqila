@@ -1,0 +1,21 @@
+{
+ "name": "decode round-trips",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a040007a502c4a004"
+ },
+ "out": {
+  "pin": {
+   "item": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "level": 2,
+   "mask": [
+    0,
+    7,
+    300,
+    70000
+   ],
+   "out": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "at": 1790000000
+  }
+ }
+}

@@ -1,0 +1,4 @@
+﻿# AgentQila itself comes from your source checkout (see the quick start: maturin develop --extras dashboard).
+# This file lists only what the demo's framework needs. Verified on Python 3.12, Windows, 2026-11-22.
+semantic-kernel>=1.46.0   # the adapter's tested window is 1.46.0 (the demo ran on 1.36.0)
+openai>=1.98

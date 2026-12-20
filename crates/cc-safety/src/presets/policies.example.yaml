@@ -1,0 +1,10 @@
+version: "1.0"
+policies:
+  - name: no_competitor_mentions
+    keywords: ["CompetitorX", "RivalCorp"]
+    severity: critical
+    description: "Response must not mention named competitors"
+  - name: internal_docs_first
+    pattern: "(?i)according to (google|stackoverflow|reddit)"
+    severity: high
+    description: "Prefer citing internal documentation over external sources"

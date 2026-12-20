@@ -1,0 +1,191 @@
+{
+ "name": "anthropic documents: text and content sources, never base64 or url",
+ "op": "slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "model": "claude-sonnet-4-5",
+   "max_tokens": 1024,
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "document",
+       "source": {
+        "type": "text",
+        "media_type": "text/plain",
+        "data": "Q3 revenue was 4.2M."
+       },
+       "title": "q3.txt"
+      },
+      {
+       "type": "document",
+       "source": {
+        "type": "content",
+        "content": [
+         {
+          "type": "text",
+          "text": "Section one."
+         },
+         {
+          "type": "image",
+          "source": {
+           "type": "base64",
+           "media_type": "image/png",
+           "data": "iVBORw0KGgo="
+          }
+         },
+         {
+          "type": "text",
+          "text": "Section two."
+         }
+        ]
+       }
+      },
+      {
+       "type": "document",
+       "source": {
+        "type": "content",
+        "content": "Whole document as one string."
+       }
+      },
+      {
+       "type": "document",
+       "source": {
+        "type": "base64",
+        "media_type": "application/pdf",
+        "data": "JVBERi0xLjQK"
+       }
+      },
+      {
+       "type": "document",
+       "source": {
+        "type": "url",
+        "url": "https://example.com/a.pdf"
+       }
+      },
+      {
+       "type": "image",
+       "source": {
+        "type": "base64",
+        "media_type": "image/jpeg",
+        "data": "/9j/4AAQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "Summarise these."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    6,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "Summarise these."
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "title"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "q3.txt"
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    0,
+    "source",
+    "data"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Q3 revenue was 4.2M."
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    1,
+    "source",
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Section one."
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    1,
+    "source",
+    "content",
+    2,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Section two."
+  },
+  {
+   "path": [
+    "messages",
+    0,
+    "content",
+    2,
+    "source",
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Whole document as one string."
+  }
+ ]
+}

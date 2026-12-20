@@ -1,0 +1,110 @@
+{
+ "name": "a first observation diff lists every skill as added",
+ "request": {
+  "v": 1,
+  "op": "card_diff",
+  "old": null,
+  "new": {
+   "name": "Route planner",
+   "description": "Plans routes",
+   "version": "1.2.0",
+   "provider": {
+    "organization": "Example Co",
+    "url": "https://example.com"
+   },
+   "supportedInterfaces": [
+    {
+     "url": "https://agent.example.com/grpc",
+     "protocolBinding": "GRPC",
+     "protocolVersion": "1.0"
+    },
+    {
+     "url": "https://agent.example.com/a2a/v1",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": true,
+    "pushNotifications": true,
+    "extensions": [
+     {
+      "uri": "https://ext.example.com/geo/v1",
+      "description": "geo",
+      "required": false
+     }
+    ]
+   },
+   "securitySchemes": {
+    "oidc": {
+     "openIdConnectSecurityScheme": {
+      "openIdConnectUrl": "https://accounts.example.com/.well-known/openid-configuration"
+     }
+    }
+   },
+   "securityRequirements": [
+    {
+     "schemes": {
+      "oidc": {
+       "list": [
+        "openid"
+       ]
+      }
+     }
+    }
+   ],
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "route-optimizer",
+     "name": "Optimizer",
+     "description": "Optimises routes",
+     "tags": [
+      "maps"
+     ],
+     "examples": [
+      "Fastest way to the airport"
+     ],
+     "securityRequirements": [
+      {
+       "schemes": {
+        "oidc": {
+         "list": [
+          "openid"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "custom-map",
+     "name": "Map",
+     "description": "Draws maps",
+     "tags": [
+      "maps"
+     ]
+    }
+   ]
+  }
+ },
+ "expect": {
+  "ok": true,
+  "changed": true,
+  "skills": {
+   "added": [
+    "custom-map",
+    "route-optimizer"
+   ],
+   "removed": [],
+   "changed": []
+  },
+  "endpoint_changed": true
+ }
+}

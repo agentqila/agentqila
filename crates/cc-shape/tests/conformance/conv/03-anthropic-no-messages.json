@@ -1,0 +1,9 @@
+{
+ "name": "anthropic: no messages",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "anthropic",
+  "body": {}
+ },
+ "out": ""
+}

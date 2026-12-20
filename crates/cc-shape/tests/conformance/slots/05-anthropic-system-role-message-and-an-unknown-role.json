@@ -1,0 +1,74 @@
+{
+ "name": "anthropic system-role message and an unknown role",
+ "op": "slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "be brief"
+    },
+    {
+     "role": "system",
+     "content": [
+      {
+       "type": "text",
+       "text": "rule"
+      }
+     ]
+    },
+    {
+     "role": "narrator",
+     "content": "aside"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "be brief"
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "rule"
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "content"
+   ],
+   "inner": null,
+   "role": "narrator",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "aside"
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "name": "docs has no per-tool registrations and the chain reads its namespace: resources pass and prompts list",
+ "server": "docs",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "b5ee22d6538b05a6eb20efd66f5b6c966e47676962651d2c122caf76a435d840",
+   "tools": [
+    "search"
+   ],
+   "prompts": [
+    "explain"
+   ],
+   "instructions": "Docs."
+  },
+  "observed_digest": "b5ee22d6538b05a6eb20efd66f5b6c966e47676962651d2c122caf76a435d840"
+ },
+ "snapshot": {
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "ns_ap",
+    "parent": "cat_finance",
+    "name": "Accounts payable"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance",
+    "status": "active"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   }
+  ],
+  "registry": [
+   {
+    "asset_id": "asset_00000000000000a1",
+    "kind": "mcp_server",
+    "name": "github",
+    "namespace": "ns_payroll"
+   },
+   {
+    "asset_id": "asset_00000000000000a2",
+    "kind": "tool",
+    "name": "mcp__github__delete_repo",
+    "namespace": "ns_ap"
+   },
+   {
+    "asset_id": "asset_00000000000000a3",
+    "kind": "tool",
+    "name": "mcp__github__merge_pr",
+    "namespace": "ns_ap"
+   },
+   {
+    "asset_id": "asset_00000000000000a4",
+    "kind": "mcp_server",
+    "name": "docs",
+    "namespace": "ns_payroll"
+   }
+  ],
+  "unregistered": "allow",
+  "assets": [
+   {
+    "id": "asset_00000000000000a1",
+    "namespace": "ns_payroll"
+   },
+   {
+    "id": "asset_00000000000000a2",
+    "namespace": "ns_ap"
+   },
+   {
+    "id": "asset_00000000000000a3",
+    "namespace": "ns_ap"
+   },
+   {
+    "id": "asset_00000000000000a4",
+    "namespace": "ns_payroll"
+   }
+  ]
+ },
+ "chain": [
+  {
+   "sub": "dev",
+   "kind": "user",
+   "role": "operator",
+   "groups": [],
+   "grants": [
+    {
+     "scope": "ns_payroll",
+     "privilege": "read",
+     "via": null
+    },
+    {
+     "scope": "asset_00000000000000a3",
+     "privilege": "read",
+     "via": null
+    }
+   ],
+   "memberships": [
+    {
+     "workspace": "ws_fin",
+     "ws_role": "user",
+     "via": null
+    }
+   ]
+  }
+ ],
+ "workspace": "ws_fin",
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "resources/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "resources/list"
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "resources/list",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "method": "prompts/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "list",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "prompts/list",
+    "id": 2,
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "list": {
+     "id": 2,
+     "method": "prompts/list",
+     "snapshot": {
+      "instructions": "Docs.",
+      "tools": [
+       {
+        "name": "search",
+        "description": "Search docs."
+       }
+      ],
+      "prompts": [
+       {
+        "name": "explain"
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "quarantine": null,
+    "records": [],
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "result": {
+      "prompts": [
+       {
+        "name": "explain"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "method": "tools/call",
+     "params": {
+      "name": "search",
+      "arguments": {}
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "method": "tools/call",
+     "params": {
+      "name": "search",
+      "arguments": {}
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "tools/call",
+    "records": [],
+    "allowed": [
+     "mcp__docs__search"
+    ]
+   }
+  }
+ ]
+}

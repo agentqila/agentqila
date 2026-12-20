@@ -1,0 +1,22 @@
+# N proxy replicas (and M dashboard replicas) behind the nginx template, as an override of docker-compose.prod.yml:
+#
+#   sh deploy/prod/init-secrets.sh && cp deploy/prod/env.example .env.prod   # then edit .env.prod
+#   docker compose -f docker-compose.prod.yml -f deploy/docker-compose.replicas.yml --env-file .env.prod build
+#   # First start: ONE proxy, so two replicas do not race to create the key files (docs/deployment/customer-guide.md):
+#   PROXY_REPLICAS=1 docker compose -f docker-compose.prod.yml -f deploy/docker-compose.replicas.yml --env-file .env.prod up -d
+#   # when it is healthy:
+#   PROXY_REPLICAS=3 docker compose -f docker-compose.prod.yml -f deploy/docker-compose.replicas.yml --env-file .env.prod up -d
+#   docker compose -f docker-compose.prod.yml -f deploy/docker-compose.replicas.yml exec nginx nginx -s reload
+#
+# The reload matters: nginx resolves the `proxy` name of its `upstream cc_proxy` group when it starts or reloads
+# (deploy/nginx/cc.conf.template; the proxy location uses the group, so connections to the replicas are kept open and
+# reused), so a changed number of replicas needs it. Until then nginx retries another replica on a refused connection. Total database connections = proxies x about 19 + dashboards x CC_DASHBOARD_POOL: keep
+# it under max_connections minus 20 (200 in docker-compose.prod.yml).
+services:
+  proxy:
+    deploy:
+      replicas: ${PROXY_REPLICAS:-3}
+  dashboard:
+    deploy:
+      replicas: ${DASHBOARD_REPLICAS:-2}
+  # dashboard-live stays exactly one (docs/deployment/dashboard-replicas.md): not touched here.

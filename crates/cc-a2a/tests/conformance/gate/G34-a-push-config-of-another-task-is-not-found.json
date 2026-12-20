@@ -1,0 +1,119 @@
+{
+ "name": "a push config of another task is not found",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": [],
+   "push_allowed_hosts": [
+    ".hooks.example.com"
+   ],
+   "push_relay_url": "https://cc.example.com"
+  },
+  "push_enabled": true
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "GetTaskPushNotificationConfig",
+     "params": {
+      "taskId": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+      "id": "a2ap_three"
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup"
+   }
+  },
+  {
+   "call": "push_config",
+   "args": [
+    {
+     "tasks": {
+      "a2at_T1aaaaaaaaaaaaaaaaaaaa": {
+       "binding": {
+        "workspace": "ws_acme",
+        "origin": "p_alice",
+        "chain_digest": "b5d5508a4185a02d80981b6bf64102e67cb166fbd2ff0abf2b638d0c87ae32bf",
+        "agent": "a2a_0123456789abcdef"
+       },
+       "upstream_id": "up-task-1"
+      }
+     },
+     "configs": [
+      {
+       "config_id": "a2ap_one",
+       "task": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+       "url": "https://a.hooks.example.com/1",
+       "scheme": "Bearer"
+      },
+      {
+       "config_id": "a2ap_two",
+       "task": "a2at_T1aaaaaaaaaaaaaaaaaaaa",
+       "url": "https://a.hooks.example.com/2"
+      },
+      {
+       "config_id": "a2ap_three",
+       "task": "a2at_T2bbbbbbbbbbbbbbbbbbbb",
+       "url": "https://a.hooks.example.com/3"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32602,
+      "data": [
+       {
+        "reason": "push_config_not_found"
+       }
+      ]
+     }
+    },
+    "records": [
+     {
+      "phase": "a2a_call",
+      "key": "a2a__a2a_0123456789abcdef",
+      "reason": "push_config_not_found",
+      "outcome": "refused"
+     }
+    ]
+   }
+  }
+ ]
+}

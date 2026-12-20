@@ -1,0 +1,15 @@
+{
+ "name": "the check matched but nothing is built: rebuild",
+ "op": "freshness",
+ "in": {
+  "built": false,
+  "listener_healthy": true,
+  "invalidated": false,
+  "confirm_age_s": 0.0,
+  "check": "match"
+ },
+ "out": {
+  "action": "rebuild",
+  "stale": false
+ }
+}

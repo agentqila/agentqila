@@ -1,0 +1,8 @@
+# Runtime dependencies of the dashboard image (Dockerfile.dashboard): python/pyproject.toml `dependencies` plus the
+# `dashboard` extra. The wheel itself is installed with --no-deps after the locked set.
+# Regenerate: scripts/lock-requirements.sh   (uv pip compile --universal --generate-hashes)
+pyyaml>=6.0
+fastapi>=0.100
+uvicorn>=0.20
+psycopg[binary]>=3.2
+psycopg_pool>=3.1

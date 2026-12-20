@@ -1,0 +1,112 @@
+{
+ "name": "content parts: input_text, output_text and refusal are text; image, audio and file are not",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "look"
+      },
+      {
+       "type": "input_image",
+       "file_id": "file_1"
+      },
+      {
+       "type": "input_audio",
+       "input_audio": {
+        "data": "AAA",
+        "format": "wav"
+       }
+      },
+      {
+       "type": "input_file",
+       "filename": "a.pdf",
+       "file_data": "JVBERi0="
+      },
+      {
+       "type": "input_file",
+       "file_url": "https://x/a.pdf"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "refusal",
+       "refusal": "I cannot help with that."
+      },
+      {
+       "type": "output_text",
+       "text": "Instead:",
+       "annotations": [
+        {
+         "type": "url_citation",
+         "url": "https://x",
+         "title": "T",
+         "start_index": 0,
+         "end_index": 3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "look"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "content",
+    0,
+    "refusal"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "I cannot help with that."
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "content",
+    1,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "Instead:"
+  }
+ ]
+}

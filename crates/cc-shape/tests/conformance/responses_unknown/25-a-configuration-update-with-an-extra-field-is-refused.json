@@ -1,0 +1,25 @@
+{
+ "name": "a configuration_update with an extra field is refused",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "effort": "high"
+     },
+     "text": "hidden"
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "configuration_update"
+  }
+ }
+}

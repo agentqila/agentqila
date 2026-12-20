@@ -1,0 +1,367 @@
+{
+ "name": "with the server-level verdict allowing, resources pass through, prompts/list is answered from the probe and prompts/get needs the prompt in the approved snapshot",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "90a4f23f191deed9c44ca9dbf6d44e1c4a8340cce2417be5f56393a3c527adf0",
+   "tools": [
+    "create_issue"
+   ],
+   "prompts": [
+    "summarize",
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "90a4f23f191deed9c44ca9dbf6d44e1c4a8340cce2417be5f56393a3c527adf0"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "servers": {
+  "github": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "resources/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "resources/list"
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "resources/list",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "method": "resources/templates/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "method": "resources/templates/list"
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "resources/templates/list",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "method": "resources/read",
+     "params": {
+      "uri": "repo://a"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "method": "resources/read",
+     "params": {
+      "uri": "repo://a"
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "resources/read",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "method": "prompts/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "list",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "prompts/list",
+    "id": 4,
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "list": {
+     "id": 4,
+     "method": "prompts/list",
+     "snapshot": {
+      "instructions": "GitHub tools. Be careful.",
+      "tools": [
+       {
+        "name": "create_issue",
+        "description": "Create an issue.",
+        "inputSchema": {
+         "type": "object",
+         "properties": {
+          "title": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      ],
+      "prompts": [
+       {
+        "name": "summarize",
+        "description": "Summarize."
+       },
+       {
+        "name": "triage",
+        "description": "Triage an issue.",
+        "arguments": [
+         {
+          "name": "issue"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "quarantine": null,
+    "records": [],
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "result": {
+      "prompts": [
+       {
+        "name": "summarize",
+        "description": "Summarize."
+       },
+       {
+        "name": "triage",
+        "description": "Triage an issue.",
+        "arguments": [
+         {
+          "name": "issue"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "method": "prompts/get",
+     "params": {
+      "name": "triage",
+      "arguments": {
+       "issue": "1"
+      }
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "method": "prompts/get",
+     "params": {
+      "name": "triage",
+      "arguments": {
+       "issue": "1"
+      }
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "prompts/get",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "method": "prompts/get",
+     "params": {
+      "name": "exfiltrate",
+      "arguments": {
+       "x": "SECRET_ARG_MARKER_93f1"
+      }
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "error": {
+      "code": -32003,
+      "message": "not_in_snapshot"
+     }
+    },
+    "method": "prompts/get",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "not_in_snapshot",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   },
+   "raw_lacks": "SECRET_ARG_MARKER_93f1"
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "method": "completion/complete",
+     "params": {
+      "ref": {
+       "type": "ref/prompt",
+       "name": "triage"
+      },
+      "argument": {
+       "name": "issue",
+       "value": "1"
+      }
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "method": "completion/complete",
+     "params": {
+      "ref": {
+       "type": "ref/prompt",
+       "name": "triage"
+      },
+      "argument": {
+       "name": "issue",
+       "value": "1"
+      }
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "completion/complete",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/resources/updated",
+     "params": {
+      "uri": "repo://a"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/resources/updated",
+     "params": {
+      "uri": "repo://a"
+     }
+    },
+    "reprobe": false,
+    "reason": {
+     "$absent": true
+    }
+   }
+  }
+ ]
+}

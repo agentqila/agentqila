@@ -1,0 +1,908 @@
+{
+ "name": "outside_cc: rows made with a key that is not CC's (LiteLLM api_key hash)",
+ "steps": [
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": [
+      {
+       "request_id": "g-cc",
+       "litellm_call_id": "call-g-cc",
+       "spend": 0.0015,
+       "prompt_tokens": 1000,
+       "completion_tokens": 100,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": {
+         "cc_request_id": "r1"
+        }
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "2f070706fa7fb6a5ceecaacc7aed792fd02bd4833a87b4f0ca535b767f2dcc0c"
+      },
+      {
+       "request_id": "g-foreign",
+       "litellm_call_id": "call-g-foreign",
+       "spend": 0.0015,
+       "prompt_tokens": 2000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "0082ff80912adfddc4ed4927f5b650ae14c2bd4cd13284d27bccfb7d4fd3699d"
+      },
+      {
+       "request_id": "g-nokey",
+       "litellm_call_id": "call-g-nokey",
+       "spend": 0.0015,
+       "prompt_tokens": 3000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {}
+      },
+      {
+       "request_id": "g-upper",
+       "litellm_call_id": "call-g-upper",
+       "spend": 0.0015,
+       "prompt_tokens": 4000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "2F070706FA7FB6A5CEECAACC7AED792FD02BD4833A87B4F0CA535B767F2DCC0C"
+      }
+     ],
+     "page": 1,
+     "total_pages": 1
+    },
+    "cc_keys": [
+     "sk-cc-managed-0001",
+     ""
+    ]
+   },
+   "expect": {
+    "rows": [
+     {
+      "gw_id": "g-cc",
+      "call_id": "call-g-cc",
+      "cc_request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": true
+     },
+     {
+      "gw_id": "g-foreign",
+      "call_id": "call-g-foreign",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 2000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": false
+     },
+     {
+      "gw_id": "g-nokey",
+      "call_id": "call-g-nokey",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 3000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     },
+     {
+      "gw_id": "g-upper",
+      "call_id": "call-g-upper",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 4000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": true
+     }
+    ],
+    "rejected": {},
+    "page": 1,
+    "total_pages": 1
+   },
+   "forbidden": [
+    "sk-cc-managed-0001"
+   ]
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": [
+      {
+       "request_id": "g-cc",
+       "litellm_call_id": "call-g-cc",
+       "spend": 0.0015,
+       "prompt_tokens": 1000,
+       "completion_tokens": 100,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": {
+         "cc_request_id": "r1"
+        }
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "2f070706fa7fb6a5ceecaacc7aed792fd02bd4833a87b4f0ca535b767f2dcc0c"
+      },
+      {
+       "request_id": "g-foreign",
+       "litellm_call_id": "call-g-foreign",
+       "spend": 0.0015,
+       "prompt_tokens": 2000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "0082ff80912adfddc4ed4927f5b650ae14c2bd4cd13284d27bccfb7d4fd3699d"
+      },
+      {
+       "request_id": "g-nokey",
+       "litellm_call_id": "call-g-nokey",
+       "spend": 0.0015,
+       "prompt_tokens": 3000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {}
+      },
+      {
+       "request_id": "g-upper",
+       "litellm_call_id": "call-g-upper",
+       "spend": 0.0015,
+       "prompt_tokens": 4000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "2F070706FA7FB6A5CEECAACC7AED792FD02BD4833A87B4F0CA535B767F2DCC0C"
+      }
+     ],
+     "page": 1,
+     "total_pages": 1
+    },
+    "cc_keys": []
+   },
+   "expect": {
+    "rows": [
+     {
+      "gw_id": "g-cc",
+      "call_id": "call-g-cc",
+      "cc_request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     },
+     {
+      "gw_id": "g-foreign",
+      "call_id": "call-g-foreign",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 2000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     },
+     {
+      "gw_id": "g-nokey",
+      "call_id": "call-g-nokey",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 3000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     },
+     {
+      "gw_id": "g-upper",
+      "call_id": "call-g-upper",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 4000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     }
+    ],
+    "rejected": {},
+    "page": 1,
+    "total_pages": 1
+   }
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": [
+      {
+       "request_id": "g-cc",
+       "litellm_call_id": "call-g-cc",
+       "spend": 0.0015,
+       "prompt_tokens": 1000,
+       "completion_tokens": 100,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": {
+         "cc_request_id": "r1"
+        }
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "2f070706fa7fb6a5ceecaacc7aed792fd02bd4833a87b4f0ca535b767f2dcc0c"
+      },
+      {
+       "request_id": "g-foreign",
+       "litellm_call_id": "call-g-foreign",
+       "spend": 0.0015,
+       "prompt_tokens": 2000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "0082ff80912adfddc4ed4927f5b650ae14c2bd4cd13284d27bccfb7d4fd3699d"
+      },
+      {
+       "request_id": "g-nokey",
+       "litellm_call_id": "call-g-nokey",
+       "spend": 0.0015,
+       "prompt_tokens": 3000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {}
+      },
+      {
+       "request_id": "g-upper",
+       "litellm_call_id": "call-g-upper",
+       "spend": 0.0015,
+       "prompt_tokens": 4000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "2F070706FA7FB6A5CEECAACC7AED792FD02BD4833A87B4F0CA535B767F2DCC0C"
+      }
+     ],
+     "page": 1,
+     "total_pages": 1
+    }
+   },
+   "expect": {
+    "rows": [
+     {
+      "gw_id": "g-cc",
+      "call_id": "call-g-cc",
+      "cc_request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     },
+     {
+      "gw_id": "g-foreign",
+      "call_id": "call-g-foreign",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 2000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     },
+     {
+      "gw_id": "g-nokey",
+      "call_id": "call-g-nokey",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 3000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     },
+     {
+      "gw_id": "g-upper",
+      "call_id": "call-g-upper",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 4000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     }
+    ],
+    "rejected": {},
+    "page": 1,
+    "total_pages": 1
+   }
+  },
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": [
+      {
+       "request_id": "g-cc",
+       "litellm_call_id": "call-g-cc",
+       "spend": 0.0015,
+       "prompt_tokens": 1000,
+       "completion_tokens": 100,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": {
+         "cc_request_id": "r1"
+        }
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "2f070706fa7fb6a5ceecaacc7aed792fd02bd4833a87b4f0ca535b767f2dcc0c"
+      },
+      {
+       "request_id": "g-foreign",
+       "litellm_call_id": "call-g-foreign",
+       "spend": 0.0015,
+       "prompt_tokens": 2000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "0082ff80912adfddc4ed4927f5b650ae14c2bd4cd13284d27bccfb7d4fd3699d"
+      },
+      {
+       "request_id": "g-nokey",
+       "litellm_call_id": "call-g-nokey",
+       "spend": 0.0015,
+       "prompt_tokens": 3000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {}
+      },
+      {
+       "request_id": "g-upper",
+       "litellm_call_id": "call-g-upper",
+       "spend": 0.0015,
+       "prompt_tokens": 4000,
+       "completion_tokens": 50,
+       "model": "claude-haiku-4-5",
+       "startTime": "2026-10-22T10:00:00+00:00",
+       "cache_hit": "False",
+       "metadata": {
+        "spend_logs_metadata": null
+       },
+       "messages": {},
+       "response": {},
+       "api_key": "2F070706FA7FB6A5CEECAACC7AED792FD02BD4833A87B4F0CA535B767F2DCC0C"
+      }
+     ],
+     "page": 1,
+     "total_pages": 1
+    },
+    "cc_keys": "not a list"
+   },
+   "expect_error": "invalid_keys"
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "at_ms": 1792663200000,
+      "merged_metadata": true
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "g-cc",
+      "call_id": "call-g-cc",
+      "cc_request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": true
+     },
+     {
+      "gw_id": "g-foreign",
+      "call_id": "call-g-foreign",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 2000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": false
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "claude-haiku-4-5",
+       {
+        "input": 1.0,
+        "output": 5.0,
+        "cached_input": 0.1,
+        "cache_write": 1.25
+       }
+      ]
+     ],
+     "default": {
+      "input": 1.0,
+      "output": 5.0,
+      "cached_input": 0.1,
+      "cache_write": 1.25
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 1500,
+     "gw_micros": 1500,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 1,
+    "matched_by": {
+     "cc_request_id": 1,
+     "call_id": 0,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 0,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [],
+    "unmatched_gw": 0,
+    "unmatched_gw_ids": [],
+    "outside_cc": 1,
+    "outside_cc_ids": [
+     "g-foreign"
+    ],
+    "verdict": "ok"
+   }
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "at_ms": 1792663200000,
+      "merged_metadata": true
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "g-cc",
+      "call_id": "call-g-cc",
+      "cc_request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": true
+     },
+     {
+      "gw_id": "g-upper",
+      "call_id": "call-g-upper",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 4000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": true
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "claude-haiku-4-5",
+       {
+        "input": 1.0,
+        "output": 5.0,
+        "cached_input": 0.1,
+        "cache_write": 1.25
+       }
+      ]
+     ],
+     "default": {
+      "input": 1.0,
+      "output": 5.0,
+      "cached_input": 0.1,
+      "cache_write": 1.25
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 1500,
+     "gw_micros": 1500,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 1,
+    "matched_by": {
+     "cc_request_id": 1,
+     "call_id": 0,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 0,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [],
+    "unmatched_gw": 1,
+    "unmatched_gw_ids": [
+     "g-upper"
+    ],
+    "verdict": "drift"
+   }
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "at_ms": 1792663200000,
+      "merged_metadata": true
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "g-cc",
+      "call_id": "call-g-cc",
+      "cc_request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": true
+     },
+     {
+      "gw_id": "g-nokey",
+      "call_id": "call-g-nokey",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 3000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "claude-haiku-4-5",
+       {
+        "input": 1.0,
+        "output": 5.0,
+        "cached_input": 0.1,
+        "cache_write": 1.25
+       }
+      ]
+     ],
+     "default": {
+      "input": 1.0,
+      "output": 5.0,
+      "cached_input": 0.1,
+      "cache_write": 1.25
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 1500,
+     "gw_micros": 1500,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 1,
+    "matched_by": {
+     "cc_request_id": 1,
+     "call_id": 0,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 0,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [],
+    "unmatched_gw": 1,
+    "unmatched_gw_ids": [
+     "g-nokey"
+    ],
+    "verdict": "drift"
+   }
+  },
+  {
+   "call": "reconcile",
+   "args": {
+    "cc_rows": [
+     {
+      "request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "at_ms": 1792663200000,
+      "merged_metadata": true
+     },
+     {
+      "request_id": "r2",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 7,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "at_ms": 1792663200000,
+      "merged_metadata": true
+     }
+    ],
+    "gw_rows": [
+     {
+      "gw_id": "g-cc",
+      "call_id": "call-g-cc",
+      "cc_request_id": "r1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": true
+     },
+     {
+      "gw_id": "f1",
+      "call_id": "call-f1",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 9,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": false,
+      "cc_request_id": "r2"
+     },
+     {
+      "gw_id": "f2",
+      "call_id": "call-f2",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 11,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 50,
+      "cost_micros": 1500,
+      "cache_hit": false,
+      "at_ms": 1792663200000,
+      "cc_key": false,
+      "cc_request_id": "r2"
+     }
+    ],
+    "prices": {
+     "models": [
+      [
+       "claude-haiku-4-5",
+       {
+        "input": 1.0,
+        "output": 5.0,
+        "cached_input": 0.1,
+        "cache_write": 1.25
+       }
+      ]
+     ],
+     "default": {
+      "input": 1.0,
+      "output": 5.0,
+      "cached_input": 0.1,
+      "cache_write": 1.25
+     }
+    }
+   },
+   "expect": {
+    "totals": {
+     "cc_micros": 1500,
+     "gw_micros": 1500,
+     "diff_micros": 0,
+     "diff_pct": 0.0
+    },
+    "matched": 1,
+    "matched_by": {
+     "cc_request_id": 1,
+     "call_id": 0,
+     "fingerprint": 0
+    },
+    "unmatched_cc": 1,
+    "relays_excluded": 0,
+    "classes": {
+     "gateway_cache_hit": 0,
+     "unpriced": 0,
+     "model_mismatch": 0,
+     "token_mismatch": 0,
+     "price_mismatch": 0
+    },
+    "discrepancies": [],
+    "unpriced_models": [],
+    "unmatched_cc_ids": [
+     "r2"
+    ],
+    "unmatched_gw": 2,
+    "unmatched_gw_ids": [
+     "f1",
+     "f2"
+    ],
+    "verdict": "drift"
+   },
+   "note": "rows with a foreign key that name a request CC merged its id into stay unmatched_gw (never outside_cc)"
+  }
+ ]
+}

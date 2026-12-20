@@ -1,0 +1,13 @@
+[package]
+name = "cc-hir"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "High-Level IR (Semantic Tree) for AgentQila"
+
+[dependencies]
+cc-types = { path = "../cc-types" }
+serde = { version = "1", features = ["derive"] }
+regex = "1"
+serde_json = "1"

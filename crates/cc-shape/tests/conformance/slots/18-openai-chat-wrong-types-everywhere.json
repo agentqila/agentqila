@@ -1,0 +1,42 @@
+{
+ "name": "openai chat: wrong types everywhere",
+ "op": "slots",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    null,
+    {
+     "role": "user",
+     "content": 3
+    },
+    {
+     "role": "assistant",
+     "tool_calls": [
+      1,
+      {
+       "function": 2
+      },
+      {
+       "function": {
+        "arguments": 3
+       }
+      }
+     ],
+     "refusal": 4
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": 9
+      },
+      5
+     ]
+    }
+   ]
+  }
+ },
+ "out": []
+}

@@ -1,0 +1,150 @@
+{
+ "name": "a new period starts at 0 (Dec to Jan at 00:00 UTC)",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "5.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "prices": {
+  "models": [
+   [
+    "claude-opus-5-5",
+    {
+     "input": 4.0,
+     "output": 20.0,
+     "cached_input": 0.2,
+     "cache_write": 5.0
+    }
+   ],
+   [
+    "gpt-4o",
+    {
+     "input": 2.5,
+     "output": 10.0,
+     "cached_input": 1.25
+    }
+   ]
+  ],
+  "default": {
+   "input": 3.0,
+   "output": 15.0,
+   "cached_input": 0.3
+  }
+ },
+ "steps": [
+  {
+   "call": "period_of",
+   "args": {
+    "now": 1798761599
+   },
+   "expect": {
+    "key": "2026-12",
+    "start_s": 1796083200,
+    "end_s": 1798761600
+   }
+  },
+  {
+   "call": "period_of",
+   "args": {
+    "now": 1798761600
+   },
+   "expect": {
+    "key": "2027-01",
+    "start_s": 1798761600,
+    "end_s": 1801440000
+   }
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-12"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-12",
+       "micros": 5000000
+      }
+     ]
+    },
+    "now": 1798761597
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1798761599
+   },
+   "expect": {
+    "action": "block",
+    "reason": "budget_exhausted",
+    "period": "2026-12",
+    "resets_at_s": 1798761600,
+    "first": true
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1798761600
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within",
+    "period": "2027-01",
+    "spent_micros": 0,
+    "resets_at_s": 1801440000
+   }
+  },
+  {
+   "call": "charge",
+   "args": {
+    "workspace": "ws_support",
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input_tokens": 1000000,
+     "output_tokens": 0
+    },
+    "now": 1798761601
+   },
+   "expect": 4000000
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1798761601
+   },
+   "expect": {
+    "action": "warn",
+    "reason": "budget_warning",
+    "period": "2027-01",
+    "spent_micros": 4000000,
+    "first": true
+   }
+  },
+  {
+   "call": "take_deltas",
+   "args": {},
+   "expect": [
+    {
+     "workspace": "ws_support",
+     "period": "2027-01",
+     "micros": 4000000,
+     "requests": 1
+    }
+   ]
+  }
+ ]
+}

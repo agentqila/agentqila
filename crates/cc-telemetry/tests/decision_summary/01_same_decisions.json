@@ -1,0 +1,168 @@
+{
+  "base": true,
+  "name": "same decisions, different identity methods, chains, timings and ids: identical bytes",
+  "runs": [
+    {
+      "out": "{\"budget\":{\"action\":\"passed\",\"reason\":null},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"applied\",\"principal\":\"p_1\",\"project\":\"proj_1\",\"workspace\":\"ws_1\"},\"moderation\":null,\"tools\":{\"allowed\":[\"a\",\"b\"],\"withheld\":[]}}",
+      "steps": [
+        {
+          "action": "applied",
+          "component": "identify",
+          "decision": "via user_token",
+          "detail": {
+            "chain": [],
+            "credential_id": "cr1",
+            "method": "user_token",
+            "principal": "p_1",
+            "project": "proj_1",
+            "request_id": "r1",
+            "workspace": "ws_1"
+          },
+          "duration_ms": 5
+        },
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [
+              "b",
+              "a"
+            ],
+            "withheld": []
+          },
+          "duration_ms": 5
+        },
+        {
+          "action": "passed",
+          "component": "budget",
+          "detail": {
+            "reason": null
+          },
+          "duration_ms": 5
+        },
+        {
+          "action": "passed",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        },
+        {
+          "action": "forwarded",
+          "component": "forward",
+          "duration_ms": 50
+        }
+      ]
+    },
+    {
+      "out": "{\"budget\":{\"action\":\"passed\",\"reason\":null},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"applied\",\"principal\":\"p_1\",\"project\":\"proj_1\",\"workspace\":\"ws_1\"},\"moderation\":null,\"tools\":{\"allowed\":[\"a\",\"b\"],\"withheld\":[]}}",
+      "steps": [
+        {
+          "action": "applied",
+          "component": "identify",
+          "decision": "via asserted",
+          "detail": {
+            "chain": [
+              "gw_1"
+            ],
+            "credential_id": "cr2",
+            "method": "asserted",
+            "principal": "p_1",
+            "project": "proj_1",
+            "request_id": "r2",
+            "workspace": "ws_1"
+          },
+          "duration_ms": 900
+        },
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [
+              "b",
+              "a"
+            ],
+            "withheld": []
+          },
+          "duration_ms": 900
+        },
+        {
+          "action": "passed",
+          "component": "budget",
+          "detail": {
+            "reason": null
+          },
+          "duration_ms": 900
+        },
+        {
+          "action": "passed",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        },
+        {
+          "action": "forwarded",
+          "component": "forward",
+          "duration_ms": 9000
+        }
+      ]
+    },
+    {
+      "out": "{\"budget\":{\"action\":\"passed\",\"reason\":null},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"applied\",\"principal\":\"p_1\",\"project\":\"proj_1\",\"workspace\":\"ws_1\"},\"moderation\":null,\"tools\":{\"allowed\":[\"a\",\"b\"],\"withheld\":[]}}",
+      "steps": [
+        {
+          "action": "applied",
+          "component": "identify",
+          "decision": "via gateway_key",
+          "detail": {
+            "chain": [
+              "gw_1",
+              "hop"
+            ],
+            "credential_id": "cr3",
+            "method": "gateway_key",
+            "principal": "p_1",
+            "project": "proj_1",
+            "request_id": "r3",
+            "workspace": "ws_1"
+          },
+          "duration_ms": 1
+        },
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [
+              "b",
+              "a"
+            ],
+            "withheld": []
+          },
+          "duration_ms": 1
+        },
+        {
+          "action": "passed",
+          "component": "budget",
+          "detail": {
+            "reason": null
+          },
+          "duration_ms": 1
+        },
+        {
+          "action": "passed",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        },
+        {
+          "action": "forwarded",
+          "component": "forward",
+          "duration_ms": 10
+        }
+      ]
+    }
+  ],
+  "same": true
+}

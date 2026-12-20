@@ -1,0 +1,31 @@
+{
+ "name": "raw without a text media type is binary",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "raw": "AAEC"
+   },
+   {
+    "raw": "AAEC",
+    "mediaType": "application/octet-stream"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "parts": [
+   {
+    "kind": "raw_binary",
+    "bytes": 3,
+    "media_type": null
+   },
+   {
+    "kind": "raw_binary",
+    "bytes": 3,
+    "media_type": "application/octet-stream"
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{"name": "a shadow rule is evaluated and recorded but does nothing",
+ "rules": [{"id": "shadow-block", "mode": "shadow", "on": "before_request", "scope": "session",
+            "when": {"all": [{"metric": "request.model", "op": "starts_with", "value": "claude-opus"}]},
+            "then": [{"action": "block"}]}],
+ "steps": [
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-f", "root_run_id": "run-f", "turn_seq": 1, "conv": "main", "model": "claude-opus-5-5", "client": "node", "request_id": "r1", "now": 1791779400, "starts_turn": true},
+            "body": {"model": "claude-opus-5-5", "max_tokens": 4096, "messages": [{"role": "user", "content": "hello"}]}},
+   "expect": {"block": null, "request": null,
+              "firings": {"$contains": {"rule_id": "shadow-block", "mode": "shadow", "outcome": "shadow"}}}}
+ ]}

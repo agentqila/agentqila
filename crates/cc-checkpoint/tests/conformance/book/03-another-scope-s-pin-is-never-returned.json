@@ -1,0 +1,47 @@
+{
+ "name": "another scope's pin is never returned",
+ "op": "book",
+ "in": {
+  "config": {},
+  "steps": [
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a1",
+     "level": 0,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "get",
+    "scope": "02",
+    "item": "a1",
+    "now": 1000000
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1000000
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "inserted",
+   null,
+   {
+    "item": "a1",
+    "level": 0,
+    "mask": null,
+    "out": "f1",
+    "at": 1000000
+   }
+  ]
+ }
+}

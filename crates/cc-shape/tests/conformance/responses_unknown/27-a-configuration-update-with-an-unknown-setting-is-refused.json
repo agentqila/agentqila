@@ -1,0 +1,24 @@
+{
+ "name": "a configuration_update with an unknown setting is refused",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "instructions": "x"
+     }
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": false,
+  "refused": {
+   "code": "responses_item_unsupported",
+   "kind": "configuration_update"
+  }
+ }
+}

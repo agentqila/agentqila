@@ -1,0 +1,15 @@
+{
+ "name": "same-thread-other-framework",
+ "why": "the same thread under another framework is another conversation",
+ "op": "conversation_id",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "framework": "openai_agents",
+  "thread": "thread-1"
+ },
+ "out": {
+  "ok": true,
+  "conversation": "fw6cd5c9162b2ac18be72dad84b1fe0b"
+ },
+ "exact": true
+}

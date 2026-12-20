@@ -1,0 +1,30 @@
+{
+ "name": "size-warn-over-limit",
+ "why": "a warn-only budget never stops calls: past the limit the share is of the limit",
+ "op": "lease_size",
+ "in": {
+  "workspace": "ws_a",
+  "period": "2026-10",
+  "limit_micros": 10000000,
+  "warn_pct": 75,
+  "enforce": "warn",
+  "spent_micros": 12000000,
+  "reserved_micros": 1000000,
+  "exhausted": true
+ },
+ "out": {
+  "ok": true,
+  "reason": "granted",
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 1000000,
+   "spent_snapshot_micros": 13000000,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "warn",
+   "exhausted": false
+  }
+ },
+ "exact": true
+}

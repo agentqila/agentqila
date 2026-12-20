@@ -1,0 +1,81 @@
+{
+ "name": "client-mode replies pass every header",
+ "op": "gateway_reply_headers",
+ "in": {
+  "kind": "litellm",
+  "mode": "client",
+  "headers": [
+   [
+    "x-litellm-key-spend",
+    "12.5"
+   ],
+   [
+    "x-litellm-call-id",
+    "c1"
+   ],
+   [
+    "x-portkey-x",
+    "1"
+   ]
+  ]
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "x-litellm-key-spend",
+    "12.5"
+   ],
+   [
+    "x-litellm-call-id",
+    "c1"
+   ],
+   [
+    "x-portkey-x",
+    "1"
+   ]
+  ],
+  "dropped": []
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "managed",
+    "headers": [
+     [
+      "a",
+      "b\nc"
+     ]
+    ]
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "x",
+    "mode": "client",
+    "headers": []
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "headers": [],
+    "extra": true
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

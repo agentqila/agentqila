@@ -1,0 +1,15 @@
+{
+ "name": "non-hex-key",
+ "why": "a key that is not hex",
+ "op": "conversation_id",
+ "in": {
+  "key": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "framework": "langgraph",
+  "thread": "x"
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_key"
+ },
+ "exact": true
+}

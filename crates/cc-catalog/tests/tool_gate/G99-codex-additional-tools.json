@@ -1,0 +1,10 @@
+{
+  "name": "Responses additional_tools cannot bypass workspace tool policy",
+  "shape": "openai_responses",
+  "verdicts": {"read_file": {"allowed": true, "reason": "grant"}, "delete_file": {"allowed": false, "reason": "no_grant"}},
+  "request": {
+    "fields": {"input": [{"role": "user", "content": "hello"}, {"type": "additional_tools", "role": "developer", "tools": [{"type": "function", "name": "read_file"}, {"type": "function", "name": "delete_file"}]}]},
+    "expect": {"ok": true, "changed": true, "refuse": null, "set": {"input": [{"role": "user", "content": "hello"}, {"type": "additional_tools", "role": "developer", "tools": [{"type": "function", "name": "read_file"}]}]}, "report": {"allowed": 1, "withheld": [{"key": "delete_file", "reason": "no_grant"}]}}
+  },
+  "finish": {"withheld": [{"key": "delete_file", "reason": "no_grant"}], "replaced": 0}
+}

@@ -1,0 +1,115 @@
+{
+ "name": "member order and whitespace do not change the digest",
+ "request": {
+  "v": 1,
+  "op": "card_snapshot",
+  "card": "{\n    \"capabilities\": {\n        \"extensions\": [\n            {\n                \"description\": \"geo\",\n                \"required\": false,\n                \"uri\": \"https://ext.example.com/geo/v1\"\n            }\n        ],\n        \"pushNotifications\": true,\n        \"streaming\": true\n    },\n    \"defaultInputModes\": [\n        \"text/plain\"\n    ],\n    \"defaultOutputModes\": [\n        \"text/plain\",\n        \"application/json\"\n    ],\n    \"description\": \"Plans routes\",\n    \"documentationUrl\": \"https://agent.example.com/docs\",\n    \"iconUrl\": \"https://agent.example.com/icon.png\",\n    \"name\": \"Route planner\",\n    \"provider\": {\n        \"organization\": \"Example Co\",\n        \"url\": \"https://example.com\"\n    },\n    \"securityRequirements\": [\n        {\n            \"schemes\": {\n                \"oidc\": {\n                    \"list\": [\n                        \"openid\"\n                    ]\n                }\n            }\n        }\n    ],\n    \"securitySchemes\": {\n        \"oidc\": {\n            \"openIdConnectSecurityScheme\": {\n                \"openIdConnectUrl\": \"https://accounts.example.com/.well-known/openid-configuration\"\n            }\n        }\n    },\n    \"signatures\": [\n        {\n            \"protected\": \"eyJhbGciOiJFUzI1NiJ9\",\n            \"signature\": \"c2ln\"\n        }\n    ],\n    \"skills\": [\n        {\n            \"description\": \"Optimises routes\",\n            \"examples\": [\n                \"Fastest way to the airport\"\n            ],\n            \"id\": \"route-optimizer\",\n            \"name\": \"Optimizer\",\n            \"securityRequirements\": [\n                {\n                    \"schemes\": {\n                        \"oidc\": {\n                            \"list\": [\n                                \"openid\"\n                            ]\n                        }\n                    }\n                }\n            ],\n            \"tags\": [\n                \"maps\"\n            ]\n        },\n        {\n            \"description\": \"Draws maps\",\n            \"id\": \"custom-map\",\n            \"name\": \"Map\",\n            \"tags\": [\n                \"maps\"\n            ]\n        }\n    ],\n    \"supportedInterfaces\": [\n        {\n            \"protocolBinding\": \"GRPC\",\n            \"protocolVersion\": \"1.0\",\n            \"url\": \"https://agent.example.com/grpc\"\n        },\n        {\n            \"protocolBinding\": \"JSONRPC\",\n            \"protocolVersion\": \"1.0\",\n            \"url\": \"https://agent.example.com/a2a/v1\"\n        }\n    ],\n    \"version\": \"1.2.0\"\n}"
+ },
+ "expect": {
+  "ok": true
+ },
+ "compare": {
+  "request": {
+   "v": 1,
+   "op": "card_snapshot",
+   "card": {
+    "name": "Route planner",
+    "description": "Plans routes",
+    "version": "1.2.0",
+    "provider": {
+     "organization": "Example Co",
+     "url": "https://example.com"
+    },
+    "supportedInterfaces": [
+     {
+      "url": "https://agent.example.com/grpc",
+      "protocolBinding": "GRPC",
+      "protocolVersion": "1.0"
+     },
+     {
+      "url": "https://agent.example.com/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+     }
+    ],
+    "capabilities": {
+     "streaming": true,
+     "pushNotifications": true,
+     "extensions": [
+      {
+       "uri": "https://ext.example.com/geo/v1",
+       "description": "geo",
+       "required": false
+      }
+     ]
+    },
+    "securitySchemes": {
+     "oidc": {
+      "openIdConnectSecurityScheme": {
+       "openIdConnectUrl": "https://accounts.example.com/.well-known/openid-configuration"
+      }
+     }
+    },
+    "securityRequirements": [
+     {
+      "schemes": {
+       "oidc": {
+        "list": [
+         "openid"
+        ]
+       }
+      }
+     }
+    ],
+    "defaultInputModes": [
+     "text/plain"
+    ],
+    "defaultOutputModes": [
+     "text/plain",
+     "application/json"
+    ],
+    "skills": [
+     {
+      "id": "route-optimizer",
+      "name": "Optimizer",
+      "description": "Optimises routes",
+      "tags": [
+       "maps"
+      ],
+      "examples": [
+       "Fastest way to the airport"
+      ],
+      "securityRequirements": [
+       {
+        "schemes": {
+         "oidc": {
+          "list": [
+           "openid"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "custom-map",
+      "name": "Map",
+      "description": "Draws maps",
+      "tags": [
+       "maps"
+      ]
+     }
+    ],
+    "signatures": [
+     {
+      "protected": "eyJhbGciOiJFUzI1NiJ9",
+      "signature": "c2ln"
+     }
+    ],
+    "iconUrl": "https://agent.example.com/icon.png",
+    "documentationUrl": "https://agent.example.com/docs"
+   }
+  },
+  "digest": "same"
+ }
+}

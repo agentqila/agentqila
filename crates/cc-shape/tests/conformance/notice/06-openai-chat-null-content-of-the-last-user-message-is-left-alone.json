@@ -1,0 +1,24 @@
+{
+ "name": "openai chat: null content of the last user message is left alone",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": null
+    }
+   ]
+  },
+  "text": "[AgentQila: some content was redacted]"
+ },
+ "out": {
+  "messages": [
+   {
+    "role": "user",
+    "content": null
+   }
+  ]
+ }
+}

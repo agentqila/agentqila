@@ -1,0 +1,53 @@
+{
+ "name": "function_call arguments: nested values in key order; a number and an empty string are skipped",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "function_call",
+     "call_id": "c1",
+     "name": "f",
+     "arguments": "{\"b\": \"two\", \"a\": {\"x\": [\"one\", 2, \"\"]}, \"n\": 5}"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "arguments"
+   ],
+   "inner": [
+    "b"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "two"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "arguments"
+   ],
+   "inner": [
+    "a",
+    "x",
+    0
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "one"
+  }
+ ]
+}

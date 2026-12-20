@@ -1,0 +1,1 @@
+import{j as s}from"./vendor-react-Dov9ICsB.js";import{W as e}from"./WhyDo-CGu-JEN5.js";function r({children:a}){return s.jsxs("div",{className:"space-y-2","data-testid":"classic-page",children:[s.jsx(e,{action:{label:"Open the run page instead",to:"/runs"}}),a]})}export{r as C};

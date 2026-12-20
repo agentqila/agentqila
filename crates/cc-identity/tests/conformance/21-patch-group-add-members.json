@@ -1,0 +1,47 @@
+{
+ "name": "add members appends new ids once; already-present ids are no change",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "Group",
+  "current": {
+   "displayName": "Finance",
+   "members": [
+    "u1",
+    "u2"
+   ]
+  },
+  "operations": [
+   {
+    "op": "Add",
+    "path": "members",
+    "value": [
+     {
+      "value": "u3"
+     },
+     {
+      "value": "u1"
+     },
+     {
+      "value": "u3"
+     }
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "next": {
+   "displayName": "Finance",
+   "members": [
+    "u1",
+    "u2",
+    "u3"
+   ]
+  },
+  "added_members": [
+   "u3"
+  ],
+  "removed_members": []
+ }
+}

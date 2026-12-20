@@ -1,0 +1,4 @@
+include python/context_compiler/dictionaries/*.json
+include python/context_compiler/hotlists/*.yaml
+include python/context_compiler/dashboard/static/**/*
+include python/context_compiler/dashboard/shadow_evidence.json

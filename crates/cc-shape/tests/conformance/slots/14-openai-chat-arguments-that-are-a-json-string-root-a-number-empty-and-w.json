@@ -1,0 +1,77 @@
+{
+ "name": "openai chat: arguments that are a JSON string root, a number, empty and whitespace",
+ "op": "slots",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "a",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": "\"just text\""
+       }
+      },
+      {
+       "id": "b",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": "42"
+       }
+      },
+      {
+       "id": "c",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": ""
+       }
+      },
+      {
+       "id": "d",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": "  {}  "
+       }
+      },
+      {
+       "id": "e",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": {
+         "not": "a string"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "just text"
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "name": "anthropic tool results",
+ "op": "guard_pieces",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "model": "claude-sonnet-4-5",
+   "max_tokens": 1024,
+   "messages": [
+    {
+     "role": "user",
+     "content": "check both"
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_a",
+       "name": "Bash",
+       "input": {
+        "command": "ls"
+       }
+      },
+      {
+       "type": "tool_use",
+       "id": "toolu_b",
+       "name": "Agent",
+       "input": {
+        "prompt": "review"
+       }
+      },
+      {
+       "type": "tool_use",
+       "id": "toolu_c",
+       "name": "WebFetch",
+       "input": {
+        "url": "https://example.com"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_a",
+       "is_error": true,
+       "content": [
+        {
+         "type": "text",
+         "text": "ls: cannot access"
+        },
+        {
+         "type": "image",
+         "source": {
+          "type": "base64",
+          "media_type": "image/png",
+          "data": "AAAA"
+         }
+        }
+       ]
+      },
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_b",
+       "content": "looks fine"
+      },
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_c",
+       "content": [
+        {
+         "type": "document",
+         "source": {
+          "type": "text",
+          "media_type": "text/plain",
+          "data": "page text"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "check both"
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "content",
+    1,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "agent",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "looks fine"
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content",
+    0,
+    "input",
+    "command"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "ls"
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content",
+    1,
+    "input",
+    "prompt"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "review"
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content",
+    2,
+    "input",
+    "url"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "https://example.com"
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "content",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "ls: cannot access"
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "content",
+    2,
+    "content",
+    0,
+    "source",
+    "data"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "page text"
+  }
+ ]
+}

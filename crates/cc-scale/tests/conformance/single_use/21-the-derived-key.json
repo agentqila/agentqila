@@ -1,0 +1,10 @@
+{
+ "name": "the derived key",
+ "op": "single_use_derive_key",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+ },
+ "out": {
+  "key": "289b3acd01d78cb86862f44ef96a9ba9a39b2a32d962b3339039beaeb5c1a8fc"
+ }
+}

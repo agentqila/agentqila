@@ -1,0 +1,33 @@
+[package]
+name = "cc-jev"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Jev state machine classifier for AgentQila"
+
+[dependencies]
+cc-types = { path = "../cc-types" }
+
+[dependencies.candle-core]
+version = "0.11"
+optional = true
+
+[dependencies.candle-nn]
+version = "0.11"
+optional = true
+
+[dependencies.candle-transformers]
+version = "0.11"
+optional = true
+
+[dependencies.tokenizers]
+version = "0.23"
+# no `progressbar` (indicatif -> unmaintained number_prefix, RUSTSEC-2025-0119); nothing here draws progress bars
+default-features = false
+features = ["onig", "esaxx_fast"]
+optional = true
+
+[features]
+default = []
+neural = ["candle-core", "candle-nn", "candle-transformers", "tokenizers"]

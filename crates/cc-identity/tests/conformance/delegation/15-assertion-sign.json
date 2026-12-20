@@ -1,0 +1,76 @@
+{
+ "name": "the assertion is a compact EdDSA JWS (typ cc-a2a-delegation+jwt) over the sorted claims; the origin is sub, the caller is the outermost act; ids are pairwise",
+ "op": "assertion",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+  "iss": "https://cc.example.com/a2a",
+  "agent": "a2a_00000000000000b2",
+  "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+  "chain": [
+   "usr_alice",
+   "asset_agent_a"
+  ],
+  "subject": "pairwise",
+  "iat": 1700000000,
+  "ttl_s": 60,
+  "jti": "jti-0001"
+ },
+ "out": {
+  "ok": true,
+  "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsic3ViIjoiY2NwXzUzZXJraWdwY2NwaGdmNWZhZXI3a296M3h6In0sImF1ZCI6ImEyYV8wMDAwMDAwMDAwMDAwMGIyIiwiZXhwIjoxNzAwMDAwMDYwLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imh0dHBzOi8vY2MuZXhhbXBsZS5jb20vYTJhIiwianRpIjoianRpLTAwMDEiLCJzdWIiOiJjY3Bfd2J1cG5va3FqeHE0bmptcmkyZ2Y3dHFyMmMiLCJ0YXNrIjoiYTJhdF9CQkJCQkJCQkJCQkJCQkJCQkJCQkJCIn0.eeJcCG7g5U5HT7HIEREclCMHSw5J34oWQoCtA5yvWGQ29vryGK0WBJvBApEWWCQETcR91pSb0JThyGZy9UeKBQ",
+  "jti": "jti-0001",
+  "exp": 1700000060,
+  "kid": "rk_56475aa75463474c"
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 1,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": true,
+    "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsic3ViIjoiY2NwXzUzZXJraWdwY2NwaGdmNWZhZXI3a296M3h6In0sImF1ZCI6ImEyYV8wMDAwMDAwMDAwMDAwMGIyIiwiZXhwIjoxNzAwMDAwMDAxLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imh0dHBzOi8vY2MuZXhhbXBsZS5jb20vYTJhIiwianRpIjoianRpLTAwMDEiLCJzdWIiOiJjY3Bfd2J1cG5va3FqeHE0bmptcmkyZ2Y3dHFyMmMiLCJ0YXNrIjoiYTJhdF9CQkJCQkJCQkJCQkJCQkJCQkJCQkJCIn0.8eucQo3OSgzFTOopqLDbp_aq6r8vpO46P9xZOpTdWwj-hcJd6d99LnGyhtiWuELBpTos4QDRztIbrO1fDvGfBQ",
+    "jti": "jti-0001",
+    "exp": 1700000001,
+    "kid": "rk_56475aa75463474c"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 0,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": true,
+    "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsic3ViIjoiY2NwXzUzZXJraWdwY2NwaGdmNWZhZXI3a296M3h6In0sImF1ZCI6ImEyYV8wMDAwMDAwMDAwMDAwMGIyIiwiZXhwIjo2MCwiaWF0IjowLCJpc3MiOiJodHRwczovL2NjLmV4YW1wbGUuY29tL2EyYSIsImp0aSI6Imp0aS0wMDAxIiwic3ViIjoiY2NwX3didXBub2txanhxNG5qbXJpMmdmN3RxcjJjIiwidGFzayI6ImEyYXRfQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiJ9.lJxkwXI5WYc1q23lQ41BRL3NQdExFOzzpLmKEI3MV8h0BZ1IcUMasODEHUn2oPniuGJEXMPFm1SD2LpYUdL5Aw",
+    "jti": "jti-0001",
+    "exp": 60,
+    "kid": "rk_56475aa75463474c"
+   }
+  }
+ ]
+}

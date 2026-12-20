@@ -1,0 +1,24 @@
+{
+ "name": "a string input is compressed",
+ "op": "compress_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": "a long question"
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "a long question"
+  }
+ ]
+}

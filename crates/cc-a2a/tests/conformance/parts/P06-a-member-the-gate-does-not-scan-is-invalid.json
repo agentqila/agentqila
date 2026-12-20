@@ -1,0 +1,70 @@
+{
+ "name": "a member the gate does not scan is invalid",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "text": "a",
+    "comment": "AKIAEXAMPLE"
+   }
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_part",
+  "index": 0
+ },
+ "not_contains": [
+  "AKIAEXAMPLE"
+ ],
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "parts_classify",
+    "parts": [
+     {
+      "text": 5
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_part"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "parts_classify",
+    "parts": [
+     {
+      "text": "a",
+      "metadata": "x"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_part"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "parts_classify",
+    "parts": [
+     {
+      "text": "a",
+      "mediaType": 1
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_part"
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "openai chat: first non-system message without content",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "s"
+    },
+    {
+     "role": "user"
+    }
+   ]
+  }
+ },
+ "out": ""
+}

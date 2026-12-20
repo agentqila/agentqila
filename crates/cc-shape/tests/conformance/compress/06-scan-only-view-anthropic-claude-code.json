@@ -1,0 +1,221 @@
+{
+ "name": "scan-only view: anthropic claude code",
+ "op": "scan_only_slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "model": "claude-sonnet-4-5",
+   "max_tokens": 32000,
+   "stream": true,
+   "system": [
+    {
+     "type": "text",
+     "text": "You are Claude Code, Anthropic's official CLI for Claude."
+    },
+    {
+     "type": "text",
+     "text": "Use the tools to help the user.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "<system-reminder>\nAs you answer the user's questions, you can use the following context.\n</system-reminder>"
+      },
+      {
+       "type": "text",
+       "text": "fix the failing test in parser.py",
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "Let me look at the file.",
+       "signature": "EqQBCkYIBRgCKkB"
+      },
+      {
+       "type": "text",
+       "text": "I'll read the parser first."
+      },
+      {
+       "type": "tool_use",
+       "id": "toolu_01",
+       "name": "Read",
+       "input": {
+        "file_path": "/repo/parser.py"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_01",
+       "content": "     1\tdef parse(s):\n     2\t    return s"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_02",
+       "name": "Task",
+       "input": {
+        "description": "Find callers",
+        "prompt": "Search the repo for parse(",
+        "subagent_type": "Explore"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_02",
+       "content": [
+        {
+         "type": "text",
+         "text": "parse is called in cli.py:12"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "system",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "You are Claude Code, Anthropic's official CLI for Claude."
+  },
+  {
+   "path": [
+    "system",
+    1,
+    "text"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Use the tools to help the user."
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content",
+    2,
+    "input",
+    "file_path"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "/repo/parser.py"
+  },
+  {
+   "path": [
+    "messages",
+    3,
+    "content",
+    0,
+    "input",
+    "description"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "Find callers"
+  },
+  {
+   "path": [
+    "messages",
+    3,
+    "content",
+    0,
+    "input",
+    "prompt"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "Search the repo for parse("
+  },
+  {
+   "path": [
+    "messages",
+    3,
+    "content",
+    0,
+    "input",
+    "subagent_type"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "Explore"
+  },
+  {
+   "path": [
+    "messages",
+    4,
+    "content",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "agent",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "parse is called in cli.py:12"
+  }
+ ]
+}

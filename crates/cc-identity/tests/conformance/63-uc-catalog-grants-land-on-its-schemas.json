@@ -1,0 +1,179 @@
+{
+ "name": "a catalog-level SELECT is read on the tables and views under it (USE checked per schema) and BROWSE is browse on its schemas, never on the catalog's name; a node's grant is the highest from every source",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE CATALOG",
+       "USE SCHEMA",
+       "SELECT"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "USE CATALOG",
+       "SELECT"
+      ]
+     },
+     {
+      "principal": "carol@x.com",
+      "privileges": [
+       "USE CATALOG",
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "carol@x.com",
+      "privileges": [
+       "USE SCHEMA",
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.hr",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "USE SCHEMA"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "carol@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.hr.people",
+    "type": "view",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.hr.vol",
+    "type": "volume",
+    "owner": null,
+    "grants": []
+   },
+   {
+    "full_name": "main.sales.f",
+    "type": "function",
+    "owner": null,
+    "grants": []
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_carol",
+    "full_name": "main.hr",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.hr.people",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.hr.people",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_carol",
+    "full_name": "main.sales",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.orders",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_carol",
+    "full_name": "main.sales.orders",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "catalog",
+      "owner": "bob@x.com",
+      "grants": [
+       {
+        "principal": "alice@x.com",
+        "privileges": [
+         "USE CATALOG",
+         "USE SCHEMA",
+         "SELECT",
+         "BROWSE"
+        ]
+       }
+      ]
+     }
+    ],
+    "principals": {
+     "alice@x.com": "usr_alice",
+     "bob@x.com": "usr_bob",
+     "carol@x.com": "usr_carol",
+     "dave@x.com": "usr_dave",
+     "data-eng": "grp_eng"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "grants": [],
+    "labels": [],
+    "unmatched": []
+   }
+  }
+ ]
+}

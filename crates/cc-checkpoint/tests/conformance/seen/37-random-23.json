@@ -1,0 +1,878 @@
+{
+ "name": "random-23",
+ "config": {
+  "max_conversations": 1,
+  "max_pieces": 4,
+  "max_instances": 8,
+  "enabled": true
+ },
+ "requests": [
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "b",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m1.0",
+     "running"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m1.0",
+     "x"
+    ],
+    [
+     "m1.1",
+     "done"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "b",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m1.0",
+     "x"
+    ],
+    [
+     "m1.1",
+     "done"
+    ],
+    [
+     "m3.0",
+     "x"
+    ],
+    [
+     "m3.1",
+     "yes"
+    ]
+   ],
+   "fail": [],
+   "remember": [
+    "m0.0"
+   ],
+   "commit": true
+  },
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m1.0",
+     "x"
+    ],
+    [
+     "m1.1",
+     "done"
+    ],
+    [
+     "m3.0",
+     "x"
+    ],
+    [
+     "m3.1",
+     "yes"
+    ],
+    [
+     "m5.1",
+     "fix it"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "b",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ]
+   ],
+   "fail": [
+    "m0.0"
+   ],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "b",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m0.0",
+     "yes"
+    ]
+   ],
+   "fail": [
+    "m0.0"
+   ],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m1.0",
+     "x"
+    ],
+    [
+     "m1.1",
+     "done"
+    ],
+    [
+     "m3.0",
+     "x"
+    ],
+    [
+     "m3.1",
+     "yes"
+    ]
+   ],
+   "fail": [
+    "m0.0"
+   ],
+   "remember": [
+    "system"
+   ],
+   "commit": true
+  },
+  {
+   "conv": "b",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ],
+    [
+     "m3.0",
+     "ls"
+    ]
+   ],
+   "fail": [
+    "m0.0"
+   ],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m1.0",
+     "x"
+    ],
+    [
+     "m1.1",
+     "done"
+    ],
+    [
+     "m3.0",
+     "x"
+    ],
+    [
+     "m3.1",
+     "yes"
+    ],
+    [
+     "m5.0",
+     "running"
+    ],
+    [
+     "m5.1",
+     "fix it"
+    ],
+    [
+     "m5.0",
+     "ok"
+    ]
+   ],
+   "fail": [
+    "m1.1",
+    "m5.0"
+   ],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m1.0",
+     "x"
+    ],
+    [
+     "m1.1",
+     "done"
+    ],
+    [
+     "m3.0",
+     "x"
+    ],
+    [
+     "m3.1",
+     "yes"
+    ],
+    [
+     "m5.0",
+     "running!"
+    ],
+    [
+     "m5.1",
+     "fix it"
+    ],
+    [
+     "m5.0",
+     "ok"
+    ]
+   ],
+   "fail": [
+    "m5.0"
+   ],
+   "remember": [
+    "m0.0"
+   ],
+   "commit": false
+  },
+  {
+   "conv": "b",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m0.0",
+     "ok!"
+    ],
+    [
+     "m3.0",
+     "ls"
+    ]
+   ],
+   "fail": [],
+   "remember": [
+    "m0.0"
+   ],
+   "commit": true
+  },
+  {
+   "conv": "d",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m1.0",
+     "x"
+    ],
+    [
+     "m1.1",
+     "done"
+    ],
+    [
+     "m3.0",
+     "x"
+    ],
+    [
+     "m3.1",
+     "yes"
+    ],
+    [
+     "m5.0",
+     "running"
+    ],
+    [
+     "m5.1",
+     "fix it"
+    ],
+    [
+     "m5.0",
+     "ok"
+    ],
+    [
+     "m8.1",
+     "done"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "b",
+   "pieces": [
+    [
+     "system",
+     "sys"
+    ],
+    [
+     "m0.0",
+     "ok"
+    ],
+    [
+     "m0.0",
+     "ls"
+    ],
+    [
+     "m0.0",
+     "ok!"
+    ],
+    [
+     "m3.0",
+     "ls"
+    ]
+   ],
+   "fail": [
+    "m0.0"
+   ],
+   "remember": [],
+   "commit": false
+  }
+ ],
+ "out": [
+  {
+   "seen_before": [
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "d": 2,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 4,
+   "resent": 0,
+   "sizes": {
+    "d": 0,
+    "b": 2
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true
+   ],
+   "new": 3,
+   "resent": 0,
+   "sizes": {
+    "d": 3,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 4,
+   "resent": 0,
+   "sizes": {
+    "d": 7,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 4,
+   "resent": 0,
+   "sizes": {
+    "d": 0,
+    "b": 2
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 5,
+   "resent": 0,
+   "sizes": {
+    "d": 4,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "new": 3,
+   "resent": 4,
+   "sizes": {
+    "d": 3,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 1,
+   "resent": 0,
+   "sizes": {
+    "d": 0,
+    "b": 1
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 1,
+   "resent": 0,
+   "sizes": {
+    "d": 0,
+    "b": 2
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 4,
+   "resent": 0,
+   "sizes": {
+    "d": 4,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "d": 0,
+    "b": 2
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 6,
+   "resent": 0,
+   "sizes": {
+    "d": 4,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "new": 2,
+   "resent": 4,
+   "sizes": {
+    "d": 4,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "d": 0,
+    "b": 3
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 10,
+   "resent": 0,
+   "sizes": {
+    "d": 3,
+    "b": 0
+   }
+  },
+  {
+   "seen_before": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "new": 2,
+   "resent": 0,
+   "sizes": {
+    "d": 0,
+    "b": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "label": "SYNTHETIC matrix-v1, measured on the model named",
+ "phase": 0,
+ "dry_run": false,
+ "family": "haiku",
+ "model": "claude-haiku-5-5",
+ "k": 1,
+ "cap_usd": 0.1,
+ "set": {
+  "name": "matrix-v1",
+  "version": 1,
+  "set_hash": "023c3a134a0067c1e5f8fc7ab53a5c527851fb47fe8d9bee33f356eac3ea6f62"
+ },
+ "estimate": {
+  "usd": 0.0324,
+  "calls": 16,
+  "input_tokens": 263329
+ },
+ "run": {
+  "status": "completed",
+  "spend_usd": 0.02807,
+  "calls": 16,
+  "calls_reused_identical_prompt": 0,
+  "calls_resumed_from_log": 24
+ },
+ "calibration": [
+  {
+   "type": "K1",
+   "tasks": 40,
+   "scored": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "history_old": 1.0,
+    "history_recent": 1.0
+   },
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   },
+   "status": "blind",
+   "suggest": {
+    "sizes": {
+     "history_old": [
+      2000,
+      8000
+     ],
+     "history_recent": [
+      8000,
+      20900
+     ]
+    },
+    "distractors": {
+     "history_old": 19,
+     "history_recent": 19
+    },
+    "position": {
+     "history_old": "middle",
+     "history_recent": "middle"
+    }
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95"
+  }
+ ],
+ "cells": [],
+ "controls": {},
+ "knobs_proposal": {
+  "K1": {
+   "sizes": {
+    "history_old": [
+     2000,
+     8000
+    ],
+    "history_recent": [
+     8000,
+     20900
+    ]
+   },
+   "distractors": {
+    "history_old": 19,
+    "history_recent": 19
+   },
+   "position": {
+    "history_old": "middle",
+    "history_recent": "middle"
+   }
+  }
+ }
+}

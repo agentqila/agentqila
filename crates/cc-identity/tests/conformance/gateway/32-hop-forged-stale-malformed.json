@@ -1,0 +1,135 @@
+{
+ "name": "a forged, flipped, stale or malformed hop marker is not valid (the request is charged)",
+ "op": "gateway_hop_verify",
+ "in": {
+  "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+  "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.7s-0yn8keOOZ5l_smJB8Q8hiDNV8UTeljOvs2H9cX2I",
+  "now": 1700000000
+ },
+ "out": {
+  "ok": true,
+  "valid": false,
+  "reason": "bad_signature"
+ },
+ "also": [
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XBQ",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "bad_signature"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.other-request.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "bad_signature"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ",
+    "now": 1700000061
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "expired"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ",
+    "now": 1699999939
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "expired"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.a.b.c",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "malformed"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.01700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "malformed"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.+1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "malformed"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ.x",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "malformed"
+   }
+  },
+  {
+   "in": {
+    "key": "aG9wLWtleS1mb3ItdGVzdHMtb25seS0wMTIzNDU2Nzg5",
+    "hop": "v1.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "too_large"
+   }
+  },
+  {
+   "in": {
+    "key": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA==",
+    "hop": "v1.3f2c9a1e-5b7d-4c8e-9f01-23456789abcd.1700000000.k2_w_jhqPdkYY9187Os5-wc-PnMZXWcFBs7CWCH4XfQ",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": false,
+    "error": "weak_secret"
+   }
+  }
+ ]
+}

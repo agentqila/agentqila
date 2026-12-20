@@ -1,0 +1,22 @@
+{
+  "code_line": null,
+  "edits": [
+    {
+      "key": "ANTHROPIC_BASE_URL",
+      "target": "dotenv",
+      "value": "http://127.0.0.1:8760"
+    },
+    {
+      "key": "CC_PROXY_TOKEN",
+      "secret": true,
+      "source": "proxy_token",
+      "target": "dotenv"
+    }
+  ],
+  "id": "pydantic-ai",
+  "mode": "proxy",
+  "notes": [
+    "set_sdk_key_to_proxy_token",
+    "load_dotenv_in_program"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "name": "CC metadata in an upstream answer is removed",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup"
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {},
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward"
+   }
+  },
+  {
+   "call": "server",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "message": {
+       "messageId": "a-1",
+       "role": "ROLE_AGENT",
+       "parts": [
+        {
+         "text": "hi"
+        }
+       ],
+       "metadata": {
+        "https://contextcompiler.dev/a2a/ext/delegation/v1": {
+         "ticket": "cca2a_kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+        },
+        "https://other.example/k": 2
+       }
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "message": {
+     "result": {
+      "message": {
+       "metadata": {
+        "https://other.example/k": 2
+       }
+      }
+     }
+    }
+   },
+   "lacks": [
+    "cca2a_kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+   ]
+  }
+ ]
+}

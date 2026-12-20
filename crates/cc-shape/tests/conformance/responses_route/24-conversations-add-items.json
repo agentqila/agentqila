@@ -1,0 +1,9 @@
+{
+ "name": "conversations: add items",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/conversations/conv_1/items"
+ },
+ "out": "conversation_items"
+}

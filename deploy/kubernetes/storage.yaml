@@ -1,0 +1,25 @@
+# Two small ReadWriteMany volumes (every replica of a service shares one), as the compose file's `proxystate` and
+# `dashstate` volumes do: the proxy's key files (created on first start) and the dashboard's users file and
+# session-signing secret. They need a storage class that supports ReadWriteMany and honours file locks
+# (docs/deployment/dashboard-replicas.md). Set storageClassName for your cluster; without it the default class is used.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cc-proxy-state
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 1Gi
+  # storageClassName: <a ReadWriteMany class>
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cc-dashboard-state
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 1Gi
+  # storageClassName: <a ReadWriteMany class>

@@ -1,0 +1,345 @@
+{
+ "name": "only catalog (1 part), schema (2) and table/view/volume/function/registered_model (3) translate",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "loc1",
+    "type": "external_location",
+    "owner": "alice@x.com",
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ],
+    "tags": [
+     {
+      "key": "pii"
+     }
+    ]
+   },
+   {
+    "full_name": "cred1",
+    "type": "storage_credential",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "ms",
+    "type": "metastore",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "conn",
+    "type": "connection",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "share1",
+    "type": "share",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "other",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ],
+    "tags": [
+     {
+      "key": "pii"
+     }
+    ]
+   },
+   {
+    "full_name": "other.s",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "other.s.t",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "other.s.u",
+    "type": "TABLE",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE CATALOG",
+       "BROWSE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE SCHEMA"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.t",
+    "type": "table",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.v",
+    "type": "view",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.vol",
+    "type": "volume",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "READ VOLUME"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.f",
+    "type": "function",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "EXECUTE"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.m",
+    "type": "registered_model",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "EXECUTE"
+      ]
+     }
+    ],
+    "tags": [
+     {
+      "key": "gold"
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.f",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.m",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.t",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.v",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.vol",
+    "privilege": "read"
+   }
+  ],
+  "labels": [
+   {
+    "full_name": "main.sales.m",
+    "label": "gold"
+   }
+  ],
+  "unmatched": []
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "uc_translate_grants",
+    "securables": [
+     {
+      "full_name": "main",
+      "type": "schema",
+      "owner": null,
+      "grants": [
+       {
+        "principal": "alice@x.com",
+        "privileges": [
+         "USE CATALOG",
+         "USE SCHEMA"
+        ]
+       }
+      ]
+     },
+     {
+      "full_name": "main.sales",
+      "type": "schema",
+      "owner": null,
+      "grants": [
+       {
+        "principal": "alice@x.com",
+        "privileges": [
+         "USE SCHEMA"
+        ]
+       }
+      ]
+     },
+     {
+      "full_name": "main.sales.t",
+      "type": "table",
+      "owner": null,
+      "grants": [
+       {
+        "principal": "alice@x.com",
+        "privileges": [
+         "SELECT"
+        ]
+       }
+      ]
+     }
+    ],
+    "principals": {
+     "alice@x.com": "usr_alice",
+     "bob@x.com": "usr_bob",
+     "carol@x.com": "usr_carol",
+     "dave@x.com": "usr_dave",
+     "data-eng": "grp_eng"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "grants": [],
+    "labels": [],
+    "unmatched": []
+   }
+  }
+ ]
+}

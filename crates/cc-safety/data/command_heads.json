@@ -1,0 +1,16 @@
+{
+  "executables": [
+    "cargo", "rustc", "pytest", "python", "python3", "pip", "uv", "ruff", "mypy",
+    "npm", "npx", "node", "yarn", "pnpm", "tsc", "jest", "vitest", "git", "make",
+    "go", "dotnet", "mvn", "gradle", "docker", "docker-compose"
+  ],
+  "subcommands": {
+    "cargo": ["build", "test", "check", "clippy", "run", "bench", "fmt", "doc"],
+    "git": ["status", "diff", "log", "fetch", "pull", "push", "clone", "checkout", "commit", "merge", "rebase"],
+    "npm": ["install", "ci", "test", "run", "build"],
+    "yarn": ["install", "ci", "test", "run", "build"],
+    "pnpm": ["install", "ci", "test", "run", "build"],
+    "docker": ["build", "run", "compose", "pull", "push"],
+    "go": ["build", "test", "run", "vet"]
+  }
+}

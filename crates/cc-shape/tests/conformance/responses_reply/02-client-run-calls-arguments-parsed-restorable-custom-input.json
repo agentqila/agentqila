@@ -1,0 +1,75 @@
+{
+ "name": "client-run calls: arguments (parsed, restorable), custom input",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "output": [
+    {
+     "type": "function_call",
+     "call_id": "c1",
+     "name": "get_weather",
+     "arguments": "{\"city\": \"Paris\"}"
+    },
+    {
+     "type": "custom_tool_call",
+     "call_id": "k1",
+     "name": "apply",
+     "input": "raw patch text"
+    },
+    {
+     "type": "function_call",
+     "call_id": "c2",
+     "name": "g",
+     "arguments": "{\"city\": "
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "output",
+    0,
+    "arguments"
+   ],
+   "inner": [
+    "city"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "Paris"
+  },
+  {
+   "path": [
+    "output",
+    1,
+    "input"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "raw patch text"
+  },
+  {
+   "path": [
+    "output",
+    2,
+    "arguments"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "{\"city\": "
+  }
+ ]
+}

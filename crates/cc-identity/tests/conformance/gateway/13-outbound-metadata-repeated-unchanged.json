@@ -1,0 +1,35 @@
+{
+ "name": "a repeated metadata header is ambiguous: both pass unchanged, nothing merged",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "portkey",
+  "mode": "client",
+  "family": "anthropic",
+  "headers": [
+   [
+    "x-portkey-metadata",
+    "{\"a\":1}"
+   ],
+   [
+    "x-portkey-metadata",
+    "{\"b\":2}"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "x-portkey-metadata",
+    "{\"a\":1}"
+   ],
+   [
+    "x-portkey-metadata",
+    "{\"b\":2}"
+   ]
+  ],
+  "dropped": [],
+  "merged_metadata": false
+ }
+}

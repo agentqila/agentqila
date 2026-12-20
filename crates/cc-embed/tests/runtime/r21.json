@@ -1,0 +1,124 @@
+{
+ "id": "r21",
+ "name": "responses retrieve of a stored response with a secret",
+ "family": "openai_responses",
+ "route": "/v1/responses/resp_golden_r21",
+ "headers": [],
+ "request": null,
+ "provider_reply": {
+  "status": 200,
+  "body": {
+   "id": "resp_golden_r21",
+   "object": "response",
+   "created_at": 1767225600,
+   "model": "gpt-4o-mini-2024-07-18",
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "metadata": {},
+   "output": [
+    {
+     "type": "message",
+     "id": "msg_golden_r21",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The deploy key is AKIAIOSFODNN7EXAMPLE.",
+       "annotations": [],
+       "logprobs": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 12,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 8,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 20
+   }
+  }
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": "",
+  "client_reply": {
+   "status": 200,
+   "body": {
+    "id": "resp_golden_r21",
+    "object": "response",
+    "created_at": 1767225600,
+    "model": "gpt-4o-mini-2024-07-18",
+    "status": "completed",
+    "error": null,
+    "incomplete_details": null,
+    "metadata": {},
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_golden_r21",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "[BLOCKED by guardrail 'secrets/detected']",
+        "annotations": [],
+        "logprobs": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 12,
+     "input_tokens_details": {
+      "cached_tokens": 0
+     },
+     "output_tokens": 8,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 20
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "skipped"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "blocked"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ]
+  ],
+  "decision_summary": null,
+  "refused": null
+ }
+}

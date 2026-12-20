@@ -1,0 +1,21 @@
+{
+ "fn": "diff",
+ "input": "diff --git a/src/app.py b/src/app.py\nindex 1a2b3c4..5d6e7f8 100644\n--- a/src/app.py\n+++ b/src/app.py\n@@ -1,22 +1,22 @@\n a context line 0\n a context line 1\n a context line 2\n a context line 3\n a context line 4\n a context line 5\n a context line 6\n a context line 7\n a context line 8\n a context line 9\n-old = 1\n+new = 2\n b context line 0\n b context line 1\n b context line 2\n b context line 3\n b context line 4\n b context line 5\n b context line 6\n b context line 7\n b context line 8\n b context line 9\n b context line 10\ndiff --git a/package-lock.json b/package-lock.json\nindex 9999999..aaaaaaa 100644\n--- a/package-lock.json\n+++ b/package-lock.json\n@@ -1,3 +1,3 @@\n-  \"version\": \"1.0.0\"\n+  \"version\": \"1.0.1\"\n \"x\": 1\n \"y\": 2\n",
+ "keep": [
+  "-old = 1",
+  "+new = 2",
+  "diff --git a/package-lock.json",
+  "+++ b/package-lock.json",
+  "@@ -10,3 +10,3 @@",
+  " a context line 9",
+  " b context line 0",
+  "[cc: generated file, +1 -1 lines collapsed]",
+  "[cc: 19 unchanged lines folded in 1 hunks, 1 generated files collapsed; re-read the file for full context]"
+ ],
+ "absent": [
+  " a context line 3",
+  "\"version\": \"1.0.1\"",
+  " b context line 5"
+ ],
+ "header_only_absent": "index 1a2b3c4..5d6e7f8"
+}

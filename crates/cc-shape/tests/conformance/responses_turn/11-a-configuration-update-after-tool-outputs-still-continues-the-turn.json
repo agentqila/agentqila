@@ -1,0 +1,27 @@
+{
+ "name": "a configuration_update after tool outputs still continues the turn",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "q"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c",
+     "output": "o"
+    },
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "effort": "high"
+     }
+    }
+   ]
+  }
+ },
+ "out": false
+}

@@ -1,0 +1,1666 @@
+{
+  "comment": "Shared client-profile fixture. Section 'load' is run by crates/cc-policy/tests/clients_conformance.rs through Table::builtin().with_operator(text). 'text' is a string (used as is) or a JSON value (serialised). ok: accepted; codes: issue codes that must all appear when refused.",
+  "load": [
+    {
+      "name": "override of the embedded_sdk built-in",
+      "text": {"clients": {"embedded_sdk": {"level": "O1"}}},
+      "ok": true,
+      "added": [],
+      "overridden": ["embedded_sdk"],
+      "default_overridden": false
+    },
+    {
+      "name": "empty file keeps the built-ins",
+      "text": "",
+      "ok": true,
+      "added": [],
+      "overridden": [],
+      "default_overridden": false
+    },
+    {
+      "name": "empty object keeps the built-ins",
+      "text": {},
+      "ok": true,
+      "added": [],
+      "overridden": [],
+      "default_overridden": false
+    },
+    {
+      "name": "valid codex override",
+      "text": {
+        "clients": {
+          "codex": {
+            "level": "O1",
+            "upstream": "openai"
+          }
+        }
+      },
+      "ok": true,
+      "added": [],
+      "overridden": [
+        "codex"
+      ],
+      "default_overridden": false
+    },
+    {
+      "name": "override keeps the built-in match when omitted",
+      "text": {
+        "clients": {
+          "codex": {
+            "level": "O1"
+          }
+        }
+      },
+      "ok": true,
+      "added": [],
+      "overridden": [
+        "codex"
+      ],
+      "default_overridden": false,
+      "then_level": {
+        "client": "codex",
+        "level": "O1"
+      }
+    },
+    {
+      "name": "new client with a vault reference",
+      "text": {
+        "clients": {
+          "cursor": {
+            "match": {
+              "routes": [
+                "/v1/chat/completions"
+              ],
+              "user_agent": [
+                "cursor"
+              ]
+            },
+            "level": "O1",
+            "upstream": "openai",
+            "auth": "ref:vault/openai"
+          }
+        }
+      },
+      "ok": true,
+      "added": [
+        "cursor"
+      ],
+      "overridden": [],
+      "default_overridden": false
+    },
+    {
+      "name": "auth reference on a built-in",
+      "text": {
+        "clients": {
+          "codex": {
+            "auth": "ref:vault/openai"
+          }
+        }
+      },
+      "ok": true,
+      "added": [],
+      "overridden": [
+        "codex"
+      ],
+      "default_overridden": false
+    },
+    {
+      "name": "operator default client",
+      "text": {
+        "default_client": {
+          "level": "O1",
+          "upstream": "anthropic"
+        }
+      },
+      "ok": true,
+      "added": [],
+      "overridden": [],
+      "default_overridden": true
+    },
+    {
+      "name": "yaml text",
+      "text": "clients:\n  codex:\n    level: O1\n",
+      "ok": true,
+      "added": [],
+      "overridden": [
+        "codex"
+      ],
+      "default_overridden": false
+    },
+    {
+      "name": "partial tool block on a new client",
+      "text": {
+        "clients": {
+          "helper": {
+            "tools": {
+              "mode": "gate"
+            }
+          }
+        }
+      },
+      "ok": true,
+      "added": [
+        "helper"
+      ],
+      "overridden": [],
+      "default_overridden": false
+    },
+    {
+      "name": "tools mode off is not a mode",
+      "text": {
+        "clients": {
+          "codex": {
+            "tools": {
+              "mode": "off"
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_enum"
+      ]
+    },
+    {
+      "name": "additional_tools off is not a mode",
+      "text": {
+        "clients": {
+          "codex": {
+            "tools": {
+              "additional_tools": "off"
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_enum"
+      ]
+    },
+    {
+      "name": "tools allow keeps the built-in mode",
+      "text": {
+        "clients": {
+          "codex": {
+            "tools": {
+              "allow": [
+                "x"
+              ]
+            }
+          }
+        }
+      },
+      "ok": true,
+      "added": [],
+      "overridden": [
+        "codex"
+      ],
+      "default_overridden": false,
+      "then_check": {
+        "client": "codex",
+        "tools_mode": "Gate",
+        "additional_tools": "Gate"
+      }
+    },
+    {
+      "name": "match routes keeps the built-in user agents",
+      "text": {
+        "clients": {
+          "codex": {
+            "match": {
+              "routes": [
+                "/v1/responses",
+                "/v1/other"
+              ]
+            }
+          }
+        }
+      },
+      "ok": true,
+      "added": [],
+      "overridden": [
+        "codex"
+      ],
+      "default_overridden": false,
+      "then_check": {
+        "client": "codex",
+        "user_agent": [
+          "codex"
+        ]
+      }
+    },
+    {
+      "name": "agents reach keeps the built-in depth and peers",
+      "text": {
+        "clients": {
+          "codex": {
+            "agents": {
+              "peers": {
+                "allow": [
+                  "acme"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ok": true,
+      "added": [],
+      "overridden": [
+        "codex"
+      ],
+      "default_overridden": false
+    },
+    {
+      "name": "user agent claude beside claude-cli is allowed",
+      "text": {
+        "clients": {
+          "mine": {
+            "match": {
+              "routes": [
+                "/v1/messages"
+              ],
+              "user_agent": [
+                "claude"
+              ]
+            }
+          }
+        }
+      },
+      "ok": true,
+      "added": [
+        "mine"
+      ],
+      "overridden": [],
+      "default_overridden": false
+    },
+    {
+      "name": "route /messages beside /v1/messages is allowed",
+      "text": {
+        "clients": {
+          "mine": {
+            "match": {
+              "routes": [
+                "/messages"
+              ],
+              "user_agent": [
+                "claude-cli"
+              ]
+            }
+          }
+        }
+      },
+      "ok": true,
+      "added": [
+        "mine"
+      ],
+      "overridden": [],
+      "default_overridden": false
+    },
+    {
+      "name": "secret shaped tool allow entry",
+      "text": {
+        "clients": {
+          "codex": {
+            "tools": {
+              "allow": [
+                "sk-abcdefghijklmnop"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "secret_in_profile"
+      ]
+    },
+    {
+      "name": "secret shaped mcp server entry",
+      "text": {
+        "clients": {
+          "codex": {
+            "mcp": {
+              "mode": "allow_listed",
+              "servers": [
+                "ghp_abcdefghijklmnop"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "secret_in_profile"
+      ]
+    },
+    {
+      "name": "unknown profile field",
+      "text": {
+        "clients": {
+          "codex": {
+            "colour": "red"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "unknown_field"
+      ]
+    },
+    {
+      "name": "unknown top-level key",
+      "text": {
+        "clients": {},
+        "extras": 1
+      },
+      "ok": false,
+      "codes": [
+        "unknown_field"
+      ]
+    },
+    {
+      "name": "unknown nested key",
+      "text": {
+        "clients": {
+          "codex": {
+            "agents": {
+              "reach": "none",
+              "teleport": true
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "unknown_field"
+      ]
+    },
+    {
+      "name": "level O9",
+      "text": {
+        "clients": {
+          "codex": {
+            "level": "O9"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_level"
+      ]
+    },
+    {
+      "name": "level lowercase is not a level",
+      "text": {
+        "clients": {
+          "codex": {
+            "level": "o1"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_level"
+      ]
+    },
+    {
+      "name": "scan key",
+      "text": {
+        "clients": {
+          "codex": {
+            "scan": false
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "control_disable_attempt"
+      ]
+    },
+    {
+      "name": "tool_gate key",
+      "text": {
+        "clients": {
+          "codex": {
+            "tool_gate": "off"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "control_disable_attempt"
+      ]
+    },
+    {
+      "name": "compression_off key",
+      "text": {
+        "clients": {
+          "codex": {
+            "compression_off": true
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "control_disable_attempt"
+      ]
+    },
+    {
+      "name": "control nested in tools",
+      "text": {
+        "clients": {
+          "codex": {
+            "tools": {
+              "mode": "gate",
+              "tool_gate": false
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "control_disable_attempt"
+      ]
+    },
+    {
+      "name": "control in the default client",
+      "text": {
+        "default_client": {
+          "scan": false
+        }
+      },
+      "ok": false,
+      "codes": [
+        "control_disable_attempt"
+      ]
+    },
+    {
+      "name": "agents reach everyone",
+      "text": {
+        "clients": {
+          "codex": {
+            "agents": {
+              "reach": "everyone"
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_reach"
+      ]
+    },
+    {
+      "name": "peers reach everyone",
+      "text": {
+        "clients": {
+          "codex": {
+            "agents": {
+              "peers": {
+                "reach": "everyone"
+              }
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_reach"
+      ]
+    },
+    {
+      "name": "max_depth 9",
+      "text": {
+        "clients": {
+          "codex": {
+            "agents": {
+              "max_depth": 9
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "depth_over_cap"
+      ]
+    },
+    {
+      "name": "max_depth 4",
+      "text": {
+        "clients": {
+          "codex": {
+            "agents": {
+              "max_depth": 4
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "depth_over_cap"
+      ]
+    },
+    {
+      "name": "max_depth 3 is the cap and allowed",
+      "text": {
+        "clients": {
+          "codex": {
+            "agents": {
+              "reach": "listed",
+              "may_call": [
+                "reviewer"
+              ],
+              "max_depth": 3
+            }
+          }
+        }
+      },
+      "ok": true,
+      "added": [],
+      "overridden": [
+        "codex"
+      ],
+      "default_overridden": false
+    },
+    {
+      "name": "max_depth over cap in the default client",
+      "text": {
+        "default_client": {
+          "agents": {
+            "max_depth": 9
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "depth_over_cap"
+      ]
+    },
+    {
+      "name": "api_key field",
+      "text": {
+        "clients": {
+          "codex": {
+            "api_key": "sk-abcdefghijklmnop"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "secret_in_profile"
+      ]
+    },
+    {
+      "name": "token field nested",
+      "text": {
+        "clients": {
+          "codex": {
+            "mcp": {
+              "mode": "deny",
+              "access_token": "x"
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "secret_in_profile"
+      ]
+    },
+    {
+      "name": "secret value in auth",
+      "text": {
+        "clients": {
+          "codex": {
+            "auth": "sk-live-abcdefghijklmnopqrstuvwx"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "secret_in_profile"
+      ]
+    },
+    {
+      "name": "auth value not a mode or reference",
+      "text": {
+        "clients": {
+          "codex": {
+            "auth": "hunter2"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_auth"
+      ]
+    },
+    {
+      "name": "bad scoring",
+      "text": {
+        "clients": {
+          "codex": {
+            "prompt_scoring": "sometimes"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_scoring"
+      ]
+    },
+    {
+      "name": "bad tool mode",
+      "text": {
+        "clients": {
+          "codex": {
+            "tools": {
+              "mode": "allow_all"
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_enum"
+      ]
+    },
+    {
+      "name": "bad mcp mode",
+      "text": {
+        "clients": {
+          "codex": {
+            "mcp": {
+              "mode": "allow_all"
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_mcp_mode"
+      ]
+    },
+    {
+      "name": "wrong type",
+      "text": {
+        "clients": {
+          "codex": {
+            "content_storage": "yes"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_type"
+      ]
+    },
+    {
+      "name": "route must be a path",
+      "text": {
+        "clients": {
+          "cursor": {
+            "match": {
+              "routes": [
+                "v1/x"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_match"
+      ]
+    },
+    {
+      "name": "same route and user agent",
+      "text": {
+        "clients": {
+          "a": {
+            "match": {
+              "routes": [
+                "/v1/x"
+              ],
+              "user_agent": [
+                "tool"
+              ]
+            }
+          },
+          "b": {
+            "match": {
+              "routes": [
+                "/v1/x"
+              ],
+              "user_agent": [
+                "tool"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "match_conflict"
+      ]
+    },
+    {
+      "name": "conflict with a built-in",
+      "text": {
+        "clients": {
+          "mine": {
+            "match": {
+              "routes": [
+                "/v1/messages"
+              ],
+              "user_agent": [
+                "claude-cli"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "match_conflict"
+      ]
+    },
+    {
+      "name": "any-agent profile overlapping a built-in route",
+      "text": {
+        "clients": {
+          "mine": {
+            "match": {
+              "routes": [
+                "/v1/responses"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "match_conflict"
+      ]
+    },
+    {
+      "name": "same route different user agents is fine",
+      "text": {
+        "clients": {
+          "mine": {
+            "match": {
+              "routes": [
+                "/v1/messages"
+              ],
+              "user_agent": [
+                "other-tool"
+              ]
+            }
+          }
+        }
+      },
+      "ok": true,
+      "added": [
+        "mine"
+      ],
+      "overridden": [],
+      "default_overridden": false
+    },
+    {
+      "name": "one invalid entry refuses the whole file",
+      "text": {
+        "clients": {
+          "good": {
+            "level": "O1"
+          },
+          "bad": {
+            "level": "O9"
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_level"
+      ]
+    },
+    {
+      "name": "bad schema",
+      "text": {
+        "schema": "cc.clients/9",
+        "clients": {}
+      },
+      "ok": false,
+      "codes": [
+        "bad_schema"
+      ]
+    },
+    {
+      "name": "unparseable",
+      "text": "a: [",
+      "ok": false,
+      "codes": [
+        "unparseable"
+      ]
+    },
+    {
+      "name": "array at the top",
+      "text": [
+        1
+      ],
+      "ok": false,
+      "codes": [
+        "bad_shape"
+      ]
+    },
+    {
+      "name": "clients is not an object",
+      "text": {
+        "clients": []
+      },
+      "ok": false,
+      "codes": [
+        "bad_shape"
+      ]
+    },
+    {
+      "name": "malformed id",
+      "text": {
+        "clients": {
+          "Bad Id": {}
+        }
+      },
+      "ok": false,
+      "codes": [
+        "invalid_id"
+      ]
+    },
+    {
+      "name": "reserved id default",
+      "text": {
+        "clients": {
+          "default": {}
+        }
+      },
+      "ok": false,
+      "codes": [
+        "reserved_id"
+      ]
+    },
+    {
+      "name": "default client takes no match",
+      "text": {
+        "default_client": {
+          "match": {
+            "routes": [
+              "/v1/x"
+            ]
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "unknown_field"
+      ]
+    },
+    {
+      "name": "route without a leading slash",
+      "text": {
+        "clients": {
+          "cursor": {
+            "match": {
+              "routes": [
+                "v1/messages"
+              ],
+              "user_agent": [
+                "cursor"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_match"
+      ]
+    },
+    {
+      "name": "empty route",
+      "text": {
+        "clients": {
+          "cursor": {
+            "match": {
+              "routes": [
+                ""
+              ],
+              "user_agent": [
+                "cursor"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_match"
+      ]
+    },
+    {
+      "name": "empty user agent token",
+      "text": {
+        "clients": {
+          "cursor": {
+            "match": {
+              "routes": [
+                "/v1/x"
+              ],
+              "user_agent": [
+                ""
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_match"
+      ]
+    },
+    {
+      "name": "blank user agent token",
+      "text": {
+        "clients": {
+          "cursor": {
+            "match": {
+              "routes": [
+                "/v1/x"
+              ],
+              "user_agent": [
+                "  "
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_match"
+      ]
+    },
+    {
+      "name": "uppercase user agent token",
+      "text": {
+        "clients": {
+          "cursor": {
+            "match": {
+              "routes": [
+                "/v1/x"
+              ],
+              "user_agent": [
+                "Cursor"
+              ]
+            }
+          }
+        }
+      },
+      "ok": false,
+      "codes": [
+        "bad_match"
+      ]
+    }
+  ],
+  "resolve_comment": "Section 'resolve': route, ua, optional explicit (client id) and optional table (operator file JSON merged over the built-ins). Expected: client ('unknown' for the default) and matched_by (Explicit|Route|UserAgent|Default).",
+  "resolve": [
+    {
+      "name": "explicit embedded_sdk",
+      "route": "/v1/messages",
+      "ua": "context-compiler-python/0.2",
+      "explicit": "embedded_sdk",
+      "client": "embedded_sdk",
+      "matched_by": "Explicit",
+      "profile_level": "O1"
+    },
+    {
+      "name": "embedded_sdk has no route match: an sdk user agent on messages is the default",
+      "route": "/v1/messages",
+      "ua": "embedded_sdk",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "embedded_sdk has no route match: on responses too",
+      "route": "/v1/responses",
+      "ua": "embedded_sdk",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "claude-cli on messages",
+      "route": "/v1/messages",
+      "ua": "claude-cli/2.1",
+      "client": "claude_code",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "real claude code agent string",
+      "route": "/v1/messages",
+      "ua": "claude-cli/2.1.0 (external, cli)",
+      "client": "claude_code",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "user agent is case-insensitive",
+      "route": "/v1/messages",
+      "ua": "Claude-CLI/2.1",
+      "client": "claude_code",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "spoofed claude-cli on responses",
+      "route": "/v1/responses",
+      "ua": "claude-cli/2.1",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "codex on responses",
+      "route": "/v1/responses",
+      "ua": "codex_cli_rs/0.1",
+      "client": "codex",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "real codex agent string",
+      "route": "/v1/responses",
+      "ua": "codex_cli_rs/0.46.0",
+      "client": "codex",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "explicit codex",
+      "route": "/v1/responses",
+      "ua": "",
+      "explicit": "codex",
+      "client": "codex",
+      "matched_by": "Explicit"
+    },
+    {
+      "name": "explicit wins over route and user agent",
+      "route": "/v1/messages",
+      "ua": "claude-cli/2.1",
+      "explicit": "codex",
+      "client": "codex",
+      "matched_by": "Explicit"
+    },
+    {
+      "name": "explicit unknown id",
+      "route": "/v1/other",
+      "ua": "curl/8",
+      "explicit": "nonexistent",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "explicit default is not a profile",
+      "route": "/v1/x",
+      "ua": "",
+      "explicit": "default",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "unknown route and agent",
+      "route": "/v1/other",
+      "ua": "curl/8",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "known route unknown agent gets the default",
+      "route": "/v1/messages",
+      "ua": "curl/8",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "empty user agent on known route",
+      "route": "/v1/responses",
+      "ua": "",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "route entry matches as a suffix",
+      "route": "/v1/messages",
+      "ua": "mytool/1",
+      "table": {
+        "clients": {
+          "mine": {
+            "match": {
+              "routes": [
+                "/messages"
+              ],
+              "user_agent": [
+                "mytool"
+              ]
+            }
+          }
+        }
+      },
+      "client": "mine",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "suffix needs a path boundary",
+      "route": "/v1/xmessages",
+      "ua": "mytool/1",
+      "table": {
+        "clients": {
+          "mine": {
+            "match": {
+              "routes": [
+                "/messages"
+              ],
+              "user_agent": [
+                "mytool"
+              ]
+            }
+          }
+        }
+      },
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "route compare is case-sensitive",
+      "route": "/V1/Messages",
+      "ua": "claude-cli/2.1",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "route with one profile and no agent constraint",
+      "route": "/v1/chat/completions",
+      "ua": "whatever",
+      "table": {
+        "clients": {
+          "cursor": {
+            "match": {
+              "routes": [
+                "/v1/chat/completions"
+              ]
+            }
+          }
+        }
+      },
+      "client": "cursor",
+      "matched_by": "Route"
+    },
+    {
+      "name": "two profiles without agent constraint on the same suffix are ambiguous",
+      "route": "/v1/chat/completions",
+      "ua": "whatever",
+      "table": {
+        "clients": {
+          "a1": {
+            "match": {
+              "routes": [
+                "/v1/chat/completions"
+              ]
+            }
+          },
+          "b1": {
+            "match": {
+              "routes": [
+                "/chat/completions"
+              ]
+            }
+          }
+        }
+      },
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "agent match beats a no-constraint profile on the route",
+      "route": "/v1/chat/completions",
+      "ua": "cursor/1",
+      "table": {
+        "clients": {
+          "any1": {
+            "match": {
+              "routes": [
+                "/v1/chat/completions"
+              ]
+            }
+          },
+          "cursor": {
+            "match": {
+              "routes": [
+                "/chat/completions"
+              ],
+              "user_agent": [
+                "cursor"
+              ]
+            }
+          }
+        }
+      },
+      "client": "cursor",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "longest user agent token wins",
+      "route": "/v1/messages",
+      "ua": "claude-cli/2.1",
+      "table": {
+        "clients": {
+          "broad": {
+            "match": {
+              "routes": [
+                "/v1/messages"
+              ],
+              "user_agent": [
+                "claude"
+              ]
+            }
+          }
+        }
+      },
+      "client": "claude_code",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "shorter token still matches its own agent",
+      "route": "/v1/messages",
+      "ua": "claude-desktop/1",
+      "table": {
+        "clients": {
+          "broad": {
+            "match": {
+              "routes": [
+                "/v1/messages"
+              ],
+              "user_agent": [
+                "claude"
+              ]
+            }
+          }
+        }
+      },
+      "client": "broad",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "equal length tokens break by id ascending",
+      "route": "/v1/x",
+      "ua": "tool-a tool-b",
+      "table": {
+        "clients": {
+          "zeta": {
+            "match": {
+              "routes": [
+                "/v1/x"
+              ],
+              "user_agent": [
+                "tool-a"
+              ]
+            }
+          },
+          "alpha": {
+            "match": {
+              "routes": [
+                "/v1/x"
+              ],
+              "user_agent": [
+                "tool-b"
+              ]
+            }
+          }
+        }
+      },
+      "client": "alpha",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "31 character agent token resolves",
+      "route": "/v1/x",
+      "ua": "abcdefghijklmnopqrstuvwxyz01234/1",
+      "table": {
+        "clients": {
+          "long": {
+            "match": {
+              "routes": [
+                "/v1/x"
+              ],
+              "user_agent": [
+                "abcdefghijklmnopqrstuvwxyz01234"
+              ]
+            }
+          }
+        }
+      },
+      "client": "long",
+      "matched_by": "UserAgent"
+    },
+    {
+      "name": "operator default is returned for an unknown client",
+      "route": "/v1/other",
+      "ua": "curl",
+      "table": {
+        "default_client": {
+          "level": "O1",
+          "upstream": "anthropic"
+        }
+      },
+      "client": "unknown",
+      "matched_by": "Default",
+      "profile_level": "O1"
+    },
+    {
+      "name": "explicit unknown beats a matching claude agent",
+      "route": "/v1/messages",
+      "ua": "claude-cli/2.1",
+      "explicit": "nonexistent",
+      "client": "unknown",
+      "matched_by": "Default"
+    },
+    {
+      "name": "explicit unknown beats a matching codex agent",
+      "route": "/v1/responses",
+      "ua": "codex_cli_rs/0.46.0",
+      "explicit": "nonexistent",
+      "client": "unknown",
+      "matched_by": "Default"
+    }
+  ],
+  "narrow_comment": "Section 'narrow': profile is a built-in id, 'default', or an id the case's optional table defines; ceiling has the five Ceiling fields (max_reach none|listed|all). expect lists fields of the narrowed profile.",
+  "narrow": [
+    {
+      "name": "content storage off",
+      "table": {
+        "clients": {
+          "wide": {
+            "content_storage": true
+          }
+        }
+      },
+      "profile": "wide",
+      "ceiling": {
+        "allow_content_storage": false,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "content_storage": false
+      }
+    },
+    {
+      "name": "content storage allowed stays on",
+      "table": {
+        "clients": {
+          "wide": {
+            "content_storage": true
+          }
+        }
+      },
+      "profile": "wide",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "content_storage": true
+      }
+    },
+    {
+      "name": "content storage is never turned on",
+      "profile": "default",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "content_storage": false
+      }
+    },
+    {
+      "name": "scoring off",
+      "profile": "claude_code",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": false,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "prompt_scoring": "Off"
+      }
+    },
+    {
+      "name": "scoring workspace stays",
+      "profile": "claude_code",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "prompt_scoring": "Workspace"
+      }
+    },
+    {
+      "name": "mcp denied",
+      "table": {
+        "clients": {
+          "wide": {
+            "mcp": {
+              "mode": "allow_listed",
+              "servers": [
+                "fs"
+              ]
+            }
+          }
+        }
+      },
+      "profile": "wide",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": false,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "mcp_mode": "Deny",
+        "mcp_servers": []
+      }
+    },
+    {
+      "name": "mcp allowed stays",
+      "table": {
+        "clients": {
+          "wide": {
+            "mcp": {
+              "mode": "allow_listed",
+              "servers": [
+                "fs"
+              ]
+            }
+          }
+        }
+      },
+      "profile": "wide",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "mcp_mode": "AllowListed",
+        "mcp_servers": [
+          "fs"
+        ]
+      }
+    },
+    {
+      "name": "reach all capped to none",
+      "table": {
+        "clients": {
+          "wide": {
+            "agents": {
+              "reach": "all",
+              "peers": {
+                "reach": "all"
+              },
+              "max_depth": 3
+            }
+          }
+        }
+      },
+      "profile": "wide",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "none",
+        "max_depth": 3
+      },
+      "expect": {
+        "agents_reach": "None",
+        "peers_reach": "None"
+      }
+    },
+    {
+      "name": "reach all capped to listed",
+      "table": {
+        "clients": {
+          "wide": {
+            "agents": {
+              "reach": "all",
+              "peers": {
+                "reach": "listed",
+                "allow": [
+                  "acme"
+                ]
+              },
+              "max_depth": 3
+            }
+          }
+        }
+      },
+      "profile": "wide",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "listed",
+        "max_depth": 3
+      },
+      "expect": {
+        "agents_reach": "Listed",
+        "peers_reach": "Listed"
+      }
+    },
+    {
+      "name": "reach none is never raised",
+      "profile": "codex",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "agents_reach": "None",
+        "peers_reach": "None"
+      }
+    },
+    {
+      "name": "depth capped to 2",
+      "table": {
+        "clients": {
+          "wide": {
+            "agents": {
+              "reach": "listed",
+              "may_call": [
+                "x"
+              ],
+              "max_depth": 3
+            }
+          }
+        }
+      },
+      "profile": "wide",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 2
+      },
+      "expect": {
+        "max_depth": 2
+      }
+    },
+    {
+      "name": "depth below the ceiling is kept",
+      "table": {
+        "clients": {
+          "wide": {
+            "agents": {
+              "reach": "listed",
+              "may_call": [
+                "x"
+              ],
+              "max_depth": 1
+            }
+          }
+        }
+      },
+      "profile": "wide",
+      "ceiling": {
+        "allow_content_storage": true,
+        "allow_prompt_scoring": true,
+        "allow_mcp": true,
+        "max_reach": "all",
+        "max_depth": 3
+      },
+      "expect": {
+        "max_depth": 1
+      }
+    },
+    {
+      "name": "the default narrows too and stays safe",
+      "profile": "default",
+      "ceiling": {
+        "allow_content_storage": false,
+        "allow_prompt_scoring": false,
+        "allow_mcp": false,
+        "max_reach": "none",
+        "max_depth": 0
+      },
+      "expect": {
+        "content_storage": false,
+        "prompt_scoring": "Off",
+        "mcp_mode": "Deny",
+        "agents_reach": "None",
+        "max_depth": 0
+      }
+    }
+  ]
+}

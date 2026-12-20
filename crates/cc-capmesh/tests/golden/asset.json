@@ -1,0 +1,242 @@
+{
+  "cases": [
+    {
+      "name": "skill_active",
+      "reply": {
+        "asset": {
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "governance_status": "approved",
+          "grant_id": "skill:scanner",
+          "kind": "skill",
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "verdict": {
+            "effect": "allow",
+            "reason": null
+          },
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "asset",
+        "status": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "skill",
+          "name": "acme/security/scanner",
+          "protocol": "skill",
+          "state": "active",
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "mcp_suspended",
+      "reply": {
+        "asset": {
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "governance_status": "quarantined",
+          "grant_id": "mcp_server:scanner",
+          "kind": "mcp_server",
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "verdict": {
+            "effect": "hard_deny",
+            "reason": "capability_suspended"
+          },
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "asset",
+        "status": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "tool",
+          "name": "acme/security/scanner",
+          "protocol": "mcp",
+          "state": "suspended",
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "rest_tool_degraded",
+      "reply": {
+        "asset": {
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "governance_status": "approved",
+          "grant_id": "tool:scanner",
+          "kind": "tool",
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "verdict": {
+            "effect": "soft_deny",
+            "reason": "capability_degraded"
+          },
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "asset",
+        "status": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "tool",
+          "name": "acme/security/scanner",
+          "protocol": "rest",
+          "state": "degraded",
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "tool_pending",
+      "reply": {
+        "asset": {
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "governance_status": "pending",
+          "grant_id": "tool:scanner",
+          "kind": "tool",
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "verdict": {
+            "effect": "soft_deny",
+            "reason": "capability_not_approved"
+          },
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "asset",
+        "status": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "tool",
+          "name": "acme/security/scanner",
+          "protocol": "rest",
+          "state": "pending_approval",
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "agent_not_in_use_list",
+      "reply": {
+        "asset": {
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "governance_status": "approved",
+          "grant_id": null,
+          "kind": null,
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "unmapped_reason": "kind_not_in_use_list",
+          "verdict": {
+            "effect": "allow",
+            "reason": null
+          },
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "asset",
+        "status": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "agent",
+          "name": "acme/security/scanner",
+          "protocol": "a2a",
+          "state": "active",
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "withdrawn",
+      "reply": {
+        "asset": {
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "governance_status": "quarantined",
+          "grant_id": "skill:scanner",
+          "kind": "skill",
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "verdict": {
+            "effect": "hard_deny",
+            "reason": "capability_withdrawn"
+          },
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "asset",
+        "status": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "skill",
+          "name": "acme/security/scanner",
+          "protocol": "skill",
+          "state": "withdrawn",
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "name_not_mappable",
+      "reply": {
+        "error": "name_not_mappable",
+        "ok": false
+      },
+      "request": {
+        "contract": 1,
+        "op": "asset",
+        "status": {
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "generation": 41,
+          "kind": "skill",
+          "name": "acme/sec ops/scanner",
+          "protocol": "skill",
+          "state": "active",
+          "version": "1.0.0"
+        }
+      }
+    }
+  ],
+  "description": "request/reply pairs for capmesh_cc_adapter::handle (contract 1)"
+}

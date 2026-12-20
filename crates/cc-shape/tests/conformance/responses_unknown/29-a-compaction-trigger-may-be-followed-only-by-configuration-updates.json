@@ -1,0 +1,27 @@
+{
+ "name": "a compaction trigger may be followed only by configuration updates",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "h"
+    },
+    {
+     "type": "compaction_trigger"
+    },
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "effort": "high"
+     }
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": true
+ }
+}

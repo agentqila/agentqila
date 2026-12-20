@@ -1,0 +1,81 @@
+{
+ "name": "standard attributes we do not store are accepted and ignored (path form, Entra's verbatim multi-attribute PATCH)",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "User",
+  "current": {
+   "userName": "a@x",
+   "externalId": "oid-a",
+   "displayName": "Alice",
+   "email": "a@x",
+   "active": true
+  },
+  "operations": [
+   {
+    "op": "Replace",
+    "path": "emails[type eq \"work\"].value",
+    "value": "updatedEmail@microsoft.com"
+   },
+   {
+    "op": "Replace",
+    "path": "name.familyName",
+    "value": "updatedFamilyName"
+   },
+   {
+    "op": "Add",
+    "path": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:manager",
+    "value": "m1"
+   },
+   {
+    "op": "Replace",
+    "path": "phoneNumbers[type eq \"work\"].value",
+    "value": "555"
+   },
+   {
+    "op": "Replace",
+    "path": "displayName",
+    "value": "Alice B"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "next": {
+   "userName": "a@x",
+   "externalId": "oid-a",
+   "displayName": "Alice B",
+   "email": "updatedEmail@microsoft.com",
+   "active": true
+  },
+  "added_members": [],
+  "removed_members": []
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "a@x",
+     "externalId": "oid-a",
+     "displayName": "Alice",
+     "email": "a@x",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "path": "foo",
+      "value": "x"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "unsupported_path"
+   }
+  }
+ ]
+}

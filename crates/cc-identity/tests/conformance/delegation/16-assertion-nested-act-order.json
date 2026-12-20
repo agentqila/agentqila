@@ -1,0 +1,79 @@
+{
+ "name": "a chain of four nests the actors with the immediate caller outermost: sub origin, act {sub c, act {sub b, act {sub a}}}",
+ "op": "assertion",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+  "iss": "https://cc.example.com/a2a",
+  "agent": "a2a_00000000000000b2",
+  "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+  "chain": [
+   "usr_alice",
+   "asset_agent_a",
+   "asset_agent_b",
+   "asset_agent_c"
+  ],
+  "subject": "pairwise",
+  "iat": 1700000000,
+  "ttl_s": 60,
+  "jti": "jti-0001"
+ },
+ "out": {
+  "ok": true,
+  "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsiYWN0Ijp7ImFjdCI6eyJzdWIiOiJjY3BfNTNlcmtpZ3BjY3BoZ2Y1ZmFlcjdrb3ozeHoifSwic3ViIjoiY2NwX2JiZW1zYXhob3pzdmZxbGxieGNnNGk2bG95In0sInN1YiI6ImNjcF9jNGVkN3FidmgzYzV4bmVvMmlqMnhzbzc0MiJ9LCJhdWQiOiJhMmFfMDAwMDAwMDAwMDAwMDBiMiIsImV4cCI6MTcwMDAwMDA2MCwiaWF0IjoxNzAwMDAwMDAwLCJpc3MiOiJodHRwczovL2NjLmV4YW1wbGUuY29tL2EyYSIsImp0aSI6Imp0aS0wMDAxIiwic3ViIjoiY2NwX3didXBub2txanhxNG5qbXJpMmdmN3RxcjJjIiwidGFzayI6ImEyYXRfQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiJ9.J7op5kMzv3DuTyMA7MreU4fT4taHgq7ZF0vR1d3gQreiHRNrXPzz57mWLvoUVuVwUd7N8JXWc4jZqYiYWBujCQ",
+  "jti": "jti-0001",
+  "exp": 1700000060,
+  "kid": "rk_56475aa75463474c"
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "asset_agent_c",
+     "asset_agent_b",
+     "asset_agent_a",
+     "usr_alice"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": true,
+    "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsiYWN0Ijp7ImFjdCI6eyJzdWIiOiJjY3BfYmJlbXNheGhvenN2ZnFsbGJ4Y2c0aTZsb3kifSwic3ViIjoiY2NwXzUzZXJraWdwY2NwaGdmNWZhZXI3a296M3h6In0sInN1YiI6ImNjcF93YnVwbm9rcWp4cTRuam1yaTJnZjd0cXIyYyJ9LCJhdWQiOiJhMmFfMDAwMDAwMDAwMDAwMDBiMiIsImV4cCI6MTcwMDAwMDA2MCwiaWF0IjoxNzAwMDAwMDAwLCJpc3MiOiJodHRwczovL2NjLmV4YW1wbGUuY29tL2EyYSIsImp0aSI6Imp0aS0wMDAxIiwic3ViIjoiY2NwX2M0ZWQ3cWJ2aDNjNXhuZW8yaWoyeHNvNzQyIiwidGFzayI6ImEyYXRfQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiJ9.5qfj973xZsiNinVBFxY1ChP8LLY0lrlYaTbhU6zegYbRR0gvDxPSjkxoLo8D5tVtv60z9ZhY7fCEL40Xrs_vCQ",
+    "jti": "jti-0001",
+    "exp": 1700000060,
+    "kid": "rk_56475aa75463474c"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": true,
+    "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhdWQiOiJhMmFfMDAwMDAwMDAwMDAwMDBiMiIsImV4cCI6MTcwMDAwMDA2MCwiaWF0IjoxNzAwMDAwMDAwLCJpc3MiOiJodHRwczovL2NjLmV4YW1wbGUuY29tL2EyYSIsImp0aSI6Imp0aS0wMDAxIiwic3ViIjoiY2NwX3didXBub2txanhxNG5qbXJpMmdmN3RxcjJjIiwidGFzayI6ImEyYXRfQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiJ9.H11GhXJ9zirWfWj417SbPhlfvReKORFozryN1yjbPDvqAyffPpBcM5YqWtiqfOK0Y77jqvL9kQCPB86xTz3LAg",
+    "jti": "jti-0001",
+    "exp": 1700000060,
+    "kid": "rk_56475aa75463474c"
+   }
+  }
+ ]
+}

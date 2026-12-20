@@ -1,0 +1,11 @@
+{
+ "name": "a reply with no candidates has no slots",
+ "op": "reply_slots",
+ "in": {
+  "family": "gemini",
+  "reply": {
+   "usageMetadata": {}
+  }
+ },
+ "out": []
+}

@@ -1,0 +1,129 @@
+{
+ "name": "a ticket is stored as the SHA-256 hex of its text",
+ "op": "ticket_hash",
+ "in": {
+  "ticket": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM"
+ },
+ "out": {
+  "ok": true,
+  "hash": "81cbe17edd3674f2e8b7004038baec496b8eeae93683751ae47d097905ffab49"
+ },
+ "also": [
+  {
+   "in": {
+    "ticket": "cca2a_CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk"
+   },
+   "out": {
+    "ok": true,
+    "hash": "3ab33e911ec7592cb4b5af24f56bd95ff4e7d540ce649c4b9b837ea6129c967c"
+   }
+  },
+  {
+   "in": {
+    "ticket": ""
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "cca2a_"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgo"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoMA"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "ccb2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "CCA2A_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgo="
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "cca2a_ZGVm+2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoB"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "cca2a_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_ticket"
+   }
+  },
+  {
+   "in": {
+    "ticket": "cca2a_ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+    "x": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {},
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

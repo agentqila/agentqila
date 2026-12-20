@@ -1,0 +1,83 @@
+{
+ "name": "a revoked token is refused, before every other check",
+ "request": {
+  "v": 2,
+  "op": "token_check",
+  "token": "ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ",
+  "facts": {
+   "hash": "8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1",
+   "workspace": "ws_fin",
+   "expires_at": 1800000000,
+   "revoked": true,
+   "principal_status": "active",
+   "workspace_status": "active",
+   "memberships": [
+    {
+     "workspace": "ws_fin",
+     "ws_role": "user",
+     "via": null
+    }
+   ]
+  },
+  "now": 1790000000
+ },
+ "expect": {
+  "ok": true,
+  "allowed": false,
+  "reason": "token_revoked",
+  "token_id": "0123456789abcdef"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "token_check",
+    "token": "ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ",
+    "facts": {
+     "hash": "8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1",
+     "workspace": "ws_fin",
+     "expires_at": 1800000000,
+     "revoked": true,
+     "principal_status": "disabled",
+     "workspace_status": "archived",
+     "memberships": []
+    },
+    "now": 1900000000
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "token_revoked"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "token_check",
+    "token": "ccwt_0123456789abcdef_Zm9yLXRlc3RzLW9ubHktbm90LWEtcmVhbC1zZWNyZXQ",
+    "facts": {
+     "hash": "8b2225436d3065d7e93a6e4c776187de3e9d18fd6a6fbce01bf46f9dcdb026a1",
+     "workspace": "ws_fin",
+     "expires_at": 1800000000,
+     "revoked": false,
+     "principal_status": "active",
+     "workspace_status": "active",
+     "memberships": [
+      {
+       "workspace": "ws_fin",
+       "ws_role": "user",
+       "via": null
+      }
+     ]
+    },
+    "now": 1790000000
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allowed",
+    "token_id": "0123456789abcdef"
+   }
+  }
+ ]
+}

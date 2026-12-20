@@ -1,0 +1,15 @@
+{
+ "name": "an error body and wrong types have no slots",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "error": {
+    "message": "bad",
+    "type": "x"
+   },
+   "output": "nope"
+  }
+ },
+ "out": []
+}

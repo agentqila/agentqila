@@ -1,0 +1,16 @@
+[package]
+name = "cc-integrations"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Connector framework for AgentQila: typed contract, config schema, secret references, egress check, retry, dead letter, health. Decisions only: hosts do the network I/O."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cc-catalog = { path = "../cc-catalog" }
+cc-rules = { path = "../cc-rules" }
+cc-telemetry = { path = "../cc-telemetry" }
+cc-trust = { path = "../cc-trust" }
+sha2 = "0.10"

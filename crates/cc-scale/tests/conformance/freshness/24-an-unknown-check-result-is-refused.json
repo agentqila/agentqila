@@ -1,0 +1,14 @@
+{
+ "name": "an unknown check result is refused",
+ "op": "freshness",
+ "in": {
+  "built": true,
+  "listener_healthy": true,
+  "invalidated": false,
+  "confirm_age_s": 0.0,
+  "check": "maybe"
+ },
+ "out": {
+  "error": "bad_input"
+ }
+}

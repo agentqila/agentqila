@@ -1,0 +1,43 @@
+{
+ "name": "metadata values are scan only; keys and non-strings are not read",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "metadata": {
+    "ticket": "ABC-1",
+    "owner": "ada",
+    "count": 3,
+    "empty": ""
+   }
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "metadata",
+    "owner"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "ada"
+  },
+  {
+   "path": [
+    "metadata",
+    "ticket"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "ABC-1"
+  }
+ ]
+}

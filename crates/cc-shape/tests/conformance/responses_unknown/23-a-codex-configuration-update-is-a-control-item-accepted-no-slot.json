@@ -1,0 +1,29 @@
+{
+ "name": "a codex configuration_update is a control item: accepted, no slot",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "effort": "high"
+     }
+    },
+    {
+     "type": "configuration_update",
+     "reasoning": {
+      "effort": "low",
+      "summary": "auto"
+     }
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "slots": [],
+  "unknown_fields": []
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "name": "function_call arguments that do not parse are one opaque slot",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "function_call",
+     "call_id": "c1",
+     "name": "f",
+     "arguments": "{\"cmd\": \"ls -la"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "arguments"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "{\"cmd\": \"ls -la"
+  }
+ ]
+}

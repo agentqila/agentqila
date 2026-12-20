@@ -1,0 +1,118 @@
+{
+ "name": "a malformed event fails closed: later tool starts are replaced (gate_error), text passes",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "events": [
+  {
+   "payload": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \"{\"",
+   "expect": {
+    "action": "drop",
+    "withheld": [
+     {
+      "key": "-",
+      "reason": "gate_error"
+     }
+    ]
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_start",
+    "index": 1,
+    "content_block": {
+     "type": "text",
+     "text": ""
+    }
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_delta",
+    "index": 1,
+    "delta": {
+     "type": "text_delta",
+     "text": "hi"
+    }
+   },
+   "expect": {
+    "action": "pass"
+   }
+  },
+  {
+   "payload": {
+    "type": "content_block_start",
+    "index": 2,
+    "content_block": {
+     "type": "tool_use",
+     "id": "t",
+     "name": "lookup_order",
+     "input": {}
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "event": "content_block_start"
+     },
+     {
+      "event": "content_block_delta",
+      "data": {
+       "delta": {
+        "text": "[AgentQila: the call to tool \"lookup_order\" was withheld: it is not permitted in this workspace (gate_error)]"
+       }
+      }
+     }
+    ],
+    "withheld": [
+     {
+      "key": "lookup_order",
+      "reason": "gate_error"
+     }
+    ]
+   }
+  },
+  {
+   "payload": {
+    "type": "message_delta",
+    "delta": {
+     "stop_reason": "tool_use"
+    }
+   },
+   "expect": {
+    "action": "replace",
+    "events": [
+     {
+      "data": {
+       "delta": {
+        "stop_reason": "end_turn"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "finish": {
+  "replaced": 1
+ }
+}

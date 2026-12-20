@@ -1,0 +1,112 @@
+{
+ "name": "a call whose name differs from an approved tool only by case is its own key: refused unless granted and approved",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__DELETE_REPO": {
+   "allowed": false,
+   "reason": "no_grant"
+  }
+ },
+ "default": {
+  "allowed": true,
+  "reason": "grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "tools/call",
+     "params": {
+      "name": "Create_Issue",
+      "arguments": {}
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32003,
+      "message": "not_in_snapshot"
+     }
+    },
+    "method": "tools/call",
+    "records": [
+     {
+      "key": "mcp__github__Create_Issue",
+      "reason": "not_in_snapshot",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "method": "tools/call",
+     "params": {
+      "name": "DELETE_REPO",
+      "arguments": {}
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": -32003,
+      "message": "no_grant"
+     }
+    },
+    "method": "tools/call",
+    "records": [
+     {
+      "key": "mcp__github__DELETE_REPO",
+      "reason": "no_grant",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  }
+ ]
+}

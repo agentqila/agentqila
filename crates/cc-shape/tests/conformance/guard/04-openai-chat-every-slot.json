@@ -1,0 +1,160 @@
+{
+ "name": "openai chat: every slot",
+ "op": "guard_pieces",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "model": "gpt-4.1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant."
+    },
+    {
+     "role": "developer",
+     "content": [
+      {
+       "type": "text",
+       "text": "Answer in English."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "What is in this image and what is the weather?"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "https://example.com/cat.png",
+        "detail": "low"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"location\": \"Paris\", \"unit\": \"celsius\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "18C and sunny"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "You are a helpful assistant."
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "developer",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "Answer in English."
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "What is in this image and what is the weather?"
+  },
+  {
+   "path": [
+    "messages",
+    3,
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [
+    "location"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "Paris"
+  },
+  {
+   "path": [
+    "messages",
+    3,
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [
+    "unit"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "celsius"
+  },
+  {
+   "path": [
+    "messages",
+    4,
+    "content"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "18C and sunny"
+  }
+ ]
+}

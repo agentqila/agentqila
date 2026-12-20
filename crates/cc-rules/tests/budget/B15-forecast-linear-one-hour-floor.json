@@ -1,0 +1,138 @@
+{
+ "name": "forecast is linear with a one-hour floor",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "forecast_of",
+   "args": {
+    "spent_micros": 1000000,
+    "now": 1790813400
+   },
+   "expect": 744000000
+  },
+  {
+   "call": "forecast_of",
+   "args": {
+    "spent_micros": 3100000,
+    "now": 1791676800
+   },
+   "expect": 9610000
+  },
+  {
+   "call": "forecast_of",
+   "args": {
+    "spent_micros": 0,
+    "now": 1791676800
+   },
+   "expect": 0
+  },
+  {
+   "call": "status_of",
+   "args": {
+    "def": {
+     "workspace": "ws_support",
+     "limit_usd": "10.00",
+     "warn_pct": 80,
+     "enforce": "block"
+    },
+    "spent_micros": 3100000,
+    "now": 1791676800,
+    "fail": "open",
+    "stale": false
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within",
+    "forecast_micros": 9610000,
+    "limit_micros": 10000000,
+    "enforce": "block",
+    "warn_pct": 80
+   }
+  },
+  {
+   "call": "status_of",
+   "args": {
+    "def": null,
+    "spent_micros": 0,
+    "now": 1790812800,
+    "fail": "open",
+    "stale": false
+   },
+   "expect": {
+    "reason": "no_budget",
+    "enforce": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "call": "status_of",
+   "args": {
+    "def": {
+     "workspace": "ws_support",
+     "limit_usd": "10.00",
+     "warn_pct": 80,
+     "enforce": "block"
+    },
+    "spent_micros": 0,
+    "now": 1790812800,
+    "fail": "closed",
+    "stale": true
+   },
+   "expect": {
+    "action": "unavailable",
+    "reason": "budget_unavailable"
+   }
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 3100000
+      }
+     ]
+    },
+    "now": 1791676800
+   }
+  },
+  {
+   "call": "status",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791676800
+   },
+   "expect": {
+    "forecast_micros": 9610000,
+    "first": false
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791676800
+   },
+   "expect": {
+    "reason": "within"
+   }
+  }
+ ]
+}

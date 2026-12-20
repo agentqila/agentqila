@@ -1,0 +1,82 @@
+{
+ "name": "stale totals under closed (budget_unavailable)",
+ "book": {
+  "version": 1,
+  "fail": "closed",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779400
+   },
+   "expect": {
+    "action": "unavailable",
+    "reason": "budget_unavailable",
+    "first": true
+   }
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 1000000
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779401
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within"
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779407
+   },
+   "expect": {
+    "action": "unavailable",
+    "reason": "budget_unavailable",
+    "stale_s": 7.0,
+    "first": false
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_finance",
+    "now": 1791779408
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "no_budget"
+   }
+  }
+ ]
+}

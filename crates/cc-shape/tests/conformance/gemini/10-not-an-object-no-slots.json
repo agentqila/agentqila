@@ -1,0 +1,9 @@
+{
+ "name": "not an object: no slots",
+ "op": "slots",
+ "in": {
+  "family": "gemini",
+  "raw": "[1, 2]"
+ },
+ "out": []
+}

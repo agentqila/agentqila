@@ -1,0 +1,30 @@
+{
+  "id": "eu_ai_act", "name": "EU AI Act", "status": "available", "version": "Regulation (EU) 2024/1689",
+  "summary": "Obligations for deployers and providers of AI systems that a gateway for model traffic can partly evidence: record-keeping, monitoring and data governance.",
+  "controls": [
+    {"id": "euai.art12.records", "reference": "Art. 12, 26(6)", "title": "Events are recorded", "requirement": "The system automatically records events over its lifetime, and deployers keep the logs. The audit log has entries in the last 30 days.",
+     "check": "automatic", "evidence": "audit.rows_30d", "pass": {"op": "gte", "value": 1}, "severity": "high", "fix": "org-audit",
+     "why_pass": "The audit log recorded entries in the last 30 days.", "why_fail": "The audit log has no entries in the last 30 days."},
+    {"id": "euai.art10.data", "reference": "Art. 10", "title": "Personal data in prompts is governed", "requirement": "Data governance applies to data used with the system: personal data is redacted before it reaches a model and stored content is protected.",
+     "check": "automatic", "evidence": "guard.pii_redaction", "pass": {"op": "true"}, "severity": "medium", "fix": "privacy",
+     "why_pass": "The redaction guard is part of the request path.", "why_fail": "The redaction guard is not available in this build."},
+    {"id": "euai.art15.cybersecurity", "reference": "Art. 15", "title": "Output and secret safeguards", "requirement": "The system is resilient and secure: unsafe output is moderated and secrets are stopped.",
+     "check": "automatic", "evidence": "moderation.enabled", "pass": {"op": "true"}, "partial": {"op": "eq", "value": false}, "severity": "medium", "fix": "configuration",
+     "why_pass": "Response moderation is on.", "why_fail": "Response moderation is off."},
+    {"id": "euai.art26.monitoring", "reference": "Art. 26(5)", "title": "Operation is monitored", "requirement": "Deployers monitor the operation of the system and report serious incidents. Anomalies are detected and raised.",
+     "check": "automatic", "evidence": "monitoring.anomaly_enabled", "pass": {"op": "true"}, "severity": "medium", "fix": "incident-detector",
+     "why_pass": "The incident detector is on.", "why_fail": "The incident detector is off."},
+    {"id": "euai.art9.risk", "reference": "Art. 9", "title": "Risk management system", "requirement": "A risk management process covers the AI systems you run through the gateway, for the risk class each belongs to.",
+     "check": "manual", "severity": "high", "fix": "compliance-frameworks"},
+    {"id": "euai.art5.prohibited", "reference": "Art. 5", "title": "No prohibited practices", "requirement": "None of your AI uses falls under a prohibited practice.",
+     "check": "manual", "severity": "high", "fix": "compliance-frameworks"},
+    {"id": "euai.art11.docs", "reference": "Art. 11, Annex IV", "title": "Technical documentation", "requirement": "Technical documentation for each high-risk system is drawn up and kept current.",
+     "check": "manual", "severity": "medium", "fix": "compliance-frameworks"},
+    {"id": "euai.art14.oversight", "reference": "Art. 14, 26(2)", "title": "Human oversight", "requirement": "People with the competence and authority oversee high-risk system use, and can override or stop it.",
+     "check": "manual", "severity": "high", "fix": "compliance-frameworks"},
+    {"id": "euai.art50.transparency", "reference": "Art. 50", "title": "Transparency to people", "requirement": "People are told when they interact with an AI system or see generated content.",
+     "check": "manual", "severity": "medium", "fix": "compliance-frameworks"},
+    {"id": "euai.art4.literacy", "reference": "Art. 4", "title": "AI literacy", "requirement": "Staff who operate or use AI systems have a sufficient level of AI literacy.",
+     "check": "manual", "severity": "low", "fix": "compliance-frameworks"}
+  ]
+}

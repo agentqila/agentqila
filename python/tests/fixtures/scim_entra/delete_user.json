@@ -1,0 +1,4 @@
+{
+  "method": "DELETE",
+  "path": "/scim/v2/Users/{id}"
+}

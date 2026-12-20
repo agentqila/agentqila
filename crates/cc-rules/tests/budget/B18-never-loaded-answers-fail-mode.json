@@ -1,0 +1,92 @@
+{
+ "name": "a book that never loaded a budget set answers the default fail mode, not no_budget; the first load decides",
+ "book": null,
+ "steps": [
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779400
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "budget_unknown",
+    "period": "2026-10",
+    "limit_micros": 0,
+    "first": true
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779400
+   },
+   "expect": {
+    "reason": "budget_unknown",
+    "first": false
+   }
+  },
+  {
+   "call": "status",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779400
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "budget_unknown",
+    "enforce": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "budgets": [
+      {
+       "workspace": "ws_support",
+       "limit_usd": 5
+      }
+     ]
+    }
+   },
+   "expect_error": true
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779400
+   },
+   "expect": {
+    "reason": "budget_unknown"
+   }
+  },
+  {
+   "call": "load",
+   "args": {
+    "book": {
+     "version": 1,
+     "fail": "closed",
+     "budgets": []
+    }
+   },
+   "expect": 0
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779400
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "no_budget",
+    "first": false
+   }
+  }
+ ]
+}

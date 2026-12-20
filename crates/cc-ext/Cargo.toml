@@ -1,0 +1,17 @@
+[package]
+name = "cc-ext"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Extensions for AgentQila: manifest, permissions and risk, integrity and signatures, install lifecycle, the out-of-process contract and its conformance suite, declarative packs. Decisions only: hosts store rows and do the network I/O."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = { package = "serde_norway", version = "0.9" }
+sha2 = "0.10"
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+cc-policy = { path = "../cc-policy" }
+cc-integrations = { path = "../cc-integrations" }
+cc-observe = { path = "../cc-observe" }

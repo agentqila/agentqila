@@ -1,0 +1,59 @@
+{
+ "name": "set_slots: an arguments value is re-serialised compactly with key order kept",
+ "op": "set_slots",
+ "in": {
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "c",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": "{ \"zeta\": \"secret sk-abc\", \"alpha\": 1.50, \"mid\": [\"é\", 1e16] }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "edits": [
+   {
+    "path": [
+     "messages",
+     0,
+     "tool_calls",
+     0,
+     "function",
+     "arguments"
+    ],
+    "inner": [
+     "zeta"
+    ],
+    "text": "[secret withheld]"
+   }
+  ]
+ },
+ "out": {
+  "changed": 1,
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "c",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": "{\"zeta\":\"[secret withheld]\",\"alpha\":1.5,\"mid\":[\"é\",1e+16]}"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

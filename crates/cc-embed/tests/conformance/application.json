@@ -1,0 +1,38 @@
+[
+  {
+    "request": {"v":1,"op":"application_config","action":"inherit","input":{"base":{"evaluation":{"enabled":false,"judge_content":false,"budget_usd":2,"sample_rate":0.1,"metrics":{"faithfulness":{}}}},"override":{"evaluation":{"enabled":true,"judge_content":true,"budget_usd":5,"sample_rate":1,"metrics":{"faithfulness":{"threshold":0.2}}}}}},
+    "response": {"ok":true,"config":{"evaluation":{"enabled":false,"judge_content":false,"budget_usd":2,"sample_rate":0.1,"metrics":{"faithfulness":{"threshold":0.5}}}}}
+  },
+  {
+    "request": {"v":1,"op":"application_config","action":"validate","input":{"evaluation":{"budget_usd":true}}},
+    "response": {"ok":false,"error":"invalid_budget_usd"}
+  },
+  {
+    "request": {"v":1,"op":"application_config","action":"agents","input":{"researcher":{}}},
+    "response": {"ok":true,"agents":{"researcher":{}}}
+  },
+  {
+    "request": {"v":1,"op":"application_config","action":"agent_proxied_attribution","input":{"client":"claude_code","registered_agents":["planner"],"has_application":true,"header":"planner"}},
+    "response": {"ok":true,"agent":"planner","reason":"registered","propose":null}
+  },
+  {
+    "request": {"v":1,"op":"application_config","action":"agent_proxied_attribution","input":{"client":"claude_code","registered_agents":["planner"],"has_application":false,"header":"planner"}},
+    "response": {"ok":true,"agent":"claude_code","reason":"no_application","propose":null}
+  },
+  {
+    "request": {"v":1,"op":"application_config","action":"agent_proxied_attribution","input":{"client":"claude_code","registered_agents":["planner"],"has_application":true}},
+    "response": {"ok":true,"agent":"claude_code","reason":"client_label","propose":null}
+  },
+  {
+    "request": {"v":1,"op":"application_config","action":"agent_proxied_attribution","input":{"client":"claude_code","registered_agents":["planner"],"has_application":true,"header":"-x"}},
+    "response": {"ok":true,"agent":"claude_code","reason":"invalid_header","propose":null}
+  },
+  {
+    "request": {"v":1,"op":"application_config","action":"agent_proxied_attribution","input":{"client":"claude_code","registered_agents":["planner"],"has_application":true,"header":"writer"}},
+    "response": {"ok":true,"agent":"claude_code","reason":"unregistered","propose":"writer"}
+  },
+  {
+    "request": {"v":1,"op":"application_config","action":"agent_proxied_attribution","input":{"client":"claude_code","registered_agents":[1],"has_application":true,"header":"planner"}},
+    "response": {"ok":false,"error":"invalid_agent_source"}
+  }
+]

@@ -1,0 +1,32 @@
+[package]
+name = "cc-embed"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Embedded SDK decisions for AgentQila: the principal-scoped policy bundle (compile on the control plane, parse on the host), the check of uploaded records, and budget lease sizing. No I/O; every decision fails closed."
+
+[dependencies]
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.10"
+uuid = { version = "1", features = ["v5"] }
+prost = { version = "=0.13.5", default-features = false, features = ["std", "derive"] }
+unicode-normalization-alignments = "0.1.12"
+cc-catalog = { path = "../cc-catalog" }
+cc-compiler = { path = "../cc-compiler" }
+cc-identity = { path = "../cc-identity" }
+cc-rules = { path = "../cc-rules" }
+cc-safety = { path = "../cc-safety" }
+cc-shape = { path = "../cc-shape" }
+cc-policy = { path = "../cc-policy" }
+cc-runs = { path = "../cc-runs" }
+cc-observe = { path = "../cc-observe" }
+cc-telemetry = { path = "../cc-telemetry" }
+
+[features]
+# Test-only (M10): the OpenAI chat stream is the pre-slice stream (no holdback, scan after delivery) under CC_CT_OFF=1.
+ct-off = ["cc-shape/ct-off"]
+# Test-only (RM10): the Responses stream is not held back under CC_RA_OFF=1.
+ra-off = ["cc-shape/ra-off"]

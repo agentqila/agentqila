@@ -1,0 +1,97 @@
+{
+ "name": "user-chain-claim",
+ "why": "a record of an acting_as call names the person's chain, presented again on upload",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "chain": [
+     "alice",
+     "sp_app"
+    ]
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "chain": [
+     "alice",
+     "sp_app"
+    ],
+    "principal": "alice"
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "alice",
+    "chain": [
+     "alice",
+     "sp_app"
+    ],
+    "index": 0
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "alice",
+    "chain": [
+     "alice",
+     "sp_app"
+    ],
+    "index": 1
+   }
+  ],
+  "refused": []
+ },
+ "exact": true
+}

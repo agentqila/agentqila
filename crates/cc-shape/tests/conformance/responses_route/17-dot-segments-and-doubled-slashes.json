@@ -1,0 +1,9 @@
+{
+ "name": "dot segments and doubled slashes",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/./x/../responses//"
+ },
+ "out": "create"
+}

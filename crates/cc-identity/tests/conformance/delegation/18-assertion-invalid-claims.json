@@ -1,0 +1,466 @@
+{
+ "name": "claims out of range are not signed: ttl 1 to 60 s, 1 to 8 distinct links, non-empty ids, iat >= 0, a jti of 1 to 64 [A-Za-z0-9_-]",
+ "op": "assertion",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+  "iss": "https://cc.example.com/a2a",
+  "agent": "a2a_00000000000000b2",
+  "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+  "chain": [
+   "usr_alice",
+   "asset_agent_a"
+  ],
+  "subject": "pairwise",
+  "iat": 1700000000,
+  "ttl_s": 61,
+  "jti": "jti-0001"
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_claims"
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 0,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "p0",
+     "p1",
+     "p2",
+     "p3",
+     "p4",
+     "p5",
+     "p6",
+     "p7",
+     "p8"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_a",
+     "usr_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_a",
+     ""
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": -1,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": ""
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "a.b"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/Café",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_claims"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "username",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001",
+    "x": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": -1,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": "usr_a",
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAAAAAA=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_key"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "AAAAAAA=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_key"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "subject": "pairwise",
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+    "iss": "https://cc.example.com/a2a",
+    "agent": "a2a_00000000000000b2",
+    "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+    "chain": [
+     "usr_alice",
+     "asset_agent_a"
+    ],
+    "iat": 1700000000,
+    "ttl_s": 60,
+    "jti": "jti-0001"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

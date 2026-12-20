@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses mask bytes without the mask flag",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010002aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a040007a502c4a004"
+ },
+ "out": {
+  "error": "trailing_bytes"
+ }
+}

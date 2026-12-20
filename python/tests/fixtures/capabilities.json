@@ -1,0 +1,2638 @@
+{
+ "decide": [
+  {
+   "name": "zero config changes nothing",
+   "levels": {},
+   "expect": {
+    "provider:deepseek": [
+     true,
+     "default",
+     "default"
+    ],
+    "framework:langchain": [
+     true,
+     "default",
+     "default"
+    ],
+    "gateway:a2a": [
+     true,
+     "default",
+     "default"
+    ],
+    "ui:topology": [
+     true,
+     "default",
+     "default"
+    ],
+    "pass:semantic": [
+     true,
+     "default",
+     "default"
+    ]
+   }
+  },
+  {
+   "name": "exclude at install",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:deepseek",
+      "gateway:a2a"
+     ]
+    }
+   },
+   "expect": {
+    "provider:deepseek": [
+     false,
+     "install",
+     "exclude"
+    ],
+    "provider:groq": [
+     true,
+     "default",
+     "default"
+    ],
+    "gateway:a2a": [
+     false,
+     "install",
+     "exclude"
+    ]
+   }
+  },
+  {
+   "name": "exclude beats include",
+   "levels": {
+    "install": {
+     "include": [
+      "provider:deepseek"
+     ],
+     "exclude": [
+      "provider:*"
+     ]
+    }
+   },
+   "expect": {
+    "provider:deepseek": [
+     false,
+     "install",
+     "exclude"
+    ],
+    "framework:langchain": [
+     true,
+     "default",
+     "default"
+    ]
+   }
+  },
+  {
+   "name": "glob exclude",
+   "levels": {
+    "install": {
+     "exclude": [
+      "framework:*"
+     ]
+    }
+   },
+   "expect": {
+    "framework:crewai": [
+     false,
+     "install",
+     "exclude"
+    ],
+    "framework:ai-sdk": [
+     false,
+     "install",
+     "exclude"
+    ],
+    "provider:openai": [
+     true,
+     "default",
+     "default"
+    ]
+   }
+  },
+  {
+   "name": "org excludes, a workspace glob include cannot re-add",
+   "levels": {
+    "org": {
+     "exclude": [
+      "provider:xai"
+     ]
+    },
+    "workspace": {
+     "include": [
+      "provider:*"
+     ]
+    }
+   },
+   "expect": {
+    "provider:xai": [
+     false,
+     "org",
+     "exclude"
+    ],
+    "provider:groq": [
+     true,
+     "workspace",
+     "include"
+    ]
+   }
+  },
+  {
+   "name": "deciding level is the highest that excludes",
+   "levels": {
+    "install": {
+     "exclude": [
+      "ui:topology"
+     ]
+    },
+    "org": {
+     "exclude": [
+      "ui:topology",
+      "ui:rogue"
+     ]
+    },
+    "workspace": {
+     "exclude": [
+      "ui:rogue"
+     ]
+    }
+   },
+   "expect": {
+    "ui:topology": [
+     false,
+     "install",
+     "exclude"
+    ],
+    "ui:rogue": [
+     false,
+     "org",
+     "exclude"
+    ]
+   }
+  },
+  {
+   "name": "workspace excludes",
+   "levels": {
+    "workspace": {
+     "exclude": [
+      "connector:databricks"
+     ]
+    }
+   },
+   "expect": {
+    "connector:databricks": [
+     false,
+     "workspace",
+     "exclude"
+    ]
+   }
+  },
+  {
+   "name": "only refuses unnamed providers of that kind",
+   "levels": {
+    "install": {
+     "only": [
+      "provider:anthropic"
+     ]
+    }
+   },
+   "expect": {
+    "provider:anthropic": [
+     true,
+     "install",
+     "only"
+    ],
+    "provider:openai": [
+     false,
+     "install",
+     "only"
+    ],
+    "provider:local": [
+     false,
+     "install",
+     "only"
+    ],
+    "framework:langchain": [
+     true,
+     "default",
+     "default"
+    ]
+   }
+  },
+  {
+   "name": "only with two kinds",
+   "levels": {
+    "install": {
+     "only": [
+      "provider:openai",
+      "framework:langchain"
+     ]
+    }
+   },
+   "expect": {
+    "provider:openai": [
+     true,
+     "install",
+     "only"
+    ],
+    "provider:groq": [
+     false,
+     "install",
+     "only"
+    ],
+    "framework:langchain": [
+     true,
+     "install",
+     "only"
+    ],
+    "framework:strands": [
+     false,
+     "install",
+     "only"
+    ],
+    "gateway:mcp": [
+     true,
+     "default",
+     "default"
+    ]
+   }
+  },
+  {
+   "name": "preset minimal",
+   "levels": {
+    "install": {
+     "preset": "minimal"
+    }
+   },
+   "expect": {
+    "provider:anthropic": [
+     true,
+     "install",
+     "preset"
+    ],
+    "provider:local": [
+     true,
+     "install",
+     "preset"
+    ],
+    "provider:groq": [
+     false,
+     "install",
+     "preset"
+    ],
+    "ui:runs": [
+     true,
+     "install",
+     "preset"
+    ],
+    "ui:rogue": [
+     false,
+     "install",
+     "preset"
+    ],
+    "framework:langchain": [
+     false,
+     "install",
+     "preset"
+    ]
+   }
+  },
+  {
+   "name": "preset standard keeps the usual set",
+   "levels": {
+    "install": {
+     "preset": "standard"
+    }
+   },
+   "expect": {
+    "provider:groq": [
+     true,
+     "install",
+     "preset"
+    ],
+    "ui:rogue": [
+     false,
+     "install",
+     "preset"
+    ],
+    "gateway:a2a": [
+     false,
+     "install",
+     "preset"
+    ],
+    "pass:semantic": [
+     false,
+     "install",
+     "preset"
+    ]
+   }
+  },
+  {
+   "name": "preset full is everything",
+   "levels": {
+    "install": {
+     "preset": "full"
+    }
+   },
+   "expect": {
+    "ui:rogue": [
+     true,
+     "install",
+     "preset"
+    ],
+    "gateway:a2a": [
+     true,
+     "install",
+     "preset"
+    ]
+   }
+  },
+  {
+   "name": "include re-enables what the preset removed",
+   "levels": {
+    "install": {
+     "preset": "minimal",
+     "include": [
+      "provider:groq"
+     ]
+    }
+   },
+   "expect": {
+    "provider:groq": [
+     true,
+     "install",
+     "include"
+    ],
+    "provider:xai": [
+     false,
+     "install",
+     "preset"
+    ]
+   }
+  },
+  {
+   "name": "a lower preset only narrows",
+   "levels": {
+    "install": {
+     "preset": "full"
+    },
+    "org": {
+     "preset": "minimal"
+    },
+    "workspace": {
+     "preset": "full"
+    }
+   },
+   "expect": {
+    "provider:groq": [
+     false,
+     "org",
+     "preset"
+    ],
+    "provider:openai": [
+     true,
+     "workspace",
+     "preset"
+    ]
+   }
+  },
+  {
+   "name": "the guard and budget pages are pages, not controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "ui:guard",
+      "ui:budget"
+     ]
+    }
+   },
+   "expect": {
+    "ui:guard": [
+     false,
+     "install",
+     "exclude"
+    ],
+    "ui:budget": [
+     false,
+     "install",
+     "exclude"
+    ]
+   }
+  }
+ ],
+ "refuse": [
+  {
+   "name": "readd by exact include at org",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:deepseek"
+     ]
+    },
+    "org": {
+     "include": [
+      "provider:deepseek"
+     ]
+    }
+   },
+   "codes": [
+    "readd_refused"
+   ]
+  },
+  {
+   "name": "readd by exact include at workspace",
+   "levels": {
+    "org": {
+     "exclude": [
+      "gateway:a2a"
+     ]
+    },
+    "workspace": {
+     "include": [
+      "gateway:a2a"
+     ]
+    }
+   },
+   "codes": [
+    "readd_refused"
+   ]
+  },
+  {
+   "name": "readd by only naming an excluded id",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:xai"
+     ]
+    },
+    "workspace": {
+     "only": [
+      "provider:xai"
+     ]
+    }
+   },
+   "codes": [
+    "readd_refused"
+   ]
+  },
+  {
+   "name": "readd of something a preset removed",
+   "levels": {
+    "install": {
+     "preset": "minimal"
+    },
+    "org": {
+     "include": [
+      "provider:groq"
+     ]
+    }
+   },
+   "codes": [
+    "readd_refused"
+   ]
+  },
+  {
+   "name": "unknown kind",
+   "levels": {
+    "install": {
+     "exclude": [
+      "widget:x"
+     ]
+    }
+   },
+   "codes": [
+    "unknown_kind"
+   ]
+  },
+  {
+   "name": "no kind",
+   "levels": {
+    "install": {
+     "exclude": [
+      "deepseek"
+     ]
+    }
+   },
+   "codes": [
+    "invalid_pattern"
+   ]
+  },
+  {
+   "name": "uppercase is refused",
+   "levels": {
+    "install": {
+     "exclude": [
+      "Provider:DeepSeek"
+     ]
+    }
+   },
+   "codes": [
+    "invalid_pattern"
+   ]
+  },
+  {
+   "name": "duplicate pattern",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:xai",
+      "provider:xai"
+     ]
+    }
+   },
+   "codes": [
+    "duplicate_entry"
+   ]
+  },
+  {
+   "name": "bad preset",
+   "levels": {
+    "install": {
+     "preset": "huge"
+    }
+   },
+   "codes": [
+    "bad_preset"
+   ]
+  },
+  {
+   "name": "a control as a field name",
+   "levels": {
+    "install": {
+     "disable": [
+      "provider:xai"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "unknown plain field",
+   "levels": {
+    "install": {
+     "enable": [
+      "provider:xai"
+     ]
+    }
+   },
+   "codes": [
+    "unknown_field"
+   ]
+  },
+  {
+   "name": "bad level",
+   "levels": {
+    "team": {
+     "exclude": [
+      "provider:xai"
+     ]
+    }
+   },
+   "codes": [
+    "bad_level"
+   ]
+  },
+  {
+   "name": "list is not a list",
+   "levels": {
+    "install": {
+     "exclude": "provider:xai"
+    }
+   },
+   "codes": [
+    "bad_shape"
+   ]
+  },
+  {
+   "name": "control glob",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:*"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id scan",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider scan",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include scan",
+   "levels": {
+    "org": {
+     "include": [
+      "control:scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only scan",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name scan",
+   "levels": {
+    "install": {
+     "exclude": [
+      "scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id scanning",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:scanning"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider scanning",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:scanning"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include scanning",
+   "levels": {
+    "org": {
+     "include": [
+      "control:scanning"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only scanning",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:scanning"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name scanning",
+   "levels": {
+    "install": {
+     "exclude": [
+      "scanning"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id secrets",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:secrets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider secrets",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:secrets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include secrets",
+   "levels": {
+    "org": {
+     "include": [
+      "control:secrets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only secrets",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:secrets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name secrets",
+   "levels": {
+    "install": {
+     "exclude": [
+      "secrets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id secret_scan",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:secret_scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider secret_scan",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:secret_scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include secret_scan",
+   "levels": {
+    "org": {
+     "include": [
+      "control:secret_scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only secret_scan",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:secret_scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name secret_scan",
+   "levels": {
+    "install": {
+     "exclude": [
+      "secret_scan"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id redact",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:redact"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider redact",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:redact"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include redact",
+   "levels": {
+    "org": {
+     "include": [
+      "control:redact"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only redact",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:redact"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name redact",
+   "levels": {
+    "install": {
+     "exclude": [
+      "redact"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id redaction",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:redaction"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider redaction",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:redaction"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include redaction",
+   "levels": {
+    "org": {
+     "include": [
+      "control:redaction"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only redaction",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:redaction"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name redaction",
+   "levels": {
+    "install": {
+     "exclude": [
+      "redaction"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id pii",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:pii"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider pii",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:pii"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include pii",
+   "levels": {
+    "org": {
+     "include": [
+      "control:pii"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only pii",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:pii"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name pii",
+   "levels": {
+    "install": {
+     "exclude": [
+      "pii"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id moderation",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:moderation"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider moderation",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:moderation"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include moderation",
+   "levels": {
+    "org": {
+     "include": [
+      "control:moderation"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only moderation",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:moderation"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name moderation",
+   "levels": {
+    "install": {
+     "exclude": [
+      "moderation"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id guard",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:guard"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider guard",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:guard"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include guard",
+   "levels": {
+    "org": {
+     "include": [
+      "control:guard"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only guard",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:guard"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name guard",
+   "levels": {
+    "install": {
+     "exclude": [
+      "guard"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id tool_gate",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:tool_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider tool_gate",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:tool_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include tool_gate",
+   "levels": {
+    "org": {
+     "include": [
+      "control:tool_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only tool_gate",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:tool_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name tool_gate",
+   "levels": {
+    "install": {
+     "exclude": [
+      "tool_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id tool_filter",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:tool_filter"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider tool_filter",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:tool_filter"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include tool_filter",
+   "levels": {
+    "org": {
+     "include": [
+      "control:tool_filter"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only tool_filter",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:tool_filter"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name tool_filter",
+   "levels": {
+    "install": {
+     "exclude": [
+      "tool_filter"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id tools_gate",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:tools_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider tools_gate",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:tools_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include tools_gate",
+   "levels": {
+    "org": {
+     "include": [
+      "control:tools_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only tools_gate",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:tools_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name tools_gate",
+   "levels": {
+    "install": {
+     "exclude": [
+      "tools_gate"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id budget",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:budget"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider budget",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:budget"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include budget",
+   "levels": {
+    "org": {
+     "include": [
+      "control:budget"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only budget",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:budget"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name budget",
+   "levels": {
+    "install": {
+     "exclude": [
+      "budget"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id budgets",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:budgets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider budgets",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:budgets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include budgets",
+   "levels": {
+    "org": {
+     "include": [
+      "control:budgets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only budgets",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:budgets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name budgets",
+   "levels": {
+    "install": {
+     "exclude": [
+      "budgets"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id compression",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:compression"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider compression",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:compression"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include compression",
+   "levels": {
+    "org": {
+     "include": [
+      "control:compression"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only compression",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:compression"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name compression",
+   "levels": {
+    "install": {
+     "exclude": [
+      "compression"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include controls",
+   "levels": {
+    "org": {
+     "include": [
+      "control:controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only controls",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id policy",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:policy"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider policy",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:policy"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include policy",
+   "levels": {
+    "org": {
+     "include": [
+      "control:policy"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only policy",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:policy"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name policy",
+   "levels": {
+    "install": {
+     "exclude": [
+      "policy"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id policies",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:policies"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider policies",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:policies"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include policies",
+   "levels": {
+    "org": {
+     "include": [
+      "control:policies"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only policies",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:policies"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name policies",
+   "levels": {
+    "install": {
+     "exclude": [
+      "policies"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id bypass",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:bypass"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider bypass",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:bypass"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include bypass",
+   "levels": {
+    "org": {
+     "include": [
+      "control:bypass"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only bypass",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:bypass"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name bypass",
+   "levels": {
+    "install": {
+     "exclude": [
+      "bypass"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id passthrough",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:passthrough"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider passthrough",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:passthrough"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include passthrough",
+   "levels": {
+    "org": {
+     "include": [
+      "control:passthrough"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only passthrough",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:passthrough"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name passthrough",
+   "levels": {
+    "install": {
+     "exclude": [
+      "passthrough"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id ungoverned",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:ungoverned"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider ungoverned",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:ungoverned"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include ungoverned",
+   "levels": {
+    "org": {
+     "include": [
+      "control:ungoverned"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only ungoverned",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:ungoverned"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name ungoverned",
+   "levels": {
+    "install": {
+     "exclude": [
+      "ungoverned"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id skip",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:skip"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider skip",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:skip"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include skip",
+   "levels": {
+    "org": {
+     "include": [
+      "control:skip"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only skip",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:skip"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name skip",
+   "levels": {
+    "install": {
+     "exclude": [
+      "skip"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id skip_controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:skip_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider skip_controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:skip_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include skip_controls",
+   "levels": {
+    "org": {
+     "include": [
+      "control:skip_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only skip_controls",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:skip_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name skip_controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "skip_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id disable",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:disable"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider disable",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:disable"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include disable",
+   "levels": {
+    "org": {
+     "include": [
+      "control:disable"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only disable",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:disable"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name disable",
+   "levels": {
+    "install": {
+     "exclude": [
+      "disable"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id disabled",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:disabled"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider disabled",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:disabled"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include disabled",
+   "levels": {
+    "org": {
+     "include": [
+      "control:disabled"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only disabled",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:disabled"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name disabled",
+   "levels": {
+    "install": {
+     "exclude": [
+      "disabled"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id disable_controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:disable_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider disable_controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:disable_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include disable_controls",
+   "levels": {
+    "org": {
+     "include": [
+      "control:disable_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only disable_controls",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:disable_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name disable_controls",
+   "levels": {
+    "install": {
+     "exclude": [
+      "disable_controls"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id verdict",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:verdict"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider verdict",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:verdict"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include verdict",
+   "levels": {
+    "org": {
+     "include": [
+      "control:verdict"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only verdict",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:verdict"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name verdict",
+   "levels": {
+    "install": {
+     "exclude": [
+      "verdict"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id audit",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:audit"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider audit",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:audit"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include audit",
+   "levels": {
+    "org": {
+     "include": [
+      "control:audit"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only audit",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:audit"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name audit",
+   "levels": {
+    "install": {
+     "exclude": [
+      "audit"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id audit_record",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:audit_record"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider audit_record",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:audit_record"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include audit_record",
+   "levels": {
+    "org": {
+     "include": [
+      "control:audit_record"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only audit_record",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:audit_record"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name audit_record",
+   "levels": {
+    "install": {
+     "exclude": [
+      "audit_record"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id audit_log",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:audit_log"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider audit_log",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:audit_log"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include audit_log",
+   "levels": {
+    "org": {
+     "include": [
+      "control:audit_log"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only audit_log",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:audit_log"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name audit_log",
+   "levels": {
+    "install": {
+     "exclude": [
+      "audit_log"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control id control",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control:control"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control name under provider control",
+   "levels": {
+    "install": {
+     "exclude": [
+      "provider:control"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in include control",
+   "levels": {
+    "org": {
+     "include": [
+      "control:control"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "control in only control",
+   "levels": {
+    "workspace": {
+     "only": [
+      "control:control"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  },
+  {
+   "name": "bare control name control",
+   "levels": {
+    "install": {
+     "exclude": [
+      "control"
+     ]
+    }
+   },
+   "codes": [
+    "control_not_configurable"
+   ]
+  }
+ ]
+}

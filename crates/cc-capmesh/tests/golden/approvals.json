@@ -1,0 +1,464 @@
+{
+  "cases": [
+    {
+      "name": "item_pending",
+      "reply": {
+        "item": {
+          "action": "registry.approve",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": 1795046410,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 1,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "approval_item",
+        "registry": "acme_org",
+        "view": {
+          "approvals": [],
+          "capability": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "explanation": "needs human approval",
+          "id": "req_5f2c0a9e1b7d4c3a",
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "rev": 3,
+          "sla_deadline": 1795046410,
+          "stage": 0,
+          "stages": [
+            {
+              "approvers": {
+                "groups": [],
+                "roles": [
+                  "approver"
+                ]
+              },
+              "distinct_groups": false,
+              "distinct_orgs": false,
+              "name": "review",
+              "on_sla": "escalate",
+              "quorum": 1,
+              "sla_hours": 72
+            }
+          ],
+          "state": "awaiting_approval",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "version_state": "pending_approval",
+          "workflow": "human_one"
+        }
+      }
+    },
+    {
+      "name": "item_cross_org",
+      "reply": {
+        "item": {
+          "action": "registry.approve_cross_org",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": 1795046410,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 2,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "approval_item",
+        "registry": "acme_org",
+        "view": {
+          "approvals": [],
+          "capability": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "explanation": "needs human approval",
+          "id": "req_5f2c0a9e1b7d4c3a",
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "rev": 3,
+          "sla_deadline": 1795046410,
+          "stage": 0,
+          "stages": [
+            {
+              "approvers": {
+                "groups": [],
+                "roles": [
+                  "approver"
+                ]
+              },
+              "distinct_groups": false,
+              "distinct_orgs": true,
+              "name": "review",
+              "on_sla": "escalate",
+              "quorum": 2,
+              "sla_hours": 72
+            }
+          ],
+          "state": "awaiting_approval",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "version_state": "pending_approval",
+          "workflow": "human_two_key"
+        }
+      }
+    },
+    {
+      "name": "item_evaluating",
+      "reply": {
+        "item": {
+          "action": "registry.approve",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": null,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 1,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending_evaluation",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "op": "approval_item",
+        "registry": "acme_org",
+        "view": {
+          "approvals": [],
+          "capability": "acme/security/scanner",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "explanation": "needs human approval",
+          "id": "req_5f2c0a9e1b7d4c3a",
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "rev": 3,
+          "sla_deadline": 1795046410,
+          "stage": 0,
+          "stages": [
+            {
+              "approvers": {
+                "groups": [],
+                "roles": [
+                  "approver"
+                ]
+              },
+              "distinct_groups": false,
+              "distinct_orgs": false,
+              "name": "review",
+              "on_sla": "escalate",
+              "quorum": 1,
+              "sla_hours": 72
+            }
+          ],
+          "state": "evaluating",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "version_state": "pending_approval",
+          "workflow": "human_one"
+        }
+      }
+    },
+    {
+      "name": "approve_by_reviewer",
+      "reply": {
+        "http": {
+          "body": {},
+          "headers": {
+            "x-correlation-id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3"
+          },
+          "method": "POST",
+          "path": "/v1/approvals/req_5f2c0a9e1b7d4c3a/approve"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "decision": {
+          "decider": "bob",
+          "decision": "approve"
+        },
+        "item": {
+          "action": "registry.approve",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": 1795046410,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 1,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "op": "decision_request"
+      }
+    },
+    {
+      "name": "reject_with_code",
+      "reply": {
+        "http": {
+          "body": {
+            "reason_code": "license_unclear"
+          },
+          "headers": {
+            "x-correlation-id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3"
+          },
+          "method": "POST",
+          "path": "/v1/approvals/req_5f2c0a9e1b7d4c3a/reject"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "decision": {
+          "decider": "bob",
+          "decision": "reject",
+          "reason_code": "license_unclear"
+        },
+        "item": {
+          "action": "registry.approve",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": 1795046410,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 1,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "op": "decision_request"
+      }
+    },
+    {
+      "name": "submitter_refused_sod",
+      "reply": {
+        "error": "sod_violation",
+        "ok": false
+      },
+      "request": {
+        "contract": 1,
+        "decision": {
+          "decider": "alice",
+          "decision": "approve"
+        },
+        "item": {
+          "action": "registry.approve",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": 1795046410,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 1,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "op": "decision_request"
+      }
+    },
+    {
+      "name": "owner_refused_sod",
+      "reply": {
+        "error": "sod_violation",
+        "ok": false
+      },
+      "request": {
+        "contract": 1,
+        "decision": {
+          "decider": "sec-team",
+          "decision": "reject"
+        },
+        "item": {
+          "action": "registry.approve",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": 1795046410,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 1,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "op": "decision_request"
+      }
+    },
+    {
+      "name": "withdraw_by_submitter",
+      "reply": {
+        "http": {
+          "body": {},
+          "headers": {
+            "x-correlation-id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3"
+          },
+          "method": "POST",
+          "path": "/v1/approvals/req_5f2c0a9e1b7d4c3a/withdraw"
+        },
+        "ok": true
+      },
+      "request": {
+        "contract": 1,
+        "decision": {
+          "decider": "alice",
+          "decision": "withdraw"
+        },
+        "item": {
+          "action": "registry.approve",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": 1795046410,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 1,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "op": "decision_request"
+      }
+    },
+    {
+      "name": "withdraw_by_other_refused",
+      "reply": {
+        "error": "actor_not_permitted",
+        "ok": false
+      },
+      "request": {
+        "contract": 1,
+        "decision": {
+          "decider": "bob",
+          "decision": "withdraw"
+        },
+        "item": {
+          "action": "registry.approve",
+          "approvals_in_stage": 0,
+          "asset_id": "cm_3fb92b49c64542a85098364df3319acc",
+          "capmesh_name": "acme/security/scanner",
+          "correlation_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a:r3",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "due_at": 1795046410,
+          "excluded_deciders": [
+            "alice",
+            "sec-team"
+          ],
+          "explanation": "needs human approval",
+          "item_id": "capmesh:acme_org:req_5f2c0a9e1b7d4c3a",
+          "owner": "sec-team",
+          "quorum": 1,
+          "registry": "acme_org",
+          "request_id": "req_5f2c0a9e1b7d4c3a",
+          "stage": 0,
+          "state": "pending",
+          "submitter": "alice",
+          "version": "1.0.0"
+        },
+        "op": "decision_request"
+      }
+    }
+  ],
+  "description": "request/reply pairs for capmesh_cc_adapter::handle (contract 1)"
+}

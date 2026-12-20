@@ -1,0 +1,37 @@
+{
+ "name": "a gateway_key of a gateway without inbound is gateway_not_inbound",
+ "op": "gateway_inbound",
+ "in": {
+  "gateway": {
+   "id": "gw_0123456789abcdef",
+   "inbound": false,
+   "mode": "gateway_only",
+   "source_cidrs": [],
+   "kind": "litellm"
+  },
+  "key": {
+   "kind": "gateway_key",
+   "principal": "sp_gateway",
+   "workspace": "ws_gw",
+   "member_of": [
+    "ws_gw",
+    "ws_eng"
+   ]
+  },
+  "presented": {
+   "user_token": 0,
+   "assertion": 0
+  },
+  "user": null,
+  "assertion": null,
+  "secret": null,
+  "now": 1700000000,
+  "source_ip": "10.1.2.3",
+  "seen_nonce": false
+ },
+ "out": {
+  "ok": false,
+  "refuse": "gateway_not_inbound",
+  "status": 403
+ }
+}

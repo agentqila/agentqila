@@ -1,0 +1,53 @@
+{
+ "name": "litellm reply call id and cost",
+ "steps": [
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "X-LiteLLM-Call-Id",
+      "c-1"
+     ],
+     [
+      "x-litellm-response-cost",
+      "0.000123456"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": "c-1",
+    "provisional_cost_micros": 123,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-litellm-call-id",
+      "c-1"
+     ],
+     [
+      "x-litellm-response-cost",
+      "1.25e-05"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": "c-1",
+    "provisional_cost_micros": 13,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  }
+ ]
+}

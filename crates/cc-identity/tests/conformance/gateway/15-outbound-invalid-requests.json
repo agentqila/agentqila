@@ -1,0 +1,316 @@
+{
+ "name": "bad kinds, modes, families, header bytes, request ids, unknown fields and injections that do not fit the mode are invalid_request",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "kong",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "injected": {
+   "key": "k"
+  }
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_request"
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "hybrid",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "k"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "gemini",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-a",
+      "v\r\nX-Injected: 1"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "bad name",
+      "v"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "",
+      "v"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-a"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "a.b"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": ""
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "extra": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "k"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "k",
+     "virtual_key": "vk"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "k",
+     "config_id": "c"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "k\nx"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "a b"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "ccwt_0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "k",
+     "extra": 1
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "hop": "v2.x"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "hop": "v1.a b"
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

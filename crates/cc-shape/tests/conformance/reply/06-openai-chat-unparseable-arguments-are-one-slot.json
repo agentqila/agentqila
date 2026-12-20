@@ -1,0 +1,42 @@
+{
+ "name": "openai chat: unparseable arguments are one slot",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_chat",
+  "reply": {
+   "choices": [
+    {
+     "message": {
+      "tool_calls": [
+       {
+        "function": {
+         "arguments": "{\"to\": \"bo"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "choices",
+    0,
+    "message",
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "{\"to\": \"bo"
+  }
+ ]
+}

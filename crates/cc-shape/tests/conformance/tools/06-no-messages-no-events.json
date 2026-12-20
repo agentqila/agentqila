@@ -1,0 +1,11 @@
+{
+ "name": "no messages, no events",
+ "op": "tool_events",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "messages": "nope"
+  }
+ },
+ "out": []
+}

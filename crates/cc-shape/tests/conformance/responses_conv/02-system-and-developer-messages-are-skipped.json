@@ -1,0 +1,29 @@
+{
+ "name": "system and developer messages are skipped",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "system",
+     "content": "s"
+    },
+    {
+     "role": "developer",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "d"
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": "first question"
+    }
+   ]
+  }
+ },
+ "out": "first question"
+}

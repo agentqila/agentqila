@@ -1,0 +1,123 @@
+{
+ "name": "loading keeps what this process already sent and skips invalid pins; loaded pins are not dirty",
+ "op": "book",
+ "in": {
+  "config": {},
+  "steps": [
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a1",
+     "level": 2,
+     "mask": null,
+     "out": "f1",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "load",
+    "header": {
+     "scope": "01",
+     "ws": "",
+     "last_used": 1000000,
+     "expires": 1007200
+    },
+    "pins": [
+     {
+      "item": "a1",
+      "level": 0,
+      "mask": null,
+      "out": "f1",
+      "at": 1000000
+     },
+     {
+      "item": "a2",
+      "level": 1,
+      "mask": null,
+      "out": "f2",
+      "at": 1000000
+     },
+     {
+      "item": "a3",
+      "level": 7,
+      "mask": null,
+      "out": "f3",
+      "at": 1000000
+     },
+     {
+      "item": "a4",
+      "level": 1,
+      "mask": [
+       4,
+       2
+      ],
+      "out": "f4",
+      "at": 1000000
+     }
+    ],
+    "now": 1000000
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1000000
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a2",
+    "now": 1000000
+   },
+   {
+    "op": "drain",
+    "max": 100
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "inserted",
+   {
+    "loaded": 1,
+    "kept_existing": 1,
+    "invalid": 2,
+    "ignored": null
+   },
+   {
+    "item": "a1",
+    "level": 2,
+    "mask": null,
+    "out": "f1",
+    "at": 1000000
+   },
+   {
+    "item": "a2",
+    "level": 1,
+    "mask": null,
+    "out": "f2",
+    "at": 1000000
+   },
+   [
+    {
+     "scope": "01",
+     "ws": "",
+     "last_used": 1000000,
+     "expires": 1007200,
+     "pins": [
+      {
+       "item": "a1",
+       "level": 2,
+       "mask": null,
+       "out": "f1",
+       "at": 1000000
+      }
+     ]
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+pii:
+  - name: iban
+    pattern: "\\b[A-Z]{2}\\d{2}[A-Z0-9]{11,30}\\b"
+  - name: eu_vat
+    pattern: "\\b[A-Z]{2}\\d{8,12}\\b"
+  - name: uk_nino
+    pattern: "\\b[A-Z]{2}\\d{6}[A-Z]\\b"
+  - name: german_id
+    pattern: "\\b[CFGHJKLMNPRTVWXYZ0-9]{9}\\b"
+  - name: eu_phone
+    pattern: "\\b\\+(?:44|33|49|39|34|31|32|43|41)\\d{8,12}\\b"
+  - name: uk_nhs_number
+    pattern: "\\b\\d{3}\\s?\\d{3}\\s?\\d{4}\\b"
+  - name: french_insee
+    pattern: "\\b[12]\\d{2}(?:0[1-9]|1[0-2])\\d{2}\\d{3}\\d{3}\\d{2}\\b"
+  - name: german_tax_id
+    pattern: "\\b\\d{2}\\s?\\d{3}\\s?\\d{3}\\s?\\d{3}\\b"
+  - name: spanish_dni
+    pattern: "\\b\\d{8}[A-Z]\\b"
+  - name: italian_fiscal_code
+    pattern: "\\b[A-Z]{6}\\d{2}[A-EHLMPRST]\\d{2}[A-Z]\\d{3}[A-Z]\\b"
+  - name: dutch_bsn
+    pattern: "\\b\\d{9}\\b"
+  - name: swedish_personnummer
+    pattern: "\\b\\d{6}[-+]?\\d{4}\\b"
+  - name: polish_pesel
+    pattern: "\\b\\d{11}\\b"
+  - name: eu_passport
+    pattern: "\\b[A-Z]{2}\\d{7}\\b"
+  - name: uk_postcode
+    pattern: "\\b[A-Z]{1,2}\\d[A-Z0-9]?\\s?\\d[A-Z]{2}\\b"
+  - name: swiss_ahv
+    pattern: "\\b756\\.\\d{4}\\.\\d{4}\\.\\d{2}\\b"

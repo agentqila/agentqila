@@ -1,0 +1,18 @@
+{
+ "name": "raw that is not base64 is invalid",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "raw": "not base64!",
+    "mediaType": "text/plain"
+   }
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_part",
+  "index": 0
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "name": "anthropic: an error reply has no slots",
+ "op": "reply_slots",
+ "in": {
+  "family": "anthropic",
+  "reply": {
+   "type": "error",
+   "error": {
+    "type": "overloaded_error",
+    "message": "Overloaded"
+   }
+  }
+ },
+ "out": []
+}

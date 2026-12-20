@@ -1,0 +1,514 @@
+{
+  "cases": [
+    {
+      "identity": null,
+      "name": "forward passed",
+      "out": [
+        {
+          "action": "forwarded",
+          "component": "forward"
+        }
+      ],
+      "steps": [
+        [
+          "forward",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "bytes_sent": 10,
+            "status": 200
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":true,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "forward warned (upstream 529)",
+      "out": [
+        {
+          "action": "forwarded",
+          "component": "forward"
+        }
+      ],
+      "steps": [
+        [
+          "forward",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "status": 529
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":true,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "forward error",
+      "out": [
+        {
+          "action": "error",
+          "component": "forward"
+        }
+      ],
+      "steps": [
+        [
+          "forward",
+          "error",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "forward blocked",
+      "out": [
+        {
+          "action": "blocked",
+          "component": "forward"
+        }
+      ],
+      "steps": [
+        [
+          "forward",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "short tuples carry no detail",
+      "out": [
+        {
+          "action": "passed",
+          "component": "budget",
+          "detail": {
+            "reason": null
+          }
+        },
+        {
+          "action": "forwarded",
+          "component": "forward"
+        },
+        {
+          "action": "blocked",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        }
+      ],
+      "steps": [
+        [
+          "budget",
+          "passed"
+        ],
+        [
+          "forward",
+          "passed",
+          "x"
+        ],
+        [
+          "runaway_guard",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"passed\",\"reason\":null},\"forwarded\":true,\"guard\":{\"action\":\"blocked\",\"rules\":[]},\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "other components ignored",
+      "out": [],
+      "steps": [
+        [
+          "compiler",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "x": 1
+          }
+        ],
+        [
+          "usage_record",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "model": "m"
+          }
+        ],
+        [
+          "pii_vault",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "n": 2
+          }
+        ],
+        [
+          "vault_restore",
+          "applied",
+          "",
+          0,
+          0,
+          1.0
+        ],
+        [
+          "decision_summary",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "summary": "{}"
+          }
+        ],
+        [
+          "tool_withhold",
+          "applied",
+          "",
+          0,
+          0,
+          1.0
+        ],
+        [
+          "reply_moderation",
+          "warned",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "x": {
+              "rule": "r@v1"
+            }
+          }
+        ],
+        [
+          5,
+          "passed"
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {
+        "chain": [
+          "fin"
+        ],
+        "credential_id": "tok_1",
+        "method": "token",
+        "principal": "fin",
+        "project": "prj_apollo",
+        "unattributed": false,
+        "workspace": "ws_fin"
+      },
+      "name": "a full proxy request",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": "prj_apollo",
+            "workspace": "ws_fin"
+          }
+        },
+        {
+          "action": "applied",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [
+              "search_docs"
+            ],
+            "withheld": [
+              {
+                "key": "delete_repo",
+                "reason": "not_granted"
+              }
+            ]
+          }
+        },
+        {
+          "action": "passed",
+          "component": "budget",
+          "detail": {
+            "reason": "within"
+          }
+        },
+        {
+          "action": "passed",
+          "component": "moderation",
+          "detail": {
+            "rules": []
+          }
+        },
+        {
+          "action": "passed",
+          "component": "guard",
+          "detail": {
+            "rules": []
+          }
+        },
+        {
+          "action": "forwarded",
+          "component": "forward"
+        }
+      ],
+      "steps": [
+        [
+          "attribution",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "chain": [
+              "fin"
+            ],
+            "method": "token"
+          }
+        ],
+        [
+          "provider_policy",
+          "passed",
+          "",
+          0,
+          0,
+          1.0
+        ],
+        [
+          "run_tracker",
+          "passed",
+          "",
+          0,
+          0,
+          1.0
+        ],
+        [
+          "tool_filter",
+          "applied",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "allowed": [
+              "search_docs"
+            ],
+            "policy_version": 2,
+            "unregistered": 0,
+            "withheld": [
+              {
+                "asset_id": null,
+                "reason": "not_granted",
+                "tool": "delete_repo"
+              }
+            ]
+          }
+        ],
+        [
+          "budget",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "reason": "within"
+          }
+        ],
+        [
+          "content_moderation",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {}
+        ],
+        [
+          "pii_vault",
+          "applied",
+          "",
+          0,
+          0,
+          1.0
+        ],
+        [
+          "compiler",
+          "applied",
+          "",
+          0,
+          0,
+          1.0
+        ],
+        [
+          "cache_check",
+          "passed",
+          "",
+          0,
+          0,
+          1.0
+        ],
+        [
+          "runaway_guard",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "kind": "x"
+          }
+        ],
+        [
+          "forward",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "status": 200
+          }
+        ],
+        [
+          "usage_record",
+          "passed",
+          "",
+          0,
+          0,
+          1.0
+        ]
+      ],
+      "summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"within\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_apollo\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":{\"allowed\":[\"search_docs\"],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"not_granted\"}]}}"
+    },
+    {
+      "identity": {
+        "chain": [
+          "fin"
+        ],
+        "credential_id": "tok_1",
+        "method": "token",
+        "principal": "fin",
+        "project": null,
+        "unattributed": false,
+        "workspace": "ws_fin"
+      },
+      "name": "a refused request",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": null,
+            "workspace": "ws_fin"
+          }
+        },
+        {
+          "action": "blocked",
+          "component": "tool_filter",
+          "detail": {
+            "allowed": [],
+            "withheld": [
+              {
+                "key": "delete_repo",
+                "reason": "not_granted"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [
+        [
+          "attribution",
+          "passed",
+          "",
+          0,
+          0,
+          1.0
+        ],
+        [
+          "tool_filter",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "reason": "tool_not_permitted",
+            "withheld": [
+              {
+                "reason": "not_granted",
+                "tool": "delete_repo"
+              }
+            ]
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":null,\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"not_granted\"}]}}"
+    },
+    {
+      "identity": {
+        "chain": [
+          "fin"
+        ],
+        "credential_id": "tok_1",
+        "method": "token",
+        "principal": "fin",
+        "project": null,
+        "unattributed": false,
+        "workspace": "ws_fin"
+      },
+      "name": "null steps",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": null,
+            "workspace": "ws_fin"
+          }
+        }
+      ],
+      "steps": null,
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":null,\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}"
+    }
+  ],
+  "name": "steps_05_forward_and_sequence",
+  "note": "expected `out` generated from the Python gateway_upstream.decision_steps (before its move to Rust); `summary` is decision_summary(out)",
+  "op": "decision_steps"
+}

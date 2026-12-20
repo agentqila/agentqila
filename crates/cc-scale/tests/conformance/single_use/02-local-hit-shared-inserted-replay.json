@@ -1,0 +1,11 @@
+{
+ "name": "local hit, shared inserted: replay",
+ "op": "single_use",
+ "in": {
+  "local_hit": true,
+  "shared": "inserted"
+ },
+ "out": {
+  "outcome": "replay"
+ }
+}

@@ -1,0 +1,6 @@
+﻿# AgentQila itself comes from your source checkout (see the quick start: maturin develop --extras dashboard).
+# This file lists only what the demo's framework needs. Verified on Python 3.12, Windows, 2026-11-22.
+google-genai   # verified with 3.6.1
+fastapi
+uvicorn
+

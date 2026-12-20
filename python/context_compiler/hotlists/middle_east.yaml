@@ -1,0 +1,11 @@
+pii:
+  - name: uae_emirates_id
+    pattern: "\\b784[-\\s]?\\d{4}[-\\s]?\\d{7}[-\\s]?\\d{1}\\b"
+  - name: saudi_national_id
+    pattern: "\\b[12]\\d{9}\\b"
+  - name: uae_phone
+    pattern: "\\b(?:\\+971[-\\s]?)?(?:50|55|56|52|58)\\d{7}\\b"
+  - name: saudi_phone
+    pattern: "\\b(?:\\+966[-\\s]?)?5\\d{8}\\b"
+  - name: qatar_id
+    pattern: "\\b\\d{11}\\b"

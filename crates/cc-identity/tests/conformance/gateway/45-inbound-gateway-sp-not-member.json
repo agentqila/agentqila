@@ -1,0 +1,86 @@
+{
+ "name": "the gateway SP must be a member of the person's workspace (workspace_not_permitted, 403)",
+ "op": "gateway_inbound",
+ "in": {
+  "gateway": {
+   "id": "gw_0123456789abcdef",
+   "inbound": true,
+   "mode": "user_token",
+   "source_cidrs": [],
+   "kind": "litellm"
+  },
+  "key": {
+   "kind": "gateway_key",
+   "principal": "sp_gateway",
+   "workspace": "ws_gw",
+   "member_of": [
+    "ws_gw",
+    "ws_eng"
+   ]
+  },
+  "presented": {
+   "user_token": 1,
+   "assertion": 0
+  },
+  "user": {
+   "principal": "pr_alice",
+   "workspace": "ws_finance",
+   "member_of": [
+    "ws_finance"
+   ]
+  },
+  "assertion": null,
+  "secret": null,
+  "now": 1700000000,
+  "source_ip": "10.1.2.3",
+  "seen_nonce": false
+ },
+ "out": {
+  "ok": false,
+  "refuse": "workspace_not_permitted",
+  "status": 403
+ },
+ "also": [
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "asserted",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 1
+    },
+    "user": {
+     "principal": "pr_alice",
+     "workspace": null,
+     "member_of": [
+      "ws_finance"
+     ]
+    },
+    "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZmluYW5jZSIsImlhdCI6MTcwMDAwMDAwMCwibm9uY2UiOiJBQUVDQXdRRkJnY0lDUW9MREEwT0R3In0.N6AQOLpJ_1jHGJbPgbQM2SXyyRETfb_KEZuprWXZrRM",
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "refuse": "workspace_not_permitted",
+    "status": 403
+   }
+  }
+ ]
+}

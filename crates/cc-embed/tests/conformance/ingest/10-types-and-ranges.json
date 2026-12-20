@@ -1,0 +1,117 @@
+{
+ "name": "types-and-ranges",
+ "why": "negative or fractional counts, an unknown enum word, a chain link out of range",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": -1,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 1.5,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "mistral"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 10000000000000,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 253402300800000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic"
+   },
+   {
+    "kind": "tool_decision",
+    "request_id": "r",
+    "ts": 1,
+    "key": "k",
+    "outcome": "withheld",
+    "reason": "no_grant",
+    "direction": "request",
+    "chain_failed": 8
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [],
+  "refused": [
+   {
+    "index": 0,
+    "code": "invalid_field"
+   },
+   {
+    "index": 1,
+    "code": "invalid_field"
+   },
+   {
+    "index": 2,
+    "code": "invalid_field"
+   },
+   {
+    "index": 3,
+    "code": "invalid_field"
+   },
+   {
+    "index": 4,
+    "code": "invalid_field"
+   },
+   {
+    "index": 5,
+    "code": "invalid_field"
+   }
+  ]
+ },
+ "exact": true
+}

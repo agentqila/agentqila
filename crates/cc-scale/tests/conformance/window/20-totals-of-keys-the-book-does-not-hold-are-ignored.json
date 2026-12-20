@@ -1,0 +1,52 @@
+{
+ "name": "totals of keys the book does not hold are ignored",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 5,
+    "now": 0.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "live": 2,
+     "totals": [
+      {
+       "scope": "ws_rpm",
+       "key": "w9",
+       "window_start": 0,
+       "total": 99
+      }
+     ]
+    }
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w9",
+    "limit": 1,
+    "now": 1.0
+   },
+   {
+    "op": "status",
+    "now": 1.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "ok",
+   "admit",
+   {
+    "mode": "shared",
+    "keys": 2
+   }
+  ]
+ }
+}

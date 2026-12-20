@@ -1,0 +1,12 @@
+model = "gpt-5"
+
+model_provider = "agentqila"
+
+[projects]
+trusted = true
+
+[model_providers.agentqila]
+name = "AgentQila proxy"
+base_url = "http://127.0.0.1:8760/v1"
+wire_api = "responses"
+http_headers = { "X-CC-Token" = "tok_fixture" }

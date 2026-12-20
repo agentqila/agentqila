@@ -1,0 +1,166 @@
+{
+ "name": "a method outside the allow-list is answered method_not_permitted and never echoed; an unknown notification and a client response are dropped",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "tasks/list"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32601,
+      "message": "method_not_permitted"
+     }
+    },
+    "method": null,
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "method_not_permitted",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "method": "sampling/createMessage",
+     "params": {
+      "messages": []
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": -32601,
+      "message": "method_not_permitted"
+     }
+    },
+    "method": null,
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "method_not_permitted",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "method": "notifications/roots/list_changed"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": null,
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": "s1",
+     "result": {
+      "roots": []
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": null,
+    "records": [],
+    "allowed": []
+   }
+  }
+ ]
+}

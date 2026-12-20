@@ -1,0 +1,26 @@
+{
+ "name": "non-message items are skipped",
+ "op": "conversation_key_input",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "reasoning",
+     "id": "r"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c",
+     "output": "o"
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": "q"
+    }
+   ]
+  }
+ },
+ "out": "q"
+}

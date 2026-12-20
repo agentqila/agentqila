@@ -1,0 +1,190 @@
+{
+ "name": "compress slots are the system text, the texts and the function responses (never the call arguments)",
+ "op": "compress_slots",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "systemInstruction": {
+    "parts": [
+     {
+      "text": "You answer briefly."
+     }
+    ]
+   },
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "What is the weather in Oslo?"
+      },
+      {
+       "inlineData": {
+        "mimeType": "image/png",
+        "data": "AAAA"
+       }
+      }
+     ]
+    },
+    {
+     "role": "model",
+     "parts": [
+      {
+       "text": "Let me look."
+      },
+      {
+       "functionCall": {
+        "id": "c1",
+        "name": "get_weather",
+        "args": {
+         "city": "Oslo",
+         "units": "metric",
+         "n": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "functionResponse": {
+        "id": "c1",
+        "name": "get_weather",
+        "response": {
+         "output": "12 degrees and cloudy"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "model",
+     "parts": [
+      {
+       "text": "It is 12 degrees."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "thanks, and tomorrow?"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "functionDeclarations": [
+      {
+       "name": "get_weather",
+       "description": "Weather for a city."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "systemInstruction",
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "You answer briefly."
+  },
+  {
+   "path": [
+    "contents",
+    0,
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "What is the weather in Oslo?"
+  },
+  {
+   "path": [
+    "contents",
+    1,
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "Let me look."
+  },
+  {
+   "path": [
+    "contents",
+    2,
+    "parts",
+    0,
+    "functionResponse",
+    "response",
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "12 degrees and cloudy"
+  },
+  {
+   "path": [
+    "contents",
+    3,
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "It is 12 degrees."
+  },
+  {
+   "path": [
+    "contents",
+    4,
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "thanks, and tomorrow?"
+  }
+ ]
+}

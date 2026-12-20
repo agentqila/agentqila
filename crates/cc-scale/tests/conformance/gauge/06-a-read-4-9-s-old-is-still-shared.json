@@ -1,0 +1,52 @@
+{
+ "name": "a read 4.9 s old is still shared",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 9,
+    "now": 100.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 100.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "b",
+      "c"
+     ],
+     "rows": [
+      {
+       "scope": "ws_streams",
+       "key": "w1",
+       "replica": "b",
+       "value": 2
+      }
+     ]
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": 9,
+    "now": 104.9
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "ok",
+   {
+    "count": 3,
+    "limit": 9,
+    "mode": "shared"
+   }
+  ]
+ }
+}

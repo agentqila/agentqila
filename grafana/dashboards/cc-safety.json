@@ -1,0 +1,200 @@
+{
+  "title": "AgentQila — Safety",
+  "uid": "cc-safety",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "browser",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "refresh": "1m",
+  "tags": ["context-compiler", "safety", "pii", "guardrails"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "PII Detections Over Time",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "datasource": "AgentQila",
+      "options": {
+        "tooltip": {"mode": "single"},
+        "legend": {"displayMode": "list", "placement": "bottom"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "lineInterpolation": "linear",
+            "showPoints": "auto",
+            "spanNulls": false
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": "AgentQila",
+          "format": "time_series",
+          "rawSql": "SELECT $__timeGroup(timestamp, '1h') AS time, SUM(pii_count) AS pii_detections FROM cc_telemetry WHERE $__timeFilter(timestamp) GROUP BY 1 ORDER BY 1",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "PII by Type",
+      "type": "piechart",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "datasource": "AgentQila",
+      "options": {
+        "displayLabels": ["name", "percent"],
+        "legend": {"displayMode": "table", "placement": "right"},
+        "pieType": "pie",
+        "tooltip": {"mode": "single"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "palette-classic"},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": "AgentQila",
+          "format": "table",
+          "rawSql": "SELECT pii_type, COUNT(*) AS count FROM cc_telemetry, UNNEST(pii_types) AS pii_type WHERE $__timeFilter(timestamp) AND pii_count > 0 GROUP BY pii_type ORDER BY count DESC",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "PII by Source",
+      "type": "barchart",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "datasource": "AgentQila",
+      "options": {
+        "orientation": "auto",
+        "groupWidth": 0.7,
+        "barWidth": 0.97,
+        "tooltip": {"mode": "single"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "palette-classic"},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": "AgentQila",
+          "format": "table",
+          "rawSql": "SELECT source_type, SUM(pii_count) AS pii_total FROM cc_telemetry WHERE $__timeFilter(timestamp) AND pii_count > 0 GROUP BY source_type ORDER BY pii_total DESC",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Guardrail Events",
+      "type": "table",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "datasource": "AgentQila",
+      "options": {
+        "showHeader": true,
+        "sortBy": [{"displayName": "timestamp", "desc": true}]
+      },
+      "fieldConfig": {
+        "defaults": {"unit": "short"},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": "AgentQila",
+          "format": "table",
+          "rawSql": "SELECT timestamp, agent_id, rule_name, action_taken, source_type, source_name, detail FROM cc_guardrail_events WHERE $__timeFilter(timestamp) ORDER BY timestamp DESC LIMIT 100",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Block Rate",
+      "type": "gauge",
+      "gridPos": {"x": 0, "y": 16, "w": 8, "h": 6},
+      "datasource": "AgentQila",
+      "options": {
+        "reduceOptions": {"calcs": ["lastNotNull"]},
+        "orientation": "auto",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "min": 0,
+          "max": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 0.05},
+              {"color": "red", "value": 0.1}
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": "AgentQila",
+          "format": "table",
+          "rawSql": "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE COUNT(*) FILTER (WHERE blocked = true)::float / COUNT(*) END AS block_rate FROM cc_telemetry WHERE $__timeFilter(timestamp)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Secrets Detected",
+      "type": "stat",
+      "gridPos": {"x": 8, "y": 16, "w": 8, "h": 6},
+      "datasource": "AgentQila",
+      "options": {
+        "reduceOptions": {"calcs": ["lastNotNull"]},
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 1},
+              {"color": "red", "value": 5}
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": "AgentQila",
+          "format": "table",
+          "rawSql": "SELECT SUM(secrets_count) AS secrets_detected FROM cc_telemetry WHERE $__timeFilter(timestamp)",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

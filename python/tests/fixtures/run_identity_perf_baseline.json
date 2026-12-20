@@ -1,0 +1,11 @@
+{
+ "bytes": 3293266,
+ "calls": 200,
+ "messages": 800,
+ "p50_ms": 0.303,
+ "p95_ms": 0.382,
+ "prompts": 40,
+ "python": "3.12.3",
+ "spawns": 60,
+ "warmup": 5
+}

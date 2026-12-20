@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "name": "hard_deny_observe",
+      "reply": {
+        "ok": true,
+        "reason": "capability_suspended",
+        "verdict": "deny"
+      },
+      "request": {
+        "contract": 1,
+        "mode": "observe",
+        "op": "use_verdict",
+        "verdict": {
+          "effect": "hard_deny",
+          "reason": "capability_suspended"
+        }
+      }
+    },
+    {
+      "name": "hard_deny_enforce",
+      "reply": {
+        "ok": true,
+        "reason": "capability_suspended",
+        "verdict": "deny"
+      },
+      "request": {
+        "contract": 1,
+        "mode": "enforce",
+        "op": "use_verdict",
+        "verdict": {
+          "effect": "hard_deny",
+          "reason": "capability_suspended"
+        }
+      }
+    },
+    {
+      "name": "soft_deny_observe",
+      "reply": {
+        "ok": true,
+        "reason": "capability_not_approved",
+        "verdict": "would_deny"
+      },
+      "request": {
+        "contract": 1,
+        "mode": "observe",
+        "op": "use_verdict",
+        "verdict": {
+          "effect": "soft_deny",
+          "reason": "capability_not_approved"
+        }
+      }
+    },
+    {
+      "name": "soft_deny_enforce",
+      "reply": {
+        "ok": true,
+        "reason": "capability_not_approved",
+        "verdict": "deny"
+      },
+      "request": {
+        "contract": 1,
+        "mode": "enforce",
+        "op": "use_verdict",
+        "verdict": {
+          "effect": "soft_deny",
+          "reason": "capability_not_approved"
+        }
+      }
+    },
+    {
+      "name": "allow_flagged",
+      "reply": {
+        "flag": "capability_deprecated",
+        "ok": true,
+        "reason": null,
+        "verdict": "allow"
+      },
+      "request": {
+        "contract": 1,
+        "mode": "enforce",
+        "op": "use_verdict",
+        "verdict": {
+          "effect": "allow",
+          "reason": "capability_deprecated"
+        }
+      }
+    }
+  ],
+  "description": "request/reply pairs for capmesh_cc_adapter::handle (contract 1)"
+}

@@ -1,0 +1,5 @@
+﻿# AgentQila itself comes from your source checkout (see the quick start: maturin develop --extras dashboard).
+# This file lists only what the demo's framework needs. Verified on Python 3.12, Windows, 2026-11-22.
+langchain>=1.4.4   # verified with langchain 1.5.2, langgraph 1.2.24, langchain-openai 1.8.5
+langgraph>=1.2.14
+langchain-openai>=1.7.0

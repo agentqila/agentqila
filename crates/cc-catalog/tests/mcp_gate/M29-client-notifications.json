@@ -1,0 +1,150 @@
+{
+ "name": "initialized, cancelled and progress notifications are forwarded; a request method sent as a notification is dropped",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "method": "notifications/initialized"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/initialized"
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "notifications/initialized",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "method": "notifications/cancelled",
+     "params": {
+      "requestId": 3
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/cancelled",
+     "params": {
+      "requestId": 3
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "notifications/cancelled",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "method": "notifications/progress",
+     "params": {
+      "progressToken": "t",
+      "progress": 1
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/progress",
+     "params": {
+      "progressToken": "t",
+      "progress": 1
+     }
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": "notifications/progress",
+    "records": [],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "method": "tools/call",
+     "params": {
+      "name": "delete_repo"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "$absent": true
+    },
+    "method": null,
+    "records": [],
+    "allowed": []
+   }
+  }
+ ]
+}

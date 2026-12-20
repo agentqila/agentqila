@@ -1,0 +1,188 @@
+{
+ "id": "r16",
+ "name": "responses store forced off",
+ "family": "openai_responses",
+ "route": "/v1/responses",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "input": "[corpus:r16] Summarise the release notes."
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": {
+   "id": "resp_00000000000000000000007c",
+   "object": "response",
+   "created_at": 1767225600,
+   "model": "gpt-4o-mini-2024-07-18",
+   "output": [
+    {
+     "type": "message",
+     "id": "msg_000000000000007d",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "ok, done",
+       "annotations": [],
+       "logprobs": []
+      }
+     ]
+    }
+   ],
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "store": true,
+   "temperature": 1.0,
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": 1.0,
+   "truncation": "disabled",
+   "error": null,
+   "incomplete_details": null,
+   "metadata": {},
+   "status": "completed",
+   "usage": {
+    "input_tokens": 120,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 30,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "total_tokens": 150
+   }
+  }
+ },
+ "setup": {
+  "responses": {
+   "v": 1,
+   "store": "no_store"
+  }
+ },
+ "expect": {
+  "forwarded_body": {
+   "model": "gpt-4o-mini",
+   "input": "[corpus:r16] Summarise the release notes.",
+   "store": false
+  },
+  "client_reply": {
+   "status": 200,
+   "body": {
+    "id": "resp_00000000000000000000007c",
+    "object": "response",
+    "created_at": 1767225600,
+    "model": "gpt-4o-mini-2024-07-18",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_000000000000007d",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "ok, done",
+        "annotations": [],
+        "logprobs": []
+       }
+      ]
+     }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "store": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "error": null,
+    "incomplete_details": null,
+    "metadata": {},
+    "status": "completed",
+    "usage": {
+     "input_tokens": 120,
+     "input_tokens_details": {
+      "cached_tokens": 0
+     },
+     "output_tokens": 30,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 150
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "responses_store",
+    "applied"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": null
+ }
+}

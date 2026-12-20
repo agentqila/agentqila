@@ -1,0 +1,13 @@
+{
+ "name": "seen digest vector",
+ "op": "seen_digest",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "scope_id": "b0e9097136f846baed6d808f71d88560",
+  "position": "3",
+  "text": "ok"
+ },
+ "out": {
+  "digest": "6914949f030f595476ea601fd2b7c098"
+ }
+}

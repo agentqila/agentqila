@@ -1,0 +1,9 @@
+pii:
+  - name: korean_rrn
+    pattern: "\\b\\d{6}-[1-4]\\d{6}\\b"
+  - name: korean_phone
+    pattern: "\\b(?:\\+82[-\\s]?)?01[016789][-\\s]?\\d{3,4}[-\\s]?\\d{4}\\b"
+  - name: korean_passport
+    pattern: "\\b[A-Z]{1,2}\\d{7,8}\\b"
+  - name: korean_business_reg
+    pattern: "\\b\\d{3}-\\d{2}-\\d{5}\\b"

@@ -1,0 +1,15 @@
+[
+  {
+    "name": "My gateway",
+    "vendor": "customendpoint",
+    "apiKey": "${input:myGatewayKey}",
+    "models": [
+      {
+        "id": "team-model",
+        "name": "Team model",
+        "url": "https://gateway.example.com/v1/chat/completions",
+        "toolCalling": true
+      }
+    ]
+  }
+]

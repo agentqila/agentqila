@@ -1,0 +1,11 @@
+{
+ "name": "local hit, shared timeout: replay",
+ "op": "single_use",
+ "in": {
+  "local_hit": true,
+  "shared": "timeout"
+ },
+ "out": {
+  "outcome": "replay"
+ }
+}

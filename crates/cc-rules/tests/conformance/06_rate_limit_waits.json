@@ -1,0 +1,18 @@
+{"name": "rate_limit: the third request in a minute (limit 2) is told to wait",
+ "rules": [{"id": "rl", "on": "before_request", "scope": "session",
+            "when": {"all": [{"metric": "request.model", "op": "starts_with", "value": "claude"}]},
+            "then": [{"action": "rate_limit", "per_min": 2, "max_wait_s": 60, "over": "warn"}]}],
+ "steps": [
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-g", "root_run_id": "run-g", "turn_seq": 1, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r1", "now": 1791779400, "starts_turn": true},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 100, "messages": [{"role": "user", "content": "a"}]}},
+   "expect": {"block": null}},
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-g", "root_run_id": "run-g", "turn_seq": 2, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r2", "now": 1791779401, "starts_turn": true},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 100, "messages": [{"role": "user", "content": "b"}]}},
+   "expect": {"block": null}},
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-g", "root_run_id": "run-g", "turn_seq": 3, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r3", "now": 1791779402, "starts_turn": true},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 100, "messages": [{"role": "user", "content": "c"}]}},
+   "expect": {"block": null, "throttle": {"wait_ms": {"$gt": 0}, "notes": {"$contains": {"rule_id": "rl", "action": "rate_limit"}}}}}
+ ]}

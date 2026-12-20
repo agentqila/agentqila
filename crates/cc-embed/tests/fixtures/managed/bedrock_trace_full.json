@@ -1,0 +1,36 @@
+{
+  "ts": 1764720000000,
+  "trace": [
+    {"agentId": "AGENT12345", "agentAliasId": "TSTALIASID", "sessionId": "sess-0001", "trace": {"orchestrationTrace": {
+      "modelInvocationInput": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-0", "type": "ORCHESTRATION",
+        "foundationModel": "arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-3-5-sonnet-20240620-v1:0",
+        "text": "system prompt SECRET_MARKER_7f3a and user question"},
+      "modelInvocationOutput": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-0",
+        "metadata": {"usage": {"inputTokens": 1200, "outputTokens": 80}},
+        "rawResponse": {"content": "thinking SECRET_MARKER_7f3a"}}}}},
+    {"agentId": "AGENT12345", "sessionId": "sess-0001", "trace": {"orchestrationTrace": {
+      "rationale": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-1", "text": "I will look up the order SECRET_MARKER_7f3a"}}}},
+    {"agentId": "AGENT12345", "sessionId": "sess-0001", "trace": {"orchestrationTrace": {
+      "invocationInput": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-2", "invocationType": "ACTION_GROUP",
+        "actionGroupInvocationInput": {"actionGroupName": "orders", "apiPath": "/orders/{id}", "verb": "get",
+          "parameters": [{"name": "id", "type": "string", "value": "SECRET_MARKER_7f3a"}]}}}}},
+    {"agentId": "AGENT12345", "sessionId": "sess-0001", "trace": {"orchestrationTrace": {
+      "observation": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-2", "type": "ACTION_GROUP",
+        "actionGroupInvocationOutput": {"text": "order shipped SECRET_MARKER_7f3a"}}}}},
+    {"agentId": "AGENT12345", "sessionId": "sess-0001", "trace": {"orchestrationTrace": {
+      "invocationInput": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-3", "invocationType": "KNOWLEDGE_BASE",
+        "knowledgeBaseLookupInput": {"knowledgeBaseId": "KB12345678", "text": "return policy SECRET_MARKER_7f3a"}}}}},
+    {"agentId": "AGENT12345", "sessionId": "sess-0001", "trace": {"guardrailTrace": {
+      "traceId": "a1b2c3d4-0000-4000-8000-000000000001-g", "action": "INTERVENED",
+      "inputAssessments": [{"topicPolicy": {"topics": [{"name": "SECRET_MARKER_7f3a", "action": "BLOCKED"}]}}]}}},
+    {"agentId": "AGENT12345", "sessionId": "sess-0001", "trace": {"orchestrationTrace": {
+      "modelInvocationInput": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-4", "type": "ORCHESTRATION",
+        "foundationModel": "anthropic.claude-3-5-sonnet-20240620-v1:0", "text": "final answer prompt SECRET_MARKER_7f3a"},
+      "modelInvocationOutput": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-4",
+        "metadata": {"usage": {"inputTokens": 1500, "outputTokens": 120}},
+        "rawResponse": {"content": "answer SECRET_MARKER_7f3a"}}}}},
+    {"agentId": "AGENT12345", "sessionId": "sess-0001", "trace": {"orchestrationTrace": {
+      "observation": {"traceId": "a1b2c3d4-0000-4000-8000-000000000001-5", "type": "FINISH",
+        "finalResponse": {"text": "done SECRET_MARKER_7f3a"}}}}}
+  ]
+}

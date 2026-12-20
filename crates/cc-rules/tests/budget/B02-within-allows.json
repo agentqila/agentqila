@@ -1,0 +1,54 @@
+{
+ "name": "within the budget allows",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 2000000
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779401
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within",
+    "workspace": "ws_support",
+    "period": "2026-10",
+    "spent_micros": 2000000,
+    "limit_micros": 10000000,
+    "pct": 20.0,
+    "resets_at_s": 1793491200,
+    "stale_s": 1.0,
+    "first": false
+   }
+  }
+ ]
+}

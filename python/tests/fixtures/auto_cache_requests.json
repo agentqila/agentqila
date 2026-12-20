@@ -1,0 +1,38 @@
+{
+  "_comment": "Request bodies in the shapes the proxy receives, with placeholder text. claude_code: Claude Code's own shape (system blocks and the last user block carry cache_control). sdk_agent: an Anthropic SDK agent loop with no cache_control. sdk_short: an SDK call too short to cache.",
+  "claude_code": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 32000,
+    "stream": false,
+    "system": [
+      {"type": "text", "text": "You are Claude Code, Anthropic's official CLI for Claude.", "cache_control": {"type": "ephemeral"}},
+      {"type": "text", "text": "@@LONG@@", "cache_control": {"type": "ephemeral"}}
+    ],
+    "tools": [{"name": "Bash", "description": "Run a shell command.", "input_schema": {"type": "object", "properties": {"command": {"type": "string"}}}}],
+    "messages": [
+      {"role": "user", "content": [{"type": "text", "text": "list the files"}]},
+      {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_01", "name": "Bash", "input": {"command": "ls"}}]},
+      {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_01", "content": "a.py\nb.py", "cache_control": {"type": "ephemeral"}}]}
+    ]
+  },
+  "sdk_agent": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 4096,
+    "system": "@@LONG@@",
+    "tools": [
+      {"name": "search", "description": "Search the knowledge base.", "input_schema": {"type": "object", "properties": {"q": {"type": "string"}}}},
+      {"name": "fetch", "description": "Fetch one document by id.", "input_schema": {"type": "object", "properties": {"id": {"type": "string"}}}}
+    ],
+    "messages": [
+      {"role": "user", "content": "What changed in the release notes?"},
+      {"role": "assistant", "content": [{"type": "text", "text": "Let me search."}, {"type": "tool_use", "id": "toolu_a", "name": "search", "input": {"q": "release notes"}}]},
+      {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_a", "content": "doc-17: release notes 4.2"}]}
+    ]
+  },
+  "sdk_short": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 256,
+    "system": "Answer briefly.",
+    "messages": [{"role": "user", "content": "What is 2 + 2?"}]
+  }
+}

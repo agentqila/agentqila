@@ -1,0 +1,94 @@
+{
+ "name": "a restore after the read took the absorbed counts back out (no double count)",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "live": 1,
+     "totals": []
+    }
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 1.0,
+    "times": 2
+   },
+   {
+    "op": "take"
+   },
+   {
+    "op": "set_shared",
+    "read_at": 1.5,
+    "shared": {
+     "live": 1,
+     "totals": [
+      {
+       "scope": "ws_rpm",
+       "key": "w1",
+       "window_start": 0,
+       "total": 2
+      }
+     ]
+    }
+   },
+   {
+    "op": "restore",
+    "deltas": [
+     {
+      "scope": "ws_rpm",
+      "key": "w1",
+      "window_start": 0,
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "op": "view",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 2.0
+   },
+   {
+    "op": "take"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "ok",
+   {
+    "admitted": 2,
+    "refused": 0
+   },
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 0,
+     "delta": 2
+    }
+   ],
+   "ok",
+   "ok",
+   {
+    "count": 2,
+    "mode": "shared"
+   },
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 0,
+     "delta": 2
+    }
+   ]
+  ]
+ }
+}

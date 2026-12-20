@@ -1,0 +1,59 @@
+{
+ "name": "a request ending with a function response does not",
+ "op": "starts_turn",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "What is the weather in Oslo?"
+      },
+      {
+       "inlineData": {
+        "mimeType": "image/png",
+        "data": "AAAA"
+       }
+      }
+     ]
+    },
+    {
+     "role": "model",
+     "parts": [
+      {
+       "text": "Let me look."
+      },
+      {
+       "functionCall": {
+        "id": "c1",
+        "name": "get_weather",
+        "args": {
+         "city": "Oslo",
+         "units": "metric",
+         "n": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "parts": [
+      {
+       "functionResponse": {
+        "id": "c1",
+        "name": "get_weather",
+        "response": {
+         "output": "12 degrees and cloudy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": false
+}

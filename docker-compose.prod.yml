@@ -1,0 +1,151 @@
+# Production layout: nginx (TLS) -> proxy replicas + dashboard replicas -> Postgres. docs/deployment/customer-guide.md
+# is the walk-through; docs/deployment/dashboard-replicas.md says what a dashboard replica keeps in memory.
+#
+#   sh deploy/prod/init-secrets.sh                      # once: writes ./secrets/* (random, mode 600, never committed)
+#   cp deploy/prod/env.example .env.prod && edit it     # host names, allowed hosts, mode: no secret goes in it
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod build
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --scale proxy=2 --scale dashboard=2
+#
+# No secret is written in this file. Secrets are Docker secrets (files under ./secrets, mounted at /run/secrets) that
+# deploy/docker/entrypoint.sh turns into the environment variable named by NAME_FILE. Only nginx publishes ports.
+
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "20m", max-file: "5"}
+  stop_grace_period: 45s        # proxy: CC_DRAIN_S (10 s) + in-flight (30 s) + final flushes
+
+x-dashboard: &dashboard
+  <<: *common
+  build: {context: ., dockerfile: Dockerfile.dashboard}
+  command: ["--host", "0.0.0.0"]
+  environment:
+    CC_INSTALL_MODE: shared
+    CC_METRICS_DSN_FILE: /run/secrets/cc_dsn
+    CC_SECRET_KEY_FILE: /run/secrets/cc_secret_key
+    CC_ADMIN_PASSWORD_FILE: /run/secrets/cc_admin_password
+    CC_DASHBOARD_PUSH_TOKEN_FILE: /run/secrets/cc_push_token
+    CC_ENCRYPTION_KEY_FILE: /run/secrets/cc_encryption_key
+    CC_DASHBOARD_ALLOWED_HOSTS: "${CC_DASHBOARD_ALLOWED_HOSTS:?set it in .env.prod, the names browsers use}"
+    CC_DASHBOARD_PUBLIC_URL: "${CC_DASHBOARD_PUBLIC_URL:?set it in .env.prod, the https address of the dashboard}"
+    CC_DASHBOARD_USERS_PATH: /var/lib/cc/dashboard-users.json
+    CC_DASHBOARD_SECRET_PATH: /var/lib/cc/dashboard-secret.key
+    CC_DASHBOARD_POOL: ${CC_DASHBOARD_POOL:-10}
+    CC_DASHBOARD_RATE_LIMIT_PER_MIN: ${CC_DASHBOARD_RATE_LIMIT_PER_MIN:-20000}
+  secrets: [cc_dsn, cc_secret_key, cc_admin_password, cc_push_token, cc_encryption_key]
+  volumes: ["dashstate:/var/lib/cc"]
+  depends_on:
+    postgres: {condition: service_healthy}
+  deploy:
+    resources:
+      limits: {cpus: "1.0", memory: 1g}
+      reservations: {memory: 256m}
+
+services:
+  postgres:
+    <<: *common
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ccdb
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=512MB", "-c", "wal_level=replica",
+              "-c", "max_wal_senders=5", "-c", "hot_standby=on"]
+    secrets: [pg_password]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cc -d ccdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 2g}
+        reservations: {memory: 512m}
+    # no published port: only the other services reach it (a replica or an operator: docs/deployment/postgres-ha.md)
+
+  # Scaled with --scale proxy=N. Every replica needs the same keys (the secrets below, and CC_SECRET_KEY): a replica with
+  # another key is not ready (docs/deployment/scale-out.md). The replica id is random per start.
+  proxy:
+    <<: *common
+    build: {context: ., dockerfile: Dockerfile.proxy}
+    environment:
+      CC_INSTALL_MODE: shared
+      CC_PROXY_NO_DB: "0"
+      CC_PROXY_DSN_FILE: /run/secrets/cc_dsn
+      CC_SECRET_KEY_FILE: /run/secrets/cc_secret_key
+      CC_VAULT_KEY_FILE: /run/secrets/cc_vault_key
+      CC_SINGLE_USE_KEY_FILE: /run/secrets/cc_single_use_key
+      CC_CHECKPOINT_KEY_FILE: /run/secrets/cc_checkpoint_key
+      CC_ENCRYPTION_KEY_FILE: /run/secrets/cc_encryption_key
+      CC_DASHBOARD_PUSH_TOKEN_FILE: /run/secrets/cc_push_token
+      ANTHROPIC_API_KEY_FILE: /run/secrets/anthropic_api_key
+      OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+      CC_DASHBOARD_URL: http://dashboard-live:8741   # live events go to the one replica that serves the live stream
+      CC_TRUSTED_PROXIES: ${CC_TRUSTED_PROXIES:-172.16.0.0/12}   # nginx's address on the compose network
+      CC_DRAIN_S: "10"
+      CC_PROXY_POOL_MAX: ${CC_PROXY_POOL_MAX:-10}
+      CC_UPSTREAM: ${CC_UPSTREAM:-https://api.anthropic.com}
+    secrets: [cc_dsn, cc_secret_key, cc_vault_key, cc_single_use_key, cc_checkpoint_key, cc_encryption_key,
+              cc_push_token, anthropic_api_key, openai_api_key]
+    volumes: ["proxystate:/var/lib/cc"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 1g}
+        reservations: {memory: 256m}
+
+  # Scaled with --scale dashboard=N. Serves everything except the live stream, breakpoints and event push.
+  dashboard:
+    <<: *dashboard
+
+  # Exactly one replica: the live event stream (SSE), the breakpoint WebSocket and the proxies' event push are held in
+  # one process's memory (docs/deployment/dashboard-replicas.md). Same image, same database, same state volume.
+  dashboard-live:
+    <<: *dashboard
+
+  nginx:
+    <<: *common
+    image: nginx:1.27-alpine
+    environment:
+      NGINX_ENVSUBST_FILTER: "^CC_"
+      CC_DASHBOARD_HOSTNAME: ${CC_DASHBOARD_HOSTNAME:?set it in .env.prod}
+      CC_PROXY_HOSTNAME: ${CC_PROXY_HOSTNAME:?set it in .env.prod}
+    ports: ["443:443", "80:80"]
+    secrets:
+      - tls_cert
+      - tls_key
+    volumes:
+      - ./deploy/nginx/cc.conf.template:/etc/nginx/templates/cc.conf.template:ro
+    depends_on: [dashboard, dashboard-live, proxy]
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 256m}
+
+secrets:
+  pg_password: {file: ./secrets/pg_password}
+  cc_dsn: {file: ./secrets/cc_dsn}
+  cc_secret_key: {file: ./secrets/cc_secret_key}
+  cc_admin_password: {file: ./secrets/cc_admin_password}
+  cc_push_token: {file: ./secrets/cc_push_token}
+  cc_encryption_key: {file: ./secrets/cc_encryption_key}
+  cc_vault_key: {file: ./secrets/cc_vault_key}
+  cc_single_use_key: {file: ./secrets/cc_single_use_key}
+  cc_checkpoint_key: {file: ./secrets/cc_checkpoint_key}
+  anthropic_api_key: {file: ./secrets/anthropic_api_key}
+  openai_api_key: {file: ./secrets/openai_api_key}
+  tls_cert: {file: ./secrets/tls/fullchain.pem}
+  tls_key: {file: ./secrets/tls/privkey.pem}
+
+volumes:
+  pgdata:        # the database: back it up with scripts/backup_restore.py, not by copying this volume while it runs
+  dashstate:     # dashboard users file and session-signing secret, shared by every dashboard replica
+  proxystate:    # proxy key files created on first start (telemetry, handoff, attachment keys); back it up too

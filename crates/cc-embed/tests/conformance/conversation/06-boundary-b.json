@@ -1,0 +1,15 @@
+{
+ "name": "boundary-b",
+ "why": "framework and thread are separated (`ab` + `c`): not `a` + `bc`",
+ "op": "conversation_id",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "framework": "ab",
+  "thread": "c"
+ },
+ "out": {
+  "ok": true,
+  "conversation": "fw61e7324f35aa55c7f4d43f69f03e60"
+ },
+ "exact": true
+}

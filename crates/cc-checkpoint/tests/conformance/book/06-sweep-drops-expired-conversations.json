@@ -1,0 +1,44 @@
+{
+ "name": "sweep drops expired conversations",
+ "op": "book",
+ "in": {
+  "config": {
+   "ttl_s": 600
+  },
+  "steps": [
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "02",
+    "ws": "",
+    "now": 1000300
+   },
+   {
+    "op": "sweep",
+    "now": 1000600
+   },
+   {
+    "op": "stats"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "new": true
+   },
+   {
+    "new": true
+   },
+   1,
+   {
+    "conversations": 1
+   }
+  ]
+ }
+}

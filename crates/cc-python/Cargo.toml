@@ -1,0 +1,67 @@
+[package]
+name = "cc-python"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Python bindings for AgentQila"
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module"] }
+cc-compiler = { path = "../cc-compiler" }
+cc-checkpoint = { path = "../cc-checkpoint" }
+cc-scale = { path = "../cc-scale" }
+cc-proxy-core = { path = "../cc-proxy-core" }
+cc-shape = { path = "../cc-shape" }
+cc-baseline = { path = "../cc-baseline" }
+cc-types = { path = "../cc-types" }
+cc-manifest = { path = "../cc-manifest" }
+cc-safety = { path = "../cc-safety" }
+zeroize = "1"
+cc-observe = { path = "../cc-observe" }
+cc-algebra = { path = "../cc-algebra" }
+cc-lir = { path = "../cc-lir" }
+cc-middleend = { path = "../cc-middleend" }
+cc-store = { path = "../cc-store" }
+cc-hir = { path = "../cc-hir" }
+cc-analytics = { path = "../cc-analytics" }
+cc-runstate = { path = "../cc-runstate" }
+cc-frontend = { path = "../cc-frontend" }
+cc-handoff = { path = "../cc-handoff" }
+cc-handoff-gov = { path = "../cc-handoff-gov" }
+cc-catalog = { path = "../cc-catalog" }
+cc-models = { path = "../cc-models" }
+cc-ext = { path = "../cc-ext" }
+cc-compliance = { path = "../cc-compliance" }
+cc-capmesh = { path = "../cc-capmesh" }
+cc-debug = { path = "../cc-debug" }
+cc-a2a = { path = "../cc-a2a" }
+cc-identity = { path = "../cc-identity" }
+cc-embed = { path = "../cc-embed" }
+cc-trust = { path = "../cc-trust" }
+cc-policy = { path = "../cc-policy" }
+cc-runs = { path = "../cc-runs", features = ["pii"] }
+cc-rules = { path = "../cc-rules" }
+cc-telemetry = { path = "../cc-telemetry" }
+cc-integrations = { path = "../cc-integrations" }
+cc-attach = { path = "../cc-attach" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+aes-gcm = "0.10"
+rand = "0.8"
+base64 = "0.22"
+regex = "1"
+blake3 = "1"
+
+[features]
+# Test-only (M10): the harness builds this variant; see cc-shape's `ct-off`.
+ct-off = ["cc-shape/ct-off", "cc-embed/ct-off"]
+# Test-only (RM10): see cc-shape's `ra-off`.
+ra-off = ["cc-shape/ra-off", "cc-embed/ra-off"]
+
+[build-dependencies]
+blake3 = "1"

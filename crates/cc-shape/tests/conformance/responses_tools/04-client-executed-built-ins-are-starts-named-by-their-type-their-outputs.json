@@ -1,0 +1,106 @@
+{
+ "name": "client-executed built-ins are starts named by their type; their outputs are results",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "local_shell_call",
+     "call_id": "l",
+     "action": {
+      "type": "exec",
+      "command": [
+       "ls"
+      ]
+     }
+    },
+    {
+     "type": "local_shell_call_output",
+     "id": "l",
+     "output": "x"
+    },
+    {
+     "type": "computer_call",
+     "call_id": "cc",
+     "action": {
+      "type": "click"
+     }
+    },
+    {
+     "type": "computer_call_output",
+     "call_id": "cc",
+     "output": {
+      "type": "computer_screenshot"
+     }
+    },
+    {
+     "type": "apply_patch_call",
+     "call_id": "p",
+     "operation": {
+      "type": "create_file",
+      "path": "a",
+      "diff": "+a"
+     }
+    },
+    {
+     "type": "apply_patch_call_output",
+     "call_id": "p",
+     "output": "ok"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 0,
+   "id": "l",
+   "name": "local_shell_call",
+   "input": {
+    "type": "exec",
+    "command": [
+     "ls"
+    ]
+   }
+  },
+  {
+   "kind": "result",
+   "message": 1,
+   "id": "l",
+   "is_error": false
+  },
+  {
+   "kind": "start",
+   "message": 2,
+   "id": "cc",
+   "name": "computer_call",
+   "input": {
+    "type": "click"
+   }
+  },
+  {
+   "kind": "result",
+   "message": 3,
+   "id": "cc",
+   "is_error": false
+  },
+  {
+   "kind": "start",
+   "message": 4,
+   "id": "p",
+   "name": "apply_patch_call",
+   "input": {
+    "type": "create_file",
+    "path": "a",
+    "diff": "+a"
+   }
+  },
+  {
+   "kind": "result",
+   "message": 5,
+   "id": "p",
+   "is_error": false
+  }
+ ]
+}

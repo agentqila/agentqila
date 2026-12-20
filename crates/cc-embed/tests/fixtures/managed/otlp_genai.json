@@ -1,0 +1,45 @@
+{"resourceSpans": [{
+  "resource": {"attributes": [{"key": "service.name", "value": {"stringValue": "support-bot"}}]},
+  "scopeSpans": [{"scope": {"name": "demo"}, "spans": [
+    {"traceId": "5b8efff798038103d269b633813fc60c", "spanId": "eee19b7ec3c1b174", "parentSpanId": "", "name": "invoke_agent support",
+     "startTimeUnixNano": "1764720000000000000", "endTimeUnixNano": "1764720005000000000", "status": {"code": 1},
+     "attributes": [
+       {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+       {"key": "gen_ai.agent.name", "value": {"stringValue": "support"}},
+       {"key": "gen_ai.system_instructions", "value": {"stringValue": "SECRET_MARKER_7f3a be helpful"}}]},
+    {"traceId": "5b8efff798038103d269b633813fc60c", "spanId": "eee19b7ec3c1b175", "parentSpanId": "eee19b7ec3c1b174", "name": "chat claude",
+     "startTimeUnixNano": "1764720000100000000", "endTimeUnixNano": "1764720001000000000", "status": {"code": 1},
+     "attributes": [
+       {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+       {"key": "gen_ai.system", "value": {"stringValue": "anthropic"}},
+       {"key": "gen_ai.request.model", "value": {"stringValue": "claude-3-5-sonnet"}},
+       {"key": "gen_ai.response.model", "value": {"stringValue": "claude-3-5-sonnet-20241022"}},
+       {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "900"}},
+       {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "60"}},
+       {"key": "gen_ai.usage.cost", "value": {"doubleValue": 99.5}},
+       {"key": "gen_ai.prompt.0.content", "value": {"stringValue": "SECRET_MARKER_7f3a question"}},
+       {"key": "gen_ai.completion.0.content", "value": {"stringValue": "SECRET_MARKER_7f3a calling tool"}}]},
+    {"traceId": "5b8efff798038103d269b633813fc60c", "spanId": "eee19b7ec3c1b176", "parentSpanId": "eee19b7ec3c1b174", "name": "execute_tool lookup",
+     "startTimeUnixNano": "1764720001000000000", "endTimeUnixNano": "1764720002000000000", "status": {"code": 1},
+     "attributes": [
+       {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+       {"key": "gen_ai.tool.name", "value": {"stringValue": "lookup_order"}},
+       {"key": "gen_ai.tool.call.id", "value": {"stringValue": "call_1"}},
+       {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"id\": \"SECRET_MARKER_7f3a\"}"}},
+       {"key": "gen_ai.tool.call.result", "value": {"stringValue": "SECRET_MARKER_7f3a shipped"}}]},
+    {"traceId": "5b8efff798038103d269b633813fc60c", "spanId": "eee19b7ec3c1b177", "parentSpanId": "eee19b7ec3c1b176", "name": "GET /orders",
+     "startTimeUnixNano": "1764720001100000000", "endTimeUnixNano": "1764720001900000000", "status": {"code": 1},
+     "attributes": [{"key": "http.request.method", "value": {"stringValue": "GET"}}, {"key": "http.response.status_code", "value": {"intValue": 200}}]},
+    {"traceId": "5b8efff798038103d269b633813fc60c", "spanId": "eee19b7ec3c1b178", "parentSpanId": "eee19b7ec3c1b174", "name": "chat claude",
+     "startTimeUnixNano": "1764720002000000000", "endTimeUnixNano": "1764720004000000000", "status": {"code": 1},
+     "attributes": [
+       {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+       {"key": "gen_ai.provider.name", "value": {"stringValue": "anthropic"}},
+       {"key": "gen_ai.request.model", "value": {"stringValue": "claude-3-5-sonnet"}},
+       {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "1100"}},
+       {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "140"}},
+       {"key": "gen_ai.output.messages", "value": {"stringValue": "SECRET_MARKER_7f3a final"}}]},
+    {"traceId": "a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5", "spanId": "0102030405060708", "parentSpanId": "", "name": "GET /health",
+     "startTimeUnixNano": "1764720000000000000", "endTimeUnixNano": "1764720000010000000",
+     "attributes": [{"key": "http.request.method", "value": {"stringValue": "GET"}}]}
+  ]}]}]}

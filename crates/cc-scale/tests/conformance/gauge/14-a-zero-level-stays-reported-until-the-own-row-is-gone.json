@@ -1,0 +1,81 @@
+{
+ "name": "a zero level stays reported until the own row is gone",
+ "op": "gauge",
+ "in": {
+  "steps": [
+   {
+    "op": "enter",
+    "scope": "ws_streams",
+    "key": "w1",
+    "limit": null,
+    "now": 0.0
+   },
+   {
+    "op": "leave",
+    "scope": "ws_streams",
+    "key": "w1"
+   },
+   {
+    "op": "current"
+   },
+   {
+    "op": "set_shared",
+    "read_at": 1.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "a"
+     ],
+     "rows": [
+      {
+       "scope": "ws_streams",
+       "key": "w1",
+       "replica": "a",
+       "value": 1
+      }
+     ]
+    }
+   },
+   {
+    "op": "current"
+   },
+   {
+    "op": "set_shared",
+    "read_at": 2.0,
+    "shared": {
+     "replica": "a",
+     "live": [
+      "a"
+     ],
+     "rows": []
+    }
+   },
+   {
+    "op": "current"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   true,
+   [
+    {
+     "scope": "ws_streams",
+     "key": "w1",
+     "value": 0
+    }
+   ],
+   "ok",
+   [
+    {
+     "scope": "ws_streams",
+     "key": "w1",
+     "value": 0
+    }
+   ],
+   "ok",
+   []
+  ]
+ }
+}

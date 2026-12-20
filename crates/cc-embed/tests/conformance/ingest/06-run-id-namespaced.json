@@ -1,0 +1,114 @@
+{
+ "name": "run-id-namespaced",
+ "why": "run ids are namespaced by the token's workspace; an id with a slash is refused",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "run_begin",
+    "run_id": "run_7",
+    "ts": 1793000000000,
+    "parent_run_id": "run_6",
+    "project": "prj_alpha"
+   },
+   {
+    "kind": "run_end",
+    "run_id": "run_7",
+    "ts": 1793000000500,
+    "outcome": "completed"
+   },
+   {
+    "kind": "run_begin",
+    "run_id": "ws:ws_zz_other/run_9",
+    "ts": 1793000000000,
+    "parent_run_id": "run_6",
+    "project": "prj_alpha"
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "run_id": "r1"
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [
+   {
+    "kind": "run_begin",
+    "run_id": "ws:ws_a/run_7",
+    "ts": 1793000000000,
+    "parent_run_id": "ws:ws_a/run_6",
+    "project": "prj_alpha",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 0
+   },
+   {
+    "kind": "run_end",
+    "run_id": "ws:ws_a/run_7",
+    "ts": 1793000000500,
+    "outcome": "completed",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 1
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "run_id": "ws:ws_a/r1",
+    "index": 3
+   }
+  ],
+  "refused": [
+   {
+    "index": 2,
+    "code": "invalid_field"
+   }
+  ]
+ },
+ "exact": true,
+ "absent": [
+  "ws_zz_other"
+ ]
+}

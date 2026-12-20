@@ -1,0 +1,71 @@
+{
+ "name": "take returns the unflushed deltas sorted, once",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 61.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 62.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w2",
+    "limit": 9,
+    "now": 61.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 125.0
+   },
+   {
+    "op": "take"
+   },
+   {
+    "op": "take"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "admit",
+   "admit",
+   "admit",
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 60,
+     "delta": 2
+    },
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 120,
+     "delta": 1
+    },
+    {
+     "scope": "ws_rpm",
+     "key": "w2",
+     "window_start": 60,
+     "delta": 1
+    }
+   ],
+   []
+  ]
+ }
+}

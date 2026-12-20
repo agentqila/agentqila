@@ -1,0 +1,66 @@
+{
+ "name": "contract 3 answers the version 1 and 2 ops as they do",
+ "op": "secret_check",
+ "in": {
+  "secret": "scim-token-for-tests-only",
+  "hash": "d9ef4d0e98b534c30422ff869bc36cbb47f5818e420370e0a2fc3fab53716fe4"
+ },
+ "out": {
+  "ok": true,
+  "matches": true
+ },
+ "also": [
+  {
+   "op": "org_role",
+   "in": {
+    "groups": [
+     "g1"
+    ],
+    "role_mappings": [
+     {
+      "group": "g1",
+      "role": "operator"
+     }
+    ]
+   },
+   "out": {
+    "ok": true,
+    "role": "operator"
+   }
+  },
+  {
+   "op": "mirror_diff",
+   "in": {
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    }
+   },
+   "out": {
+    "ok": true,
+    "add": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "change": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "remove": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "withdraw": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "name": "userName eq is one clause (attribute names are case-insensitive)",
+ "request": {
+  "v": 1,
+  "op": "scim_filter",
+  "filter": "userName eq \"alice@example.com\""
+ },
+ "expect": {
+  "ok": true,
+  "clauses": [
+   {
+    "attr": "userName",
+    "value": "alice@example.com"
+   }
+  ]
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_filter",
+    "filter": "USERNAME EQ \"alice@example.com\""
+   },
+   "expect": {
+    "ok": true,
+    "clauses": [
+     {
+      "attr": "userName",
+      "value": "alice@example.com"
+     }
+    ]
+   }
+  }
+ ]
+}

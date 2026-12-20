@@ -1,0 +1,110 @@
+{
+ "name": "a principal's grants on one securable combine to the highest; one grant per principal and securable",
+ "request": {
+  "v": 2,
+  "op": "uc_translate_grants",
+  "securables": [
+   {
+    "full_name": "main",
+    "type": "catalog",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE CATALOG"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales",
+    "type": "schema",
+    "owner": null,
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "USE SCHEMA"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.orders",
+    "type": "table",
+    "owner": "carol@x.com",
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE"
+      ]
+     },
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "SELECT"
+      ]
+     },
+     {
+      "principal": "bob@x.com",
+      "privileges": [
+       "BROWSE",
+       "SELECT"
+      ]
+     }
+    ]
+   },
+   {
+    "full_name": "main.sales.returns",
+    "type": "table",
+    "owner": "alice@x.com",
+    "grants": [
+     {
+      "principal": "alice@x.com",
+      "privileges": [
+       "BROWSE",
+       "SELECT",
+       "MANAGE"
+      ]
+     }
+    ]
+   }
+  ],
+  "principals": {
+   "alice@x.com": "usr_alice",
+   "bob@x.com": "usr_bob",
+   "carol@x.com": "usr_carol",
+   "dave@x.com": "usr_dave",
+   "data-eng": "grp_eng"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "grants": [
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.orders",
+    "privilege": "read"
+   },
+   {
+    "principal": "usr_bob",
+    "full_name": "main.sales.orders",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_carol",
+    "full_name": "main.sales.orders",
+    "privilege": "browse"
+   },
+   {
+    "principal": "usr_alice",
+    "full_name": "main.sales.returns",
+    "privilege": "read"
+   }
+  ],
+  "labels": [],
+  "unmatched": []
+ }
+}

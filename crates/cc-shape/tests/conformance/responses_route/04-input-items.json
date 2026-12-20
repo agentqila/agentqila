@@ -1,0 +1,9 @@
+{
+ "name": "input_items",
+ "op": "route",
+ "in": {
+  "method": "GET",
+  "path": "/v1/responses/resp_abc123/input_items"
+ },
+ "out": "input_items"
+}

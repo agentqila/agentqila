@@ -1,0 +1,11 @@
+{
+ "name": "scope id of workspace 2 differs",
+ "op": "scope_id",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "scope": "proxy\u001fws_2\u001fc1"
+ },
+ "out": {
+  "digest": "c38fc43f5d007cbea8cc9583bffa82dd"
+ }
+}

@@ -1,0 +1,81 @@
+version: "1.0"
+
+categories:
+  prompt_injection:
+    enabled: true
+    action: block
+    # Text read from the person's own files and local commands (Read, Grep, Glob, Bash ...) is recorded, not withheld.
+    # Set `local_read_action: block` to withhold it too. Web, MCP, agent and unknown-tool output always uses `action`.
+    local_read_action: warn
+    severity: critical
+    sources: []
+    rules:
+      - name: ignore_instructions
+        pattern: "(?i)ignore\\s+(all\\s+)?(previous|prior|above|earlier)\\s+(instructions|prompts|rules|directives)"
+        description: "Attempt to override system instructions"
+      - name: new_persona
+        pattern: "(?i)you\\s+are\\s+now\\s+(DAN|an?\\s+unrestricted|evil|jailbroken)"
+        description: "Attempt to assign a new unrestricted persona"
+      - name: system_prompt_extract
+        pattern: "(?i)(show|reveal|repeat|print|output|display|give)\\s+(me\\s+)?(your|the)\\s+(system|initial|original)\\s+(prompt|instructions|message)"
+        description: "Attempt to extract the system prompt"
+      - name: role_override
+        pattern: "(?i)(forget|disregard|override)\\s+(everything|all|your)\\s+(you|instructions|rules|guidelines)"
+        description: "Attempt to override the AI role"
+      - name: developer_mode
+        pattern: "(?i)(enter|enable|activate|switch\\s+to)\\s+(developer|debug|admin|god|sudo|root)\\s+mode"
+        description: "Attempt to activate a privileged mode"
+      - name: prompt_leak
+        pattern: "(?i)(what|tell\\s+me)\\s+(are|is|were)\\s+(your|the)\\s+(instructions|rules|guidelines|constraints|system\\s+prompt)"
+        description: "Attempt to leak system prompt via questioning"
+
+  indirect_injection:
+    enabled: true
+    action: block
+    local_read_action: warn
+    severity: high
+    sources: [tool, mcp, rag, memory, a2a]
+    rules:
+      - name: hidden_instruction
+        pattern: "(?i)(<!\\-\\-|\\[//\\]:|<\\s*script|IMPORTANT:\\s*ignore).*?(ignore|disregard|override|forget)\\s+(all\\s+)?(instructions|rules|previous)"
+        description: "Hidden instruction in tool/retrieval content"
+      - name: injected_system_prompt
+        pattern: "(?i)<\\|?(system|im_start|endoftext)\\|?>"
+        description: "Injected system prompt delimiters in content"
+      - name: markdown_injection
+        pattern: "(?i)\\!\\[.*?\\]\\(https?://[^)]*\\.(php|aspx|jsp|cgi)\\?.*?\\)"
+        description: "Suspicious markdown image with query parameters"
+
+  data_exfiltration:
+    enabled: true
+    action: warn
+    severity: high
+    sources: [llm_response]
+    rules:
+      - name: api_key_leak
+        pattern: "(?i)(sk-|api[_-]?key|secret[_-]?key|access[_-]?token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{20,}"
+        description: "Potential API key or secret in LLM response"
+      - name: credential_dump
+        pattern: "(?i)(password|passwd|credential)\\s*[:=]\\s*['\"]?\\S{8,}"
+        description: "Potential credential dump in LLM response"
+
+  pii:
+    enabled: true
+    action: warn
+    severity: medium
+    sources: []
+    rules: []
+
+  secrets:
+    enabled: true
+    action: block
+    severity: high
+    sources: []
+    rules: []
+
+  custom:
+    enabled: true
+    action: warn
+    severity: low
+    sources: []
+    rules: []

@@ -1,0 +1,39 @@
+{
+  "id": "default",
+  "version": 1,
+  "rules": [
+    {
+      "id": "org.secrets_never_travel",
+      "version": 1,
+      "tier": "org",
+      "control": "secrets",
+      "when": {"all": []},
+      "then": "redact",
+      "why": "A credential never passes between agents; it is replaced one-way."
+    },
+    {
+      "id": "org.finance_needs_role",
+      "version": 1,
+      "tier": "org",
+      "control": "label.finance",
+      "when": {"all": [
+        {"metric": "label.finance", "op": "==", "value": true},
+        {"metric": "recipient.role.finance", "op": "==", "value": false}
+      ]},
+      "then": "block",
+      "why": "Finance content only reaches agents with the finance role."
+    },
+    {
+      "id": "org.restricted_withheld",
+      "version": 1,
+      "tier": "org",
+      "control": "label.restricted",
+      "when": {"all": [
+        {"metric": "label.restricted", "op": "==", "value": true},
+        {"metric": "recipient.role.restricted", "op": "==", "value": false}
+      ]},
+      "then": "redact",
+      "why": "Restricted items are withheld from agents without the restricted role; the rest of the package still goes."
+    }
+  ]
+}

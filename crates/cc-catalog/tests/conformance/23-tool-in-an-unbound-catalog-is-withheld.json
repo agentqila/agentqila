@@ -1,0 +1,143 @@
+{
+ "name": "a tool registered in a catalog the workspace does not bind is out of reach, whatever the grant",
+ "request": {
+  "v": 3,
+  "op": "tool_filter",
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance",
+    "status": "active"
+   },
+   {
+    "id": "ws_sup",
+    "name": "Support",
+    "status": "active"
+   },
+   {
+    "id": "ws_old",
+    "name": "Old finance",
+    "status": "archived"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_legacy",
+    "access": "read_only"
+   },
+   {
+    "workspace": "ws_sup",
+    "catalog": "cat_support",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_old",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   }
+  ],
+  "registry": [
+   {
+    "asset_id": "asset_0000000000000001",
+    "kind": "tool",
+    "name": "refund_payment",
+    "namespace": "ns_payroll"
+   },
+   {
+    "asset_id": "asset_0000000000000002",
+    "kind": "mcp_server",
+    "name": "github",
+    "namespace": "ns_tier1"
+   },
+   {
+    "asset_id": "asset_0000000000000003",
+    "kind": "tool",
+    "name": "refund_payment",
+    "namespace": "ns_tier1"
+   }
+  ],
+  "unregistered": "allow",
+  "chain": [
+   {
+    "sub": "fin-analyst",
+    "kind": "user",
+    "role": "operator",
+    "groups": [],
+    "grants": [
+     {
+      "scope": "org_default",
+      "privilege": "content",
+      "via": null
+     }
+    ],
+    "memberships": [
+     {
+      "workspace": "ws_fin",
+      "ws_role": "user",
+      "via": null
+     }
+    ]
+   }
+  ],
+  "workspace": "ws_fin",
+  "tools": [
+   "mcp__github__create_issue"
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "allowed": [],
+  "withheld": [
+   {
+    "key": "mcp__github__create_issue",
+    "reason": "not_bound",
+    "asset_id": "asset_0000000000000002",
+    "chain_failed": 0
+   }
+  ],
+  "unregistered": []
+ }
+}

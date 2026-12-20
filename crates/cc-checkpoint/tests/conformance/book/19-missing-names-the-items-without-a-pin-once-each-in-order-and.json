@@ -1,0 +1,84 @@
+{
+ "name": "missing names the items without a pin, once each, in order, and reads only",
+ "op": "book",
+ "in": {
+  "config": {},
+  "steps": [
+   {
+    "op": "missing",
+    "scope": "01",
+    "items": [
+     "a1",
+     "a2"
+    ],
+    "now": 1000000
+   },
+   {
+    "op": "insert",
+    "scope": "01",
+    "ws": "",
+    "pin": {
+     "item": "a2",
+     "level": 0,
+     "mask": null,
+     "out": "f2",
+     "at": 1000000
+    },
+    "now": 1000000
+   },
+   {
+    "op": "missing",
+    "scope": "01",
+    "items": [
+     "a3",
+     "a2",
+     "a1",
+     "a3"
+    ],
+    "now": 1000000
+   },
+   {
+    "op": "missing",
+    "scope": "02",
+    "items": [
+     "a2"
+    ],
+    "now": 1000000
+   },
+   {
+    "op": "missing",
+    "scope": "01",
+    "items": [
+     "a2"
+    ],
+    "now": 1007200
+   },
+   {
+    "op": "stats"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   [
+    "a1",
+    "a2"
+   ],
+   "inserted",
+   [
+    "a3",
+    "a1"
+   ],
+   [
+    "a2"
+   ],
+   [
+    "a2"
+   ],
+   {
+    "pins": 1,
+    "dirty": 2
+   }
+  ]
+ }
+}

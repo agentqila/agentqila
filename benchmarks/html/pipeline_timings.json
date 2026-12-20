@@ -1,0 +1,57 @@
+[
+  {
+    "cache_hit_ms": 20.4914,
+    "estimated_token_ratio": 0.5286902189254761,
+    "iterations": 20,
+    "lexical_structural_retention": 1.0,
+    "output_bytes": 39984,
+    "p50_ms": 29.5497,
+    "p95_ms": 51.854499999999994,
+    "page": "python_control",
+    "safety_enabled": true
+  },
+  {
+    "cache_hit_ms": 9.1823,
+    "estimated_token_ratio": 0.6853970289230347,
+    "iterations": 20,
+    "lexical_structural_retention": 1.0,
+    "output_bytes": 27872,
+    "p50_ms": 14.0757,
+    "p95_ms": 18.264699999999998,
+    "page": "rust_ownership",
+    "safety_enabled": true
+  },
+  {
+    "cache_hit_ms": 33.5411,
+    "estimated_token_ratio": 0.4551340639591217,
+    "iterations": 20,
+    "lexical_structural_retention": 1.0,
+    "output_bytes": 46801,
+    "p50_ms": 49.574,
+    "p95_ms": 62.718399999999995,
+    "page": "mdn_table",
+    "safety_enabled": true
+  },
+  {
+    "cache_hit_ms": 134.0267,
+    "estimated_token_ratio": 0.6591721773147583,
+    "iterations": 20,
+    "lexical_structural_retention": 1.0,
+    "output_bytes": 565057,
+    "p50_ms": 201.8389,
+    "p95_ms": 234.5094,
+    "page": "rfc9110",
+    "safety_enabled": true
+  },
+  {
+    "cache_hit_ms": 159.74360000000001,
+    "estimated_token_ratio": 0.2797870934009552,
+    "iterations": 20,
+    "lexical_structural_retention": 1.0,
+    "output_bytes": 320223,
+    "p50_ms": 244.5592,
+    "p95_ms": 287.11039999999997,
+    "page": "wikipedia_earth",
+    "safety_enabled": true
+  }
+]

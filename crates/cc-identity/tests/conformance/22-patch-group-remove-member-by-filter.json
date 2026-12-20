@@ -1,0 +1,120 @@
+{
+ "name": "remove members[value eq id] removes that member",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "Group",
+  "current": {
+   "displayName": "Finance",
+   "members": [
+    "u1",
+    "u2"
+   ]
+  },
+  "operations": [
+   {
+    "op": "Remove",
+    "path": "members[value eq \"u1\"]"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "next": {
+   "displayName": "Finance",
+   "members": [
+    "u2"
+   ]
+  },
+  "added_members": [],
+  "removed_members": [
+   "u1"
+  ]
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "Group",
+    "current": {
+     "displayName": "Finance",
+     "members": [
+      "u1",
+      "u2"
+     ]
+    },
+    "operations": [
+     {
+      "op": "remove",
+      "path": "members",
+      "value": [
+       {
+        "value": "u2"
+       },
+       {
+        "value": "u9"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "next": {
+     "displayName": "Finance",
+     "members": [
+      "u1"
+     ]
+    },
+    "removed_members": [
+     "u2"
+    ]
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "Group",
+    "current": {
+     "displayName": "Finance",
+     "members": [
+      "u1",
+      "u2"
+     ]
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "path": "members",
+      "value": [
+       {
+        "value": "u2"
+       },
+       {
+        "value": "u4"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "next": {
+     "displayName": "Finance",
+     "members": [
+      "u2",
+      "u4"
+     ]
+    },
+    "added_members": [
+     "u4"
+    ],
+    "removed_members": [
+     "u1"
+    ]
+   }
+  }
+ ]
+}

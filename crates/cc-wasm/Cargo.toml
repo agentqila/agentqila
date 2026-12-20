@@ -1,0 +1,34 @@
+[package]
+name = "cc-wasm"
+version.workspace = true
+edition = "2021"
+license.workspace = true
+description = "AgentQila WASM bindings for browser and edge workers"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = ["compress"]
+compress = ["dep:cc-hir", "dep:cc-middleend"]
+rules = ["dep:cc-rules"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cc-hir = { path = "../cc-hir", optional = true }
+cc-middleend = { path = "../cc-middleend", optional = true }
+cc-rules = { path = "../cc-rules", optional = true }
+
+[dependencies.web-sys]
+version = "0.3"
+features = ["console"]
+
+# wasm-opt (binaryen, downloaded by wasm-pack on first use) shrinks the build under the size test's 2.5 MB budget.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-Oz"]
+
+# aes-gcm (through cc-safety) draws randomness; in the browser that is the Web Crypto API, which getrandom 0.2 reaches only with `js`
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }

@@ -1,0 +1,35 @@
+{
+ "name": "string content becomes parts plus the notice",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": "hi"
+    }
+   ]
+  },
+  "text": "[notice]"
+ },
+ "out": {
+  "input": [
+   {
+    "type": "message",
+    "role": "user",
+    "content": [
+     {
+      "type": "input_text",
+      "text": "hi"
+     },
+     {
+      "type": "input_text",
+      "text": "[notice]"
+     }
+    ]
+   }
+  ]
+ }
+}

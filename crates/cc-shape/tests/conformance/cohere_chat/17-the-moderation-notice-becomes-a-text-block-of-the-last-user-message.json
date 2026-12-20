@@ -1,0 +1,41 @@
+{
+ "name": "the moderation notice becomes a text block of the last user message",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "cohere_chat",
+  "text": "NOTICE",
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": "hello"
+    },
+    {
+     "role": "assistant",
+     "content": "x"
+    }
+   ]
+  }
+ },
+ "out": {
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "hello"
+     },
+     {
+      "type": "text",
+      "text": "NOTICE"
+     }
+    ]
+   },
+   {
+    "role": "assistant",
+    "content": "x"
+   }
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "name": "a call held only on the server (chained turn) gives tool; an Agent call gives agent",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "previous_response_id": "resp_1",
+   "input": [
+    {
+     "type": "function_call_output",
+     "call_id": "call_server",
+     "output": "from a call OpenAI holds"
+    },
+    {
+     "type": "function_call",
+     "call_id": "call_a",
+     "name": "Agent",
+     "arguments": "{}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "call_a",
+     "output": "subagent says hi"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "from a call OpenAI holds"
+  },
+  {
+   "path": [
+    "input",
+    2,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "agent",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "subagent says hi"
+  }
+ ]
+}

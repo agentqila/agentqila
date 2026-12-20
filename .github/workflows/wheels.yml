@@ -1,0 +1,141 @@
+# Wheels on pull requests (ten-minute setup, Task 6.2): when a PR touches the Rust core, the Python package or the proxy, build the
+# wheels for every release target and keep them as workflow artifacts, so "can I install this without Rust?" is answered before
+# merge, not on the release tag. The smoke job (Task 6.3) installs them into a clean virtualenv.
+#
+# This workflow PUBLISHES NOTHING and has no write permission: wheels are uploaded as run artifacts only. Publishing is the tag-only
+# `publish` job in release.yml. Only the oldest and newest supported Python are built here (the release builds all five).
+#
+# OWNER ACTION: does nothing until pushed to the GitHub repository (a pull request that touches the paths below starts it).
+name: Wheels
+
+on:
+  pull_request:
+    paths:
+      - "crates/**"
+      - "python/**"
+      - "proxy/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "scripts/wheel_smoke.py"
+      - ".github/workflows/wheels.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheels-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUST_TOOLCHAIN: "1.97.0"
+
+jobs:
+  wheels:
+    name: Wheels (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-24.04
+            target: x86_64
+            args: --interpreter python3.9 python3.13
+            manylinux: "2_28"
+          - name: linux-aarch64
+            os: ubuntu-24.04-arm
+            target: aarch64
+            args: --interpreter python3.9 python3.13
+            manylinux: "2_28"
+          - name: macos-arm64
+            os: macos-14
+            target: aarch64-apple-darwin
+            args: --find-interpreter
+            manylinux: ""
+          - name: macos-x86_64
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            args: --find-interpreter
+            manylinux: ""
+          - name: windows-x64
+            os: windows-2022
+            target: x86_64-pc-windows-msvc
+            args: --find-interpreter
+            manylinux: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: |
+            3.9
+            3.13
+      # The proxy is a git-ignored copy that only this step creates (see release.yml); without it the wheel has no proxy.
+      - name: Stage the proxy into the package
+        run: python python/build_wheel.py --stage-only
+      - name: Build wheels
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        env:
+          CC_BUILD_COMMIT: ${{ github.sha }}
+        with:
+          working-directory: python
+          rust-toolchain: ${{ env.RUST_TOOLCHAIN }}
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --locked --out ../dist/wheels ${{ matrix.args }}
+      - name: Every wheel carries the proxy and finds it once installed
+        run: python python/build_wheel.py --check dist/wheels --require-python 3.9 3.13
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-${{ matrix.name }}
+          path: dist/wheels/*.whl
+          if-no-files-found: error
+          retention-days: 7
+
+  # The wheel as a user gets it: a clean virtualenv, `--only-binary :all:`, no Rust toolchain on PATH (scripts/wheel_smoke.py
+  # refuses to run when cargo/rustc are present), then `aq --version`, `aq doctor --json` and an import of the compiled core.
+  # One runner per OS family, on the newest Python the PR builds; the other targets are proven by the release build's own check.
+  smoke:
+    name: Clean install (${{ matrix.name }})
+    needs: wheels
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-24.04
+          - name: macos-arm64
+            os: macos-14
+          - name: windows-x64
+            os: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels-${{ matrix.name }}
+          path: dist/wheels
+      # Hosted runners ship a Rust toolchain; take it off PATH for this step so the install can only use the wheel.
+      - name: Remove Rust from PATH
+        shell: python
+        run: |
+          import os, shutil
+          lines = []
+          for tool in ("cargo", "rustc"):
+              found = shutil.which(tool)
+              if found:
+                  lines.append(os.path.dirname(found))
+          drop = {os.path.normcase(d) for d in lines}
+          kept = [p for p in os.environ["PATH"].split(os.pathsep) if os.path.normcase(p) not in drop]
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("PATH=" + os.pathsep.join(kept) + "\n")
+      - name: Install the wheel and run aq
+        run: python scripts/wheel_smoke.py --wheel-dir dist/wheels

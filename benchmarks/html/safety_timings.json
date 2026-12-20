@@ -1,0 +1,47 @@
+[
+  {
+    "exact_results_equal": true,
+    "iterations_each": 20,
+    "page": "python_control",
+    "parallel_p50_ms": 17.380699999999997,
+    "parallel_p95_ms": 22.9382,
+    "serial_p50_ms": 17.4361,
+    "serial_p95_ms": 21.2636
+  },
+  {
+    "exact_results_equal": true,
+    "iterations_each": 20,
+    "page": "rust_ownership",
+    "parallel_p50_ms": 8.953199999999999,
+    "parallel_p95_ms": 14.9179,
+    "serial_p50_ms": 9.144599999999999,
+    "serial_p95_ms": 12.0937
+  },
+  {
+    "exact_results_equal": true,
+    "iterations_each": 20,
+    "page": "mdn_table",
+    "parallel_p50_ms": 34.338,
+    "parallel_p95_ms": 39.8581,
+    "serial_p50_ms": 34.3305,
+    "serial_p95_ms": 51.990300000000005
+  },
+  {
+    "exact_results_equal": true,
+    "iterations_each": 20,
+    "page": "rfc9110",
+    "parallel_p50_ms": 108.1439,
+    "parallel_p95_ms": 127.0561,
+    "serial_p50_ms": 164.47220000000002,
+    "serial_p95_ms": 199.6018
+  },
+  {
+    "exact_results_equal": true,
+    "iterations_each": 20,
+    "page": "wikipedia_earth",
+    "parallel_p50_ms": 164.16240000000002,
+    "parallel_p95_ms": 179.1944,
+    "serial_p50_ms": 248.4195,
+    "serial_p95_ms": 285.8207
+  }
+]

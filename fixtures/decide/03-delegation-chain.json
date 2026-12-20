@@ -1,0 +1,277 @@
+{
+ "name": "A delegation chain passes only if every link does",
+ "cases": [
+  {
+   "name": "every link passing passes",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "bot",
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "read"
+      }
+     ],
+     "chain": [
+      {
+       "sub": "alice",
+       "role": "viewer",
+       "grants": [
+        {
+         "scope": "cat_fin",
+         "privilege": "read"
+        }
+       ]
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "grant"
+   }
+  },
+  {
+   "name": "a link without the grant fails the chain",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "bot",
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "read"
+      }
+     ],
+     "chain": [
+      {
+       "sub": "alice",
+       "role": "viewer",
+       "grants": []
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "chain_failed",
+    "chain_failed": 0
+   }
+  },
+  {
+   "name": "the acting subject is the last link",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "bot",
+     "role": "operator",
+     "grants": [],
+     "chain": [
+      {
+       "sub": "alice",
+       "role": "viewer",
+       "grants": [
+        {
+         "scope": "cat_fin",
+         "privilege": "read"
+        }
+       ]
+      }
+     ]
+    },
+    "action": "run.debug.list",
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "chain_failed",
+    "chain_failed": 1
+   }
+  },
+  {
+   "name": "a role ceiling in the origin caps the agent",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "bot",
+     "role": "admin",
+     "grants": [],
+     "chain": [
+      {
+       "sub": "alice",
+       "role": "viewer",
+       "grants": [
+        {
+         "scope": "cat_fin",
+         "privilege": "manage"
+        }
+       ]
+      }
+     ]
+    },
+    "action": "run.debug.list_content",
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "chain_failed",
+    "chain_failed": 0
+   }
+  }
+ ]
+}

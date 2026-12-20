@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses unknown flags",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010302aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a040007a502c4a004"
+ },
+ "out": {
+  "error": "bad_flags"
+ }
+}

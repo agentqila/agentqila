@@ -1,0 +1,66 @@
+{
+ "name": "shared total plus unflushed decides",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 10,
+    "now": 10.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 10.0,
+    "shared": {
+     "live": 2,
+     "totals": [
+      {
+       "scope": "ws_rpm",
+       "key": "w1",
+       "window_start": 0,
+       "total": 8
+      }
+     ]
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 10,
+    "now": 11.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 10,
+    "now": 11.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 10,
+    "now": 12.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "ok",
+   {
+    "count": 9,
+    "limit": 10,
+    "mode": "shared"
+   },
+   "admit",
+   {
+    "retry_after": 48
+   }
+  ]
+ }
+}

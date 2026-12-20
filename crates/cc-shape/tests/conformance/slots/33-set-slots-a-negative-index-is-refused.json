@@ -1,0 +1,38 @@
+{
+ "name": "set_slots: a negative index is refused",
+ "op": "set_slots",
+ "in": {
+  "body": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 1024,
+   "system": "You are terse.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is 2+2?"
+    },
+    {
+     "role": "assistant",
+     "content": "4"
+    },
+    {
+     "role": "user",
+     "content": "And 3+3?"
+    }
+   ]
+  },
+  "edits": [
+   {
+    "path": [
+     "messages",
+     -1,
+     "content"
+    ],
+    "text": "x"
+   }
+  ]
+ },
+ "out": {
+  "error": "bad_edits"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "name": "a limit below the live count still leaves a share of 1",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "live": 3,
+     "totals": []
+    }
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 2,
+    "now": 10.0,
+    "times": 2
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "ok",
+   {
+    "admitted": 1,
+    "refused": 1
+   }
+  ]
+ }
+}

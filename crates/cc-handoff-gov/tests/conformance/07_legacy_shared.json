@@ -1,0 +1,16 @@
+{
+  "about": "Ruling R2, shared: an old ContextPackage is blocked on a shared install.",
+  "config": {"project": "team-a", "deployment": "shared", "client": "sdk", "provider": "generic", "roles": {}},
+  "key_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+  "policy": null,
+  "steps": [
+    {"import": {"raw": {"package_id": "5b1d2c3e", "source_agent_id": "default", "span_id": "span-1", "created_at": 1760000000.5,
+                        "entries": [{"packet_id": "k1", "source_type": "tool", "source_name": "fetch",
+                                     "compressed_text": "Release notes: two fixes.", "tokens": 6}],
+                        "total_tokens": 6,
+                        "compression_summary": {"original_tokens": 9, "compressed_tokens": 6, "ratio": 0.6667, "pii_redacted": 0}}},
+     "recipient": "agent-b", "now": 110,
+     "expect": {"verdict": "block", "verified": false, "reasons": ["control.unverified"], "rules": ["client_default.unverified@1"],
+                "record_excludes": ["Release notes"]}}
+  ]
+}

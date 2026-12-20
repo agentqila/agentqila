@@ -1,0 +1,9 @@
+{
+ "name": "a POST on an id is unsupported",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/responses/resp_abc123"
+ },
+ "out": "unsupported"
+}

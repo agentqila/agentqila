@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses a truncated mask",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a040007a502c4a0"
+ },
+ "out": {
+  "error": "truncated"
+ }
+}

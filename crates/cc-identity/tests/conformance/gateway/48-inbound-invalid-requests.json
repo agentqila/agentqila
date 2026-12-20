@@ -1,0 +1,281 @@
+{
+ "name": "inconsistent or mistyped inbound facts are invalid_request",
+ "op": "gateway_inbound",
+ "in": {
+  "gateway": {
+   "id": "gw_0123456789abcdef",
+   "inbound": true,
+   "mode": "user_token",
+   "source_cidrs": [],
+   "kind": "litellm"
+  },
+  "key": {
+   "kind": "gateway_key",
+   "principal": "sp_gateway",
+   "workspace": "ws_gw",
+   "member_of": [
+    "ws_gw",
+    "ws_eng"
+   ]
+  },
+  "presented": {
+   "user_token": 1,
+   "assertion": 0
+  },
+  "user": null,
+  "assertion": null,
+  "secret": null,
+  "now": 1700000000,
+  "source_ip": "10.1.2.3",
+  "seen_nonce": false
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_request"
+ },
+ "also": [
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "asserted",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 1
+    },
+    "user": null,
+    "assertion": null,
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": {
+     "principal": "pr_alice",
+     "workspace": "ws_eng",
+     "member_of": [
+      "ws_eng"
+     ]
+    },
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "gateway": null,
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false,
+    "extra": 1
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "sometimes",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "user_token",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 1,
+     "assertion": 0
+    },
+    "user": {
+     "principal": "pr_alice",
+     "workspace": null,
+     "member_of": []
+    },
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": -1,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

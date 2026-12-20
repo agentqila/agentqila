@@ -1,0 +1,16 @@
+/* Widget dashboards inside the modern shell (new CSS; Classic and the shell's own sheet are untouched).
+   The content canvas is light in the light theme (modernLight.css), so the widget pages follow the shell's tokens like every other page. */
+
+/* Narrow screens (below 720px): the grid is one column; a wide table or chart (path split, the stage table, the pipeline graph) scrolls
+   inside its own cell instead of widening the whole page. */
+@media (max-width: 720px) {
+  [data-testid="dash-body"] .grid > .min-w-0 { max-width: 100%; overflow-x: auto; }
+  /* a hidden tooltip (invisible, positioned past the edge) must not make the page scroll sideways */
+  .mx-canvas:has([data-testid="view-switch"]) { overflow-x: clip; }
+}
+
+/* One accent for the dashboard controls: the scope tree's sky blue (--st-accent*, set by the modern shell), cyan only where no shell sets it. */
+.cc-accent-on { background: var(--st-accent-bg, rgba(6,182,212,.2)); color: var(--st-accent, #a5f3fc); border-color: var(--st-accent, #06b6d4); }
+.cc-accent-solid { background: var(--st-accent, #0369a1); color: #fff; }
+.cc-accent-solid:hover:not(:disabled) { filter: brightness(1.1); }
+.cc-cov-covered { color: var(--st-accent, #7dd3fc); }

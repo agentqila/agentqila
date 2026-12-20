@@ -1,0 +1,38 @@
+{
+ "name": "a string input is one slot at [input]; instructions come first",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "gpt-5",
+   "instructions": "Be brief.",
+   "input": "What is 2+2?"
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "instructions"
+   ],
+   "inner": null,
+   "role": "system",
+   "source": "system",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "Be brief."
+  },
+  {
+   "path": [
+    "input"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "What is 2+2?"
+  }
+ ]
+}

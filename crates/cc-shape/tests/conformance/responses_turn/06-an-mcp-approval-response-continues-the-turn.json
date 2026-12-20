@@ -1,0 +1,18 @@
+{
+ "name": "an mcp approval response continues the turn",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "previous_response_id": "r",
+   "input": [
+    {
+     "type": "mcp_approval_response",
+     "approval_request_id": "m",
+     "approve": true
+    }
+   ]
+  }
+ },
+ "out": false
+}

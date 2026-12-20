@@ -1,0 +1,9 @@
+{
+ "name": "cancel",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/responses/resp_abc123/cancel"
+ },
+ "out": "cancel"
+}

@@ -1,0 +1,79 @@
+{
+ "name": "web_search_call: the query and queries are tool inputs; source urls are not text",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "web_search_call",
+     "id": "ws_1",
+     "status": "completed",
+     "action": {
+      "type": "search",
+      "query": "rust async",
+      "queries": [
+       "rust async book",
+       "tokio"
+      ],
+      "sources": [
+       {
+        "type": "url",
+        "url": "https://example.com/a"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "action",
+    "query"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "rust async"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "action",
+    "queries",
+    0
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "rust async book"
+  },
+  {
+   "path": [
+    "input",
+    0,
+    "action",
+    "queries",
+    1
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "tokio"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "name": "jsonrpc other than 2.0 or an extra member is an invalid request",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\":\"1.0\",\"id\":1,\"method\":\"SendMessage\"}",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "code": -32600
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"SendMessage\", \"params\": {}, \"extra\": \"x\"}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32600
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":5}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32600
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "\"SendMessage\"",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32600
+   }
+  }
+ ]
+}

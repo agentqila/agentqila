@@ -1,0 +1,9 @@
+{
+ "name": "delete",
+ "op": "route",
+ "in": {
+  "method": "DELETE",
+  "path": "/v1/responses/resp_abc123"
+ },
+ "out": "delete"
+}

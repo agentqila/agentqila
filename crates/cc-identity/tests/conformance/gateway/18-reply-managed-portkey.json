@@ -1,0 +1,75 @@
+{
+ "name": "managed Portkey replies keep trace id, cache status and retry attempt count only",
+ "op": "gateway_reply_headers",
+ "in": {
+  "kind": "portkey",
+  "mode": "managed",
+  "headers": [
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "anthropic-ratelimit-requests-remaining",
+    "10"
+   ],
+   [
+    "request-id",
+    "req_1"
+   ],
+   [
+    "x-portkey-trace-id",
+    "t"
+   ],
+   [
+    "x-portkey-cache-status",
+    "HIT"
+   ],
+   [
+    "x-portkey-retry-attempt-count",
+    "0"
+   ],
+   [
+    "x-portkey-last-used-option-index",
+    "0"
+   ],
+   [
+    "x-litellm-call-id",
+    "c"
+   ]
+  ]
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "anthropic-ratelimit-requests-remaining",
+    "10"
+   ],
+   [
+    "request-id",
+    "req_1"
+   ],
+   [
+    "x-portkey-trace-id",
+    "t"
+   ],
+   [
+    "x-portkey-cache-status",
+    "HIT"
+   ],
+   [
+    "x-portkey-retry-attempt-count",
+    "0"
+   ]
+  ],
+  "dropped": [
+   "x-litellm-call-id",
+   "x-portkey-last-used-option-index"
+  ]
+ }
+}

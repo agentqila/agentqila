@@ -1,0 +1,29 @@
+{
+ "name": "size-reserved-only",
+ "why": "other hosts' leases hold what remains but the ledger is under the limit: a transient 0 lease, never sticky (exhausted false, the snapshot is the ledger's); the host answers budget_unavailable and asks again once those leases settle or expire",
+ "op": "lease_size",
+ "in": {
+  "workspace": "ws_a",
+  "period": "2026-10",
+  "limit_micros": 10000000,
+  "warn_pct": 75,
+  "enforce": "block",
+  "spent_micros": 9500000,
+  "reserved_micros": 600000
+ },
+ "out": {
+  "ok": true,
+  "reason": "budget_unavailable",
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 0,
+   "spent_snapshot_micros": 9500000,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "block",
+   "exhausted": false
+  }
+ },
+ "exact": true
+}

@@ -1,0 +1,94 @@
+{
+ "name": "every X-CC-* header is stripped in any case and any mode; the host's hop marker is the only CC header sent",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "litellm",
+  "mode": "client",
+  "family": "anthropic",
+  "headers": [
+   [
+    "X-CC-Project",
+    "p"
+   ],
+   [
+    "x-cc-conversation",
+    "c"
+   ],
+   [
+    "X-Cc-User-Token",
+    "x"
+   ],
+   [
+    "X-CC-Assertion",
+    "v1.a.b"
+   ],
+   [
+    "X-CC-Hop",
+    "v1.forged.1.x"
+   ],
+   [
+    "Authorization",
+    "Bearer sk-l"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "hop": "v1.3f2c9a1e-5b7d.1700000000.c2lnbmF0dXJl"
+ },
+ "out": {
+  "ok": true,
+  "headers": [
+   [
+    "Authorization",
+    "Bearer sk-l"
+   ],
+   [
+    "x-litellm-spend-logs-metadata",
+    "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+   ],
+   [
+    "X-CC-Hop",
+    "v1.3f2c9a1e-5b7d.1700000000.c2lnbmF0dXJl"
+   ]
+  ],
+  "dropped": [],
+  "merged_metadata": true
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "X-CC-Token",
+      "ccwt_0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ],
+     [
+      "x-cc-anything",
+      "1"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk"
+    }
+   },
+   "out": {
+    "ok": true,
+    "headers": [
+     [
+      "x-portkey-metadata",
+      "{\"cc_request_id\":\"3f2c9a1e-5b7d-4c8e-9f01-23456789abcd\"}"
+     ],
+     [
+      "x-portkey-api-key",
+      "pk"
+     ]
+    ],
+    "dropped": [],
+    "merged_metadata": true
+   }
+  }
+ ]
+}

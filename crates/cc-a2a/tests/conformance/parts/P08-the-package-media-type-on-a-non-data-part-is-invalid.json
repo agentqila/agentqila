@@ -1,0 +1,35 @@
+{
+ "name": "the package media type on a non-data part is invalid",
+ "request": {
+  "v": 1,
+  "op": "parts_classify",
+  "parts": [
+   {
+    "text": "{}",
+    "mediaType": "application/vnd.contextcompiler.governed-package+json"
+   }
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_part"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "parts_classify",
+    "parts": [
+     {
+      "raw": "e30=",
+      "mediaType": "application/vnd.contextcompiler.governed-package+json"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_part"
+   }
+  }
+ ]
+}

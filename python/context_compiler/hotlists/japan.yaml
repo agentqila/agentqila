@@ -1,0 +1,11 @@
+pii:
+  - name: japanese_my_number
+    pattern: "\\b\\d{12}\\b"
+  - name: japanese_phone
+    pattern: "\\b(?:\\+81[-\\s]?)?0[1-9]0[-\\s]?\\d{4}[-\\s]?\\d{4}\\b"
+  - name: japanese_passport
+    pattern: "\\b[A-Z]{2}\\d{7}\\b"
+  - name: japanese_driver_license
+    pattern: "\\b\\d{12}\\b"
+  - name: japanese_postal
+    pattern: "\\b\\d{3}-\\d{4}\\b"

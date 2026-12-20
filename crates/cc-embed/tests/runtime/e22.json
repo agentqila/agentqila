@@ -1,0 +1,222 @@
+{
+ "id": "e22",
+ "name": "table tool output over budget",
+ "family": "openai",
+ "route": "/v1/chat/completions",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "Search the docs.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "q": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:e22] Which rows mention reykjavik?"
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_e22",
+      "type": "function",
+      "function": {
+       "name": "search_docs",
+       "arguments": "{\"q\": \"x\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_e22",
+    "content": "id,region,cmd,amount\n0,Berlin,\"cat part0 | sort | uniq\",0\n1,Berlin,\"cat part1 | sort | uniq\",7\n2,Berlin,\"cat part2 | sort | uniq\",14\n3,Berlin,\"cat part3 | sort | uniq\",21\n4,Berlin,\"cat part4 | sort | uniq\",28\n5,Berlin,\"cat part5 | sort | uniq\",35\n6,Berlin,\"cat part6 | sort | uniq\",42\n7,Berlin,\"cat part7 | sort | uniq\",49\n8,Berlin,\"cat part8 | sort | uniq\",56\n9,Berlin,\"cat part9 | sort | uniq\",63\n10,Berlin,\"cat part10 | sort | uniq\",70\n11,Berlin,\"cat part11 | sort | uniq\",77\n12,Berlin,\"cat part12 | sort | uniq\",84\n13,Berlin,\"cat part13 | sort | uniq\",91\n14,Berlin,\"cat part14 | sort | uniq\",98\n15,Berlin,\"cat part15 | sort | uniq\",105\n16,Berlin,\"cat part16 | sort | uniq\",112\n17,Berlin,\"cat part17 | sort | uniq\",119\n18,Berlin,\"cat part18 | sort | uniq\",126\n19,Berlin,\"cat part19 | sort | uniq\",133\n20,Berlin,\"cat part20 | sort | uniq\",140\n21,Berlin,\"cat part21 | sort | uniq\",147\n22,Berlin,\"cat part22 | sort | uniq\",154\n23,Berlin,\"cat part23 | sort | uniq\",161\n24,Berlin,\"cat part24 | sort | uniq\",168\n25,Berlin,\"cat part25 | sort | uniq\",175\n26,Berlin,\"cat part26 | sort | uniq\",182\n27,Berlin,\"cat part27 | sort | uniq\",189\n28,Berlin,\"cat part28 | sort | uniq\",196\n29,Berlin,\"cat part29 | sort | uniq\",203\n30,Berlin,\"cat part30 | sort | uniq\",210\n31,Berlin,\"cat part31 | sort | uniq\",217\n32,Berlin,\"cat part32 | sort | uniq\",224\n33,Berlin,\"cat part33 | sort | uniq\",231\n34,Berlin,\"cat part34 | sort | uniq\",238\n35,Berlin,\"cat part35 | sort | uniq\",245\n36,Berlin,\"cat part36 | sort | uniq\",252\n37,Berlin,\"cat part37 | sort | uniq\",259\n38,Berlin,\"cat part38 | sort | uniq\",266\n39,Berlin,\"cat part39 | sort | uniq\",273\n40,Berlin,\"cat part40 | sort | uniq\",280\n41,Berlin,\"cat part41 | sort | uniq\",287\n42,Berlin,\"cat part42 | sort | uniq\",294\n43,Berlin,\"cat part43 | sort | uniq\",301\n44,Berlin,\"cat part44 | sort | uniq\",308\n45,Berlin,\"cat part45 | sort | uniq\",315\n46,Berlin,\"cat part46 | sort | uniq\",322\n47,Berlin,\"cat part47 | sort | uniq\",329\n48,Berlin,\"cat part48 | sort | uniq\",336\n49,Berlin,\"cat part49 | sort | uniq\",343\n50,Berlin,\"cat part50 | sort | uniq\",350\n51,Berlin,\"cat part51 | sort | uniq\",357\n52,Berlin,\"cat part52 | sort | uniq\",364\n53,Berlin,\"cat part53 | sort | uniq\",371\n54,Berlin,\"cat part54 | sort | uniq\",378\n55,Berlin,\"cat part55 | sort | uniq\",385\n56,Berlin,\"cat part56 | sort | uniq\",392\n57,Berlin,\"cat part57 | sort | uniq\",399\n58,Berlin,\"cat part58 | sort | uniq\",406\n59,Berlin,\"cat part59 | sort | uniq\",413\n60,Berlin,\"cat part60 | sort | uniq\",420\n61,Berlin,\"cat part61 | sort | uniq\",427\n62,Berlin,\"cat part62 | sort | uniq\",434\n63,Berlin,\"cat part63 | sort | uniq\",441\n64,Berlin,\"cat part64 | sort | uniq\",448\n65,Berlin,\"cat part65 | sort | uniq\",455\n66,Berlin,\"cat part66 | sort | uniq\",462\n67,Berlin,\"cat part67 | sort | uniq\",469\n68,Berlin,\"cat part68 | sort | uniq\",476\n69,Berlin,\"cat part69 | sort | uniq\",483\n70,Berlin,\"cat part70 | sort | uniq\",490\n71,Berlin,\"cat part71 | sort | uniq\",497\n72,Berlin,\"cat part72 | sort | uniq\",504\n73,Berlin,\"cat part73 | sort | uniq\",511\n74,Berlin,\"cat part74 | sort | uniq\",518\n75,Berlin,\"cat part75 | sort | uniq\",525\n76,Berlin,\"cat part76 | sort | uniq\",532\n77,Berlin,\"cat part77 | sort | uniq\",539\n78,Berlin,\"cat part78 | sort | uniq\",546\n79,Berlin,\"cat part79 | sort | uniq\",553\n80,Berlin,\"cat part80 | sort | uniq\",560\n81,Berlin,\"cat part81 | sort | uniq\",567\n82,Berlin,\"cat part82 | sort | uniq\",574\n83,Berlin,\"cat part83 | sort | uniq\",581\n84,Berlin,\"cat part84 | sort | uniq\",588\n85,Berlin,\"cat part85 | sort | uniq\",595\n86,Berlin,\"cat part86 | sort | uniq\",602\n87,Berlin,\"cat part87 | sort | uniq\",609\n88,Berlin,\"cat part88 | sort | uniq\",616\n89,Berlin,\"cat part89 | sort | uniq\",623\n90,Berlin,\"cat part90 | sort | uniq\",630\n91,Berlin,\"cat part91 | sort | uniq\",637\n92,Berlin,\"cat part92 | sort | uniq\",644\n93,Berlin,\"cat part93 | sort | uniq\",651\n94,Berlin,\"cat part94 | sort | uniq\",658\n95,Berlin,\"cat part95 | sort | uniq\",665\n96,Berlin,\"cat part96 | sort | uniq\",672\n97,Berlin,\"cat part97 | sort | uniq\",679\n98,Berlin,\"cat part98 | sort | uniq\",686\n99,Berlin,\"cat part99 | sort | uniq\",693\n100,Berlin,\"cat part100 | sort | uniq\",700\n101,Berlin,\"cat part101 | sort | uniq\",707\n102,Berlin,\"cat part102 | sort | uniq\",714\n103,Berlin,\"cat part103 | sort | uniq\",721\n104,Berlin,\"cat part104 | sort | uniq\",728\n105,Berlin,\"cat part105 | sort | uniq\",735\n106,Berlin,\"cat part106 | sort | uniq\",742\n107,Berlin,\"cat part107 | sort | uniq\",749\n108,Berlin,\"cat part108 | sort | uniq\",756\n109,Berlin,\"cat part109 | sort | uniq\",763\n110,Berlin,\"cat part110 | sort | uniq\",770\n111,Berlin,\"cat part111 | sort | uniq\",777\n112,Berlin,\"cat part112 | sort | uniq\",784\n113,Berlin,\"cat part113 | sort | uniq\",791\n114,Berlin,\"cat part114 | sort | uniq\",798\n115,Berlin,\"cat part115 | sort | uniq\",805\n116,Berlin,\"cat part116 | sort | uniq\",812\n117,Berlin,\"cat part117 | sort | uniq\",819\n118,Berlin,\"cat part118 | sort | uniq\",826\n119,Berlin,\"cat part119 | sort | uniq\",833\n120,Berlin,\"cat part120 | sort | uniq\",840\n121,Berlin,\"cat part121 | sort | uniq\",847\n122,Berlin,\"cat part122 | sort | uniq\",854\n123,Berlin,\"cat part123 | sort | uniq\",861\n124,Berlin,\"cat part124 | sort | uniq\",868\n125,Berlin,\"cat part125 | sort | uniq\",875\n126,Berlin,\"cat part126 | sort | uniq\",882\n127,Berlin,\"cat part127 | sort | uniq\",889\n128,Berlin,\"cat part128 | sort | uniq\",896\n129,Berlin,\"cat part129 | sort | uniq\",903\n130,Berlin,\"cat part130 | sort | uniq\",910\n131,Berlin,\"cat part131 | sort | uniq\",917\n132,Berlin,\"cat part132 | sort | uniq\",924\n133,Berlin,\"cat part133 | sort | uniq\",931\n134,Berlin,\"cat part134 | sort | uniq\",938\n135,Berlin,\"cat part135 | sort | uniq\",945\n136,Berlin,\"cat part136 | sort | uniq\",952\n137,Berlin,\"cat part137 | sort | uniq\",959\n138,Berlin,\"cat part138 | sort | uniq\",966\n139,Berlin,\"cat part139 | sort | uniq\",973\n140,Berlin,\"cat part140 | sort | uniq\",980\n141,Berlin,\"cat part141 | sort | uniq\",987\n142,Berlin,\"cat part142 | sort | uniq\",994\n143,Berlin,\"cat part143 | sort | uniq\",1001\n144,Berlin,\"cat part144 | sort | uniq\",1008\n145,Berlin,\"cat part145 | sort | uniq\",1015\n146,Berlin,\"cat part146 | sort | uniq\",1022\n147,Berlin,\"cat part147 | sort | uniq\",1029\n148,Berlin,\"cat part148 | sort | uniq\",1036\n149,Berlin,\"cat part149 | sort | uniq\",1043\n150,Berlin,\"cat part150 | sort | uniq\",1050\n151,Berlin,\"cat part151 | sort | uniq\",1057\n152,Berlin,\"cat part152 | sort | uniq\",1064\n153,Berlin,\"cat part153 | sort | uniq\",1071\n154,Berlin,\"cat part154 | sort | uniq\",1078\n155,Berlin,\"cat part155 | sort | uniq\",1085\n156,Berlin,\"cat part156 | sort | uniq\",1092\n157,Berlin,\"cat part157 | sort | uniq\",1099\n158,Berlin,\"cat part158 | sort | uniq\",1106\n159,Berlin,\"cat part159 | sort | uniq\",1113\n160,Berlin,\"cat part160 | sort | uniq\",1120\n161,Berlin,\"cat part161 | sort | uniq\",1127\n162,Berlin,\"cat part162 | sort | uniq\",1134\n163,Berlin,\"cat part163 | sort | uniq\",1141\n164,Berlin,\"cat part164 | sort | uniq\",1148\n165,Berlin,\"cat part165 | sort | uniq\",1155\n166,Berlin,\"cat part166 | sort | uniq\",1162\n167,Berlin,\"cat part167 | sort | uniq\",1169\n168,Berlin,\"cat part168 | sort | uniq\",1176\n169,Berlin,\"cat part169 | sort | uniq\",1183\n170,Berlin,\"cat part170 | sort | uniq\",1190\n171,Berlin,\"cat part171 | sort | uniq\",1197\n172,Berlin,\"cat part172 | sort | uniq\",1204\n173,Berlin,\"cat part173 | sort | uniq\",1211\n174,Berlin,\"cat part174 | sort | uniq\",1218\n175,Berlin,\"cat part175 | sort | uniq\",1225\n176,Berlin,\"cat part176 | sort | uniq\",1232\n177,Berlin,\"cat part177 | sort | uniq\",1239\n178,Berlin,\"cat part178 | sort | uniq\",1246\n179,Berlin,\"cat part179 | sort | uniq\",1253\n180,Berlin,\"cat part180 | sort | uniq\",1260\n181,Berlin,\"cat part181 | sort | uniq\",1267\n182,Berlin,\"cat part182 | sort | uniq\",1274\n183,Berlin,\"cat part183 | sort | uniq\",1281\n184,Berlin,\"cat part184 | sort | uniq\",1288\n185,Berlin,\"cat part185 | sort | uniq\",1295\n186,Berlin,\"cat part186 | sort | uniq\",1302\n187,Berlin,\"cat part187 | sort | uniq\",1309\n188,Berlin,\"cat part188 | sort | uniq\",1316\n189,Berlin,\"cat part189 | sort | uniq\",1323\n190,Berlin,\"cat part190 | sort | uniq\",1330\n191,Berlin,\"cat part191 | sort | uniq\",1337\n192,Berlin,\"cat part192 | sort | uniq\",1344\n193,Berlin,\"cat part193 | sort | uniq\",1351\n194,Berlin,\"cat part194 | sort | uniq\",1358\n195,Berlin,\"cat part195 | sort | uniq\",1365\n196,Berlin,\"cat part196 | sort | uniq\",1372\n197,Berlin,\"cat part197 | sort | uniq\",1379\n198,Berlin,\"cat part198 | sort | uniq\",1386\n199,Berlin,\"cat part199 | sort | uniq\",1393\n200,Berlin,\"cat part200 | sort | uniq\",1400\n201,Berlin,\"cat part201 | sort | uniq\",1407\n202,Berlin,\"cat part202 | sort | uniq\",1414\n203,Berlin,\"cat part203 | sort | uniq\",1421\n204,Berlin,\"cat part204 | sort | uniq\",1428\n205,Berlin,\"cat part205 | sort | uniq\",1435\n206,Berlin,\"cat part206 | sort | uniq\",1442\n207,Berlin,\"cat part207 | sort | uniq\",1449\n208,Berlin,\"cat part208 | sort | uniq\",1456\n209,Berlin,\"cat part209 | sort | uniq\",1463\n210,Berlin,\"cat part210 | sort | uniq\",1470\n211,Reykjavik,\"cat part211 | sort | uniq\",1477\n212,Berlin,\"cat part212 | sort | uniq\",1484\n213,Berlin,\"cat part213 | sort | uniq\",1491\n214,Berlin,\"cat part214 | sort | uniq\",1498\n215,Berlin,\"cat part215 | sort | uniq\",1505\n216,Berlin,\"cat part216 | sort | uniq\",1512\n217,Berlin,\"cat part217 | sort | uniq\",1519\n218,Berlin,\"cat part218 | sort | uniq\",1526\n219,Berlin,\"cat part219 | sort | uniq\",1533\n220,Berlin,\"cat part220 | sort | uniq\",1540\n221,Berlin,\"cat part221 | sort | uniq\",1547\n222,Berlin,\"cat part222 | sort | uniq\",1554\n223,Berlin,\"cat part223 | sort | uniq\",1561\n224,Berlin,\"cat part224 | sort | uniq\",1568\n225,Berlin,\"cat part225 | sort | uniq\",1575\n226,Berlin,\"cat part226 | sort | uniq\",1582\n227,Berlin,\"cat part227 | sort | uniq\",1589\n228,Berlin,\"cat part228 | sort | uniq\",1596\n229,Berlin,\"cat part229 | sort | uniq\",1603\n230,Berlin,\"cat part230 | sort | uniq\",1610\n231,Berlin,\"cat part231 | sort | uniq\",1617\n232,Berlin,\"cat part232 | sort | uniq\",1624\n233,Berlin,\"cat part233 | sort | uniq\",1631\n234,Berlin,\"cat part234 | sort | uniq\",1638\n235,Berlin,\"cat part235 | sort | uniq\",1645\n236,Berlin,\"cat part236 | sort | uniq\",1652\n237,Berlin,\"cat part237 | sort | uniq\",1659\n238,Berlin,\"cat part238 | sort | uniq\",1666\n239,Berlin,\"cat part239 | sort | uniq\",1673\n240,Berlin,\"cat part240 | sort | uniq\",1680\n241,Berlin,\"cat part241 | sort | uniq\",1687\n242,Berlin,\"cat part242 | sort | uniq\",1694\n243,Berlin,\"cat part243 | sort | uniq\",1701\n244,Berlin,\"cat part244 | sort | uniq\",1708\n245,Berlin,\"cat part245 | sort | uniq\",1715\n246,Berlin,\"cat part246 | sort | uniq\",1722\n247,Berlin,\"cat part247 | sort | uniq\",1729\n248,Berlin,\"cat part248 | sort | uniq\",1736\n249,Berlin,\"cat part249 | sort | uniq\",1743\n250,Berlin,\"cat part250 | sort | uniq\",1750\n251,Berlin,\"cat part251 | sort | uniq\",1757\n252,Berlin,\"cat part252 | sort | uniq\",1764\n253,Berlin,\"cat part253 | sort | uniq\",1771\n254,Berlin,\"cat part254 | sort | uniq\",1778\n255,Berlin,\"cat part255 | sort | uniq\",1785\n256,Berlin,\"cat part256 | sort | uniq\",1792\n257,Berlin,\"cat part257 | sort | uniq\",1799\n258,Berlin,\"cat part258 | sort | uniq\",1806\n259,Berlin,\"cat part259 | sort | uniq\",1813\n260,Berlin,\"cat part260 | sort | uniq\",1820\n261,Berlin,\"cat part261 | sort | uniq\",1827\n262,Berlin,\"cat part262 | sort | uniq\",1834\n263,Berlin,\"cat part263 | sort | uniq\",1841\n264,Berlin,\"cat part264 | sort | uniq\",1848\n265,Berlin,\"cat part265 | sort | uniq\",1855\n266,Berlin,\"cat part266 | sort | uniq\",1862\n267,Berlin,\"cat part267 | sort | uniq\",1869\n268,Berlin,\"cat part268 | sort | uniq\",1876\n269,Berlin,\"cat part269 | sort | uniq\",1883\n270,Berlin,\"cat part270 | sort | uniq\",1890\n271,Berlin,\"cat part271 | sort | uniq\",1897\n272,Berlin,\"cat part272 | sort | uniq\",1904\n273,Berlin,\"cat part273 | sort | uniq\",1911\n274,Berlin,\"cat part274 | sort | uniq\",1918\n275,Berlin,\"cat part275 | sort | uniq\",1925\n276,Berlin,\"cat part276 | sort | uniq\",1932\n277,Berlin,\"cat part277 | sort | uniq\",1939\n278,Berlin,\"cat part278 | sort | uniq\",1946\n279,Berlin,\"cat part279 | sort | uniq\",1953\n280,Berlin,\"cat part280 | sort | uniq\",1960\n281,Berlin,\"cat part281 | sort | uniq\",1967\n282,Berlin,\"cat part282 | sort | uniq\",1974\n283,Berlin,\"cat part283 | sort | uniq\",1981\n284,Berlin,\"cat part284 | sort | uniq\",1988\n285,Berlin,\"cat part285 | sort | uniq\",1995\n286,Berlin,\"cat part286 | sort | uniq\",2002\n287,Berlin,\"cat part287 | sort | uniq\",2009\n288,Berlin,\"cat part288 | sort | uniq\",2016\n289,Berlin,\"cat part289 | sort | uniq\",2023\n290,Berlin,\"cat part290 | sort | uniq\",2030\n291,Berlin,\"cat part291 | sort | uniq\",2037\n292,Berlin,\"cat part292 | sort | uniq\",2044\n293,Berlin,\"cat part293 | sort | uniq\",2051\n294,Berlin,\"cat part294 | sort | uniq\",2058\n295,Berlin,\"cat part295 | sort | uniq\",2065\n296,Berlin,\"cat part296 | sort | uniq\",2072\n297,Berlin,\"cat part297 | sort | uniq\",2079\n298,Berlin,\"cat part298 | sort | uniq\",2086\n299,Berlin,\"cat part299 | sort | uniq\",2093\n"
+   }
+  ]
+ },
+ "provider_reply": {
+  "status": 200,
+  "body": {
+   "id": "chatcmpl-0000000000000046",
+   "object": "chat.completion",
+   "created": 1767225600,
+   "model": "gpt-4o-mini-2024-07-18",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "ok"
+     },
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 120,
+    "completion_tokens": 30,
+    "total_tokens": 150,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  }
+ },
+ "setup": {},
+ "expect": {
+  "forwarded_body": {
+   "model": "gpt-4o-mini",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "search_docs",
+      "description": "Search the docs.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "q": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "[corpus:e22] Which rows mention reykjavik?"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "call_e22",
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "arguments": "{\"q\": \"x\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_e22",
+     "content": "id,region,cmd,amount\n0,Berlin,\"cat part0 | sort | uniq\",0\n1,Berlin,\"cat part1 | sort | uniq\",7\n2,Berlin,\"cat part2 | sort | uniq\",14\n3,Berlin,\"cat part3 | sort | uniq\",21\n4,Berlin,\"cat part4 | sort | uniq\",28\n5,Berlin,\"cat part5 | sort | uniq\",35\n6,Berlin,\"cat part6 | sort | uniq\",42\n7,Berlin,\"cat part7 | sort | uniq\",49\n8,Berlin,\"cat part8 | sort | uniq\",56\n9,Berlin,\"cat part9 | sort | uniq\",63\n10,Berlin,\"cat part10 | sort | uniq\",70\n11,Berlin,\"cat part11 | sort | uniq\",77\n12,Berlin,\"cat part12 | sort | uniq\",84\n13,Berlin,\"cat part13 | sort | uniq\",91\n14,Berlin,\"cat part14 | sort | uniq\",98\n15,Berlin,\"cat part15 | sort | uniq\",105\n16,Berlin,\"cat part16 | sort | uniq\",112\n17,Berlin,\"cat part17 | sort | uniq\",119\n18,Berlin,\"cat part18 | sort | uniq\",126\n19,Berlin,\"cat part19 | sort | uniq\",133\n20,Berlin,\"cat part20 | sort | uniq\",140\n21,Berlin,\"cat part21 | sort | uniq\",147\n22,Berlin,\"cat part22 | sort | uniq\",154\n23,Berlin,\"cat part23 | sort | uniq\",161\n24,Berlin,\"cat part24 | sort | uniq\",168\n25,Berlin,\"cat part25 | sort | uniq\",175\n26,Berlin,\"cat part26 | sort | uniq\",182\n27,Berlin,\"cat part27 | sort | uniq\",189\n28,Berlin,\"cat part28 | sort | uniq\",196\n29,Berlin,\"cat part29 | sort | uniq\",203\n30,Berlin,\"cat part30 | sort | uniq\",210\n31,Berlin,\"cat part31 | sort | uniq\",217\n32,Berlin,\"cat part32 | sort | uniq\",224\n33,Berlin,\"cat part33 | sort | uniq\",231\n34,Berlin,\"cat part34 | sort | uniq\",238\n35,Berlin,\"cat part35 | sort | uniq\",245\n36,Berlin,\"cat part36 | sort | uniq\",252\n37,Berlin,\"cat part37 | sort | uniq\",259\n38,Berlin,\"cat part38 | sort | uniq\",266\n39,Berlin,\"cat part39 | sort | uniq\",273\n40,Berlin,\"cat part40 | sort | uniq\",280\n41,Berlin,\"cat part41 | sort | uniq\",287\n42,Berlin,\"cat part42 | sort | uniq\",294\n43,Berlin,\"cat part43 | sort | uniq\",301\n44,Berlin,\"cat part44 | sort | uniq\",308\n45,Berlin,\"cat part45 | sort | uniq\",315\n46,Berlin,\"cat part46 | sort | uniq\",322\n47,Berlin,\"cat part47 | sort | uniq\",329\n48,Berlin,\"cat part48 | sort | uniq\",336\n49,Berlin,\"cat part49 | sort | uniq\",343\n50,Berlin,\"cat part50 | sort | uniq\",350\n51,Berlin,\"cat part51 | sort | uniq\",357\n52,Berlin,\"cat part52 | sort | uniq\",364\n53,Berlin,\"cat part53 | sort | uniq\",371\n54,Berlin,\"cat part54 | sort | uniq\",378\n55,Berlin,\"cat part55 | sort | uniq\",385\n56,Berlin,\"cat part56 | sort | uniq\",392\n57,Berlin,\"cat part57 | sort | uniq\",399\n58,Berlin,\"cat part58 | sort | uniq\",406\n59,Berlin,\"cat part59 | sort | uniq\",413\n60,Berlin,\"cat part60 | sort | uniq\",420\n61,Berlin,\"cat part61 | sort | uniq\",427\n62,Berlin,\"cat part62 | sort | uniq\",434\n63,Berlin,\"cat part63 | sort | uniq\",441\n64,Berlin,\"cat part64 | sort | uniq\",448\n65,Berlin,\"cat part65 | sort | uniq\",455\n66,Berlin,\"cat part66 | sort | uniq\",462\n67,Berlin,\"cat part67 | sort | uniq\",469\n68,Berlin,\"cat part68 | sort | uniq\",476\n69,Berlin,\"cat part69 | sort | uniq\",483\n70,Berlin,\"cat part70 | sort | uniq\",490\n71,Berlin,\"cat part71 | sort | uniq\",497\n72,Berlin,\"cat part72 | sort | uniq\",504\n73,Berlin,\"cat part73 | sort | uniq\",511\n74,Berlin,\"cat part74 | sort | uniq\",518\n75,Berlin,\"cat part75 | sort | uniq\",525\n76,Berlin,\"cat part76 | sort | uniq\",532\n77,Berlin,\"cat part77 | sort | uniq\",539\n78,Berlin,\"cat part78 | sort | uniq\",546\n79,Berlin,\"cat part79 | sort | uniq\",553\n80,Berlin,\"cat part80 | sort | uniq\",560\n81,Berlin,\"cat part81 | sort | uniq\",567\n82,Berlin,\"cat part82 | sort | uniq\",574\n83,Berlin,\"cat part83 | sort | uniq\",581\n84,Berlin,\"cat part84 | sort | uniq\",588\n85,Berlin,\"cat part85 | sort | uniq\",595\n86,Berlin,\"cat part86 | sort | uniq\",602\n87,Berlin,\"cat part87 | sort | uniq\",609\n88,Berlin,\"cat part88 | sort | uniq\",616\n89,Berlin,\"cat part89 | sort | uniq\",623\n90,Berlin,\"cat part90 | sort | uniq\",630\n91,Berlin,\"cat part91 | sort | uniq\",637\n92,Berlin,\"cat part92 | sort | uniq\",644\n93,Berlin,\"cat part93 | sort | uniq\",651\n94,Berlin,\"cat part94 | sort | uniq\",658\n95,Berlin,\"cat part95 | sort | uniq\",665\n96,Berlin,\"cat part96 | sort | uniq\",672\n97,Berlin,\"cat part97 | sort | uniq\",679\n98,Berlin,\"cat part98 | sort | uniq\",686\n99,Berlin,\"cat part99 | sort | uniq\",693\n100,Berlin,\"cat part100 | sort | uniq\",700\n101,Berlin,\"cat part101 | sort | uniq\",707\n102,Berlin,\"cat part102 | sort | uniq\",714\n103,Berlin,\"cat part103 | sort | uniq\",721\n104,Berlin,\"cat part104 | sort | uniq\",728\n105,Berlin,\"cat part105 | sort | uniq\",735\n106,Berlin,\"cat part106 | sort | uniq\",742\n107,Berlin,\"cat part107 | sort | uniq\",749\n108,Berlin,\"cat part108 | sort | uniq\",756\n109,Berlin,\"cat part109 | sort | uniq\",763\n110,Berlin,\"cat part110 | sort | uniq\",770\n111,Berlin,\"cat part111 | sort | uniq\",777\n112,Berlin,\"cat part112 | sort | uniq\",784\n113,Berlin,\"cat part113 | sort | uniq\",791\n114,Berlin,\"cat part114 | sort | uniq\",798\n115,Berlin,\"cat part115 | sort | uniq\",805\n116,Berlin,\"cat part116 | sort | uniq\",812\n117,Berlin,\"cat part117 | sort | uniq\",819\n118,Berlin,\"cat part118 | sort | uniq\",826\n119,Berlin,\"cat part119 | sort | uniq\",833\n120,Berlin,\"cat part120 | sort | uniq\",840\n121,Berlin,\"cat part121 | sort | uniq\",847\n122,Berlin,\"cat part122 | sort | uniq\",854\n123,Berlin,\"cat part123 | sort | uniq\",861\n124,Berlin,\"cat part124 | sort | uniq\",868\n125,Berlin,\"cat part125 | sort | uniq\",875\n126,Berlin,\"cat part126 | sort | uniq\",882\n127,Berlin,\"cat part127 | sort | uniq\",889\n128,Berlin,\"cat part128 | sort | uniq\",896\n129,Berlin,\"cat part129 | sort | uniq\",903\n130,Berlin,\"cat part130 | sort | uniq\",910\n131,Berlin,\"cat part131 | sort | uniq\",917\n132,Berlin,\"cat part132 | sort | uniq\",924\n133,Berlin,\"cat part133 | sort | uniq\",931\n134,Berlin,\"cat part134 | sort | uniq\",938\n135,Berlin,\"cat part135 | sort | uniq\",945\n136,Berlin,\"cat part136 | sort | uniq\",952\n137,Berlin,\"cat part137 | sort | uniq\",959\n138,Berlin,\"cat part138 | sort | uniq\",966\n139,Berlin,\"cat part139 | sort | uniq\",973\n140,Berlin,\"cat part140 | sort | uniq\",980\n141,Berlin,\"cat part141 | sort | uniq\",987\n142,Berlin,\"cat part142 | sort | uniq\",994\n143,Berlin,\"cat part143 | sort | uniq\",1001\n144,Berlin,\"cat part144 | sort | uniq\",1008\n145,Berlin,\"cat part145 | sort | uniq\",1015\n146,Berlin,\"cat part146 | sort | uniq\",1022\n147,Berlin,\"cat part147 | sort | uniq\",1029\n148,Berlin,\"cat part148 | sort | uniq\",1036\n149,Berlin,\"cat part149 | sort | uniq\",1043\n150,Berlin,\"cat part150 | sort | uniq\",1050\n151,Berlin,\"cat part151 | sort | uniq\",1057\n152,Berlin,\"cat part152 | sort | uniq\",1064\n153,Berlin,\"cat part153 | sort | uniq\",1071\n154,Berlin,\"cat part154 | sort | uniq\",1078\n155,Berlin,\"cat part155 | sort | uniq\",1085\n156,Berlin,\"cat part156 | sort | uniq\",1092\n157,Berlin,\"cat part157 | sort | uniq\",1099\n158,Berlin,\"cat part158 | sort | uniq\",1106\n159,Berlin,\"cat part159 | sort | uniq\",1113\n160,Berlin,\"cat part160 | sort | uniq\",1120\n161,Berlin,\"cat part161 | sort | uniq\",1127\n162,Berlin,\"cat part162 | sort | uniq\",1134\n163,Berlin,\"cat part163 | sort | uniq\",1141\n164,Berlin,\"cat part164 | sort | uniq\",1148\n165,Berlin,\"cat part165 | sort | uniq\",1155\n166,Berlin,\"cat part166 | sort | uniq\",1162\n167,Berlin,\"cat part167 | sort | uniq\",1169\n168,Berlin,\"cat part168 | sort | uniq\",1176\n169,Berlin,\"cat part169 | sort | uniq\",1183\n170,Berlin,\"cat part170 | sort | uniq\",1190\n171,Berlin,\"cat part171 | sort | uniq\",1197\n172,Berlin,\"cat part172 | sort | uniq\",1204\n173,Berlin,\"cat part173 | sort | uniq\",1211\n174,Berlin,\"cat part174 | sort | uniq\",1218\n175,Berlin,\"cat part175 | sort | uniq\",1225\n176,Berlin,\"cat part176 | sort | uniq\",1232\n177,Berlin,\"cat part177 | sort | uniq\",1239\n178,Berlin,\"cat part178 | sort | uniq\",1246\n179,Berlin,\"cat part179 | sort | uniq\",1253\n180,Berlin,\"cat part180 | sort | uniq\",1260\n181,Berlin,\"cat part181 | sort | uniq\",1267\n182,Berlin,\"cat part182 | sort | uniq\",1274\n183,Berlin,\"cat part183 | sort | uniq\",1281\n184,Berlin,\"cat part184 | sort | uniq\",1288\n185,Berlin,\"cat part185 | sort | uniq\",1295\n186,Berlin,\"cat part186 | sort | uniq\",1302\n187,Berlin,\"cat part187 | sort | uniq\",1309\n188,Berlin,\"cat part188 | sort | uniq\",1316\n189,Berlin,\"cat part189 | sort | uniq\",1323\n190,Berlin,\"cat part190 | sort | uniq\",1330\n191,Berlin,\"cat part191 | sort | uniq\",1337\n192,Berlin,\"cat part192 | sort | uniq\",1344\n193,Berlin,\"cat part193 | sort | uniq\",1351\n194,Berlin,\"cat part194 | sort | uniq\",1358\n195,Berlin,\"cat part195 | sort | uniq\",1365\n196,Berlin,\"cat part196 | sort | uniq\",1372\n197,Berlin,\"cat part197 | sort | uniq\",1379\n198,Berlin,\"cat part198 | sort | uniq\",1386\n199,Berlin,\"cat part199 | sort | uniq\",1393\n200,Berlin,\"cat part200 | sort | uniq\",1400\n201,Berlin,\"cat part201 | sort | uniq\",1407\n202,Berlin,\"cat part202 | sort | uniq\",1414\n203,Berlin,\"cat part203 | sort | uniq\",1421\n204,Berlin,\"cat part204 | sort | uniq\",1428\n205,Berlin,\"cat part205 | sort | uniq\",1435\n206,Berlin,\"cat part206 | sort | uniq\",1442\n207,Berlin,\"cat part207 | sort | uniq\",1449\n208,Berlin,\"cat part208 | sort | uniq\",1456\n209,Berlin,\"cat part209 | sort | uniq\",1463\n210,Berlin,\"cat part210 | sort | uniq\",1470\n211,Reykjavik,\"cat part211 | sort | uniq\",1477\n212,Berlin,\"cat part212 | sort | uniq\",1484\n213,Berlin,\"cat part213 | sort | uniq\",1491\n214,Berlin,\"cat part214 | sort | uniq\",1498\n215,Berlin,\"cat part215 | sort | uniq\",1505\n216,Berlin,\"cat part216 | sort | uniq\",1512\n217,Berlin,\"cat part217 | sort | uniq\",1519\n218,Berlin,\"cat part218 | sort | uniq\",1526\n219,Berlin,\"cat part219 | sort | uniq\",1533\n220,Berlin,\"cat part220 | sort | uniq\",1540\n221,Berlin,\"cat part221 | sort | uniq\",1547\n222,Berlin,\"cat part222 | sort | uniq\",1554\n223,Berlin,\"cat part223 | sort | uniq\",1561\n224,Berlin,\"cat part224 | sort | uniq\",1568\n225,Berlin,\"cat part225 | sort | uniq\",1575\n226,Berlin,\"cat part226 | sort | uniq\",1582\n227,Berlin,\"cat part227 | sort | uniq\",1589\n228,Berlin,\"cat part228 | sort | uniq\",1596\n229,Berlin,\"cat part229 | sort | uniq\",1603\n230,Berlin,\"cat part230 | sort | uniq\",1610\n231,Berlin,\"cat part231 | sort | uniq\",1617\n232,Berlin,\"cat part232 | sort | uniq\",1624\n233,Berlin,\"cat part233 | sort | uniq\",1631\n234,Berlin,\"cat part234 | sort | uniq\",1638\n235,Berlin,\"cat part235 | sort | uniq\",1645\n236,Berlin,\"cat part236 | sort | uniq\",1652\n237,Berlin,\"cat part237 | sort | uniq\",1659\n238,Berlin,\"cat part238 | sort | uniq\",1666\n239,Berlin,\"cat part239 | sort | uniq\",1673\n240,Berlin,\"cat part240 | sort | uniq\",1680\n241,Berlin,\"cat part241 | sort | uniq\",1687\n242,Berlin,\"cat part242 | sort | uniq\",1694\n243,Berlin,\"cat part243 | sort | uniq\",1701\n244,Berlin,\"cat part244 | sort | uniq\",1708\n245,Berlin,\"cat part245 | sort | uniq\",1715\n246,Berlin,\"cat part246 | sort | uniq\",1722\n247,Berlin,\"cat part247 | sort | uniq\",1729\n248,Berlin,\"cat part248 | sort | uniq\",1736\n249,Berlin,\"cat part249 | sort | uniq\",1743\n250,Berlin,\"cat part250 | sort | uniq\",1750\n251,Berlin,\"cat part251 | sort | uniq\",1757\n252,Berlin,\"cat part252 | sort | uniq\",1764\n253,Berlin,\"cat part253 | sort | uniq\",1771\n254,Berlin,\"cat part254 | sort | uniq\",1778\n255,Berlin,\"cat part255 | sort | uniq\",1785\n256,Berlin,\"cat part256 | sort | uniq\",1792\n257,Berlin,\"cat part257 | sort | uniq\",1799\n258,Berlin,\"cat part258 | sort | uniq\",1806\n259,Berlin,\"cat part259 | sort | uniq\",1813\n260,Berlin,\"cat part260 | sort | uniq\",1820\n261,Berlin,\"cat part261 | sort | uniq\",1827\n262,Berlin,\"cat part262 | sort | uniq\",1834\n263,Berlin,\"cat part263 | sort | uniq\",1841\n264,Berlin,\"cat part264 | sort | uniq\",1848\n265,Berlin,\"cat part265 | sort | uniq\",1855\n266,Berlin,\"cat part266 | sort | uniq\",1862\n267,Berlin,\"cat part267 | sort | uniq\",1869\n268,Berlin,\"cat part268 | sort | uniq\",1876\n269,Berlin,\"cat part269 | sort | uniq\",1883\n270,Berlin,\"cat part270 | sort | uniq\",1890\n271,Berlin,\"cat part271 | sort | uniq\",1897\n272,Berlin,\"cat part272 | sort | uniq\",1904\n273,Berlin,\"cat part273 | sort | uniq\",1911\n274,Berlin,\"cat part274 | sort | uniq\",1918\n275,Berlin,\"cat part275 | sort | uniq\",1925\n276,Berlin,\"cat part276 | sort | uniq\",1932\n277,Berlin,\"cat part277 | sort | uniq\",1939\n278,Berlin,\"cat part278 | sort | uniq\",1946\n279,Berlin,\"cat part279 | sort | uniq\",1953\n280,Berlin,\"cat part280 | sort | uniq\",1960\n281,Berlin,\"cat part281 | sort | uniq\",1967\n282,Berlin,\"cat part282 | sort | uniq\",1974\n283,Berlin,\"cat part283 | sort | uniq\",1981\n284,Berlin,\"cat part284 | sort | uniq\",1988\n285,Berlin,\"cat part285 | sort | uniq\",1995\n286,Berlin,\"cat part286 | sort | uniq\",2002\n287,Berlin,\"cat part287 | sort | uniq\",2009\n288,Berlin,\"cat part288 | sort | uniq\",2016\n289,Berlin,\"cat part289 | sort | uniq\",2023\n290,Berlin,\"cat part290 | sort | uniq\",2030\n291,Berlin,\"cat part291 | sort | uniq\",2037\n292,Berlin,\"cat part292 | sort | uniq\",2044\n293,Berlin,\"cat part293 | sort | uniq\",2051\n294,Berlin,\"cat part294 | sort | uniq\",2058\n295,Berlin,\"cat part295 | sort | uniq\",2065\n296,Berlin,\"cat part296 | sort | uniq\",2072\n297,Berlin,\"cat part297 | sort | uniq\",2079\n298,Berlin,\"cat part298 | sort | uniq\",2086\n299,Berlin,\"cat part299 | sort | uniq\",2093\n"
+    }
+   ]
+  },
+  "client_reply": {
+   "status": 200,
+   "body": {
+    "id": "chatcmpl-0000000000000046",
+    "object": "chat.completion",
+    "created": 1767225600,
+    "model": "gpt-4o-mini-2024-07-18",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "ok"
+      },
+      "finish_reason": "stop"
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 120,
+     "completion_tokens": 30,
+     "total_tokens": 150,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "tool_filter",
+    "passed"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "passed"
+   ],
+   [
+    "forward",
+    "passed"
+   ],
+   [
+    "tool_withhold",
+    "passed"
+   ],
+   [
+    "response_scan",
+    "passed"
+   ],
+   [
+    "reply_moderation",
+    "passed"
+   ],
+   [
+    "vault_restore",
+    "skipped"
+   ],
+   [
+    "usage_record",
+    "applied"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":{\"allowed\":[\"search_docs\"],\"withheld\":[]}}",
+  "refused": null
+ }
+}

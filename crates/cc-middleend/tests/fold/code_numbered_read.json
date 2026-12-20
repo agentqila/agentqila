@@ -1,0 +1,14 @@
+{
+ "fn": "code",
+ "input": "     1\tuse crate::m0;\n     2\tuse crate::m1;\n     3\tuse crate::m2;\n     4\t\n     5\tfn small() -> u32 {\n     6\t    1\n     7\t}\n     8\t\n     9\tfn load_config(path: &str) -> Config {\n    10\t    let step_0 = read(path, 0);\n    11\t    let step_1 = read(path, 1);\n    12\t    let step_2 = read(path, 2);\n    13\t    let step_3 = read(path, 3);\n    14\t    let step_4 = read(path, 4);\n    15\t    let step_5 = read(path, 5);\n    16\t    let step_6 = read(path, 6);\n    17\t    let step_7 = read(path, 7);\n    18\t    let step_8 = read(path, 8);\n    19\t    let step_9 = read(path, 9);\n    20\t    let step_10 = read(path, 10);\n    21\t    let step_11 = read(path, 11);\n    22\t    Config::default()\n    23\t}\n    24\t\n    25\tfn parse_header(buf: &[u8]) -> Header {\n    26\t    let field_0 = buf[0];\n    27\t    let field_1 = buf[1];\n    28\t    let field_2 = buf[2];\n    29\t    let field_3 = buf[3];\n    30\t    let field_4 = buf[4];\n    31\t    let field_5 = buf[5];\n    32\t    let field_6 = buf[6];\n    33\t    let field_7 = buf[7];\n    34\t    let field_8 = buf[8];\n    35\t    let field_9 = buf[9];\n    36\t    let field_10 = buf[10];\n    37\t    let field_11 = buf[11];\n    38\t    Header::new()\n    39\t}\n",
+ "task": null,
+ "budget": 1,
+ "keep": [
+  "     1\tuse crate::m0;"
+ ],
+ "absent": [
+  "let step_5 = read(path, 5);"
+ ],
+ "marker": "... [cc: lines",
+ "note_prefix": "[cc: 2 function bodies folded"
+}

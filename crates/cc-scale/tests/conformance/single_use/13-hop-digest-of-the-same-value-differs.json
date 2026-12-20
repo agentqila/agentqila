@@ -1,0 +1,12 @@
+{
+ "name": "hop digest of the same value differs",
+ "op": "single_use_digest",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "kind": "hop",
+  "value": "n-0001"
+ },
+ "out": {
+  "digest": "2e54616d6221820f0390b87571ac7b3d"
+ }
+}

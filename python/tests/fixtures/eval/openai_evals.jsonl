@@ -1,0 +1,3 @@
+{"input": [{"role": "system", "content": "Answer briefly."}, {"role": "user", "content": "Capital of Italy?"}], "ideal": "Rome"}
+{"input": [{"role": "user", "content": "Color of the sky?"}], "ideal": ["Blue", "Azure"]}
+{"input": [{"role": "user", "content": "Free text"}], "extra_field": "kept"}

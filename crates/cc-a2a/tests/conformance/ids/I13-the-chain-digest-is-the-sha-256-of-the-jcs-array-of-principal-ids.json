@@ -1,0 +1,50 @@
+{
+ "name": "the chain digest is the SHA-256 of the JCS array of principal ids",
+ "request": {
+  "v": 1,
+  "op": "chain_digest",
+  "chain": [
+   "alice",
+   "asset_agent_a"
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "digest": "02c6edabb92b10ee5eddba45d58a5fdd5bbb6ef457af0c42d5d038e8fa413286"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "chain_digest",
+    "chain": []
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_chain"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "chain_digest",
+    "chain": [
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a",
+     "a"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_chain"
+   }
+  }
+ ]
+}

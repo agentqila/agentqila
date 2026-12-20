@@ -1,0 +1,43 @@
+{
+ "name": "a fourth part, a longer signature or bytes after the JSON are malformed",
+ "op": "gateway_assert_verify",
+ "in": {
+  "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ._osA7NRVwNA0PbtNL_8oUZMk9b-OywuN_BllK5AiIes.x",
+  "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+  "gw": "gw_0123456789abcdef",
+  "now": 1700000000
+ },
+ "out": {
+  "ok": true,
+  "valid": false,
+  "reason": "malformed"
+ },
+ "also": [
+  {
+   "in": {
+    "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ._osA7NRVwNA0PbtNL_8oUZMk9b-OywuN_BllK5AiIesA",
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "gw": "gw_0123456789abcdef",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "malformed"
+   }
+  },
+  {
+   "in": {
+    "assertion": "v1.eyJndyI6Imd3XzAxMjM0NTY3ODlhYmNkZWYiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifXt9.erwPg5qO1OTafvxg5S4FMf-UXXw6lg2hMnFHdFavzS4",
+    "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+    "gw": "gw_0123456789abcdef",
+    "now": 1700000000
+   },
+   "out": {
+    "ok": true,
+    "valid": false,
+    "reason": "malformed"
+   }
+  }
+ ]
+}

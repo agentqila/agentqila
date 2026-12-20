@@ -1,0 +1,19 @@
+{
+ "name": "size-negative-spend",
+ "why": "negative spend",
+ "op": "lease_size",
+ "in": {
+  "workspace": "ws_a",
+  "period": "2026-10",
+  "limit_micros": 10000000,
+  "warn_pct": 75,
+  "enforce": "block",
+  "spent_micros": -1,
+  "reserved_micros": 1000000
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_lease"
+ },
+ "exact": true
+}

@@ -1,0 +1,14 @@
+[package]
+name = "cc-compliance"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Framework-based compliance scanner: framework packs as data (GDPR, SOC 2, HIPAA, ISO 27001, EU AI Act), the evidence catalogue, and a deterministic scan engine. Decisions only: hosts collect the evidence, store attestations and scans."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+cc-safety = { path = "../cc-safety" }

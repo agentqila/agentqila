@@ -1,0 +1,19 @@
+{
+ "name": "a quota of 0 refuses every request",
+ "op": "quota_check",
+ "in": {
+  "facts": {
+   "workspace_requests_per_min": 0,
+   "workspace_active_streams": 0
+  },
+  "limits": {
+   "rpm": 0
+  },
+  "streaming": true,
+  "now": 125.5
+ },
+ "out": {
+  "decision": "over",
+  "quota": "rpm"
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "name": "field-not-allowed",
+ "why": "a cost figure, free text or any field outside the kind's allow-list is refused",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "cost_usd": 1.5
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "micros": 10
+   },
+   {
+    "kind": "usage",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1200,
+    "output_tokens": 300,
+    "cache_read_tokens": 50,
+    "lease_id": "ls_1",
+    "family": "anthropic",
+    "prompt": "hi"
+   },
+   {
+    "kind": "tool_decision",
+    "request_id": "r",
+    "ts": 1,
+    "key": "search",
+    "outcome": "allowed",
+    "reason": "grant",
+    "direction": "request",
+    "input": {
+     "q": "x"
+    }
+   },
+   {
+    "kind": "step",
+    "request_id": "r",
+    "ts": 1,
+    "component": "forward",
+    "action": "forwarded",
+    "decision": "sent"
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [],
+  "refused": [
+   {
+    "index": 0,
+    "code": "field_not_allowed"
+   },
+   {
+    "index": 1,
+    "code": "field_not_allowed"
+   },
+   {
+    "index": 2,
+    "code": "field_not_allowed"
+   },
+   {
+    "index": 3,
+    "code": "field_not_allowed"
+   },
+   {
+    "index": 4,
+    "code": "field_not_allowed"
+   }
+  ]
+ },
+ "exact": true
+}

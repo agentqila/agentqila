@@ -1,0 +1,53 @@
+{
+ "name": "set_slots: control characters escape as Python does, non-ASCII stays",
+ "op": "set_slots",
+ "in": {
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "function": {
+        "arguments": "{\"a\":\"b\"}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "edits": [
+   {
+    "path": [
+     "messages",
+     0,
+     "tool_calls",
+     0,
+     "function",
+     "arguments"
+    ],
+    "inner": [
+     "a"
+    ],
+    "text": "tab\there\u0001 ü"
+   }
+  ]
+ },
+ "out": {
+  "changed": 1,
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "function": {
+        "arguments": "{\"a\":\"tab\\there\\u0001 ü\"}"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

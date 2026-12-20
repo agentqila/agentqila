@@ -1,0 +1,16 @@
+{
+ "name": "encode an empty mask",
+ "op": "pin_encode",
+ "in": {
+  "pin": {
+   "item": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "level": 2,
+   "mask": [],
+   "out": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "at": 1790000000
+  }
+ },
+ "out": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a00"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "name": "separator inside the workspace is refused",
+ "op": "scope",
+ "in": {
+  "ns": "proxy",
+  "ws": "a\u001fb",
+  "conv": "c"
+ },
+ "out": {
+  "error": "bad_scope"
+ }
+}

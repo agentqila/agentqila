@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses level 4",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010104aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a040007a502c4a004"
+ },
+ "out": {
+  "error": "bad_level"
+ }
+}

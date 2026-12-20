@@ -1,0 +1,62 @@
+{
+ "name": "reasoning summary and content are scanned and restored",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_responses",
+  "reply": {
+   "output": [
+    {
+     "type": "reasoning",
+     "id": "rs_1",
+     "summary": [
+      {
+       "type": "summary_text",
+       "text": "thinking"
+      }
+     ],
+     "content": [
+      {
+       "type": "reasoning_text",
+       "text": "more"
+      }
+     ],
+     "encrypted_content": "gAAAA"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "output",
+    0,
+    "summary",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "thinking"
+  },
+  {
+   "path": [
+    "output",
+    0,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "more"
+  }
+ ]
+}

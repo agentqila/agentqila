@@ -1,0 +1,55 @@
+{
+ "name": "local mode counts to the limit in the minute",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 3,
+    "now": 0.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 3,
+    "now": 1.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 3,
+    "now": 2.0
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 3,
+    "now": 30.0
+   },
+   {
+    "op": "status",
+    "now": 30.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "admit",
+   "admit",
+   {
+    "retry_after": 30
+   },
+   {
+    "mode": "local",
+    "age_s": null,
+    "keys": 1
+   }
+  ]
+ }
+}

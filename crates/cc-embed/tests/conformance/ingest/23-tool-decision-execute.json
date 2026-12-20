@@ -1,0 +1,108 @@
+{
+ "name": "tool-decision-execute",
+ "why": "a tool decision taken when the tool runs (`direction: execute`, R5 FM31) passes, withheld or allowed; a direction outside the allow-list is refused",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "tool_decision",
+    "request_id": "req_1",
+    "ts": 5,
+    "key": "deploy",
+    "outcome": "withheld",
+    "reason": "no_grant",
+    "direction": "execute",
+    "asset_id": "asset_deploy",
+    "chain_failed": 0,
+    "policy_version": 7,
+    "run_id": "fw_0123456789abcdef0123456789abcdef"
+   },
+   {
+    "kind": "tool_decision",
+    "request_id": "req_1",
+    "ts": 5,
+    "key": "search",
+    "outcome": "allowed",
+    "reason": "grant",
+    "direction": "execute",
+    "policy_version": 7,
+    "run_id": "fw_0123456789abcdef0123456789abcdef"
+   },
+   {
+    "kind": "tool_decision",
+    "request_id": "req_1",
+    "ts": 5,
+    "key": "deploy",
+    "outcome": "withheld",
+    "reason": "no_grant",
+    "direction": "invoke",
+    "asset_id": "asset_deploy",
+    "chain_failed": 0,
+    "policy_version": 7,
+    "run_id": "fw_0123456789abcdef0123456789abcdef"
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [
+   {
+    "kind": "tool_decision",
+    "request_id": "req_1",
+    "ts": 5,
+    "key": "deploy",
+    "outcome": "withheld",
+    "reason": "no_grant",
+    "direction": "execute",
+    "asset_id": "asset_deploy",
+    "chain_failed": 0,
+    "policy_version": 7,
+    "run_id": "ws:ws_a/fw_0123456789abcdef0123456789abcdef",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 0
+   },
+   {
+    "kind": "tool_decision",
+    "request_id": "req_1",
+    "ts": 5,
+    "key": "search",
+    "outcome": "allowed",
+    "reason": "grant",
+    "direction": "execute",
+    "policy_version": 7,
+    "run_id": "ws:ws_a/fw_0123456789abcdef0123456789abcdef",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 1
+   }
+  ],
+  "refused": [
+   {
+    "index": 2,
+    "code": "invalid_field"
+   }
+  ]
+ },
+ "exact": true
+}

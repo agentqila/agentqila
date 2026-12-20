@@ -1,0 +1,63 @@
+{
+ "name": "set_slots: plain strings, unchanged text is not counted",
+ "op": "set_slots",
+ "in": {
+  "body": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 1024,
+   "system": "You are terse.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is 2+2?"
+    },
+    {
+     "role": "assistant",
+     "content": "4"
+    },
+    {
+     "role": "user",
+     "content": "And 3+3?"
+    }
+   ]
+  },
+  "edits": [
+   {
+    "path": [
+     "system"
+    ],
+    "text": "You are terse."
+   },
+   {
+    "path": [
+     "messages",
+     0,
+     "content"
+    ],
+    "text": "What is [REDACTED]?"
+   }
+  ]
+ },
+ "out": {
+  "changed": 1,
+  "body": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 1024,
+   "system": "You are terse.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is [REDACTED]?"
+    },
+    {
+     "role": "assistant",
+     "content": "4"
+    },
+    {
+     "role": "user",
+     "content": "And 3+3?"
+    }
+   ]
+  }
+ }
+}

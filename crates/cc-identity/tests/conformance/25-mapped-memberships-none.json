@@ -1,0 +1,55 @@
+{
+ "name": "no mapped group, no membership",
+ "request": {
+  "v": 1,
+  "op": "mapped_memberships",
+  "groups": [
+   "grp-q"
+  ],
+  "mappings": [
+   {
+    "group": "grp-b",
+    "workspace": "ws_fin",
+    "ws_role": "user"
+   },
+   {
+    "group": "grp-c",
+    "workspace": "ws_fin",
+    "ws_role": "admin"
+   },
+   {
+    "group": "grp-a",
+    "workspace": "ws_fin",
+    "ws_role": "admin"
+   },
+   {
+    "group": "grp-a",
+    "workspace": "ws_eng",
+    "ws_role": "user"
+   },
+   {
+    "group": "grp-z",
+    "workspace": "ws_hr",
+    "ws_role": "admin"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "memberships": []
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "mapped_memberships",
+    "groups": [],
+    "mappings": []
+   },
+   "expect": {
+    "ok": true,
+    "memberships": []
+   }
+  }
+ ]
+}

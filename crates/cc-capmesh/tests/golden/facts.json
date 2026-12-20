@@ -1,0 +1,567 @@
+{
+  "cases": [
+    {
+      "name": "department_approver",
+      "reply": {
+        "ok": true,
+        "requests": [
+          {
+            "contract": 1,
+            "facts": {
+              "action": "approve",
+              "actor": {
+                "environment": "prod",
+                "groups": [
+                  "grp_sec_reviewers"
+                ],
+                "id": "bob",
+                "kind": "user",
+                "org": "acme",
+                "roles": [
+                  {
+                    "role": "approver",
+                    "scope": {
+                      "namespace": "security",
+                      "org": "acme"
+                    }
+                  }
+                ]
+              },
+              "denies": [],
+              "resource": {
+                "name": "scanner",
+                "namespace": "security",
+                "org": "acme",
+                "owner": "sec-team",
+                "state": "pending_approval",
+                "submitter": "alice",
+                "version": "1.0.0",
+                "visibility": "organization"
+              }
+            },
+            "op": "authorize"
+          }
+        ]
+      },
+      "request": {
+        "action": "approve",
+        "contract": 1,
+        "facts": {
+          "chain": [
+            {
+              "groups": [
+                "grp_sec_reviewers"
+              ],
+              "kind": "user",
+              "org_id": "acme",
+              "registry_grants": [
+                {
+                  "action": "registry.approve",
+                  "department": "dept_sec"
+                }
+              ],
+              "role": "operator",
+              "sub": "bob"
+            }
+          ],
+          "department_of": {
+            "app_bot": "dept_sec",
+            "ws_sec": "dept_sec"
+          },
+          "departments": {
+            "dept_pay": "payments",
+            "dept_sec": "security"
+          },
+          "environment": "prod"
+        },
+        "op": "facts",
+        "resource": {
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "state": "pending_approval",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "visibility": "organization"
+        }
+      }
+    },
+    {
+      "name": "org_admin",
+      "reply": {
+        "ok": true,
+        "requests": [
+          {
+            "contract": 1,
+            "facts": {
+              "action": "suspend",
+              "actor": {
+                "environment": "prod",
+                "groups": [],
+                "id": "olga",
+                "kind": "user",
+                "org": "acme",
+                "roles": [
+                  {
+                    "role": "admin",
+                    "scope": {
+                      "org": "acme"
+                    }
+                  }
+                ]
+              },
+              "denies": [],
+              "resource": {
+                "name": "scanner",
+                "namespace": "payments",
+                "org": "acme",
+                "owner": "sec-team",
+                "state": "active",
+                "submitter": "alice",
+                "version": "1.0.0",
+                "visibility": "organization"
+              }
+            },
+            "op": "authorize"
+          }
+        ]
+      },
+      "request": {
+        "action": "suspend",
+        "contract": 1,
+        "facts": {
+          "chain": [
+            {
+              "kind": "user",
+              "org_id": "acme",
+              "role": "admin",
+              "sub": "olga"
+            }
+          ],
+          "department_of": {
+            "app_bot": "dept_sec",
+            "ws_sec": "dept_sec"
+          },
+          "departments": {
+            "dept_pay": "payments",
+            "dept_sec": "security"
+          },
+          "environment": "prod"
+        },
+        "op": "facts",
+        "resource": {
+          "name": "scanner",
+          "namespace": "payments",
+          "org": "acme",
+          "owner": "sec-team",
+          "state": "active",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "visibility": "organization"
+        }
+      }
+    },
+    {
+      "name": "delegated_scopes",
+      "reply": {
+        "ok": true,
+        "requests": [
+          {
+            "contract": 1,
+            "facts": {
+              "action": "read",
+              "actor": {
+                "environment": "prod",
+                "groups": [],
+                "id": "dana",
+                "kind": "user",
+                "org": "acme",
+                "roles": [
+                  {
+                    "role": "admin",
+                    "scope": {
+                      "namespace": "security",
+                      "org": "acme"
+                    }
+                  },
+                  {
+                    "role": "reader",
+                    "scope": {
+                      "namespace": "payments",
+                      "org": "acme"
+                    }
+                  },
+                  {
+                    "role": "reader",
+                    "scope": {
+                      "namespace": "security",
+                      "org": "acme"
+                    }
+                  }
+                ]
+              },
+              "denies": [],
+              "resource": {
+                "name": "scanner",
+                "namespace": "security",
+                "org": "acme",
+                "owner": "sec-team",
+                "state": "active",
+                "submitter": "alice",
+                "version": "1.0.0",
+                "visibility": "private"
+              }
+            },
+            "op": "authorize"
+          }
+        ]
+      },
+      "request": {
+        "action": "read",
+        "contract": 1,
+        "facts": {
+          "chain": [
+            {
+              "kind": "user",
+              "org_id": "acme",
+              "role": "operator",
+              "scopes": {
+                "application_owner": [
+                  "app_bot"
+                ],
+                "auditor": {
+                  "departments": [
+                    "dept_pay"
+                  ],
+                  "org": false
+                },
+                "department_admin": [
+                  "dept_sec"
+                ],
+                "workspace_admin": [
+                  "ws_sec"
+                ]
+              },
+              "sub": "dana"
+            }
+          ],
+          "department_of": {
+            "app_bot": "dept_sec",
+            "ws_sec": "dept_sec"
+          },
+          "departments": {
+            "dept_pay": "payments",
+            "dept_sec": "security"
+          },
+          "environment": "prod"
+        },
+        "op": "facts",
+        "resource": {
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "state": "active",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "visibility": "private"
+        }
+      }
+    },
+    {
+      "name": "chain_application_on_behalf_of_user",
+      "reply": {
+        "ok": true,
+        "requests": [
+          {
+            "contract": 1,
+            "facts": {
+              "action": "use",
+              "actor": {
+                "environment": "prod",
+                "groups": [],
+                "id": "alice",
+                "kind": "user",
+                "org": "acme",
+                "roles": []
+              },
+              "denies": [],
+              "resource": {
+                "name": "scanner",
+                "namespace": "security",
+                "org": "acme",
+                "owner": "sec-team",
+                "state": "active",
+                "submitter": "alice",
+                "version": "1.0.0",
+                "visibility": "organization"
+              }
+            },
+            "op": "authorize"
+          },
+          {
+            "contract": 1,
+            "facts": {
+              "action": "use",
+              "actor": {
+                "environment": "prod",
+                "groups": [],
+                "id": "sp_app_bot",
+                "kind": "service",
+                "org": "acme",
+                "roles": []
+              },
+              "denies": [],
+              "resource": {
+                "name": "scanner",
+                "namespace": "security",
+                "org": "acme",
+                "owner": "sec-team",
+                "state": "active",
+                "submitter": "alice",
+                "version": "1.0.0",
+                "visibility": "organization"
+              }
+            },
+            "op": "authorize"
+          }
+        ]
+      },
+      "request": {
+        "action": "use",
+        "contract": 1,
+        "facts": {
+          "chain": [
+            {
+              "kind": "user",
+              "org_id": "acme",
+              "role": "operator",
+              "sub": "alice"
+            },
+            {
+              "kind": "service_principal",
+              "org_id": "acme",
+              "role": "",
+              "scopes": {
+                "application_owner": []
+              },
+              "sub": "sp_app_bot"
+            }
+          ],
+          "department_of": {
+            "app_bot": "dept_sec",
+            "ws_sec": "dept_sec"
+          },
+          "departments": {
+            "dept_pay": "payments",
+            "dept_sec": "security"
+          },
+          "environment": "prod"
+        },
+        "op": "facts",
+        "resource": {
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "state": "active",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "visibility": "organization"
+        }
+      }
+    },
+    {
+      "name": "registry_deny",
+      "reply": {
+        "ok": true,
+        "requests": [
+          {
+            "contract": 1,
+            "facts": {
+              "action": "publish",
+              "actor": {
+                "environment": "prod",
+                "groups": [],
+                "id": "mallory",
+                "kind": "user",
+                "org": "acme",
+                "roles": [
+                  {
+                    "role": "publisher",
+                    "scope": {
+                      "namespace": "security",
+                      "org": "acme"
+                    }
+                  }
+                ]
+              },
+              "denies": [
+                {
+                  "actions": [
+                    "publish",
+                    "tag",
+                    "untag",
+                    "unregister",
+                    "deprecate"
+                  ],
+                  "principal": "mallory",
+                  "scope": {
+                    "namespace": "security",
+                    "org": "acme"
+                  }
+                }
+              ],
+              "resource": {
+                "name": "scanner",
+                "namespace": "security",
+                "org": "acme",
+                "owner": "sec-team",
+                "state": "active",
+                "submitter": "alice",
+                "version": "1.0.0",
+                "visibility": "organization"
+              }
+            },
+            "op": "authorize"
+          }
+        ]
+      },
+      "request": {
+        "action": "publish",
+        "contract": 1,
+        "facts": {
+          "chain": [
+            {
+              "kind": "user",
+              "org_id": "acme",
+              "registry_grants": [
+                {
+                  "action": "registry.submit",
+                  "department": "dept_sec"
+                },
+                {
+                  "action": "registry.submit",
+                  "department": "dept_sec",
+                  "effect": "deny"
+                }
+              ],
+              "role": "operator",
+              "sub": "mallory"
+            }
+          ],
+          "department_of": {
+            "app_bot": "dept_sec",
+            "ws_sec": "dept_sec"
+          },
+          "departments": {
+            "dept_pay": "payments",
+            "dept_sec": "security"
+          },
+          "environment": "prod"
+        },
+        "op": "facts",
+        "resource": {
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "state": "active",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "visibility": "organization"
+        }
+      }
+    },
+    {
+      "name": "group_link_refused",
+      "reply": {
+        "error": "invalid_chain",
+        "ok": false
+      },
+      "request": {
+        "action": "read",
+        "contract": 1,
+        "facts": {
+          "chain": [
+            {
+              "kind": "group",
+              "org_id": "acme",
+              "role": "",
+              "sub": "grp_x"
+            }
+          ],
+          "department_of": {
+            "app_bot": "dept_sec",
+            "ws_sec": "dept_sec"
+          },
+          "departments": {
+            "dept_pay": "payments",
+            "dept_sec": "security"
+          },
+          "environment": "prod"
+        },
+        "op": "facts",
+        "resource": {
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "state": "active",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "visibility": "public"
+        }
+      }
+    },
+    {
+      "name": "unknown_department_refused",
+      "reply": {
+        "error": "unknown_department",
+        "ok": false
+      },
+      "request": {
+        "action": "approve",
+        "contract": 1,
+        "facts": {
+          "chain": [
+            {
+              "kind": "user",
+              "org_id": "acme",
+              "registry_grants": [
+                {
+                  "action": "registry.approve",
+                  "department": "dept_nowhere"
+                }
+              ],
+              "role": "",
+              "sub": "bob"
+            }
+          ],
+          "department_of": {
+            "app_bot": "dept_sec",
+            "ws_sec": "dept_sec"
+          },
+          "departments": {
+            "dept_pay": "payments",
+            "dept_sec": "security"
+          },
+          "environment": "prod"
+        },
+        "op": "facts",
+        "resource": {
+          "name": "scanner",
+          "namespace": "security",
+          "org": "acme",
+          "owner": "sec-team",
+          "state": "pending_approval",
+          "submitter": "alice",
+          "version": "1.0.0",
+          "visibility": "organization"
+        }
+      }
+    }
+  ],
+  "description": "request/reply pairs for capmesh_cc_adapter::handle (contract 1)"
+}

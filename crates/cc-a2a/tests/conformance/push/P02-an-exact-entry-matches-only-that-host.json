@@ -1,0 +1,33 @@
+{
+ "name": "an exact entry matches only that host",
+ "request": {
+  "v": 1,
+  "op": "push_url",
+  "url": "https://push.example.org:8443/x",
+  "allowed_hosts": [
+   ".hooks.example.com",
+   "push.example.org"
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "port": 8443
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "push_url",
+    "url": "https://a.push.example.org/x",
+    "allowed_hosts": [
+     ".hooks.example.com",
+     "push.example.org"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "push_url_host_not_allowed"
+   }
+  }
+ ]
+}

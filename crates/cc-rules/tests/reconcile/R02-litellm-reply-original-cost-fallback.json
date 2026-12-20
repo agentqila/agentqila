@@ -1,0 +1,49 @@
+{
+ "name": "litellm reply original cost fallback",
+ "steps": [
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-litellm-call-id",
+      "c-2"
+     ],
+     [
+      "x-litellm-response-cost-original",
+      "0.0021"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": "c-2",
+    "provisional_cost_micros": 2100,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  },
+  {
+   "call": "reply_facts",
+   "args": {
+    "kind": "litellm",
+    "headers": [
+     [
+      "x-litellm-response-cost",
+      "0.001"
+     ],
+     [
+      "x-litellm-response-cost-original",
+      "0.002"
+     ]
+    ]
+   },
+   "expect": {
+    "gateway_call_id": null,
+    "provisional_cost_micros": 1000,
+    "gateway_cache_hit": false,
+    "cache_status": null
+   }
+  }
+ ]
+}

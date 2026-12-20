@@ -1,0 +1,1299 @@
+{
+  "about": "Ledger of the Admin structure review (docs/superpowers/specs/2026-11-22-admin-structure-review.md): every admin, account and settings page of admin-baseline.json (taken BEFORE the restructure) and where it is served now. `at` is the route that still serves the page; the page bodies are unchanged, so every element must still be there. An element removed on purpose is declared under `removed` with its reason.",
+  "rows": [
+    {
+      "row": "A1",
+      "destination": "Admin console > Security and compliance > Access reviews",
+      "must": []
+    },
+    {
+      "row": "A2",
+      "destination": "Admin console > Directories and policy > Agents",
+      "must": []
+    },
+    {
+      "row": "A3",
+      "destination": "Admin console > Security and compliance > Organization audit",
+      "must": []
+    },
+    {
+      "row": "A4",
+      "destination": "Admin console > Directories and policy > Capabilities",
+      "must": []
+    },
+    {
+      "row": "A5",
+      "destination": "Admin console > Organization > Collections",
+      "must": []
+    },
+    {
+      "row": "A6",
+      "destination": "Admin console > Connections > Connectors",
+      "must": []
+    },
+    {
+      "row": "A7",
+      "destination": "Admin console > Organization > Organization cost and budgets",
+      "must": []
+    },
+    {
+      "row": "A8",
+      "destination": "Admin console > Organization > Organization cost and budgets (detail page)",
+      "must": []
+    },
+    {
+      "row": "A9",
+      "destination": "Admin console > Data and telemetry > Data plane",
+      "must": []
+    },
+    {
+      "row": "A10",
+      "destination": "Admin console > Organization > Departments",
+      "must": []
+    },
+    {
+      "row": "A11",
+      "destination": "Admin console > Platform settings > Features",
+      "must": []
+    },
+    {
+      "row": "A12",
+      "destination": "Admin console > Connections > Gateways",
+      "must": []
+    },
+    {
+      "row": "A13",
+      "destination": "Admin console > People and access > Groups",
+      "must": []
+    },
+    {
+      "row": "A14",
+      "destination": "Admin console > People and access > Identity",
+      "must": []
+    },
+    {
+      "row": "A15",
+      "destination": "Admin console > Organization > Organization control tower",
+      "must": []
+    },
+    {
+      "row": "A16",
+      "destination": "Admin console > People and access > Roles",
+      "must": []
+    },
+    {
+      "row": "A17",
+      "destination": "Admin console > Platform settings > Organization settings",
+      "must": []
+    },
+    {
+      "row": "A18",
+      "destination": "Admin console > People and access > Tokens",
+      "must": []
+    },
+    {
+      "row": "A19",
+      "destination": "Admin console > Directories and policy > Tools",
+      "must": []
+    },
+    {
+      "row": "A20",
+      "destination": "Admin console > People and access > Users",
+      "must": []
+    },
+    {
+      "row": "A21",
+      "destination": "Admin console > Organization > Workspaces",
+      "must": []
+    },
+    {
+      "row": "A22",
+      "destination": "Admin console home (/admin and /account)",
+      "must": []
+    },
+    {
+      "row": "A23",
+      "destination": "Admin console > Security and compliance > Audit",
+      "must": []
+    },
+    {
+      "row": "A24",
+      "destination": "Admin console > Organization > Budgets",
+      "must": []
+    },
+    {
+      "row": "A25",
+      "destination": "Admin console > People and access > Grants",
+      "must": []
+    },
+    {
+      "row": "A26",
+      "destination": "Admin console > Organization > Namespaces",
+      "must": []
+    },
+    {
+      "row": "A27",
+      "destination": "Admin > Workspace settings (the page of the workspace you are in)",
+      "must": []
+    },
+    {
+      "row": "A28",
+      "destination": "Govern > Audit (unchanged)",
+      "must": []
+    },
+    {
+      "row": "A29",
+      "destination": "Admin console > Platform settings > Configuration",
+      "must": []
+    },
+    {
+      "row": "A30",
+      "destination": "Admin console > Data and telemetry > Dictionary",
+      "must": []
+    },
+    {
+      "row": "A31",
+      "destination": "Admin console > Platform settings > Evaluation settings",
+      "must": []
+    },
+    {
+      "row": "A32",
+      "destination": "Admin console > Security and compliance > Content privacy",
+      "must": []
+    },
+    {
+      "row": "A33",
+      "destination": "Admin console > Security and compliance > Re-identification",
+      "must": []
+    },
+    {
+      "row": "A34",
+      "destination": "Admin console > Data and telemetry > Telemetry export",
+      "must": []
+    },
+    {
+      "row": "A35",
+      "destination": "Admin console > Data and telemetry > My telemetry",
+      "must": []
+    },
+    {
+      "row": "A36",
+      "destination": "Admin console > Data and telemetry > Telemetry schema",
+      "must": []
+    }
+  ],
+  "pages": {
+    "/account/access-reviews": {
+      "row": "A1",
+      "to": "Admin console > Security and compliance > Access reviews",
+      "at": [
+        "/account/access-reviews"
+      ]
+    },
+    "/account/access-reviews/:reviewId": {
+      "row": "A1",
+      "to": "Admin console > Security and compliance > Access reviews",
+      "at": [
+        "/account/access-reviews/:reviewId"
+      ]
+    },
+    "/account/agents": {
+      "row": "A2",
+      "to": "Admin console > Directories and policy > Agents",
+      "at": [
+        "/account/agents"
+      ],
+      "removed": [
+        {
+          "category": "pageWhy",
+          "value": "The registry of agents and what each may do.",
+          "reason": "relabelled on purpose (E1 vocabulary): see the CHANGELOG entry \"Vocabulary and navigation rules\"",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/agents/:tab": {
+      "row": "A2",
+      "to": "Admin console > Directories and policy > Agents",
+      "at": [
+        "/account/agents/:tab"
+      ]
+    },
+    "/account/audit": {
+      "row": "A3",
+      "to": "Admin console > Security and compliance > Organization audit",
+      "at": [
+        "/account/audit"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "r1Api.audit(500), []) return (",
+          "reason": "Static baseline captured code as a text line (the audit load call and the return that follows it). The page reads the same audit rows; the scope filter reshaped that source (Workspace, Department and owner filters), no element a viewer sees was removed.",
+          "commit": "scope-ladders"
+        }
+      ]
+    },
+    "/account/capabilities": {
+      "row": "A4",
+      "to": "Admin console > Directories and policy > Capabilities",
+      "at": [
+        "/account/capabilities"
+      ],
+      "removed": [
+        {
+          "category": "pageWhy",
+          "value": "The capabilities a CapMesh registry brought in, their CapMesh status and evaluation, and which applications use them.",
+          "reason": "relabelled on purpose (E1 vocabulary): see the CHANGELOG entry \"Vocabulary and navigation rules\"",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/catalogs": {
+      "row": "A5",
+      "to": "Admin console > Organization > Collections",
+      "at": [
+        "/account/catalogs"
+      ],
+      "removed": [
+        {
+          "category": "titles",
+          "value": "Collections",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "titles",
+          "value": "Create collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "titles",
+          "value": "No collections",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "buttons",
+          "value": "setCreating(true)}>+ Create collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "+ Create collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "pageWhy",
+          "value": "The collections of this organization and their namespaces and grants.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/catalogs/:catalogId": {
+      "row": "A5",
+      "to": "Admin console > Organization > Collections",
+      "at": [
+        "/account/catalogs/:catalogId"
+      ],
+      "removed": [
+        {
+          "category": "titles",
+          "value": "No grants on this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection not found.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Schema not found in this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/catalogs/:catalogId/:tab": {
+      "row": "A5",
+      "to": "Admin console > Organization > Collections",
+      "at": [
+        "/account/catalogs/:catalogId/:tab"
+      ],
+      "removed": [
+        {
+          "category": "titles",
+          "value": "No grants on this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection not found.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Schema not found in this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/catalogs/:catalogId/schemas/:namespaceId": {
+      "row": "A5",
+      "to": "Admin console > Organization > Collections",
+      "at": [
+        "/account/catalogs/:catalogId/schemas/:namespaceId"
+      ],
+      "removed": [
+        {
+          "category": "titles",
+          "value": "No grants on this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection not found.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Schema not found in this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/connectors": {
+      "row": "A6",
+      "to": "Admin console > Connections > Connectors",
+      "at": [
+        "/account/connectors"
+      ]
+    },
+    "/account/cost": {
+      "row": "A7",
+      "to": "Admin console > Organization > Organization cost and budgets",
+      "at": [
+        "/account/cost"
+      ]
+    },
+    "/account/cost/:tab": {
+      "row": "A7",
+      "to": "Admin console > Organization > Organization cost and budgets",
+      "at": [
+        "/account/cost/:tab"
+      ]
+    },
+    "/account/cost/w/:ws": {
+      "row": "A8",
+      "to": "Admin console > Organization > Organization cost and budgets (detail page)",
+      "at": [
+        "/account/cost/w/:ws"
+      ]
+    },
+    "/account/cost/w/:ws/:tab": {
+      "row": "A8",
+      "to": "Admin console > Organization > Organization cost and budgets (detail page)",
+      "at": [
+        "/account/cost/w/:ws/:tab"
+      ]
+    },
+    "/account/data-plane": {
+      "row": "A9",
+      "to": "Admin console > Data and telemetry > Data plane",
+      "at": [
+        "/account/data-plane"
+      ]
+    },
+    "/account/departments": {
+      "row": "A10",
+      "to": "Admin console > Organization > Departments",
+      "at": [
+        "/account/departments"
+      ],
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "run(() => delegationApi.revoke(base, r.id))}>×",
+          "reason": "Static baseline captured handler source as a label (the revoke button's onClick fragment, not visible text). The control remains in DelegationsPanel as an icon button labelled \"Remove <person> as <role>\" that now asks for confirmation before revoking (usability pass 2026-12-06).",
+          "commit": "usability-pass"
+        }
+      ]
+    },
+    "/account/departments/:dep/monitor": {
+      "row": "A10",
+      "to": "Admin console > Organization > Departments",
+      "at": [
+        "/account/departments/:dep/monitor"
+      ],
+      "removed": [
+        {
+          "category": "testids",
+          "value": "ct-hygiene",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "testids",
+          "value": "ct-tile-denied",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "testids",
+          "value": "ct-tile-runs",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "testidPatterns",
+          "value": "ct-hygiene-*",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "headings",
+          "value": "Access hygiene",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "headings",
+          "value": "Control tower",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Access hygiene",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Admins",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Denied calls, open the runs with denied calls",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Disabled, still holding keys",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Never signed in",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Runs, open the runs page",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Without MFA",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "texts",
+          "value": "Access hygiene",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "texts",
+          "value": "All users",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "texts",
+          "value": "Control tower",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "texts",
+          "value": "See the runs →",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        }
+      ]
+    },
+    "/account/features": {
+      "row": "A11",
+      "to": "Admin console > Platform settings > Features",
+      "at": [
+        "/account/features"
+      ],
+      "removed": [
+        {
+          "category": "pageWhy",
+          "value": "Every capability that can be turned on or off, what it does and costs, and who changed it last.",
+          "reason": "relabelled on purpose (E1 vocabulary): see the CHANGELOG entry \"Vocabulary and navigation rules\"",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "pageWhy",
+          "value": "To enable or disable a registry, the incident detector, evaluation judging or workspace token enforcement.",
+          "reason": "relabelled on purpose (E1 vocabulary): see the CHANGELOG entry \"Vocabulary and navigation rules\"",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/gateways": {
+      "row": "A12",
+      "to": "Admin console > Connections > Gateways",
+      "at": [
+        "/account/gateways"
+      ]
+    },
+    "/account/groups": {
+      "row": "A13",
+      "to": "Admin console > People and access > Groups",
+      "at": [
+        "/account/groups"
+      ]
+    },
+    "/account/groups/:grp": {
+      "row": "A13",
+      "to": "Admin console > People and access > Groups",
+      "at": [
+        "/account/groups/:grp"
+      ]
+    },
+    "/account/identity": {
+      "row": "A14",
+      "to": "Admin console > People and access > Identity",
+      "at": [
+        "/account/identity"
+      ]
+    },
+    "/account/monitor": {
+      "row": "A15",
+      "to": "Admin console > Organization > Organization control tower",
+      "at": [
+        "/account/monitor"
+      ],
+      "removed": [
+        {
+          "category": "testids",
+          "value": "ct-hygiene",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "testids",
+          "value": "ct-tile-denied",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "testids",
+          "value": "ct-tile-runs",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "testidPatterns",
+          "value": "ct-hygiene-*",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "headings",
+          "value": "Access hygiene",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "headings",
+          "value": "Control tower",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Access hygiene",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Admins",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Denied calls, open the runs with denied calls",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Disabled, still holding keys",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Never signed in",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Runs, open the runs page",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "buttons",
+          "value": "Without MFA",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "texts",
+          "value": "Access hygiene",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "texts",
+          "value": "All users",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "texts",
+          "value": "Control tower",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        },
+        {
+          "category": "texts",
+          "value": "See the runs →",
+          "reason": "removed on purpose: the control tower no longer shows the runs and denied tiles or the access hygiene section, and is now headed Actions (commits 7739307f7 and 5169bd108); Overview, Runs and Admin > Users show those figures"
+        }
+      ]
+    },
+    "/account/roles": {
+      "row": "A16",
+      "to": "Admin console > People and access > Roles",
+      "at": [
+        "/account/roles"
+      ],
+      "removed": [
+        {
+          "category": "pageWhy",
+          "value": "What each built-in role may do, read from the action registry the server enforces, and the custom roles built on top.",
+          "reason": "relabelled on purpose (E1 vocabulary): see the CHANGELOG entry \"Vocabulary and navigation rules\"",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/settings": {
+      "row": "A17",
+      "to": "Admin console > Platform settings > Organization settings",
+      "at": [
+        "/account/settings"
+      ],
+      "removed": [
+        {
+          "category": "titles",
+          "value": "Settings",
+          "reason": "Renamed \"Organization settings\": four things were called Settings, the console names each page once (review 2026-11-22, problem A2).",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "buttons",
+          "value": "run(() => delegationApi.revoke(base, r.id))}>×",
+          "reason": "Static baseline captured handler source as a label (the revoke button's onClick fragment, not visible text). The control remains in DelegationsPanel as an icon button labelled \"Remove <person> as <role>\" that now asks for confirmation before revoking (usability pass 2026-12-06).",
+          "commit": "usability-pass"
+        },
+        {
+          "category": "texts",
+          "value": ": f.type === 'checkbox' ?",
+          "reason": "Static baseline captured a source fragment of the org field control as a text line, not visible text. The checkbox control remains: the Setup story renders the same OrgField, and the old stacked page is kept as All settings at /account/settings/all.",
+          "commit": "feat/settings-story"
+        }
+      ]
+    },
+    "/account/tokens": {
+      "row": "A18",
+      "to": "Admin console > People and access > Tokens",
+      "at": [
+        "/account/tokens"
+      ]
+    },
+    "/account/tools": {
+      "row": "A19",
+      "to": "Admin console > Directories and policy > Tools",
+      "at": [
+        "/account/tools"
+      ],
+      "removed": [
+        {
+          "category": "pageWhy",
+          "value": "The registry of tools agents may call, and which calls were refused.",
+          "reason": "relabelled on purpose (E1 vocabulary): see the CHANGELOG entry \"Vocabulary and navigation rules\"",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/tools/:tab": {
+      "row": "A19",
+      "to": "Admin console > Directories and policy > Tools",
+      "at": [
+        "/account/tools/:tab"
+      ]
+    },
+    "/account/users": {
+      "row": "A20",
+      "to": "Admin console > People and access > Users",
+      "at": [
+        "/account/users"
+      ]
+    },
+    "/account/workspaces": {
+      "row": "A21",
+      "to": "Admin console > Organization > Workspaces",
+      "at": [
+        "/account/workspaces"
+      ],
+      "removed": [
+        {
+          "category": "buttons",
+          "value": "Collections",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/account/workspaces/:ws": {
+      "row": "A21",
+      "to": "Admin console > Organization > Workspaces",
+      "at": [
+        "/account/workspaces/:ws"
+      ]
+    },
+    "/account/workspaces/:ws/:tab": {
+      "row": "A21",
+      "to": "Admin console > Organization > Workspaces",
+      "at": [
+        "/account/workspaces/:ws/:tab"
+      ]
+    },
+    "/admin": {
+      "row": "A22",
+      "to": "Admin console home (/admin and /account)",
+      "at": [
+        "/admin"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/admin/audit": {
+      "row": "A23",
+      "to": "Admin console > Security and compliance > Audit",
+      "at": [
+        "/admin/audit"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/admin/budgets": {
+      "row": "A24",
+      "to": "Admin console > Organization > Budgets",
+      "at": [
+        "/admin/budgets"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/admin/grants": {
+      "row": "A25",
+      "to": "Admin console > People and access > Grants",
+      "at": [
+        "/admin/grants"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/admin/namespaces": {
+      "row": "A26",
+      "to": "Admin console > Organization > Namespaces",
+      "at": [
+        "/admin/namespaces"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "pageWhy",
+          "value": "Team areas inside a collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/admin/users": {
+      "row": "A20",
+      "to": "Admin console > People and access > Users",
+      "at": [
+        "/admin/users"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/settings": {
+      "row": "A27",
+      "to": "Admin > Workspace settings (the page of the workspace you are in)",
+      "at": [
+        "/settings"
+      ]
+    },
+    "/settings/audit": {
+      "row": "A28",
+      "to": "Govern > Audit (unchanged)",
+      "at": [
+        "/settings/audit"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/settings/audit/admin": {
+      "row": "A28",
+      "to": "Govern > Audit (unchanged)",
+      "at": [
+        "/settings/audit/admin"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/settings/audit/changes": {
+      "row": "A28",
+      "to": "Govern > Audit (unchanged)",
+      "at": [
+        "/settings/audit/changes"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/settings/audit/compliance": {
+      "row": "A28",
+      "to": "Govern > Audit (unchanged)",
+      "at": [
+        "/settings/audit/compliance"
+      ],
+      "removed": [
+        {
+          "category": "texts",
+          "value": "s.catalogContext) const links = [['/admin/users', 'Users & roles'], ['/admin/namespaces', 'Namespaces'], ['/admin/grants', 'Grants'], ['/admin/budgets', 'Budgets'], ['/admin/audit', 'Audit']] return (",
+          "reason": "A code fragment of the old Admin home (its five-link grid) that the harvest read as text. The grid is now the grouped Admin console home (ConsoleGroups in pages/account/ConsoleHome.jsx, ds/adminLayout.js): the same five R1 links, plus the Settings pages, grouped by task.",
+          "commit": "feat/admin-structure"
+        },
+        {
+          "category": "titles",
+          "value": "No schemas in this collection",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Assets live in namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Collection or namespace…",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        },
+        {
+          "category": "texts",
+          "value": "Runs belong to namespaces. Select one below this collection.",
+          "reason": "relabelled on purpose (E1 vocabulary): the product word for a catalog is Catalog (Org > Catalog > Namespace > Asset); it was Collection",
+          "commit": "feat/vocabulary-nav"
+        }
+      ]
+    },
+    "/settings/configuration": {
+      "row": "A29",
+      "to": "Admin console > Platform settings > Configuration",
+      "at": [
+        "/settings/configuration"
+      ]
+    },
+    "/settings/dictionary": {
+      "row": "A30",
+      "to": "Admin console > Data and telemetry > Dictionary",
+      "at": [
+        "/settings/dictionary"
+      ]
+    },
+    "/settings/evaluation": {
+      "row": "A31",
+      "to": "Admin console > Platform settings > Evaluation settings",
+      "at": [
+        "/settings/evaluation"
+      ]
+    },
+    "/settings/privacy": {
+      "row": "A32",
+      "to": "Admin console > Security and compliance > Content privacy",
+      "at": [
+        "/settings/privacy"
+      ]
+    },
+    "/settings/privacy/custody": {
+      "row": "A33",
+      "to": "Admin console > Security and compliance > Re-identification",
+      "at": [
+        "/settings/privacy/custody"
+      ]
+    },
+    "/settings/telemetry": {
+      "row": "A34",
+      "to": "Admin console > Data and telemetry > Telemetry export",
+      "at": [
+        "/settings/telemetry"
+      ]
+    },
+    "/settings/telemetry/me": {
+      "row": "A35",
+      "to": "Admin console > Data and telemetry > My telemetry",
+      "at": [
+        "/settings/telemetry/me"
+      ]
+    },
+    "/settings/telemetry/schema": {
+      "row": "A36",
+      "to": "Admin console > Data and telemetry > Telemetry schema",
+      "at": [
+        "/settings/telemetry/schema"
+      ]
+    }
+  }
+}

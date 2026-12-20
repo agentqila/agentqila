@@ -1,0 +1,47 @@
+{
+ "name": "user_token: chain [person, gateway SP], the person's workspace",
+ "op": "gateway_inbound",
+ "in": {
+  "gateway": {
+   "id": "gw_0123456789abcdef",
+   "inbound": true,
+   "mode": "user_token",
+   "source_cidrs": [],
+   "kind": "litellm"
+  },
+  "key": {
+   "kind": "gateway_key",
+   "principal": "sp_gateway",
+   "workspace": "ws_gw",
+   "member_of": [
+    "ws_gw",
+    "ws_eng"
+   ]
+  },
+  "presented": {
+   "user_token": 1,
+   "assertion": 0
+  },
+  "user": {
+   "principal": "pr_alice",
+   "workspace": "ws_eng",
+   "member_of": [
+    "ws_eng"
+   ]
+  },
+  "assertion": null,
+  "secret": null,
+  "now": 1700000000,
+  "source_ip": "10.1.2.3",
+  "seen_nonce": false
+ },
+ "out": {
+  "ok": true,
+  "chain": [
+   "pr_alice",
+   "sp_gateway"
+  ],
+  "workspace": "ws_eng",
+  "attributed": "user_token"
+ }
+}

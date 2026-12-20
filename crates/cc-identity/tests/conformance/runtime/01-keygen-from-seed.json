@@ -1,0 +1,24 @@
+{
+ "name": "a 32-byte seed gives its kid (rk_ + 16 hex of SHA-256(public)) and the raw public key",
+ "op": "runtime_keygen",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+ },
+ "out": {
+  "ok": true,
+  "kid": "rk_56475aa75463474c",
+  "public_b64": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc="
+   },
+   "out": {
+    "ok": true,
+    "kid": "rk_fe812c12f3ab4ce6",
+    "public_b64": "6kpsY+KcUgq+9VB7Ey7F+ZVHdq6+vnuSQh7qaRRG0iw="
+   }
+  }
+ ]
+}

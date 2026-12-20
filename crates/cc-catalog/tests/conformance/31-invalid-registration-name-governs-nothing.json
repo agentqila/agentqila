@@ -1,0 +1,317 @@
+{
+ "name": "a registration whose name breaks the 4.1 rule (an R1 mcp_server asset) governs nothing; the rest still decide",
+ "request": {
+  "v": 3,
+  "op": "tool_filter",
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_legacy",
+    "parent": "org_default",
+    "name": "Legacy"
+   },
+   {
+    "id": "ns_unassigned",
+    "parent": "cat_legacy",
+    "name": "Unassigned"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance",
+    "status": "active"
+   },
+   {
+    "id": "ws_sup",
+    "name": "Support",
+    "status": "active"
+   },
+   {
+    "id": "ws_old",
+    "name": "Old finance",
+    "status": "archived"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_legacy",
+    "access": "read_only"
+   },
+   {
+    "workspace": "ws_sup",
+    "catalog": "cat_support",
+    "access": "read_write"
+   },
+   {
+    "workspace": "ws_old",
+    "catalog": "cat_finance",
+    "access": "read_write"
+   }
+  ],
+  "registry": [
+   {
+    "asset_id": "asset_0000000000000001",
+    "kind": "tool",
+    "name": "refund_payment",
+    "namespace": "ns_payroll"
+   },
+   {
+    "asset_id": "asset_0000000000000002",
+    "kind": "mcp_server",
+    "name": "github",
+    "namespace": "ns_tier1"
+   },
+   {
+    "asset_id": "asset_0000000000000003",
+    "kind": "tool",
+    "name": "refund_payment",
+    "namespace": "ns_tier1"
+   },
+   {
+    "asset_id": "asset_0000000000000008",
+    "kind": "mcp_server",
+    "name": "My Server",
+    "namespace": "ns_tier1"
+   },
+   {
+    "asset_id": "asset_0000000000000009",
+    "kind": "mcp_server",
+    "name": "a.b",
+    "namespace": "ns_payroll"
+   }
+  ],
+  "unregistered": "allow",
+  "chain": [
+   {
+    "sub": "sup-agent",
+    "kind": "user",
+    "role": "operator",
+    "groups": [],
+    "grants": [
+     {
+      "scope": "cat_support",
+      "privilege": "read",
+      "via": null
+     }
+    ],
+    "memberships": [
+     {
+      "workspace": "ws_sup",
+      "ws_role": "user",
+      "via": null
+     }
+    ]
+   }
+  ],
+  "workspace": "ws_sup",
+  "tools": [
+   "mcp__github__create_issue",
+   "mcp__a.b__run",
+   "refund_payment"
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "allowed": [
+   "mcp__github__create_issue",
+   "mcp__a.b__run",
+   "refund_payment"
+  ],
+  "withheld": [],
+  "unregistered": [
+   "mcp__a.b__run"
+  ]
+ },
+ "also": [
+  {
+   "request": {
+    "v": 3,
+    "op": "tool_filter",
+    "mode": "shared",
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_legacy",
+      "parent": "org_default",
+      "name": "Legacy"
+     },
+     {
+      "id": "ns_unassigned",
+      "parent": "cat_legacy",
+      "name": "Unassigned"
+     },
+     {
+      "id": "cat_finance",
+      "parent": "org_default",
+      "name": "Finance"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_finance",
+      "name": "Payroll"
+     },
+     {
+      "id": "cat_support",
+      "parent": "org_default",
+      "name": "Support"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_support",
+      "name": "Tier 1"
+     }
+    ],
+    "workspaces": [
+     {
+      "id": "ws_fin",
+      "name": "Finance",
+      "status": "active"
+     },
+     {
+      "id": "ws_sup",
+      "name": "Support",
+      "status": "active"
+     },
+     {
+      "id": "ws_old",
+      "name": "Old finance",
+      "status": "archived"
+     }
+    ],
+    "bindings": [
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_fin",
+      "catalog": "cat_legacy",
+      "access": "read_only"
+     },
+     {
+      "workspace": "ws_sup",
+      "catalog": "cat_support",
+      "access": "read_write"
+     },
+     {
+      "workspace": "ws_old",
+      "catalog": "cat_finance",
+      "access": "read_write"
+     }
+    ],
+    "registry": [
+     {
+      "asset_id": "asset_0000000000000001",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_payroll"
+     },
+     {
+      "asset_id": "asset_0000000000000002",
+      "kind": "mcp_server",
+      "name": "github",
+      "namespace": "ns_tier1"
+     },
+     {
+      "asset_id": "asset_0000000000000003",
+      "kind": "tool",
+      "name": "refund_payment",
+      "namespace": "ns_tier1"
+     },
+     {
+      "asset_id": "asset_0000000000000008",
+      "kind": "mcp_server",
+      "name": "My Server",
+      "namespace": "ns_tier1"
+     },
+     {
+      "asset_id": "asset_0000000000000009",
+      "kind": "mcp_server",
+      "name": "a.b",
+      "namespace": "ns_payroll"
+     }
+    ],
+    "unregistered": "withhold",
+    "chain": [
+     {
+      "sub": "sup-agent",
+      "kind": "user",
+      "role": "operator",
+      "groups": [],
+      "grants": [
+       {
+        "scope": "cat_support",
+        "privilege": "read",
+        "via": null
+       }
+      ],
+      "memberships": [
+       {
+        "workspace": "ws_sup",
+        "ws_role": "user",
+        "via": null
+       }
+      ]
+     }
+    ],
+    "workspace": "ws_sup",
+    "tools": [
+     "mcp__github__create_issue",
+     "mcp__a.b__run",
+     "refund_payment"
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "allowed": [
+     "mcp__github__create_issue",
+     "refund_payment"
+    ],
+    "withheld": [
+     {
+      "key": "mcp__a.b__run",
+      "reason": "unregistered",
+      "asset_id": null,
+      "chain_failed": null
+     }
+    ],
+    "unregistered": []
+   }
+  }
+ ]
+}

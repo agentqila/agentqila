@@ -1,0 +1,117 @@
+{
+ "name": "every known item type is accepted",
+ "op": "try_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "u"
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": []
+    },
+    {
+     "type": "function_call",
+     "call_id": "c",
+     "name": "f",
+     "arguments": "{}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c",
+     "output": "o"
+    },
+    {
+     "type": "custom_tool_call",
+     "call_id": "k",
+     "name": "n",
+     "input": "i"
+    },
+    {
+     "type": "custom_tool_call_output",
+     "call_id": "k",
+     "output": "o"
+    },
+    {
+     "type": "reasoning",
+     "summary": []
+    },
+    {
+     "type": "web_search_call",
+     "action": {}
+    },
+    {
+     "type": "file_search_call",
+     "queries": []
+    },
+    {
+     "type": "code_interpreter_call",
+     "code": "c"
+    },
+    {
+     "type": "computer_call",
+     "action": {}
+    },
+    {
+     "type": "computer_call_output",
+     "output": {}
+    },
+    {
+     "type": "local_shell_call",
+     "action": {}
+    },
+    {
+     "type": "local_shell_call_output",
+     "output": "o"
+    },
+    {
+     "type": "shell_call",
+     "action": {}
+    },
+    {
+     "type": "shell_call_output",
+     "output": []
+    },
+    {
+     "type": "apply_patch_call",
+     "operation": {}
+    },
+    {
+     "type": "apply_patch_call_output",
+     "output": "o"
+    },
+    {
+     "type": "mcp_list_tools",
+     "tools": []
+    },
+    {
+     "type": "mcp_call",
+     "arguments": "{}"
+    },
+    {
+     "type": "mcp_approval_request",
+     "arguments": "{}"
+    },
+    {
+     "type": "mcp_approval_response",
+     "approve": true
+    },
+    {
+     "type": "image_generation_call",
+     "result": "AAAA"
+    },
+    {
+     "type": "item_reference",
+     "id": "msg_1"
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": true
+ }
+}

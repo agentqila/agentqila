@@ -1,0 +1,11 @@
+{
+ "name": "an unknown shared outcome is refused",
+ "op": "single_use",
+ "in": {
+  "local_hit": false,
+  "shared": "maybe"
+ },
+ "out": {
+  "error": "bad_input"
+ }
+}

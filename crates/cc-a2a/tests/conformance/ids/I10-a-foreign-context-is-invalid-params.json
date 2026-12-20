@@ -1,0 +1,61 @@
+{
+ "name": "a foreign context is invalid params",
+ "request": {
+  "v": 1,
+  "op": "id_check",
+  "caller": {
+   "workspace": "ws_ops",
+   "origin": "alice",
+   "chain_digest": "18fa15c442adf6103060e7577e202b4581b185ac52897931ab76233cc5aecb0b",
+   "agent": "a2a_00112233445566aa"
+  },
+  "items": [
+   {
+    "kind": "context",
+    "id": "a2ac_AAECAwQFBgcICQoLDA0ODw",
+    "row": {
+     "workspace": "ws_ops",
+     "origin": "bob",
+     "chain_digest": "18fa15c442adf6103060e7577e202b4581b185ac52897931ab76233cc5aecb0b",
+     "agent": "a2a_00112233445566aa"
+    }
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "found": false,
+  "code": -32602,
+  "reason": "context_not_found"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "id_check",
+    "caller": {
+     "workspace": "ws_ops",
+     "origin": "alice",
+     "chain_digest": "18fa15c442adf6103060e7577e202b4581b185ac52897931ab76233cc5aecb0b",
+     "agent": "a2a_00112233445566aa"
+    },
+    "items": [
+     {
+      "kind": "context",
+      "id": "a2ac_AAECAwQFBgcICQoLDA0ODw",
+      "row": {
+       "workspace": "ws_ops",
+       "origin": "alice",
+       "chain_digest": "18fa15c442adf6103060e7577e202b4581b185ac52897931ab76233cc5aecb0b",
+       "agent": "a2a_00112233445566aa"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "found": true
+   }
+  }
+ ]
+}

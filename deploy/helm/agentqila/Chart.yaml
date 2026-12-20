@@ -1,0 +1,11 @@
+apiVersion: v2
+name: agentqila
+description: >-
+  AgentQila in shared mode on Kubernetes: the request-path proxy, the dashboard replicas, the single live-stream
+  dashboard, and a schema migration hook. Postgres is external (a bundled demo Postgres exists for trials only).
+type: application
+version: 0.1.0
+# The application version the chart was written against; set image.tag for the images you built.
+appVersion: "0.2.0"
+kubeVersion: ">=1.27.0-0"
+keywords: [agentqila, llm, proxy, governance]

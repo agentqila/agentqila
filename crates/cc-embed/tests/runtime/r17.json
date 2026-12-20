@@ -1,0 +1,56 @@
+{
+ "id": "r17",
+ "name": "responses background refused",
+ "family": "openai_responses",
+ "route": "/v1/responses",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "background": true,
+  "input": "[corpus:r17] Summarise the notes."
+ },
+ "provider_reply": null,
+ "setup": {},
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 400,
+   "body": {
+    "error": {
+     "type": "invalid_request_error",
+     "code": "responses_background_unsupported",
+     "message": "AgentQila: background responses are not supported",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "provider_policy",
+    "blocked"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}",
+  "refused": {
+   "status": 400,
+   "component": "provider_policy",
+   "code": "responses_background_unsupported"
+  }
+ }
+}

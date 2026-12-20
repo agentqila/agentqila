@@ -1,0 +1,9 @@
+{
+ "name": "backslashes are slashes",
+ "op": "route",
+ "in": {
+  "method": "GET",
+  "path": "/v1\\responses\\resp_1\\input_items"
+ },
+ "out": "input_items"
+}

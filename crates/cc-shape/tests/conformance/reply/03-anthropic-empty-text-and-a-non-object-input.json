@@ -1,0 +1,20 @@
+{
+ "name": "anthropic: empty text and a non-object input",
+ "op": "reply_slots",
+ "in": {
+  "family": "anthropic",
+  "reply": {
+   "content": [
+    {
+     "type": "text",
+     "text": ""
+    },
+    {
+     "type": "tool_use",
+     "input": "str"
+    }
+   ]
+  }
+ },
+ "out": []
+}

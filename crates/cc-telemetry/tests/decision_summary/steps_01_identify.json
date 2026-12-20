@@ -1,0 +1,322 @@
+{
+  "cases": [
+    {
+      "identity": {
+        "chain": [
+          "fin"
+        ],
+        "credential_id": "tok_1",
+        "method": "token",
+        "principal": "fin",
+        "project": null,
+        "unattributed": false,
+        "workspace": "ws_fin"
+      },
+      "name": "identified, chain of one",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": null,
+            "workspace": "ws_fin"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "attribution",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "chain": [
+              "fin"
+            ],
+            "method": "token"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":null,\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {
+        "chain": [
+          "fin",
+          "sp_gw"
+        ],
+        "credential_id": "tok_1",
+        "gateway_inbound": {
+          "gateway_id": "gw_1",
+          "relay_of": null
+        },
+        "method": "user_token",
+        "principal": "fin",
+        "project": null,
+        "unattributed": false,
+        "workspace": "ws_fin"
+      },
+      "name": "identified through a gateway, chain of two",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": null,
+            "workspace": "ws_fin"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "attribution",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "chain": [
+              "fin",
+              "sp_gw"
+            ],
+            "gateway": {
+              "gateway_id": "gw_1"
+            },
+            "method": "user_token"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":null,\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {
+        "principal": "fin",
+        "workspace": "ws_fin"
+      },
+      "name": "identified, no chain key",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": null,
+            "workspace": "ws_fin"
+          }
+        }
+      ],
+      "steps": [],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":null,\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {
+        "chain": [
+          "fin"
+        ],
+        "credential_id": "tok_1",
+        "method": "token",
+        "principal": "fin",
+        "project": "prj_apollo",
+        "unattributed": false,
+        "workspace": "ws_fin"
+      },
+      "name": "identified with a project",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": "prj_apollo",
+            "workspace": "ws_fin"
+          }
+        }
+      ],
+      "steps": [],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_apollo\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {
+        "chain": [
+          "fin"
+        ],
+        "credential_id": "tok_1",
+        "method": "token",
+        "principal": "fin",
+        "project": "prj_personal_fin",
+        "unattributed": false,
+        "workspace": "ws_fin"
+      },
+      "name": "identified with the personal project",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": "prj_personal_fin",
+            "workspace": "ws_fin"
+          }
+        }
+      ],
+      "steps": [],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {
+        "principal": null,
+        "project": null,
+        "unattributed": true,
+        "workspace": "ws_default"
+      },
+      "name": "unattributed",
+      "out": [
+        {
+          "action": "unattributed",
+          "component": "identify",
+          "detail": {
+            "principal": null,
+            "project": null,
+            "workspace": "ws_default"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "attribution",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "unattributed": true
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"unattributed\",\"principal\":null,\"project\":null,\"workspace\":\"ws_default\"},\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {
+        "chain": [
+          "fin"
+        ],
+        "credential_id": "tok_1",
+        "method": "token",
+        "principal": "fin",
+        "project": null,
+        "unattributed": 0,
+        "workspace": "ws_fin"
+      },
+      "name": "unattributed flag falsy",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": null,
+            "workspace": "ws_fin"
+          }
+        }
+      ],
+      "steps": [],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":null,\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": null,
+      "name": "no identity",
+      "out": [
+        {
+          "action": "forwarded",
+          "component": "forward"
+        }
+      ],
+      "steps": [
+        [
+          "forward",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "status": 200
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":true,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {},
+      "name": "empty identity",
+      "out": [
+        {
+          "action": "forwarded",
+          "component": "forward"
+        }
+      ],
+      "steps": [
+        [
+          "forward",
+          "passed",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "status": 200
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":true,\"guard\":null,\"identify\":null,\"moderation\":null,\"tools\":null}"
+    },
+    {
+      "identity": {
+        "chain": [
+          "fin"
+        ],
+        "credential_id": "tok_1",
+        "method": "token",
+        "principal": "fin",
+        "project": null,
+        "unattributed": false,
+        "workspace": "ws_fin"
+      },
+      "name": "attribution refused",
+      "out": [
+        {
+          "action": "identified",
+          "component": "identify",
+          "detail": {
+            "principal": "fin",
+            "project": null,
+            "workspace": "ws_fin"
+          }
+        }
+      ],
+      "steps": [
+        [
+          "attribution",
+          "blocked",
+          "",
+          0,
+          0,
+          1.0,
+          {
+            "reason": "workspace_not_permitted"
+          }
+        ]
+      ],
+      "summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":null,\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":null}"
+    }
+  ],
+  "name": "steps_01_identify",
+  "note": "expected `out` generated from the Python gateway_upstream.decision_steps (before its move to Rust); `summary` is decision_summary(out)",
+  "op": "decision_steps"
+}

@@ -1,0 +1,20 @@
+{
+ "name": "a last assistant message does not start one",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "q"
+    },
+    {
+     "role": "assistant",
+     "content": "a"
+    }
+   ]
+  }
+ },
+ "out": false
+}

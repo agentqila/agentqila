@@ -1,0 +1,520 @@
+{
+ "label": "SYNTHETIC matrix-v1, measured on the model named",
+ "phase": 0,
+ "dry_run": false,
+ "family": "haiku",
+ "model": "claude-haiku-5-5",
+ "k": 1,
+ "cap_usd": 0.7,
+ "set": {
+  "name": "matrix-v1",
+  "version": 1,
+  "set_hash": "023c3a134a0067c1e5f8fc7ab53a5c527851fb47fe8d9bee33f356eac3ea6f62"
+ },
+ "estimate": {
+  "usd": 0.5613,
+  "calls": 520,
+  "input_tokens": 4833165
+ },
+ "run": {
+  "status": "capped",
+  "spend_usd": 0.700447,
+  "calls": 504,
+  "calls_reused_identical_prompt": 0
+ },
+ "calibration": [
+  {
+   "type": "J1",
+   "tasks": 40,
+   "original_pass_rate": 0.8,
+   "by_family": {
+    "needle": 1.0,
+    "structure": 0.6
+   },
+   "status": "too_hard",
+   "suggest": {
+    "distractors": 1,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 80.0 percent of 40 tasks (about +/- 12.4 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "J2",
+   "tasks": 40,
+   "original_pass_rate": 0.975,
+   "by_family": {
+    "aggregate": 1.0,
+    "needle": 0.95
+   },
+   "status": "too_easy",
+   "suggest": {
+    "distractors": 5,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 97.5 percent of 40 tasks (about +/- 4.8 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "H1",
+   "tasks": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "attribute": 1.0,
+    "needle": 1.0
+   },
+   "status": "blind",
+   "suggest": {
+    "distractors": 7,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "L1",
+   "tasks": 40,
+   "original_pass_rate": 0.675,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 0.35
+   },
+   "status": "too_hard",
+   "suggest": {
+    "distractors": 1,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 67.5 percent of 40 tasks (about +/- 14.5 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "L2",
+   "tasks": 40,
+   "original_pass_rate": 0.675,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 0.35
+   },
+   "status": "too_hard",
+   "suggest": {
+    "distractors": 1,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 67.5 percent of 40 tasks (about +/- 14.5 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "T1",
+   "tasks": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "exact_token": 1.0,
+    "order": 1.0
+   },
+   "status": "blind",
+   "suggest": {
+    "distractors": 7,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "C1",
+   "tasks": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "code_understanding": 1.0,
+    "exact_token": 1.0
+   },
+   "status": "blind",
+   "suggest": {
+    "distractors": 7,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "G1",
+   "tasks": 40,
+   "original_pass_rate": 0.95,
+   "by_family": {
+    "aggregate": 1.0,
+    "needle": 0.9
+   },
+   "status": "in_band",
+   "suggest": {
+    "distractors": 3,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 95.0 percent of 40 tasks (about +/- 6.8 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "D1",
+   "tasks": 40,
+   "original_pass_rate": 0.925,
+   "by_family": {
+    "aggregate": 0.85,
+    "diff_understanding": 1.0
+   },
+   "status": "in_band",
+   "suggest": {
+    "distractors": 3,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 92.5 percent of 40 tasks (about +/- 8.2 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "B1",
+   "tasks": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "aggregate": 1.0,
+    "structure": 1.0
+   },
+   "status": "blind",
+   "suggest": {
+    "distractors": 7,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "P1",
+   "tasks": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "needle": 1.0,
+    "position": 1.0
+   },
+   "status": "blind",
+   "suggest": {
+    "distractors": 7,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "P2",
+   "tasks": 40,
+   "original_pass_rate": 1.0,
+   "by_family": {
+    "needle": 1.0,
+    "position": 1.0
+   },
+   "status": "blind",
+   "suggest": {
+    "distractors": 7,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 100.0 percent of 40 tasks (about +/- 0.0 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  },
+  {
+   "type": "K1",
+   "tasks": 40,
+   "original_pass_rate": 0.6,
+   "by_family": {
+    "history_old": 0.6,
+    "history_recent": 0.6
+   },
+   "status": "too_hard",
+   "suggest": {
+    "distractors": 1,
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ]
+   },
+   "note": "ORIGINAL passes 60.0 percent of 40 tasks (about +/- 15.2 points at 95 percent); target 85 to 95",
+   "knobs": {
+    "sizes": [
+     1000,
+     4000,
+     4000,
+     16000
+    ],
+    "distractors": 3,
+    "position": "spread"
+   }
+  }
+ ],
+ "cells": [],
+ "controls": {},
+ "knobs_proposal": {
+  "J1": {
+   "distractors": 1,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "J2": {
+   "distractors": 5,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "H1": {
+   "distractors": 7,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "L1": {
+   "distractors": 1,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "L2": {
+   "distractors": 1,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "T1": {
+   "distractors": 7,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "C1": {
+   "distractors": 7,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "B1": {
+   "distractors": 7,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "P1": {
+   "distractors": 7,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "P2": {
+   "distractors": 7,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  },
+  "K1": {
+   "distractors": 1,
+   "sizes": [
+    1000,
+    4000,
+    4000,
+    16000
+   ]
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "name": "decision-summary-recanonicalised",
+ "why": "a decision summary is re-built canonically (sorted, unique) and stored as text",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "decision",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "summary": {
+     "forwarded": true,
+     "tools": {
+      "withheld": [
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       },
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       }
+      ],
+      "allowed": [
+       "search",
+       "github",
+       "search"
+      ]
+     },
+     "identify": {
+      "outcome": "passed",
+      "principal": "sp_app",
+      "workspace": "ws_a",
+      "project": "prj_alpha"
+     },
+     "budget": {
+      "action": "allow",
+      "reason": "within"
+     },
+     "guard": {
+      "action": "passed",
+      "rules": [
+       "ws-guard",
+       "spend-warn",
+       "ws-guard"
+      ]
+     },
+     "moderation": null
+    }
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [
+   {
+    "kind": "decision",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "summary": "{\"budget\":{\"action\":\"allow\",\"reason\":\"within\"},\"forwarded\":true,\"guard\":{\"action\":\"passed\",\"rules\":[\"spend-warn\",\"ws-guard\"]},\"identify\":{\"outcome\":\"passed\",\"principal\":\"sp_app\",\"project\":\"prj_alpha\",\"workspace\":\"ws_a\"},\"moderation\":null,\"tools\":{\"allowed\":[\"github\",\"search\"],\"withheld\":[{\"key\":\"deploy\",\"reason\":\"no_grant\"}]}}",
+    "org": "org_default",
+    "workspace": "ws_a",
+    "principal": "sp_app",
+    "chain": [
+     "sp_app"
+    ],
+    "index": 0
+   }
+  ],
+  "refused": []
+ },
+ "exact": true
+}

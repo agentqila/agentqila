@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses a mask that overflows u32",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a02ffffffff0f01"
+ },
+ "out": {
+  "error": "bad_mask"
+ }
+}

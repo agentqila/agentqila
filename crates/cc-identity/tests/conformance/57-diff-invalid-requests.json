@@ -1,0 +1,251 @@
+{
+ "name": "a duplicate key, an unknown privilege, a node without source_full_name, an unknown field or v1 is refused",
+ "request": {
+  "v": 2,
+  "op": "mirror_diff",
+  "current": {
+   "nodes": [],
+   "grants": [
+    {
+     "principal": "usr_alice",
+     "full_name": "main",
+     "privilege": "read"
+    },
+    {
+     "principal": "usr_alice",
+     "full_name": "main",
+     "privilege": "manage"
+    }
+   ],
+   "labels": []
+  },
+  "desired": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  }
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_request"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [
+      {
+       "principal": "usr_alice",
+       "full_name": "main",
+       "privilege": "owner"
+      }
+     ],
+     "labels": []
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [
+      {
+       "source_type": "table"
+      }
+     ],
+     "grants": [],
+     "labels": []
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [
+      {
+       "source_full_name": 5
+      }
+     ],
+     "grants": [],
+     "labels": []
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [
+      {
+       "source_full_name": "main",
+       "source_type": "table",
+       "owner": "alice@x.com",
+       "comment": null
+      },
+      {
+       "source_full_name": "main",
+       "source_type": "table",
+       "owner": "alice@x.com",
+       "comment": "x"
+      }
+     ],
+     "grants": [],
+     "labels": []
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [],
+     "labels": [
+      {
+       "full_name": "main",
+       "label": "pii"
+      },
+      {
+       "full_name": "main",
+       "label": "pii"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [],
+     "labels": [],
+     "extra": []
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": []
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "extra": 1
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    }
+   },
+   "expect": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  }
+ ]
+}

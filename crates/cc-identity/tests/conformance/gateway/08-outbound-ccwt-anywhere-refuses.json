@@ -1,0 +1,171 @@
+{
+ "name": "a ccwt_ value in any forwarded header (any case) refuses invalid_credential; in client mode the CC token belongs in X-CC-Token only",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "litellm",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [
+   [
+    "x-litellm-tags",
+    "t,ccwt_0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+  "injected": {
+   "key": "sk-m"
+  }
+ },
+ "out": {
+  "ok": false,
+  "refuse": "invalid_credential",
+  "status": 401
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "Authorization",
+      "Bearer ccwt_0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_credential",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-api-key",
+      "ccwt_0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_credential",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-metadata",
+      "{\"k\":\"CCWT_ABC\"}"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk"
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_credential",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-portkey-unknown",
+      "ccwt_0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "pk"
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_credential",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "client",
+    "family": "anthropic",
+    "headers": [
+     [
+      "x-api-key",
+      "ccwt_0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_credential",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "user-agent",
+      "CcWt_0123456789abcdef_x"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "sk"
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_credential",
+    "status": 401
+   }
+  },
+  {
+   "in": {
+    "kind": "litellm",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [
+     [
+      "ccwt_0123456789abcdef_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "v"
+     ]
+    ],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": "sk"
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "invalid_credential",
+    "status": 401
+   }
+  }
+ ]
+}

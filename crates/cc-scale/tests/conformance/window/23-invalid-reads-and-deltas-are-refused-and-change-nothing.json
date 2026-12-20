@@ -1,0 +1,121 @@
+{
+ "name": "invalid reads and deltas are refused and change nothing",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": 0.0
+   },
+   {
+    "op": "restore",
+    "deltas": [
+     {
+      "scope": "ws_rpm",
+      "key": "w1",
+      "window_start": 61,
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "op": "restore",
+    "deltas": [
+     {
+      "scope": "ws_rpm",
+      "key": "w1",
+      "window_start": -60,
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "op": "restore",
+    "raw": "[{\"scope\":\"ws_rpm\",\"key\":\"w1\",\"window_start\":0,\"delta\":1,\"extra\":1}]"
+   },
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "raw": "{\"live\":1,\"totals\":[],\"x\":0}"
+   },
+   {
+    "op": "set_shared",
+    "read_at": "nan",
+    "shared": {
+     "live": 1,
+     "totals": []
+    }
+   },
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "raw": "{\"live\":-1,\"totals\":[]}"
+   },
+   {
+    "op": "view",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 9,
+    "now": "inf"
+   },
+   {
+    "op": "view",
+    "scope": "",
+    "key": "w1",
+    "limit": 9,
+    "now": 0.0
+   },
+   {
+    "op": "take"
+   },
+   {
+    "op": "status",
+    "now": 0.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   {
+    "error": "bad_window"
+   },
+   {
+    "error": "bad_window"
+   },
+   {
+    "error": "bad_input"
+   },
+   {
+    "error": "bad_input"
+   },
+   {
+    "error": "bad_time"
+   },
+   {
+    "error": "bad_input"
+   },
+   {
+    "error": "bad_time"
+   },
+   {
+    "error": "bad_scope"
+   },
+   [
+    {
+     "scope": "ws_rpm",
+     "key": "w1",
+     "window_start": 0,
+     "delta": 1
+    }
+   ],
+   {
+    "mode": "local",
+    "age_s": null
+   }
+  ]
+ }
+}

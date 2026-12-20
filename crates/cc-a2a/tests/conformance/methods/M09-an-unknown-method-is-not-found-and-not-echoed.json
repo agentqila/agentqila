@@ -1,0 +1,44 @@
+{
+ "name": "an unknown method is not found and not echoed",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"EvilMethodName\", \"params\": {}}",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "action": "refuse",
+  "code": -32601,
+  "reason": "method_not_found"
+ },
+ "not_contains": [
+  "EvilMethodName"
+ ],
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"sendmessage\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32601
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"ListTaskPushNotificationConfig\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "code": -32601
+   }
+  }
+ ]
+}

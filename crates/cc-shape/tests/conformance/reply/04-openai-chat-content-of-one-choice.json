@@ -1,0 +1,47 @@
+{
+ "name": "openai chat: content of one choice",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_chat",
+  "reply": {
+   "id": "chatcmpl-1",
+   "object": "chat.completion",
+   "created": 1,
+   "model": "gpt-4.1",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Hello!",
+      "refusal": null
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 9,
+    "completion_tokens": 2,
+    "total_tokens": 11
+   }
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "choices",
+    0,
+    "message",
+    "content"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Hello!"
+  }
+ ]
+}

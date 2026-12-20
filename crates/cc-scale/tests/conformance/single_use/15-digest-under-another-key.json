@@ -1,0 +1,12 @@
+{
+ "name": "digest under another key",
+ "op": "single_use_digest",
+ "in": {
+  "key": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+  "kind": "nonce",
+  "value": "n-0001"
+ },
+ "out": {
+  "digest": "aac7dc6643589480fb58075ebc9dc0ac"
+ }
+}

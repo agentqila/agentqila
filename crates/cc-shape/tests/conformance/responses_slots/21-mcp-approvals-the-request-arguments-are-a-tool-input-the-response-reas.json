@@ -1,0 +1,56 @@
+{
+ "name": "mcp approvals: the request arguments are a tool input; the response reason is typed",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "mcp_approval_request",
+     "id": "mar_1",
+     "server_label": "docs",
+     "name": "delete",
+     "arguments": "{\"id\": \"7\"}"
+    },
+    {
+     "type": "mcp_approval_response",
+     "approval_request_id": "mar_1",
+     "approve": true,
+     "reason": "yes, go ahead"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "arguments"
+   ],
+   "inner": [
+    "id"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "7"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "reason"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "yes, go ahead"
+  }
+ ]
+}

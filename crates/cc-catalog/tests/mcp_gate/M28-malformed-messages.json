@@ -1,0 +1,257 @@
+{
+ "name": "text that is not JSON is parse_error, a message without jsonrpc 2.0 or with a null or object id is invalid_request; nothing is forwarded",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "client": "{not json"
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32700,
+      "message": "parse_error"
+     }
+    },
+    "method": null,
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "parse_error",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "id": 1,
+     "method": "ping"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+      "code": -32600,
+      "message": "invalid_request"
+     }
+    },
+    "method": null,
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "invalid_request",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "method": "ping"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32600,
+      "message": "invalid_request"
+     }
+    },
+    "method": null,
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "invalid_request",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": {
+      "x": "SECRET_ARG_MARKER_93f1"
+     },
+     "method": "ping"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32600,
+      "message": "invalid_request"
+     }
+    },
+    "method": null,
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "invalid_request",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   },
+   "raw_lacks": "SECRET_ARG_MARKER_93f1"
+  },
+  {
+   "in": {
+    "client": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "method": "tools/call",
+     "params": "create_issue"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "error": {
+      "code": -32602,
+      "message": "invalid_params"
+     }
+    },
+    "method": "tools/call",
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "invalid_params",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  },
+  {
+   "in": {
+    "client": "\"just a string\""
+   },
+   "out": {
+    "ok": true,
+    "action": "answer",
+    "message": {
+     "$absent": true
+    },
+    "answer": {
+     "jsonrpc": "2.0",
+     "id": null,
+     "error": {
+      "code": -32600,
+      "message": "invalid_request"
+     }
+    },
+    "method": null,
+    "records": [
+     {
+      "key": "mcp__github__",
+      "reason": "invalid_request",
+      "asset_id": null,
+      "chain_failed": null,
+      "phase": "mcp_call",
+      "outcome": "refused"
+     }
+    ],
+    "allowed": []
+   }
+  }
+ ]
+}

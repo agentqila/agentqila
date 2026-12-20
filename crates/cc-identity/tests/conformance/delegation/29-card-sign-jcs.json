@@ -1,0 +1,55 @@
+{
+ "name": "JCS orders members by UTF-16 code units and writes numbers as ECMAScript does",
+ "op": "card_sign",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "kid": "rk_56475aa75463474c",
+  "card": {
+   "name": "Odd",
+   "～": 1,
+   "😀": 2,
+   "z": [
+    2.0,
+    0.5,
+    -1,
+    0,
+    1e+20
+   ],
+   "a\u0000": "\u001f ",
+   "nested": {
+    "b": {
+     "c": null
+    },
+    "a": true
+   }
+  }
+ },
+ "out": {
+  "ok": true,
+  "card": {
+   "name": "Odd",
+   "～": 1,
+   "😀": 2,
+   "z": [
+    2.0,
+    0.5,
+    -1,
+    0,
+    1e+20
+   ],
+   "a\u0000": "\u001f ",
+   "nested": {
+    "b": {
+     "c": null
+    },
+    "a": true
+   },
+   "signatures": [
+    {
+     "protected": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJKT1NFIn0",
+     "signature": "ljvlw5DKdRShepGhNHUejB6MT2aR4UYFI3kTAaL1HKGGcyOgN7bwN5Mv4wzTF7z4Qtiw5FY1BXBcVef8HpJtCw"
+    }
+   ]
+  }
+ }
+}

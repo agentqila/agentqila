@@ -1,0 +1,100 @@
+{
+ "name": "a string or key that is not already NFC is invalid_payload (never normalised)",
+ "op": "runtime_sign",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "kid": "rk_56475aa75463474c",
+  "kind": "bundle",
+  "payload": {
+   "v": 1,
+   "iss": "inst_main",
+   "aud": [
+    "sp_app",
+    "tok_alice"
+   ],
+   "sub": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "org": "org_acme",
+   "workspace": "ws_eng",
+   "policy_version": 7,
+   "auth_epoch": 3,
+   "iat": 1700000000,
+   "ttl_s": 120,
+   "body": {
+    "name": "Café"
+   }
+  }
+ },
+ "out": {
+  "ok": false,
+  "error": "invalid_payload"
+ },
+ "also": [
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "Café": 1
+     }
+    }
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_payload"
+   }
+  },
+  {
+   "in": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "kid": "rk_56475aa75463474c",
+    "kind": "bundle",
+    "payload": {
+     "v": 1,
+     "iss": "inst_main",
+     "aud": [
+      "sp_app",
+      "tok_alice"
+     ],
+     "sub": "sp_app",
+     "chain": [
+      "sp_app"
+     ],
+     "org": "org_acme",
+     "workspace": "ws_eng",
+     "policy_version": 7,
+     "auth_epoch": 3,
+     "iat": 1700000000,
+     "ttl_s": 120,
+     "body": {
+      "name": "Café"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "token": "ccrt1.bundle.rk_56475aa75463474c.eyJhdWQiOlsic3BfYXBwIiwidG9rX2FsaWNlIl0sImF1dGhfZXBvY2giOjMsImJvZHkiOnsibmFtZSI6IkNhZsOpIn0sImNoYWluIjpbInNwX2FwcCJdLCJpYXQiOjE3MDAwMDAwMDAsImlzcyI6Imluc3RfbWFpbiIsIm9yZyI6Im9yZ19hY21lIiwicG9saWN5X3ZlcnNpb24iOjcsInN1YiI6InNwX2FwcCIsInR0bF9zIjoxMjAsInYiOjEsIndvcmtzcGFjZSI6IndzX2VuZyJ9.ii4W0VN-xsu8OW6Y_aeC07RGxQgA0quzzLz7BM0jvT6IUaPC6Ei0fORbV8dd8PYFbhhhaVAzXqpeStX6VBRWAw"
+   }
+  }
+ ]
+}

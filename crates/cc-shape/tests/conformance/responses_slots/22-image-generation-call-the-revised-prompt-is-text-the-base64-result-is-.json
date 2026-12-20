@@ -1,0 +1,37 @@
+{
+ "name": "image_generation_call: the revised prompt is text, the base64 result is not; item_reference is nothing",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "image_generation_call",
+     "id": "ig_1",
+     "result": "iVBORw0KGgo=",
+     "revised_prompt": "a red fox"
+    },
+    {
+     "type": "item_reference",
+     "id": "msg_9"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "revised_prompt"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "a red fox"
+  }
+ ]
+}

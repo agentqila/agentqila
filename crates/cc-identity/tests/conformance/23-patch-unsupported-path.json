@@ -1,0 +1,129 @@
+{
+ "name": "a path outside the supported set is refused; a bad op is invalid",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "User",
+  "current": {
+   "userName": "alice@example.com",
+   "externalId": "oid-alice",
+   "displayName": "Alice Example",
+   "email": "alice@example.com",
+   "active": true
+  },
+  "operations": [
+   {
+    "op": "replace",
+    "path": "foo",
+    "value": "Al"
+   }
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "unsupported_path"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "Group",
+    "current": {
+     "displayName": "Finance",
+     "members": [
+      "u1",
+      "u2"
+     ]
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "path": "active",
+      "value": false
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "unsupported_path"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "alice@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice Example",
+     "email": "alice@example.com",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "value": {
+       "foo": "CFO"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "unsupported_path"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "alice@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice Example",
+     "email": "alice@example.com",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "move",
+      "path": "active",
+      "value": false
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_patch"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "alice@example.com",
+     "externalId": "oid-alice",
+     "displayName": "Alice Example",
+     "email": "alice@example.com",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "path": "active",
+      "value": "maybe"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_patch"
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "openai chat: unknown role and missing role",
+ "op": "slots",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "critic",
+     "content": "meh"
+    },
+    {
+     "content": "no role"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "critic",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "meh"
+  },
+  {
+   "path": [
+    "messages",
+    1,
+    "content"
+   ],
+   "inner": null,
+   "role": "",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "no role"
+  }
+ ]
+}

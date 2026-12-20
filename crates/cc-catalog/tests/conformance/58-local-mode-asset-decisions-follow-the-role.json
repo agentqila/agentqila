@@ -1,0 +1,71 @@
+{
+ "name": "local mode: asset decisions allow up to the role",
+ "request": {
+  "v": 5,
+  "op": "asset_decide",
+  "mode": "local",
+  "nodes": [],
+  "assets": [],
+  "principal": {
+   "sub": "me",
+   "kind": "user",
+   "role": "operator"
+  },
+  "workspace": "ws_default",
+  "asset": "asset_00000000000000a1",
+  "need": "content"
+ },
+ "expect": {
+  "ok": true,
+  "allowed": true,
+  "reason": "local_mode",
+  "chain_failed": null
+ },
+ "also": [
+  {
+   "request": {
+    "v": 5,
+    "op": "asset_decide",
+    "mode": "local",
+    "nodes": [],
+    "assets": [],
+    "principal": {
+     "sub": "me",
+     "kind": "user",
+     "role": "operator"
+    },
+    "workspace": "ws_default",
+    "asset": "asset_00000000000000a1",
+    "need": "manage"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "insufficient",
+    "chain_failed": 0
+   }
+  },
+  {
+   "request": {
+    "v": 5,
+    "op": "assets_visible",
+    "mode": "local",
+    "nodes": [],
+    "assets": [],
+    "principal": {
+     "sub": "me",
+     "kind": "user",
+     "role": "operator"
+    },
+    "workspace": "ws_default",
+    "scope": "ns_default",
+    "need": "read"
+   },
+   "expect": {
+    "ok": true,
+    "all": true,
+    "assets": []
+   }
+  }
+ ]
+}

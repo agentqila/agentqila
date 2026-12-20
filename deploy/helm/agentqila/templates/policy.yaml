@@ -1,0 +1,96 @@
+{{- $v := .Values -}}
+{{- if $v.serviceAccount.create }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "aq.serviceAccountName" . }}
+  labels: {{- include "aq.labels" . | nindent 4 }}
+  {{- with $v.serviceAccount.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: false
+{{- end }}
+{{- if $v.autoscaling.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "aq.fullname" . }}-proxy
+  labels: {{- include "aq.labels" . | nindent 4 }}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: {{ include "aq.fullname" . }}-proxy}
+  minReplicas: {{ $v.autoscaling.minReplicas }}
+  maxReplicas: {{ $v.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: {{ $v.autoscaling.targetCPUUtilizationPercentage }}}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies: [{type: Pods, value: 2, periodSeconds: 60}]
+    scaleDown:
+      stabilizationWindowSeconds: 300   # a scale-down ends streams after CC_DRAIN_INFLIGHT_S: do it slowly
+      policies: [{type: Pods, value: 1, periodSeconds: 120}]
+{{- end }}
+{{- if $v.pdb.enabled }}
+{{- if or $v.autoscaling.enabled (gt (int $v.proxy.replicas) 1) }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "aq.fullname" . }}-proxy
+  labels: {{- include "aq.labels" . | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {{- include "aq.selector" (dict "ctx" . "component" "proxy") | nindent 6 }}
+{{- end }}
+{{- if gt (int $v.dashboard.replicas) 1 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "aq.fullname" . }}-dashboard
+  labels: {{- include "aq.labels" . | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {{- include "aq.selector" (dict "ctx" . "component" "dashboard") | nindent 6 }}
+{{- end }}
+{{- end }}
+{{- if $v.networkPolicy.enabled }}
+{{- range $c := list "proxy" "dashboard" "dashboard-live" }}
+{{- if or (ne $c "dashboard-live") $v.dashboardLive.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "aq.fullname" $ }}-{{ $c }}
+  labels: {{- include "aq.labels" $ | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "aq.selector" (dict "ctx" $ "component" $c) | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    {{- if eq $c "dashboard-live" }}
+    # the proxies push live events here; browsers reach it through the ingress (dashboardFrom)
+    - from:
+        - podSelector:
+            matchLabels: {{- include "aq.selector" (dict "ctx" $ "component" "proxy") | nindent 14 }}
+      ports: [{port: http}]
+    - ports: [{port: http}]
+      {{- with $v.networkPolicy.dashboardFrom }}
+      from: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- else }}
+    {{- $from := ternary $v.networkPolicy.proxyFrom $v.networkPolicy.dashboardFrom (eq $c "proxy") }}
+    - ports: [{port: http}]
+      {{- with $from }}
+      from: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

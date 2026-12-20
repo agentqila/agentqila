@@ -1,0 +1,241 @@
+{
+ "name": "effective_permissions: the list the UI draws from",
+ "cases": [
+  {
+   "name": "viewer holds",
+   "request": {
+    "op": "effective_permissions",
+    "subject": {
+     "role": "viewer"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "permissions": [
+     "read",
+     "token",
+     "run.debug.list"
+    ]
+   }
+  },
+  {
+   "name": "operator holds",
+   "request": {
+    "op": "effective_permissions",
+    "subject": {
+     "role": "operator"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "permissions": [
+     "read",
+     "content",
+     "write",
+     "export",
+     "token",
+     "content.view",
+     "session.stop",
+     "run.debug.list",
+     "run.debug.list_content"
+    ]
+   }
+  },
+  {
+   "name": "admin holds",
+   "request": {
+    "op": "effective_permissions",
+    "subject": {
+     "role": "admin"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "permissions": [
+     "read",
+     "content",
+     "write",
+     "export",
+     "token",
+     "delete",
+     "config",
+     "users",
+     "audit",
+     "restore",
+     "push",
+     "content.view",
+     "content.restore",
+     "audit.read",
+     "session.stop",
+     "budget.edit",
+     "rules.edit",
+     "grants.manage",
+     "identity.manage",
+     "partners.manage",
+     "features.manage","reconcile.manage",
+     "judges.author",
+     "judges.approve",
+     "run.debug.list",
+     "run.debug.list_content",
+     "run.debug.control",
+     "privacy_reident_request",
+     "privacy_reident_read"
+    ]
+   }
+  },
+  {
+   "name": "pusher holds",
+   "request": {
+    "op": "effective_permissions",
+    "subject": {
+     "role": "pusher"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "permissions": [
+     "push"
+    ]
+   }
+  },
+  {
+   "name": "nobody holds",
+   "request": {
+    "op": "effective_permissions",
+    "subject": {
+     "role": "nobody"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "permissions": []
+   }
+  },
+  {
+   "name": "at a node: only what the grant reaches",
+   "request": {
+    "op": "effective_permissions",
+    "subject": {
+     "role": "operator",
+     "grants": [
+      {
+       "scope": "cat_fin",
+       "privilege": "content"
+      }
+     ]
+    },
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "permissions": [
+     "run.debug.list",
+     "run.debug.list_content"
+    ]
+   }
+  },
+  {
+   "name": "at a node with no grant: nothing",
+   "request": {
+    "op": "effective_permissions",
+    "subject": {
+     "role": "operator"
+    },
+    "resource": {
+     "id": "ns_payroll"
+    },
+    "context": {
+     "mode": "shared"
+    },
+    "nodes": [
+     {
+      "id": "org_default",
+      "name": "Acme"
+     },
+     {
+      "id": "cat_fin",
+      "parent": "org_default",
+      "name": "Fin"
+     },
+     {
+      "id": "ns_payroll",
+      "parent": "cat_fin",
+      "name": "Payroll"
+     },
+     {
+      "id": "ns_ap",
+      "parent": "cat_fin",
+      "name": "AP"
+     },
+     {
+      "id": "cat_sup",
+      "parent": "org_default",
+      "name": "Sup"
+     },
+     {
+      "id": "ns_tier1",
+      "parent": "cat_sup",
+      "name": "T1"
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "permissions": []
+   }
+  },
+  {
+   "name": "custodian holds only the custody actions",
+   "request": {
+    "op": "effective_permissions",
+    "subject": {
+     "role": "custodian"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "permissions": [
+     "privacy_reident_read",
+     "privacy_reident_approve",
+     "privacy_reident_release"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "name": "Anthropic reply: one of two calls withheld, the stop reason stays tool_use",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "reply": {
+  "body": {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "t1",
+     "name": "lookup_order",
+     "input": {
+      "id": "1"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "t2",
+     "name": "refund_payment",
+     "input": {}
+    }
+   ],
+   "stop_reason": "tool_use"
+  },
+  "expect": {
+   "changed": true,
+   "body": {
+    "content": [
+     {
+      "type": "tool_use",
+      "name": "lookup_order",
+      "input": {
+       "id": "1"
+      }
+     },
+     {
+      "type": "text",
+      "text": "[AgentQila: the call to tool \"refund_payment\" was withheld: it is not permitted in this workspace (no_grant)]"
+     }
+    ],
+    "stop_reason": "tool_use"
+   }
+  }
+ }
+}

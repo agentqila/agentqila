@@ -1,0 +1,15 @@
+{
+  "about": "Transfer 1: a clean package from agent-a to agent-b is released unchanged; the record holds no content.",
+  "config": {"project": "local", "deployment": "local", "client": "sdk", "provider": "generic", "roles": {}},
+  "key_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+  "policy": null,
+  "steps": [
+    {"seal": {"package_id": "p1", "sender": "agent-a", "recipients": ["agent-b"], "ttl_s": 600,
+              "items": [{"id": "i1", "source_type": "tool", "source_name": "ci", "content": "The build passed on all three targets."}]},
+     "now": 100, "as": "p1"},
+    {"import": "p1", "recipient": "agent-b", "now": 110,
+     "expect": {"verdict": "allow", "verified": true, "reasons": [], "rules": [],
+                "released_contains": ["The build passed on all three targets."],
+                "record_excludes": ["build passed"]}}
+  ]
+}

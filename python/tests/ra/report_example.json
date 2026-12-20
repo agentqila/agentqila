@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "gates": [
+    {"id": "RM1", "title": "what the gate measures", "threshold": "the plan's threshold, in words",
+     "measured": {"the raw measurement": "numbers and counts only, never content"}, "pass": true,
+     "notes": ["why a failed gate failed"]}
+  ],
+  "pass": true,
+  "failed": ["ids of the failed gates"],
+  "core": {"features": "", "profile": "release", "source_digest": "from _core.build_info()"}
+}

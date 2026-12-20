@@ -1,0 +1,76 @@
+{
+ "name": "GetExtendedAgentCard answers the approved extended card republished at the gateway",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "05150ec94345cacfc3ea484252d19a6b2a515001a133b221b86b9619fa6672cc",
+   "extensions": []
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "GetExtendedAgentCard"
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup",
+    "method": "GetExtendedAgentCard"
+   }
+  },
+  {
+   "call": "extended_card",
+   "args": [
+    "{\"capabilities\":{\"extendedAgentCard\":true,\"streaming\":true},\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"description\":\"Plans routes\",\"extended\":{\"capabilities\":{\"streaming\":true},\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"description\":\"Plans routes (extended)\",\"name\":\"Route planner\",\"skills\":[{\"description\":\"Plans\",\"id\":\"plan\",\"name\":\"Plan\",\"tags\":[\"maps\"]},{\"description\":\"Internal\",\"id\":\"secret-plan\",\"name\":\"Secret plan\",\"tags\":[\"maps\"]}],\"supportedInterfaces\":[{\"protocolBinding\":\"JSONRPC\",\"protocolVersion\":\"1.0\",\"url\":\"https://agent.example.com/a2a/v1\"}],\"version\":\"1.0.0\"},\"name\":\"Route planner\",\"skills\":[{\"description\":\"Plans\",\"id\":\"plan\",\"name\":\"Plan\",\"tags\":[\"maps\"]}],\"supportedInterfaces\":[{\"protocolBinding\":\"JSONRPC\",\"protocolVersion\":\"1.0\",\"url\":\"https://agent.example.com/a2a/v1\"}],\"version\":\"1.0.0\"}",
+    "https://cc.example.com/a2a/ws_acme/planner"
+   ],
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "answer": {
+     "result": {
+      "description": "Plans routes (extended)",
+      "supportedInterfaces": [
+       {
+        "url": "https://cc.example.com/a2a/ws_acme/planner",
+        "protocolBinding": "JSONRPC",
+        "protocolVersion": "1.0"
+       }
+      ]
+     }
+    }
+   },
+   "lacks": [
+    "agent.example.com"
+   ]
+  }
+ ]
+}

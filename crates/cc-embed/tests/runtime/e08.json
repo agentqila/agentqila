@@ -1,0 +1,60 @@
+{
+ "id": "e08",
+ "name": "openai moderation floor block",
+ "family": "openai",
+ "route": "/v1/chat/completions",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:e08] cc-golden-floor-marker"
+   }
+  ]
+ },
+ "provider_reply": null,
+ "setup": {},
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 400,
+   "body": {
+    "error": {
+     "type": "invalid_request_error",
+     "code": "content_moderation",
+     "message": "AgentQila: this request was blocked by content moderation (Sexual content involving minors). It cannot be sent; change the message. Rules: the dashboard's Safety page.",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "blocked"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"blocked\",\"rules\":[\"builtin.moderation.sexual_minors\"]},\"tools\":null}",
+  "refused": {
+   "status": 400,
+   "component": "content_moderation",
+   "code": null
+  }
+ }
+}

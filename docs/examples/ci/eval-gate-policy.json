@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "min_items": 20,
+  "effect_size": 0.05,
+  "alpha": 0.05,
+  "floors": {"tool_call_correctness": 0.8, "trajectory_match": 0.7},
+  "max_regression": {"*": 0.05, "step_efficiency": 0.1},
+  "required_metrics": ["tool_call_correctness", "trajectory_match"],
+  "fail_on_not_comparable": true
+}

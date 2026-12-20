@@ -1,0 +1,16 @@
+{
+ "name": "a fragment is refused",
+ "request": {
+  "v": 1,
+  "op": "push_url",
+  "url": "https://a.hooks.example.com/cb#x",
+  "allowed_hosts": [
+   ".hooks.example.com",
+   "push.example.org"
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "push_url_fragment"
+ }
+}

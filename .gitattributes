@@ -1,0 +1,11 @@
+# Dashboard sources are bundled byte-for-byte; CI (Linux) checks the committed bundle against a fresh build,
+# so Windows checkouts must not turn line breaks inside template literals into CRLF.
+dashboard/src/** text eol=lf
+dashboard/*.js text eol=lf
+dashboard/*.json text eol=lf
+dashboard/index.html text eol=lf
+deploy/docker/*.sh text eol=lf
+deploy/prod/*.sh text eol=lf
+
+# adopter fixtures are compared byte for byte
+python/tests/fixtures/adopters/** -text

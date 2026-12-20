@@ -1,0 +1,15 @@
+{
+ "name": "framework-32",
+ "why": "a 32-byte framework name",
+ "op": "conversation_id",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "framework": "ffffffffffffffffffffffffffffffff",
+  "thread": "x"
+ },
+ "out": {
+  "ok": true,
+  "conversation": "fwa23d811e397e160d55a684f870672d"
+ },
+ "exact": true
+}

@@ -1,0 +1,166 @@
+{
+ "name": "scan-only view: reasoning, tool inputs and the rest",
+ "op": "scan_only_slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "gpt-5",
+   "store": false,
+   "instructions": "You are a careful coding agent.",
+   "input": [
+    {
+     "type": "message",
+     "role": "developer",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "Prefer small diffs."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "review the diff"
+      },
+      {
+       "type": "input_image",
+       "image_url": "data:image/png;base64,AAAA",
+       "detail": "auto"
+      }
+     ]
+    },
+    {
+     "type": "reasoning",
+     "id": "rs_1",
+     "encrypted_content": "gAAAA-opaque",
+     "summary": [
+      {
+       "type": "summary_text",
+       "text": "Check the diff first."
+      }
+     ]
+    },
+    {
+     "type": "function_call",
+     "call_id": "call_t",
+     "name": "Task",
+     "arguments": "{\"prompt\": \"review\", \"files\": [\"a.py\"]}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "call_t",
+     "output": "two files changed"
+    },
+    {
+     "type": "function_call",
+     "call_id": "call_r",
+     "name": "Read",
+     "arguments": "{\"path\": \"/repo/a.py\"}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "call_r",
+     "output": [
+      {
+       "type": "input_text",
+       "text": "def a(): pass"
+      },
+      {
+       "type": "input_image",
+       "image_url": "https://x/y.png"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "id": "msg_1",
+     "status": "completed",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "Looks fine.",
+       "annotations": [],
+       "logprobs": []
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": "thanks"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    2,
+    "summary",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Check the diff first."
+  },
+  {
+   "path": [
+    "input",
+    3,
+    "arguments"
+   ],
+   "inner": [
+    "prompt"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "review"
+  },
+  {
+   "path": [
+    "input",
+    3,
+    "arguments"
+   ],
+   "inner": [
+    "files",
+    0
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "a.py"
+  },
+  {
+   "path": [
+    "input",
+    5,
+    "arguments"
+   ],
+   "inner": [
+    "path"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "/repo/a.py"
+  }
+ ]
+}

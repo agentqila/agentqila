@@ -1,0 +1,544 @@
+{
+ "name": "delegated administration (D-E1): department admin, application owner, auditor",
+ "cases": [
+  {
+   "name": "department admin views a workspace of its department",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "department_admin": [
+        "D1"
+       ]
+      }
+     },
+     "action": "delegated.workspace.view",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "delegated"
+   }
+  },
+  {
+   "name": "department admin is denied another department",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "department_admin": [
+        "D1"
+       ]
+      }
+     },
+     "action": "delegated.workspace.view",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D2",
+      "workspace_id": "W2",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "cross_department"
+   }
+  },
+  {
+   "name": "department admin cannot move a workspace out",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "department_admin": [
+        "D1"
+       ]
+      }
+     },
+     "action": "delegated.workspace.move_department",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "move_out_needs_org_admin"
+   }
+  },
+  {
+   "name": "org admin moves a workspace out",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "admin",
+      "org_id": "O1",
+      "scopes": {}
+     },
+     "action": "delegated.workspace.move_department",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "delegated"
+   }
+  },
+  {
+   "name": "cross org is denied even for an org admin",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "admin",
+      "org_id": "O1",
+      "scopes": {}
+     },
+     "action": "delegated.workspace.view",
+     "resource": {
+      "org_id": "O2",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "cross_org"
+   }
+  },
+  {
+   "name": "content is never delegated",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "admin",
+      "org_id": "O1",
+      "scopes": {}
+     },
+     "action": "delegated.content.read",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "content_separate_grant"
+   }
+  },
+  {
+   "name": "department policy above org policy is denied",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "department_admin": [
+        "D1"
+       ]
+      }
+     },
+     "action": "delegated.department.policy",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     },
+     "exceeds_policy": true
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "above_policy"
+   }
+  },
+  {
+   "name": "department admin appoints a workspace admin in its department",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "department_admin": [
+        "D1"
+       ]
+      }
+     },
+     "action": "delegated.grant",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     },
+     "target_role": "workspace_admin"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "delegated"
+   }
+  },
+  {
+   "name": "department admin cannot appoint a department admin",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "department_admin": [
+        "D1"
+       ]
+      }
+     },
+     "action": "delegated.grant",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     },
+     "target_role": "department_admin"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "escalation"
+   }
+  },
+  {
+   "name": "only org admins appoint auditors",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "department_admin": [
+        "D1"
+       ]
+      }
+     },
+     "action": "delegated.grant",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "",
+      "application_id": ""
+     },
+     "target_role": "auditor"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "escalation"
+   }
+  },
+  {
+   "name": "workspace admin appoints an application owner",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "workspace_admin": [
+        "W1"
+       ]
+      }
+     },
+     "action": "delegated.grant",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     },
+     "target_role": "application_owner"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "delegated"
+   }
+  },
+  {
+   "name": "application owner cannot appoint another owner",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "application_owner": [
+        "A1"
+       ]
+      }
+     },
+     "action": "delegated.grant",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     },
+     "target_role": "application_owner"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "not_delegated"
+   }
+  },
+  {
+   "name": "application owner manages its application",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "application_owner": [
+        "A1"
+       ]
+      }
+     },
+     "action": "delegated.application.manage",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "delegated"
+   }
+  },
+  {
+   "name": "auditor reads the audit log of its department",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "auditor": {
+        "org": false,
+        "departments": [
+         "D1"
+        ]
+       }
+      }
+     },
+     "action": "delegated.audit.read",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "",
+      "application_id": ""
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "delegated"
+   }
+  },
+  {
+   "name": "auditor writes nothing",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {
+       "auditor": {
+        "org": true,
+        "departments": []
+       }
+      }
+     },
+     "action": "delegated.department.policy",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "auditor_read_only"
+   }
+  },
+  {
+   "name": "membership alone gives nothing",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "viewer",
+      "org_id": "O1",
+      "scopes": {}
+     },
+     "action": "delegated.workspace.view",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "not_delegated"
+   }
+  },
+  {
+   "name": "unknown delegated action fails closed",
+   "request": {
+    "op": "delegated_decide",
+    "ask": {
+     "actor": {
+      "sub": "u",
+      "role": "admin",
+      "org_id": "O1",
+      "scopes": {}
+     },
+     "action": "delegated.nope",
+     "resource": {
+      "org_id": "O1",
+      "department_id": "D1",
+      "workspace_id": "W1",
+      "application_id": "A1"
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "unknown_action"
+   }
+  },
+  {
+   "name": "the generic decide refuses delegated actions",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "department_admin"
+    },
+    "action": "delegated.workspace.view"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "delegated_engine_required"
+   }
+  },
+  {
+   "name": "a delegated role has no data ceiling",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "department_admin"
+    },
+    "action": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "no_role"
+   }
+  },
+  {
+   "name": "role options come from the core",
+   "request": {
+    "op": "delegated_roles"
+   },
+   "expect": {
+    "ok": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "name": "nbf or iat more than 60 s in the future is not yet valid",
+ "request": {
+  "v": 1,
+  "op": "jwt_validate",
+  "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMTExMTExMTEtMjIyMi0zMzMzLTQ0NDQtNTU1NTU1NTU1NTU1L3YyLjAiLCJhdWQiOiJjYy1jbGllbnQtMSIsImlhdCI6MTc4OTk5OTk5MCwibmJmIjoxNzkwMDAwMTIwLCJleHAiOjE3OTAwMDM2MDAsInN1YiI6InN1Yi1hbGljZSIsIm9pZCI6Im9pZC1hbGljZSIsInRpZCI6IjExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NSIsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiQWxpY2UgRXhhbXBsZSIsInByZWZlcnJlZF91c2VybmFtZSI6ImFsaWNlQGV4YW1wbGUuY29tIiwiZ3JvdXBzIjpbImdycC1maW4iLCJncnAtb3BzIl0sIm5vbmNlIjoibm9uY2UtMSIsInZlciI6IjIuMCJ9.sgbvi_vHsv6PyGZ31X02aCEVLNVkATTztcSpKQ963WTH1LzyYoMqODhCFpwORg7yfkEz7EczfvCuXztxXXrAdlsfSQ-a2LVYzTOKqFUIzF11jRCyzF_EPLAVnr-GU49xJ3WyK5K8CDgbd0KtH7SuFvcqqO7u7HCx1O8bCJIe35TVQiwsqGi5_mSS8bQRUi2EpSxdfbwnZP8XgNPEtAFymTvYhFtzniQ1VdKyDDR2Lxxn58TwyQTK_nqK-bPWDTwFVmk44GYnS-z7ETJtoWo3QgfYhelt9LBQLD6bFvWjWoI27IiyRPOS3w2EZGdutXx-IhP7mdN1vkIv111nXlPr4w",
+  "jwks": {
+   "keys": [
+    {
+     "kty": "RSA",
+     "use": "sig",
+     "kid": "k1",
+     "alg": "RS256",
+     "n": "xxTqEmEAll5eYGypjFqdopdvUhuSTwmWH8ECK6hXrJFJjr8zXBnLZ4nqe3YWxiMy_pGS5y8SxmAalyz_IphRAnmLPciRoBveUNDY2LzHKx70UAyPTPIB2WHNt6NHNZ2W1icJa2kgerDSgAgXNjAJAkfs2y0CCNx4eOjUOof60HH6VXFgeF2h-jE0J7y0niDHZ5b00ugwrfgTuzyDCNbyUOrhzbGxZF_d-9DJWZGcyUjdbVYzglZK_MYtuCVYSTYm1aJvvZJ-5NCBno9iqBaJpSUBvbvA-nckwL94_S2XcNZNgXLAv4p0vUTOtMipKjcj4i52JDA1uuHuOjqmkegfXw",
+     "e": "AQAB"
+    },
+    {
+     "kty": "RSA",
+     "use": "sig",
+     "kid": "k2",
+     "alg": "RS256",
+     "n": "no7bmjiuyzlm1ynAVGmYSWHdiqyzPZAgudp-pOj0FVag4kkfqnykjLglaRKbT5sclam3vjJShP4KCQYNNAsa4NZw0_gOvNyxQknRUh2d9O8bb5iPFdRCsa54PJyuMbA_wtI39sQtFRVKoN3ZuV75aok__6j2b7_fh_0vEy68_Yd-5DjQ4JNv4T7MoEhuy7CmDCLmCD_UBwHPBsmu4lkCcxt7zRe0ijsdNb7Pm7ne5W0jahx81_9R31GN9YgqRNZKpdI9RvEv8c3rOwzRhnK6myZNVJ4EU98QZkqy2M1o5JM2Q6cS33XrXEkmdcdjG1K1zgqgeugycEaDTSHV8A_oDw",
+     "e": "AQAB"
+    }
+   ]
+  },
+  "issuer": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+  "audience": "cc-client-1",
+  "nonce": "nonce-1",
+  "now": 1790000000
+ },
+ "expect": {
+  "ok": true,
+  "valid": false,
+  "reason": "not_yet_valid"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "jwt_validate",
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMTExMTExMTEtMjIyMi0zMzMzLTQ0NDQtNTU1NTU1NTU1NTU1L3YyLjAiLCJhdWQiOiJjYy1jbGllbnQtMSIsImlhdCI6MTc5MDAwMDEyMCwiZXhwIjoxNzkwMDAzNjAwLCJzdWIiOiJzdWItYWxpY2UiLCJvaWQiOiJvaWQtYWxpY2UiLCJ0aWQiOiIxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUiLCJlbWFpbCI6ImFsaWNlQGV4YW1wbGUuY29tIiwibmFtZSI6IkFsaWNlIEV4YW1wbGUiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJhbGljZUBleGFtcGxlLmNvbSIsImdyb3VwcyI6WyJncnAtZmluIiwiZ3JwLW9wcyJdLCJub25jZSI6Im5vbmNlLTEiLCJ2ZXIiOiIyLjAifQ.kk_M888VIC9y4kvbWexqd_6aBLK6rspDN4H0CmOZkUhEgeJo3EwUh9CGagfjdMrzYV7iq1IL6nVFfO1V9pCV47k829hyG57SLZdPirdRfG7HgM_A9M8hmUvUIIokq5ffqTG7CIZ1QXR9KDZz313ifT9eKegtwwuoC0ZGPiE0nKGpjuNmz448NfEp-B_VoL8UTvrxmglVzjQ2EtpRnRIqRtf5XXNQiieahXoWg5l7EtGjMFguuIvq0S6cLIeiMjy-ptGgqY1402eYEOmU-om7W70VVXPncRuUjltjgBYHEjeaOSfjnkjGjcK0ZWcHSPAu3OTTvujudsC9_xPHhrsSlQ",
+    "jwks": {
+     "keys": [
+      {
+       "kty": "RSA",
+       "use": "sig",
+       "kid": "k1",
+       "alg": "RS256",
+       "n": "xxTqEmEAll5eYGypjFqdopdvUhuSTwmWH8ECK6hXrJFJjr8zXBnLZ4nqe3YWxiMy_pGS5y8SxmAalyz_IphRAnmLPciRoBveUNDY2LzHKx70UAyPTPIB2WHNt6NHNZ2W1icJa2kgerDSgAgXNjAJAkfs2y0CCNx4eOjUOof60HH6VXFgeF2h-jE0J7y0niDHZ5b00ugwrfgTuzyDCNbyUOrhzbGxZF_d-9DJWZGcyUjdbVYzglZK_MYtuCVYSTYm1aJvvZJ-5NCBno9iqBaJpSUBvbvA-nckwL94_S2XcNZNgXLAv4p0vUTOtMipKjcj4i52JDA1uuHuOjqmkegfXw",
+       "e": "AQAB"
+      },
+      {
+       "kty": "RSA",
+       "use": "sig",
+       "kid": "k2",
+       "alg": "RS256",
+       "n": "no7bmjiuyzlm1ynAVGmYSWHdiqyzPZAgudp-pOj0FVag4kkfqnykjLglaRKbT5sclam3vjJShP4KCQYNNAsa4NZw0_gOvNyxQknRUh2d9O8bb5iPFdRCsa54PJyuMbA_wtI39sQtFRVKoN3ZuV75aok__6j2b7_fh_0vEy68_Yd-5DjQ4JNv4T7MoEhuy7CmDCLmCD_UBwHPBsmu4lkCcxt7zRe0ijsdNb7Pm7ne5W0jahx81_9R31GN9YgqRNZKpdI9RvEv8c3rOwzRhnK6myZNVJ4EU98QZkqy2M1o5JM2Q6cS33XrXEkmdcdjG1K1zgqgeugycEaDTSHV8A_oDw",
+       "e": "AQAB"
+      }
+     ]
+    },
+    "issuer": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+    "audience": "cc-client-1",
+    "nonce": "nonce-1",
+    "now": 1790000000
+   },
+   "expect": {
+    "ok": true,
+    "valid": false,
+    "reason": "not_yet_valid"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "jwt_validate",
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImsxIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vMTExMTExMTEtMjIyMi0zMzMzLTQ0NDQtNTU1NTU1NTU1NTU1L3YyLjAiLCJhdWQiOiJjYy1jbGllbnQtMSIsImlhdCI6MTc5MDAwMDAzMCwibmJmIjoxNzkwMDAwMDMwLCJleHAiOjE3OTAwMDM2MDAsInN1YiI6InN1Yi1hbGljZSIsIm9pZCI6Im9pZC1hbGljZSIsInRpZCI6IjExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NSIsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJuYW1lIjoiQWxpY2UgRXhhbXBsZSIsInByZWZlcnJlZF91c2VybmFtZSI6ImFsaWNlQGV4YW1wbGUuY29tIiwiZ3JvdXBzIjpbImdycC1maW4iLCJncnAtb3BzIl0sIm5vbmNlIjoibm9uY2UtMSIsInZlciI6IjIuMCJ9.b7RpJ6bBqbabgiNKTYlivZyrRvvDQFGrkKg_m_imK3ndezqLtTq-OuCb9CIfCokOLKk6yc35yQ2bSCTgs4-W9mtWsUSkR7OCWRE4uwNOdq5NguiRZ6X-dc3R-QVpu2NRKgadLi9WZRZt7neGkUcmUv4RMSn5jwe-uOWBIdeGBNucXhH6a10bhPgk1Gqsd-yV2cicKXh3oUNw4aJIFC4c7vA-IZ8ALe5NJKp3Ajhz96Ztg9cIbpnKSg3AL3Q-ljhmj1knGQCAQH-MNpb4n9iw5Xh1J9-axrUxvdqSarI-A-NqVvp_6-6eFGpng8hS6Uju3AWlNXkaFH-94UxS1_P13A",
+    "jwks": {
+     "keys": [
+      {
+       "kty": "RSA",
+       "use": "sig",
+       "kid": "k1",
+       "alg": "RS256",
+       "n": "xxTqEmEAll5eYGypjFqdopdvUhuSTwmWH8ECK6hXrJFJjr8zXBnLZ4nqe3YWxiMy_pGS5y8SxmAalyz_IphRAnmLPciRoBveUNDY2LzHKx70UAyPTPIB2WHNt6NHNZ2W1icJa2kgerDSgAgXNjAJAkfs2y0CCNx4eOjUOof60HH6VXFgeF2h-jE0J7y0niDHZ5b00ugwrfgTuzyDCNbyUOrhzbGxZF_d-9DJWZGcyUjdbVYzglZK_MYtuCVYSTYm1aJvvZJ-5NCBno9iqBaJpSUBvbvA-nckwL94_S2XcNZNgXLAv4p0vUTOtMipKjcj4i52JDA1uuHuOjqmkegfXw",
+       "e": "AQAB"
+      },
+      {
+       "kty": "RSA",
+       "use": "sig",
+       "kid": "k2",
+       "alg": "RS256",
+       "n": "no7bmjiuyzlm1ynAVGmYSWHdiqyzPZAgudp-pOj0FVag4kkfqnykjLglaRKbT5sclam3vjJShP4KCQYNNAsa4NZw0_gOvNyxQknRUh2d9O8bb5iPFdRCsa54PJyuMbA_wtI39sQtFRVKoN3ZuV75aok__6j2b7_fh_0vEy68_Yd-5DjQ4JNv4T7MoEhuy7CmDCLmCD_UBwHPBsmu4lkCcxt7zRe0ijsdNb7Pm7ne5W0jahx81_9R31GN9YgqRNZKpdI9RvEv8c3rOwzRhnK6myZNVJ4EU98QZkqy2M1o5JM2Q6cS33XrXEkmdcdjG1K1zgqgeugycEaDTSHV8A_oDw",
+       "e": "AQAB"
+      }
+     ]
+    },
+    "issuer": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+    "audience": "cc-client-1",
+    "nonce": "nonce-1",
+    "now": 1790000000
+   },
+   "expect": {
+    "ok": true,
+    "valid": true
+   }
+  }
+ ]
+}

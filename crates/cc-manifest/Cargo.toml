@@ -1,0 +1,16 @@
+[package]
+name = "cc-manifest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Compilation manifest for restore/inspect of optimized context"
+
+[dependencies]
+cc-types = { path = "../cc-types" }
+cc-mir = { path = "../cc-mir" }
+cc-hir = { path = "../cc-hir" }
+serde = { version = "1", features = ["derive"] }
+blake3 = "1"
+serde_json = "1"
+uuid = "1"

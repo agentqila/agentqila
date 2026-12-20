@@ -1,0 +1,114 @@
+{
+ "name": "tool events: each call is a start, each tool message a result (never an error)",
+ "op": "tool_events",
+ "in": {
+  "family": "cohere_chat",
+  "body": {
+   "model": "command-a-03-2025",
+   "stream": false,
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer from the documents."
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "What is the weather in Oslo?"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,AAAA"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "tool_plan": "I will look the weather up.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\", \"units\": \"metric\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "12 degrees and cloudy"
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "It is cloudy."
+      },
+      {
+       "type": "text",
+       "text": "It is 12 degrees and cloudy."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": "thanks, and tomorrow?"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "The city."
+        }
+       }
+      }
+     }
+    }
+   ],
+   "documents": [
+    "Oslo is the capital of Norway.",
+    {
+     "id": "d2",
+     "data": {
+      "title": "Climate",
+      "text": "Mild summers."
+     }
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 2,
+   "id": "call_1",
+   "name": "get_weather",
+   "input": {
+    "city": "Oslo",
+    "units": "metric"
+   }
+  },
+  {
+   "kind": "result",
+   "message": 3,
+   "id": "call_1",
+   "is_error": false
+  }
+ ]
+}

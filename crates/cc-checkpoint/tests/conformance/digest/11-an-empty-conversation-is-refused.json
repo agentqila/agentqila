@@ -1,0 +1,12 @@
+{
+ "name": "an empty conversation is refused",
+ "op": "scope",
+ "in": {
+  "ns": "proxy",
+  "ws": "w",
+  "conv": ""
+ },
+ "out": {
+  "error": "bad_scope"
+ }
+}

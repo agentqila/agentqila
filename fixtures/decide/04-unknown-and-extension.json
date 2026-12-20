@@ -1,0 +1,143 @@
+{
+ "name": "Fail closed, stages, and the empty attribute bags",
+ "cases": [
+  {
+   "name": "an unregistered action is denied, not an error",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "admin"
+    },
+    "action": "no.such.action"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "unknown_action"
+   }
+  },
+  {
+   "name": "explain answers like decide",
+   "request": {
+    "op": "explain",
+    "subject": {
+     "role": "viewer"
+    },
+    "action": "config"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "insufficient",
+    "stages": [
+     {
+      "stage": "rbac",
+      "outcome": "deny",
+      "reason": "insufficient"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a decision lists its stages",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "viewer"
+    },
+    "action": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "ceiling",
+    "stages": [
+     {
+      "stage": "rbac",
+      "outcome": "pass",
+      "reason": "ceiling"
+     },
+     {
+      "stage": "abac",
+      "outcome": "skip",
+      "reason": "no_conditions"
+     },
+     {
+      "stage": "deny",
+      "outcome": "pass",
+      "reason": "no_deny"
+     }
+    ]
+   }
+  },
+  {
+   "name": "an unknown field is invalid",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "admin"
+    },
+    "action": "read",
+    "bogus": 1
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "name": "an unknown op is an error",
+   "request": {
+    "op": "nope"
+   },
+   "expect": {
+    "ok": false,
+    "error": "unknown_op"
+   }
+  },
+  {
+   "name": "an unknown subject field is invalid (attrs is the extension point)",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "admin",
+     "tags": []
+    },
+    "action": "read"
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "name": "attribute bags are accepted and ignored today",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "viewer",
+     "attrs": {
+      "team": "x"
+     }
+    },
+    "action": "read",
+    "resource": {
+     "attrs": {
+      "tag": "pii"
+     }
+    },
+    "context": {
+     "mode": "shared",
+     "attrs": {
+      "hour": 3
+     }
+    }
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "ceiling"
+   }
+  }
+ ]
+}

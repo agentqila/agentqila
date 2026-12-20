@@ -1,0 +1,185 @@
+{
+ "name": "tools/list_changed and prompts/list_changed pass and ask the host to re-probe; progress, message and cancelled pass; any other notification is dropped",
+ "server": "github",
+ "state": {
+  "status": "approved",
+  "approved": {
+   "digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1",
+   "tools": [
+    "create_issue",
+    "delete_repo",
+    "zeta_tool"
+   ],
+   "prompts": [
+    "triage"
+   ],
+   "instructions": "GitHub tools. Be careful."
+  },
+  "observed_digest": "af5fc94121fa66184b096fbd3edefb9f6063a89cc61233f78468e3af059730e1"
+ },
+ "verdicts": {
+  "mcp__github__create_issue": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__zeta_tool": {
+   "allowed": true,
+   "reason": "grant"
+  },
+  "mcp__github__delete_repo": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_0000000000000002",
+   "chain_failed": 0
+  },
+  "mcp__github__list_prs": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "default": {
+  "allowed": false,
+  "reason": "no_grant"
+ },
+ "steps": [
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/tools/list_changed"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/tools/list_changed"
+    },
+    "reprobe": true,
+    "reason": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/prompts/list_changed"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/prompts/list_changed"
+    },
+    "reprobe": true,
+    "reason": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/message",
+     "params": {
+      "level": "info",
+      "data": "x"
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/message",
+     "params": {
+      "level": "info",
+      "data": "x"
+     }
+    },
+    "reprobe": false,
+    "reason": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/progress",
+     "params": {
+      "progressToken": 1,
+      "progress": 1
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/progress",
+     "params": {
+      "progressToken": 1,
+      "progress": 1
+     }
+    },
+    "reprobe": false,
+    "reason": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/cancelled",
+     "params": {
+      "requestId": 1
+     }
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "pass",
+    "message": {
+     "jsonrpc": "2.0",
+     "method": "notifications/cancelled",
+     "params": {
+      "requestId": 1
+     }
+    },
+    "reprobe": false,
+    "reason": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "in": {
+    "server": {
+     "jsonrpc": "2.0",
+     "method": "notifications/tasks/status"
+    }
+   },
+   "out": {
+    "ok": true,
+    "action": "drop",
+    "message": {
+     "$absent": true
+    },
+    "reprobe": false,
+    "reason": "notification_not_permitted"
+   }
+  }
+ ]
+}

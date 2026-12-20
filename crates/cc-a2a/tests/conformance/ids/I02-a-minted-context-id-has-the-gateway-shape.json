@@ -1,0 +1,25 @@
+{
+ "name": "a minted context id has the gateway shape",
+ "request": {
+  "v": 1,
+  "op": "id_mint",
+  "kind": "context"
+ },
+ "expect": {
+  "ok": true
+ },
+ "id_kind": "context",
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "id_mint",
+    "kind": "run"
+   },
+   "expect": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

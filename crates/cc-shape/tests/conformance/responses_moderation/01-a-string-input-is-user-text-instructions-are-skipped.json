@@ -1,0 +1,25 @@
+{
+ "name": "a string input is user text; instructions are skipped",
+ "op": "moderation_pieces",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "instructions": "be nice",
+   "input": "hello"
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "hello"
+  }
+ ]
+}

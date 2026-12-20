@@ -1,0 +1,37 @@
+{
+ "name": "set_slots: unknown edit fields are refused",
+ "op": "set_slots",
+ "in": {
+  "body": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 1024,
+   "system": "You are terse.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is 2+2?"
+    },
+    {
+     "role": "assistant",
+     "content": "4"
+    },
+    {
+     "role": "user",
+     "content": "And 3+3?"
+    }
+   ]
+  },
+  "edits": [
+   {
+    "path": [
+     "system"
+    ],
+    "text": "x",
+    "extra": 1
+   }
+  ]
+ },
+ "out": {
+  "error": "bad_edits"
+ }
+}

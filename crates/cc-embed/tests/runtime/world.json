@@ -1,0 +1,91 @@
+{
+ "why": "The golden world (tests/test_gateway_corpus.py _world) as the bundle the control plane would sign for fin in Finance, and the runtime's config for the goldens.",
+ "bundle": {
+  "v": 1,
+  "iss": "inst_golden",
+  "aud": [
+   "tok_fin"
+  ],
+  "sub": "fin",
+  "chain": [
+   "fin"
+  ],
+  "org": "org_default",
+  "workspace": "ws_fin",
+  "credential_id": "tok_fin",
+  "policy_version": 1,
+  "auth_epoch": 1,
+  "iat": 1793000000,
+  "ttl_s": 120,
+  "body": {
+   "role": "user",
+   "projects": {
+    "personal": "prj_personal_fin",
+    "enter": [
+     {
+      "id": "prj_personal_fin",
+      "status": "active"
+     },
+     {
+      "id": "prj_team",
+      "status": "active"
+     }
+    ]
+   },
+   "tools": {
+    "in_force": true,
+    "policy": "allow",
+    "exact": {
+     "767c3ed77d5a48a9f8b226491fa0508c": {
+      "allowed": true,
+      "reason": "grant"
+     },
+     "23b181920b529e08289b718e3d6282a8": {
+      "reason": "no_grant",
+      "chain_failed": 0
+     }
+    },
+    "servers": {},
+    "whole": {}
+   },
+   "guard": {
+    "rules": "[]",
+    "fail": "open"
+   },
+   "moderation": {
+    "fail": "open"
+   },
+   "vault": {
+    "enabled": true,
+    "types": [
+     "email",
+     "phone_us",
+     "phone_intl",
+     "ssn",
+     "credit_card",
+     "ipv4"
+    ]
+   },
+   "provider": {
+    "redact_pii": false,
+    "on_secrets": "block"
+   },
+   "budget": {
+    "has_budget": false
+   },
+   "compression_level": 0,
+   "proxy_urls": [],
+   "decision_summary_stored": true
+  }
+ },
+ "config": {
+  "now": 1793000000.0,
+  "vault_key": "7777777777777777777777777777777777777777777777777777777777777777",
+  "workspace_name": "Finance",
+  "lexicon": "lexicon.tsv"
+ },
+ "period": {
+  "key": "2026-10",
+  "end": "2026-11-01"
+ }
+}

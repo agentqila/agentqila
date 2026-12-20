@@ -1,0 +1,43 @@
+{
+ "name": "a cache_control on a removed tool moves to the last kept tool",
+ "shape": "anthropic_messages",
+ "verdicts": {
+  "refund_payment": {
+   "allowed": false,
+   "reason": "no_grant",
+   "asset_id": "asset_01",
+   "chain_failed": 0
+  },
+  "get_weather": {
+   "allowed": true,
+   "reason": "unregistered",
+   "unregistered": true
+  },
+  "lookup_order": {
+   "allowed": true,
+   "reason": "grant"
+  }
+ },
+ "request": {
+  "fields": "{\"tools\": [{\"name\": \"lookup_order\"}, {\"name\": \"get_weather\"}, {\"name\": \"refund_payment\", \"cache_control\": {\"type\": \"ephemeral\"}}]}",
+  "expect": {
+   "changed": true,
+   "set": {
+    "tools": [
+     {
+      "name": "lookup_order",
+      "cache_control": {
+       "$absent": true
+      }
+     },
+     {
+      "name": "get_weather",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

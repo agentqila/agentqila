@@ -1,0 +1,400 @@
+{
+  "content_allowed": [
+    "none",
+    "redacted",
+    "full"
+  ],
+  "content_allowed_help": {
+    "full": "The text as it is.",
+    "none": "No content: metadata only.",
+    "redacted": "Text with secrets and personal data removed."
+  },
+  "credential_forms": [
+    "env:CC_MODEL_SECRET_<NAME>",
+    "file:<path inside CC_MODEL_SECRETS_DIR>",
+    "none"
+  ],
+  "data_class_help": {
+    "local": "Runs on this machine; nothing leaves it.",
+    "self_hosted": "Runs in your own network.",
+    "third_party": "Run by someone else; content is sent only when policy and an admin allow it."
+  },
+  "data_classes": [
+    "local",
+    "self_hosted",
+    "third_party"
+  ],
+  "doors": [
+    {
+      "id": "local_slm",
+      "label": "Local small model (Ollama)",
+      "note": "Free and private; good for classification and compression.",
+      "providers": [
+        "ollama",
+        "lm_studio"
+      ]
+    },
+    {
+      "id": "hosted_api",
+      "label": "Hosted API (bring your key)",
+      "note": "You supply a reference to your key, never the key.",
+      "providers": [
+        "anthropic",
+        "openai",
+        "azure_openai",
+        "bedrock",
+        "vertex",
+        "mistral",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "own_endpoint",
+      "label": "My own endpoint (OpenAI-compatible)",
+      "note": "A server you run, or any OpenAI-compatible URL.",
+      "providers": [
+        "vllm",
+        "litellm",
+        "openai_compatible"
+      ]
+    }
+  ],
+  "fail_modes": [
+    "deterministic",
+    "skip",
+    "error"
+  ],
+  "handling": [
+    "metadata_only",
+    "redacted",
+    "full"
+  ],
+  "handling_help": {
+    "full": "The text as it is.",
+    "metadata_only": "Counts, ids and codes only; no text.",
+    "redacted": "Text with secrets and personal data removed."
+  },
+  "limits": {
+    "max_models": 100,
+    "max_name_chars": 80,
+    "max_price_per_mtok": 1000.0,
+    "max_spend_cap_usd_day": 10000.0,
+    "max_timeout_s": 600
+  },
+  "providers": [
+    {
+      "allowed_data_classes": [
+        "third_party"
+      ],
+      "credential": "required",
+      "credential_example": "env:CC_MODEL_SECRET_ANTHROPIC",
+      "default_data_class": "third_party",
+      "default_endpoint": "https://api.anthropic.com",
+      "discovery": "none",
+      "door": "hosted_api",
+      "extra_fields": [],
+      "hosted": true,
+      "id": "anthropic",
+      "label": "Anthropic",
+      "note": "Claude models.",
+      "protocol": "anthropic",
+      "unsupported_roles": [
+        "embedder"
+      ]
+    },
+    {
+      "allowed_data_classes": [
+        "third_party"
+      ],
+      "credential": "required",
+      "credential_example": "env:CC_MODEL_SECRET_OPENAI",
+      "default_data_class": "third_party",
+      "default_endpoint": "https://api.openai.com",
+      "discovery": "openai_models",
+      "door": "hosted_api",
+      "extra_fields": [],
+      "hosted": true,
+      "id": "openai",
+      "label": "OpenAI",
+      "note": "OpenAI models.",
+      "protocol": "openai",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "third_party"
+      ],
+      "credential": "required",
+      "credential_example": "env:CC_MODEL_SECRET_AZURE_OPENAI",
+      "default_data_class": "third_party",
+      "default_endpoint": "",
+      "discovery": "none",
+      "door": "hosted_api",
+      "extra_fields": [
+        "api_version"
+      ],
+      "hosted": true,
+      "id": "azure_openai",
+      "label": "Azure OpenAI",
+      "note": "Your Azure resource endpoint; models are deployment names.",
+      "protocol": "azure_openai",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "third_party"
+      ],
+      "credential": "required",
+      "credential_example": "env:CC_MODEL_SECRET_AWS_PROFILE",
+      "default_data_class": "third_party",
+      "default_endpoint": "",
+      "discovery": "none",
+      "door": "hosted_api",
+      "extra_fields": [
+        "region"
+      ],
+      "hosted": true,
+      "id": "bedrock",
+      "label": "AWS Bedrock",
+      "note": "Endpoint is derived from the region.",
+      "protocol": "bedrock",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "third_party"
+      ],
+      "credential": "required",
+      "credential_example": "file:vertex-service-account.json",
+      "default_data_class": "third_party",
+      "default_endpoint": "",
+      "discovery": "none",
+      "door": "hosted_api",
+      "extra_fields": [
+        "region",
+        "project"
+      ],
+      "hosted": true,
+      "id": "vertex",
+      "label": "Google Vertex AI",
+      "note": "Endpoint is derived from the region and project.",
+      "protocol": "vertex",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "third_party"
+      ],
+      "credential": "required",
+      "credential_example": "env:CC_MODEL_SECRET_MISTRAL",
+      "default_data_class": "third_party",
+      "default_endpoint": "https://api.mistral.ai",
+      "discovery": "openai_models",
+      "door": "hosted_api",
+      "extra_fields": [],
+      "hosted": true,
+      "id": "mistral",
+      "label": "Mistral",
+      "note": "OpenAI-compatible wire format.",
+      "protocol": "openai",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "third_party"
+      ],
+      "credential": "required",
+      "credential_example": "env:CC_MODEL_SECRET_OPENROUTER",
+      "default_data_class": "third_party",
+      "default_endpoint": "https://openrouter.ai/api",
+      "discovery": "openai_models",
+      "door": "hosted_api",
+      "extra_fields": [],
+      "hosted": true,
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "note": "A router in front of many providers; your data goes to it and onward.",
+      "protocol": "openai",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "local",
+        "self_hosted",
+        "third_party"
+      ],
+      "credential": "none",
+      "credential_example": "",
+      "default_data_class": "local",
+      "default_endpoint": "http://localhost:11434",
+      "discovery": "ollama_tags",
+      "door": "local_slm",
+      "extra_fields": [],
+      "hosted": false,
+      "id": "ollama",
+      "label": "Ollama",
+      "note": "Small models on this machine; nothing leaves it.",
+      "protocol": "ollama",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "local",
+        "self_hosted",
+        "third_party"
+      ],
+      "credential": "none",
+      "credential_example": "",
+      "default_data_class": "local",
+      "default_endpoint": "http://localhost:1234",
+      "discovery": "openai_models",
+      "door": "local_slm",
+      "extra_fields": [],
+      "hosted": false,
+      "id": "lm_studio",
+      "label": "LM Studio",
+      "note": "Local server with an OpenAI-compatible API.",
+      "protocol": "openai",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "local",
+        "self_hosted",
+        "third_party"
+      ],
+      "credential": "optional",
+      "credential_example": "env:CC_MODEL_SECRET_VLLM",
+      "default_data_class": "self_hosted",
+      "default_endpoint": "http://localhost:8000",
+      "discovery": "openai_models",
+      "door": "own_endpoint",
+      "extra_fields": [],
+      "hosted": false,
+      "id": "vllm",
+      "label": "vLLM",
+      "note": "Your own inference server.",
+      "protocol": "openai",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "local",
+        "self_hosted",
+        "third_party"
+      ],
+      "credential": "optional",
+      "credential_example": "env:CC_MODEL_SECRET_LITELLM",
+      "default_data_class": "self_hosted",
+      "default_endpoint": "http://localhost:4000",
+      "discovery": "openai_models",
+      "door": "own_endpoint",
+      "extra_fields": [],
+      "hosted": false,
+      "id": "litellm",
+      "label": "LiteLLM",
+      "note": "Your own LiteLLM proxy; set the data class to match where it sends data.",
+      "protocol": "openai",
+      "unsupported_roles": []
+    },
+    {
+      "allowed_data_classes": [
+        "local",
+        "self_hosted",
+        "third_party"
+      ],
+      "credential": "optional",
+      "credential_example": "env:CC_MODEL_SECRET_MY_ENDPOINT",
+      "default_data_class": "third_party",
+      "default_endpoint": "",
+      "discovery": "openai_models",
+      "door": "own_endpoint",
+      "extra_fields": [],
+      "hosted": false,
+      "id": "openai_compatible",
+      "label": "Other OpenAI-compatible endpoint",
+      "note": "Any server that speaks the OpenAI chat API.",
+      "protocol": "openai",
+      "unsupported_roles": []
+    }
+  ],
+  "roles": [
+    {
+      "default_off": false,
+      "default_timeout_s": 120.0,
+      "fail_mode": "error",
+      "guard_exempt": true,
+      "has_fallback": true,
+      "id": "upstream",
+      "label": "Upstream",
+      "needs_handling": "full",
+      "summary": "The agent's own model traffic."
+    },
+    {
+      "default_off": false,
+      "default_timeout_s": 60.0,
+      "fail_mode": "skip",
+      "guard_exempt": false,
+      "has_fallback": true,
+      "id": "judge",
+      "label": "Judge",
+      "needs_handling": "redacted",
+      "summary": "Scores sessions for evaluation."
+    },
+    {
+      "default_off": true,
+      "default_timeout_s": 20.0,
+      "fail_mode": "deterministic",
+      "guard_exempt": false,
+      "has_fallback": true,
+      "id": "compressor",
+      "label": "Compressor",
+      "needs_handling": "full",
+      "summary": "A small model that summarises content to save tokens."
+    },
+    {
+      "default_off": false,
+      "default_timeout_s": 120.0,
+      "fail_mode": "deterministic",
+      "guard_exempt": false,
+      "has_fallback": true,
+      "id": "classifier",
+      "label": "Classifier",
+      "needs_handling": "full",
+      "summary": "Tells what kind of content a block is (includes the Jev model)."
+    },
+    {
+      "default_off": true,
+      "default_timeout_s": 5.0,
+      "fail_mode": "deterministic",
+      "guard_exempt": false,
+      "has_fallback": true,
+      "id": "router",
+      "label": "Router",
+      "needs_handling": "metadata_only",
+      "summary": "Chooses a model or a compression level per request."
+    },
+    {
+      "default_off": true,
+      "default_timeout_s": 20.0,
+      "fail_mode": "deterministic",
+      "guard_exempt": false,
+      "has_fallback": true,
+      "id": "embedder",
+      "label": "Embedder",
+      "needs_handling": "full",
+      "summary": "Turns text into vectors for similarity."
+    },
+    {
+      "default_off": true,
+      "default_timeout_s": 120.0,
+      "fail_mode": "skip",
+      "guard_exempt": false,
+      "has_fallback": true,
+      "id": "shadow",
+      "label": "Shadow run",
+      "needs_handling": "full",
+      "summary": "Re-sends a sampled request uncompressed to measure the real saving (spends money; off)."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+ "families": {
+  "session_dupes": {
+   "tasks": 12,
+   "arms": {
+    "ORIGINAL": {
+     "calls": 36,
+     "pass_rate": 1.0,
+     "avg_input_tokens": 25367.4,
+     "cost_usd": 0.09556
+    },
+    "STALE_TRUNCATE": {
+     "calls": 36,
+     "pass_rate": 1.0,
+     "avg_input_tokens": 10253.8,
+     "cost_usd": 0.040849
+    }
+   },
+   "cuts": {
+    "tasks_with_cuts": 12,
+    "blocks_cut": 101,
+    "bytes_before": 464903,
+    "bytes_after": 66016
+   },
+   "noise_original": {
+    "measured": true,
+    "flip_rate": 0.0,
+    "mean_task_sd_points": 0.0,
+    "label": "measured from repeats of the original prompt"
+   },
+   "delta_points": 0.0,
+   "ci_95": [
+    0.0,
+    0.0
+   ],
+   "noise_points": 0.0,
+   "noise_band_points": 0.0,
+   "verdict": "safe",
+   "min_detectable_loss_points": 2.78,
+   "power_note": "with 12 tasks and the measured run-to-run noise a mean loss smaller than about 2.8 points cannot be told apart from zero"
+  },
+  "ALL": {
+   "tasks": 12,
+   "arms": {
+    "ORIGINAL": {
+     "calls": 36,
+     "pass_rate": 1.0,
+     "avg_input_tokens": 25367.4,
+     "cost_usd": 0.09556
+    },
+    "STALE_TRUNCATE": {
+     "calls": 36,
+     "pass_rate": 1.0,
+     "avg_input_tokens": 10253.8,
+     "cost_usd": 0.040849
+    }
+   },
+   "cuts": {
+    "tasks_with_cuts": 12,
+    "blocks_cut": 101,
+    "bytes_before": 464903,
+    "bytes_after": 66016
+   },
+   "noise_original": {
+    "measured": true,
+    "flip_rate": 0.0,
+    "mean_task_sd_points": 0.0,
+    "label": "measured from repeats of the original prompt"
+   },
+   "delta_points": 0.0,
+   "ci_95": [
+    0.0,
+    0.0
+   ],
+   "noise_points": 0.0,
+   "noise_band_points": 0.0,
+   "verdict": "safe",
+   "min_detectable_loss_points": 2.78,
+   "power_note": "with 12 tasks and the measured run-to-run noise a mean loss smaller than about 2.8 points cannot be told apart from zero"
+  }
+ },
+ "label": "SYNTHETIC session-v2, measured on the model named",
+ "set": "session-v2",
+ "family": "haiku",
+ "model": "claude-haiku-5-5",
+ "k": 3,
+ "tasks": 12,
+ "cap_usd": 0.3,
+ "dry_run": false,
+ "estimate": {
+  "tasks": 12,
+  "calls": 72,
+  "input_tokens_original": 656778,
+  "input_tokens_stale": 257895,
+  "usd": 0.1023
+ },
+ "run": {
+  "status": "completed",
+  "spend_usd": 0.136409,
+  "calls": 72
+ }
+}

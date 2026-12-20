@@ -1,0 +1,62 @@
+{
+ "name": "system, developer and assistant text, reasoning and metadata are skipped; user text is read",
+ "op": "moderation_pieces",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "metadata": {
+    "k": "v"
+   },
+   "input": [
+    {
+     "role": "system",
+     "content": "s"
+    },
+    {
+     "role": "developer",
+     "content": "d"
+    },
+    {
+     "role": "assistant",
+     "content": "a"
+    },
+    {
+     "type": "reasoning",
+     "summary": [
+      {
+       "type": "summary_text",
+       "text": "r"
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "u"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    4,
+    "content",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "llm_call",
+   "typed": true,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "u"
+  }
+ ]
+}

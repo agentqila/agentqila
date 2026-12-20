@@ -1,0 +1,13 @@
+{
+ "name": "a version with surrounding whitespace is accepted",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"GetTask\", \"params\": {}}",
+  "version": " 1.0 "
+ },
+ "expect": {
+  "ok": true,
+  "action": "forward"
+ }
+}

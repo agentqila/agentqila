@@ -1,0 +1,28 @@
+{
+ "name": "no mapped group is viewer",
+ "request": {
+  "v": 1,
+  "op": "org_role",
+  "groups": [
+   "grp-x"
+  ],
+  "role_mappings": [
+   {
+    "group": "grp-ops",
+    "role": "operator"
+   },
+   {
+    "group": "grp-admins",
+    "role": "admin"
+   },
+   {
+    "group": "grp-all",
+    "role": "viewer"
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "role": "viewer"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "name": "unicode-and-empty-text",
+ "config": {
+  "max_conversations": 64,
+  "max_pieces": 50000,
+  "max_instances": 8,
+  "enabled": true
+ },
+ "requests": [
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     ""
+    ],
+    [
+     "m0",
+     "héllo ✓ 日本"
+    ],
+    [
+     "m1",
+     ""
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  },
+  {
+   "conv": "c",
+   "pieces": [
+    [
+     "system",
+     ""
+    ],
+    [
+     "m0",
+     "héllo ✓ 日本"
+    ],
+    [
+     "m1",
+     ""
+    ],
+    [
+     "m2",
+     "x"
+    ]
+   ],
+   "fail": [],
+   "remember": [],
+   "commit": true
+  }
+ ],
+ "out": [
+  {
+   "seen_before": [
+    false,
+    false,
+    false
+   ],
+   "decisions": [
+    true,
+    true,
+    true
+   ],
+   "new": 3,
+   "resent": 0,
+   "sizes": {
+    "c": 3
+   }
+  },
+  {
+   "seen_before": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "decisions": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "new": 1,
+   "resent": 3,
+   "sizes": {
+    "c": 4
+   }
+  }
+ ]
+}

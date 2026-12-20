@@ -1,0 +1,11 @@
+{
+ "name": "a string input starts a turn",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": "hi"
+  }
+ },
+ "out": true
+}

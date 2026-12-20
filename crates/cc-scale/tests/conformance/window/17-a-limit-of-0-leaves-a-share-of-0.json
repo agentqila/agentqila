@@ -1,0 +1,31 @@
+{
+ "name": "a limit of 0 leaves a share of 0",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "set_shared",
+    "read_at": 0.0,
+    "shared": {
+     "live": 3,
+     "totals": []
+    }
+   },
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 0,
+    "now": 10.0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "ok",
+   {
+    "retry_after": 50
+   }
+  ]
+ }
+}

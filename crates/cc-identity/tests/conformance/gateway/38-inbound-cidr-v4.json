@@ -1,0 +1,385 @@
+{
+ "name": "IPv4 source CIDRs: inside passes, outside is gateway_source_not_allowed",
+ "op": "gateway_inbound",
+ "in": {
+  "gateway": {
+   "id": "gw_0123456789abcdef",
+   "inbound": true,
+   "mode": "gateway_only",
+   "source_cidrs": [
+    "192.168.0.0/16",
+    "10.0.0.0/8"
+   ],
+   "kind": "litellm"
+  },
+  "key": {
+   "kind": "gateway_key",
+   "principal": "sp_gateway",
+   "workspace": "ws_gw",
+   "member_of": [
+    "ws_gw",
+    "ws_eng"
+   ]
+  },
+  "presented": {
+   "user_token": 0,
+   "assertion": 0
+  },
+  "user": null,
+  "assertion": null,
+  "secret": null,
+  "now": 1700000000,
+  "source_ip": "10.1.2.3",
+  "seen_nonce": false
+ },
+ "out": {
+  "ok": true,
+  "chain": [
+   "sp_gateway"
+  ],
+  "workspace": "ws_gw",
+  "attributed": "gateway"
+ },
+ "also": [
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "10.1.2.0/24"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.3.1",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_source_not_allowed",
+    "status": 403
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "10.1.2.3"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": true,
+    "chain": [
+     "sp_gateway"
+    ],
+    "workspace": "ws_gw",
+    "attributed": "gateway"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "10.1.2.3/32"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.4",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_source_not_allowed",
+    "status": 403
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "0.0.0.0/0"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "203.0.113.9",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": true,
+    "chain": [
+     "sp_gateway"
+    ],
+    "workspace": "ws_gw",
+    "attributed": "gateway"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "10.0.0.0/8"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "::ffff:10.9.9.9",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": true,
+    "chain": [
+     "sp_gateway"
+    ],
+    "workspace": "ws_gw",
+    "attributed": "gateway"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "10.0.0.0/8"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "not-an-ip",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_source_not_allowed",
+    "status": 403
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "10.0.0.0/8"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_source_not_allowed",
+    "status": 403
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "10.0.0.0/33"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  },
+  {
+   "in": {
+    "gateway": {
+     "id": "gw_0123456789abcdef",
+     "inbound": true,
+     "mode": "gateway_only",
+     "source_cidrs": [
+      "10.0.0/8"
+     ],
+     "kind": "litellm"
+    },
+    "key": {
+     "kind": "gateway_key",
+     "principal": "sp_gateway",
+     "workspace": "ws_gw",
+     "member_of": [
+      "ws_gw",
+      "ws_eng"
+     ]
+    },
+    "presented": {
+     "user_token": 0,
+     "assertion": 0
+    },
+    "user": null,
+    "assertion": null,
+    "secret": null,
+    "now": 1700000000,
+    "source_ip": "10.1.2.3",
+    "seen_nonce": false
+   },
+   "out": {
+    "ok": false,
+    "error": "invalid_request"
+   }
+  }
+ ]
+}

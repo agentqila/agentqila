@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "0.1.0",
+  "description": "A declarative pack: data only, no code, no network.",
+  "license": "Apache-2.0",
+  "publisher": { "id": "{{publisher}}", "name": "{{publisher}}" },
+  "kind": "pack",
+  "maturity": "experimental",
+  "compat": { "context_compiler": ">=0.2 <1.0" },
+  "permissions": ["data.read:cost", "ui.widget"],
+  "provides": {
+    "connector_presets": [
+      {
+        "id": "local-collector",
+        "label": "Local OpenTelemetry-style webhook (127.0.0.1:4318)",
+        "kind": "alert_webhook",
+        "config": { "url": "http://127.0.0.1:4318/hook" }
+      }
+    ]
+  }
+}

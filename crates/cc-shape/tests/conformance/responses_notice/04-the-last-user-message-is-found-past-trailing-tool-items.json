@@ -1,0 +1,55 @@
+{
+ "name": "the last user message is found past trailing tool items",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "role": "user",
+     "content": "q"
+    },
+    {
+     "type": "function_call",
+     "call_id": "c",
+     "name": "f",
+     "arguments": "{}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c",
+     "output": "o"
+    }
+   ]
+  },
+  "text": "[notice]"
+ },
+ "out": {
+  "input": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "input_text",
+      "text": "q"
+     },
+     {
+      "type": "input_text",
+      "text": "[notice]"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "call_id": "c",
+    "name": "f",
+    "arguments": "{}"
+   },
+   {
+    "type": "function_call_output",
+    "call_id": "c",
+    "output": "o"
+   }
+  ]
+ }
+}

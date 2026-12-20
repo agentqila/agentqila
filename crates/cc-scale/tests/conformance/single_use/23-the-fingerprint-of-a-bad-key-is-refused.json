@@ -1,0 +1,10 @@
+{
+ "name": "the fingerprint of a bad key is refused",
+ "op": "single_use_fingerprint",
+ "in": {
+  "key": "00"
+ },
+ "out": {
+  "error": "bad_secret"
+ }
+}

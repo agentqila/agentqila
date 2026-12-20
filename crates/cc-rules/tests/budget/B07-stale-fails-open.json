@@ -1,0 +1,87 @@
+{
+ "name": "stale totals fail open (budget_unknown)",
+ "book": {
+  "version": 1,
+  "fail": "open",
+  "budgets": [
+   {
+    "workspace": "ws_support",
+    "limit_usd": "10.00",
+    "warn_pct": 80,
+    "enforce": "block"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779400
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "budget_unknown",
+    "stale_s": {
+     "$absent": true
+    },
+    "first": true
+   }
+  },
+  {
+   "call": "set_shared",
+   "args": {
+    "shared": {
+     "periods": [
+      "2026-10"
+     ],
+     "totals": [
+      {
+       "workspace": "ws_support",
+       "period": "2026-10",
+       "micros": 1000000
+      }
+     ]
+    },
+    "now": 1791779400
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779405
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "within",
+    "stale_s": 5.0
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779406
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "budget_unknown",
+    "stale_s": 6.0,
+    "first": false
+   }
+  },
+  {
+   "call": "check",
+   "args": {
+    "workspace": "ws_support",
+    "now": 1791779460
+   },
+   "expect": {
+    "action": "allow",
+    "reason": "budget_unknown",
+    "spent_micros": 1000000
+   }
+  }
+ ]
+}

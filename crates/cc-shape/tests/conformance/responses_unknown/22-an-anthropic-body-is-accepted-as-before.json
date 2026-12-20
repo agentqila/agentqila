@@ -1,0 +1,29 @@
+{
+ "name": "an anthropic body is accepted as before",
+ "op": "try_slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 1024,
+   "system": "You are terse.",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is 2+2?"
+    },
+    {
+     "role": "assistant",
+     "content": "4"
+    },
+    {
+     "role": "user",
+     "content": "And 3+3?"
+    }
+   ]
+  }
+ },
+ "out": {
+  "ok": true
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "name": "an input of only tool outputs continues the turn",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "function_call_output",
+     "call_id": "c",
+     "output": "o"
+    }
+   ]
+  }
+ },
+ "out": false
+}

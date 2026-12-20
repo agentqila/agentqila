@@ -1,0 +1,93 @@
+{
+ "id": "c13",
+ "name": "anthropic forces a withheld tool",
+ "family": "anthropic",
+ "route": "/v1/messages",
+ "headers": [
+  [
+   "anthropic-version",
+   "2023-06-01"
+  ]
+ ],
+ "request": {
+  "model": "claude-sonnet-4-5",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:c13] Delete the repo."
+   }
+  ],
+  "max_tokens": 1024,
+  "tools": [
+   {
+    "name": "search_docs",
+    "description": "Search the docs.",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "q": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   {
+    "name": "delete_repo",
+    "description": "Delete a repository.",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "q": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  ],
+  "tool_choice": {
+   "type": "tool",
+   "name": "delete_repo"
+  }
+ },
+ "provider_reply": null,
+ "setup": {},
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 403,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "permission_error",
+     "code": "tool_not_permitted",
+     "message": "A tool in this request is not permitted for this workspace; remove it or ask an admin to allow it.",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "tool_filter",
+    "blocked"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":null,\"forwarded\":false,\"guard\":null,\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":null,\"tools\":{\"allowed\":[],\"withheld\":[{\"key\":\"delete_repo\",\"reason\":\"no_grant\"}]}}",
+  "refused": {
+   "status": 403,
+   "component": "tool_filter",
+   "code": "tool_not_permitted"
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "name": "openai chat: unparseable arguments are the raw string",
+ "op": "tool_events",
+ "in": {
+  "family": "openai_chat",
+  "body": {
+   "model": "gpt-4.1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "delegate the review"
+    },
+    {
+     "role": "assistant",
+     "content": "Delegating.",
+     "tool_calls": [
+      {
+       "id": "call_t",
+       "type": "function",
+       "function": {
+        "name": "Task",
+        "arguments": "{\"prompt\":\"review the diff\",\"files\":[\"a.py\",\"\",\"b.py\"],\"depth\":2}"
+       }
+      },
+      {
+       "id": "call_x",
+       "type": "function",
+       "function": {
+        "name": "Bash",
+        "arguments": "{\"command\": \"ls -la"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_t",
+     "content": [
+      {
+       "type": "text",
+       "text": "diff looks good"
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_x",
+     "content": "total 0"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "refusal": "I can't help with that."
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_audio",
+       "input_audio": {
+        "data": "UklGRg==",
+        "format": "wav"
+       }
+      },
+      {
+       "type": "file",
+       "file": {
+        "file_id": "file-abc",
+        "filename": "notes.pdf"
+       }
+      },
+      {
+       "type": "text",
+       "text": ""
+      },
+      {
+       "type": "text",
+       "text": "thanks"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 1,
+   "id": "call_t",
+   "name": "Task",
+   "input": {
+    "prompt": "review the diff",
+    "files": [
+     "a.py",
+     "",
+     "b.py"
+    ],
+    "depth": 2
+   }
+  },
+  {
+   "kind": "start",
+   "message": 1,
+   "id": "call_x",
+   "name": "Bash",
+   "input": "{\"command\": \"ls -la"
+  },
+  {
+   "kind": "result",
+   "message": 2,
+   "id": "call_t",
+   "is_error": false
+  },
+  {
+   "kind": "result",
+   "message": 3,
+   "id": "call_x",
+   "is_error": false
+  }
+ ]
+}

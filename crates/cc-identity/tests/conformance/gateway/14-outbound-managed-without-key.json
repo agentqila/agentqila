@@ -1,0 +1,50 @@
+{
+ "name": "managed mode without a gateway key refuses gateway_key_missing (503)",
+ "op": "gateway_outbound",
+ "in": {
+  "kind": "litellm",
+  "mode": "managed",
+  "family": "anthropic",
+  "headers": [],
+  "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd"
+ },
+ "out": {
+  "ok": false,
+  "refuse": "gateway_key_missing",
+  "status": 503
+ },
+ "also": [
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": {
+     "key": ""
+    }
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_key_missing",
+    "status": 503
+   }
+  },
+  {
+   "in": {
+    "kind": "portkey",
+    "mode": "managed",
+    "family": "anthropic",
+    "headers": [],
+    "request_id": "3f2c9a1e-5b7d-4c8e-9f01-23456789abcd",
+    "injected": null
+   },
+   "out": {
+    "ok": false,
+    "refuse": "gateway_key_missing",
+    "status": 503
+   }
+  }
+ ]
+}

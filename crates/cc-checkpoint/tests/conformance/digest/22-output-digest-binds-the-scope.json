@@ -1,0 +1,13 @@
+{
+ "name": "output digest binds the scope",
+ "op": "out_digest",
+ "in": {
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "scope_id": "bf08335b696570853382a5640c11f493",
+  "item": "8b4c904d5795fd564509a3a8e126b31c",
+  "output": "hello world"
+ },
+ "out": {
+  "digest": "6cf5aee7ba6750aa1ce6f045a7269639"
+ }
+}

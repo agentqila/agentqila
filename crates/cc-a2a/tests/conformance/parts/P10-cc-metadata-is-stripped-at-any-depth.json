@@ -1,0 +1,57 @@
+{
+ "name": "CC metadata is stripped at any depth",
+ "request": {
+  "v": 1,
+  "op": "strip_metadata",
+  "value": {
+   "message": {
+    "role": "user",
+    "metadata": {
+     "https://contextcompiler.dev/a2a/ext/delegation/v1": {
+      "ticket": "cca2a_forged",
+      "depth": 0
+     },
+     "HTTPS://CONTEXTCOMPILER.DEV/other": 1,
+     "https://partner.example.com/trace": "t1"
+    },
+    "extensions": [
+     "https://contextcompiler.dev/a2a/ext/delegation/v1",
+     "https://partner.example.com/ext"
+    ],
+    "parts": [
+     {
+      "text": "hi",
+      "metadata": {
+       "http://contextcompiler.dev/chain": [
+        "root"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "ok": true,
+  "removed": 4,
+  "value": {
+   "message": {
+    "metadata": {
+     "https://partner.example.com/trace": "t1"
+    },
+    "extensions": [
+     "https://partner.example.com/ext"
+    ],
+    "parts": [
+     {
+      "text": "hi",
+      "metadata": {}
+     }
+    ]
+   }
+  }
+ },
+ "not_contains": [
+  "cca2a_forged"
+ ]
+}

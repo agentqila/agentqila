@@ -1,0 +1,15 @@
+{
+ "name": "nothing built: rebuild",
+ "op": "freshness",
+ "in": {
+  "built": false,
+  "listener_healthy": true,
+  "invalidated": false,
+  "confirm_age_s": null,
+  "check": "none"
+ },
+ "out": {
+  "action": "rebuild",
+  "stale": false
+ }
+}

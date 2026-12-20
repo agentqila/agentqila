@@ -1,0 +1,229 @@
+{
+ "name": "decision-summary-refused",
+ "why": "a summary naming another workspace or principal, with a content-shaped string, or with an unknown field is refused",
+ "op": "ingest_check",
+ "in": {
+  "batch": [
+   {
+    "kind": "decision",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "summary": {
+     "forwarded": true,
+     "tools": {
+      "withheld": [
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       },
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       }
+      ],
+      "allowed": [
+       "search",
+       "github",
+       "search"
+      ]
+     },
+     "identify": {
+      "outcome": "passed",
+      "principal": "sp_app",
+      "workspace": "ws_zz_other",
+      "project": "prj_alpha"
+     },
+     "budget": {
+      "action": "allow",
+      "reason": "within"
+     },
+     "guard": {
+      "action": "passed",
+      "rules": [
+       "ws-guard",
+       "spend-warn",
+       "ws-guard"
+      ]
+     },
+     "moderation": null
+    }
+   },
+   {
+    "kind": "decision",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "summary": {
+     "forwarded": true,
+     "tools": {
+      "withheld": [
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       },
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       }
+      ],
+      "allowed": [
+       "search",
+       "github",
+       "search"
+      ]
+     },
+     "identify": {
+      "outcome": "passed",
+      "principal": "sp_app",
+      "workspace": "ws_a",
+      "project": "prj_alpha"
+     },
+     "budget": {
+      "action": "allow",
+      "reason": "within"
+     },
+     "guard": {
+      "action": "passed",
+      "rules": [
+       "a  b"
+      ]
+     },
+     "moderation": null
+    }
+   },
+   {
+    "kind": "decision",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "summary": {
+     "forwarded": true,
+     "tools": {
+      "withheld": [
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       },
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       }
+      ],
+      "allowed": [
+       "search",
+       "github",
+       "search"
+      ],
+      "note": "x"
+     },
+     "identify": {
+      "outcome": "passed",
+      "principal": "sp_app",
+      "workspace": "ws_a",
+      "project": "prj_alpha"
+     },
+     "budget": {
+      "action": "allow",
+      "reason": "within"
+     },
+     "guard": {
+      "action": "passed",
+      "rules": [
+       "ws-guard",
+       "spend-warn",
+       "ws-guard"
+      ]
+     },
+     "moderation": null
+    }
+   },
+   {
+    "kind": "decision",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "summary": {
+     "forwarded": true,
+     "tools": {
+      "withheld": [
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       },
+       {
+        "key": "deploy",
+        "reason": "no_grant"
+       }
+      ],
+      "allowed": [
+       "search",
+       "github",
+       "search"
+      ]
+     },
+     "identify": {
+      "outcome": "passed",
+      "principal": "alice",
+      "workspace": "ws_a",
+      "project": "prj_alpha"
+     },
+     "budget": {
+      "action": "allow",
+      "reason": "within"
+     },
+     "guard": {
+      "action": "passed",
+      "rules": [
+       "ws-guard",
+       "spend-warn",
+       "ws-guard"
+      ]
+     },
+     "moderation": null
+    }
+   },
+   {
+    "kind": "decision",
+    "request_id": "req_1",
+    "ts": 1793000000000,
+    "summary": "text"
+   }
+  ],
+  "facts": {
+   "org": "org_default",
+   "workspace": "ws_a",
+   "principal": "sp_app",
+   "chain": [
+    "sp_app"
+   ],
+   "user_chain": [
+    "alice",
+    "sp_app"
+   ]
+  }
+ },
+ "out": {
+  "ok": true,
+  "accepted": [],
+  "refused": [
+   {
+    "index": 0,
+    "code": "record_scope_mismatch"
+   },
+   {
+    "index": 1,
+    "code": "invalid_summary"
+   },
+   {
+    "index": 2,
+    "code": "invalid_summary"
+   },
+   {
+    "index": 3,
+    "code": "record_scope_mismatch"
+   },
+   {
+    "index": 4,
+    "code": "invalid_field"
+   }
+  ]
+ },
+ "exact": true
+}

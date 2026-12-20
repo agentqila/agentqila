@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "workspace": "ws_default",
+  "source_request_id": "00000000-0000-4000-8000-000000000001",
+  "source_run_id": null,
+  "author": "engineer-a",
+  "hypothesis": "Removing the code-to-environment mapping made the agent unable to interpret the lookup result.",
+  "input": "Which environment owns this release?",
+  "units": [
+    {
+      "id": "workflow",
+      "before": "Always call lookup with record=release. Interpret its code using the supplied mapping. Answer with just the environment name.",
+      "after": "Always call lookup with record=release. Interpret its code using the supplied mapping. Answer with just the environment name."
+    },
+    {
+      "id": "environment-mapping",
+      "before": "The release code 42 maps to the production environment.",
+      "after": ""
+    }
+  ],
+  "preserve_unit": "environment-mapping",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "lookup",
+        "description": "Read a recorded test fixture, never a live system.",
+        "parameters": {
+          "type": "object",
+          "properties": {"record": {"type": "string"}},
+          "required": ["record"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "fixtures": [
+    {"name": "lookup", "arguments": {"record": "release"}, "result": "{\"code\":\"42\"}"}
+  ],
+  "check": {"type": "exact", "expected": "production"},
+  "model": "replace-with-supported-chat-completions-model",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "input_usd_per_million": 1.0,
+  "output_usd_per_million": 2.0,
+  "max_input_tokens": 16384,
+  "max_run_usd": 1.0,
+  "trials": 3,
+  "max_steps": 4,
+  "max_output_tokens": 256
+}

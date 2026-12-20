@@ -1,0 +1,21 @@
+{"name": "a block fired by a tool_call rule takes effect on the scope's next request",
+ "rules": [{"id": "loop-block", "on": "tool_call", "scope": "session",
+            "when": {"all": [{"metric": "tool.loop_repeats", "op": ">=", "value": 3}]},
+            "then": [{"action": "block", "message": "stuck in a loop"}]}],
+ "steps": [
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-l", "root_run_id": "run-l", "turn_seq": 1, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r1", "now": 1791779400, "starts_turn": true},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 100, "messages": [{"role": "user", "content": "read a forever"}]}},
+   "expect": {"block": null}},
+  {"call": "tool_call", "args": {"run_id": "run-l", "tool_use_id": "t1", "name": "Read", "input": {"path": "a"}, "now": 1791779401}},
+  {"call": "tool_call", "args": {"run_id": "run-l", "tool_use_id": "t2", "name": "Read", "input": {"path": "a"}, "now": 1791779402}},
+  {"call": "tool_call", "args": {"run_id": "run-l", "tool_use_id": "t3", "name": "Read", "input": {"path": "a"}, "now": 1791779403},
+   "expect": {"block": null, "firings": {"$contains": {"rule_id": "loop-block", "outcome": "done"}}}},
+  {"call": "before_request",
+   "args": {"ctx": {"run_id": "run-l", "root_run_id": "run-l", "turn_seq": 1, "conv": "main", "model": "claude-sonnet-5-5", "client": "node", "request_id": "r2", "now": 1791779404, "starts_turn": false},
+            "body": {"model": "claude-sonnet-5-5", "max_tokens": 100, "messages": [
+              {"role": "user", "content": "read a forever"},
+              {"role": "assistant", "content": [{"type": "tool_use", "id": "t3", "name": "Read", "input": {"path": "a"}}]},
+              {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t3", "content": "ok"}]}]}},
+   "expect": {"block": {"rule_id": "loop-block", "outcome": "applied"}, "request": null}}
+ ]}

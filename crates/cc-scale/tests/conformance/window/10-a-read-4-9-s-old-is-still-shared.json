@@ -1,0 +1,48 @@
+{
+ "name": "a read 4.9 s old is still shared",
+ "op": "window",
+ "in": {
+  "steps": [
+   {
+    "op": "hit",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 30,
+    "now": 100.0
+   },
+   {
+    "op": "set_shared",
+    "read_at": 100.0,
+    "shared": {
+     "live": 3,
+     "totals": [
+      {
+       "scope": "ws_rpm",
+       "key": "w1",
+       "window_start": 60,
+       "total": 10
+      }
+     ]
+    }
+   },
+   {
+    "op": "view",
+    "scope": "ws_rpm",
+    "key": "w1",
+    "limit": 30,
+    "now": 104.9
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   "admit",
+   "ok",
+   {
+    "count": 11,
+    "limit": 30,
+    "mode": "shared"
+   }
+  ]
+ }
+}

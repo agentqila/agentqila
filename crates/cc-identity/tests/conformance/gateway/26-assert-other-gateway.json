@@ -1,0 +1,15 @@
+{
+ "name": "an assertion for another gateway is wrong_gateway",
+ "op": "gateway_assert_verify",
+ "in": {
+  "assertion": "v1.eyJndyI6Imd3X2ZlZGNiYTk4NzY1NDMyMTAiLCJzdWIiOiJwcl9hbGljZSIsIndzIjoid3NfZW5nIiwiaWF0IjoxNzAwMDAwMDAwLCJub25jZSI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHcifQ.FNm5BRwL04tdXrxs986I8wYSUxtX3WN7AOyQU6SE71E",
+  "secret": "Z2F0ZXdheS1hc3NlcnRpb24tc2VjcmV0LTMyYnl0ZXM=",
+  "gw": "gw_0123456789abcdef",
+  "now": 1700000000
+ },
+ "out": {
+  "ok": true,
+  "valid": false,
+  "reason": "wrong_gateway"
+ }
+}

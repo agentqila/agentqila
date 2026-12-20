@@ -1,0 +1,82 @@
+{
+ "name": "anthropic Task result classified by the first tool_use with that id",
+ "op": "slots",
+ "in": {
+  "family": "anthropic",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "t1",
+       "name": "Task",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "t1",
+       "name": "Bash",
+       "input": []
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "t1",
+       "content": "done"
+      },
+      {
+       "type": "tool_result",
+       "tool_use_id": "unknown",
+       "content": "orphan"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "messages",
+    2,
+    "content",
+    0,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "agent",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "done"
+  },
+  {
+   "path": [
+    "messages",
+    2,
+    "content",
+    1,
+    "content"
+   ],
+   "inner": null,
+   "role": "user",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "orphan"
+  }
+ ]
+}

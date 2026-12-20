@@ -1,0 +1,21 @@
+{
+ "name": "over the rpm quota: retry at the window end",
+ "op": "quota_check",
+ "in": {
+  "facts": {
+   "workspace_requests_per_min": 60,
+   "workspace_active_streams": 0
+  },
+  "limits": {
+   "rpm": 60,
+   "streams": 2
+  },
+  "streaming": true,
+  "now": 125.5
+ },
+ "out": {
+  "decision": "over",
+  "quota": "rpm",
+  "retry_after": 54
+ }
+}

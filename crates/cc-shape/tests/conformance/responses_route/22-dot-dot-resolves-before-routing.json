@@ -1,0 +1,9 @@
+{
+ "name": "dot-dot resolves before routing",
+ "op": "route",
+ "in": {
+  "method": "POST",
+  "path": "/v1/chat/../responses"
+ },
+ "out": "create"
+}

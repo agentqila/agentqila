@@ -1,0 +1,28 @@
+{
+ "name": "subject principal_id sends the real ids instead of pairwise ones",
+ "op": "assertion",
+ "in": {
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "pairwise_key": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+  "iss": "https://cc.example.com/a2a",
+  "agent": "a2a_00000000000000b2",
+  "task": "a2at_BBBBBBBBBBBBBBBBBBBBBB",
+  "chain": [
+   "usr_alice",
+   "asset_agent_a",
+   "asset_agent_b",
+   "asset_agent_c"
+  ],
+  "subject": "principal_id",
+  "iat": 1700000000,
+  "ttl_s": 60,
+  "jti": "jti-0001"
+ },
+ "out": {
+  "ok": true,
+  "assertion": "eyJhbGciOiJFZERTQSIsImtpZCI6InJrXzU2NDc1YWE3NTQ2MzQ3NGMiLCJ0eXAiOiJjYy1hMmEtZGVsZWdhdGlvbitqd3QifQ.eyJhY3QiOnsiYWN0Ijp7ImFjdCI6eyJzdWIiOiJhc3NldF9hZ2VudF9hIn0sInN1YiI6ImFzc2V0X2FnZW50X2IifSwic3ViIjoiYXNzZXRfYWdlbnRfYyJ9LCJhdWQiOiJhMmFfMDAwMDAwMDAwMDAwMDBiMiIsImV4cCI6MTcwMDAwMDA2MCwiaWF0IjoxNzAwMDAwMDAwLCJpc3MiOiJodHRwczovL2NjLmV4YW1wbGUuY29tL2EyYSIsImp0aSI6Imp0aS0wMDAxIiwic3ViIjoidXNyX2FsaWNlIiwidGFzayI6ImEyYXRfQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiJ9.Fre0Kj4OSDXptN_qPxlKJYdcCtSVaYId2y6quWYNQNhsL8n7RWDXUUfaeNwj63QSrnkolGpC5vRL4rKW4kZqCw",
+  "jti": "jti-0001",
+  "exp": 1700000060,
+  "kid": "rk_56475aa75463474c"
+ }
+}

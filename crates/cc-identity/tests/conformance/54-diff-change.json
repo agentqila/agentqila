@@ -1,0 +1,154 @@
+{
+ "name": "a node whose fields differ and a grant whose privilege differs are changes; only a lowering withdraws",
+ "request": {
+  "v": 2,
+  "op": "mirror_diff",
+  "current": {
+   "nodes": [
+    {
+     "source_full_name": "main.sales.orders",
+     "source_type": "table",
+     "owner": "alice@x.com",
+     "comment": "old"
+    },
+    {
+     "source_full_name": "main",
+     "source_type": "catalog",
+     "owner": "alice@x.com",
+     "comment": null
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_alice",
+     "full_name": "main.sales.orders",
+     "privilege": "browse"
+    },
+    {
+     "principal": "usr_bob",
+     "full_name": "main",
+     "privilege": "read"
+    }
+   ],
+   "labels": []
+  },
+  "desired": {
+   "nodes": [
+    {
+     "source_full_name": "main",
+     "source_type": "catalog",
+     "owner": "alice@x.com",
+     "comment": null
+    },
+    {
+     "source_full_name": "main.sales.orders",
+     "source_type": "table",
+     "owner": "alice@x.com",
+     "comment": "new"
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_bob",
+     "full_name": "main",
+     "privilege": "read"
+    },
+    {
+     "principal": "usr_alice",
+     "full_name": "main.sales.orders",
+     "privilege": "manage"
+    }
+   ],
+   "labels": []
+  }
+ },
+ "expect": {
+  "ok": true,
+  "withdraw": false,
+  "add": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "remove": {
+   "nodes": [],
+   "grants": [],
+   "labels": []
+  },
+  "change": {
+   "nodes": [
+    {
+     "source_full_name": "main.sales.orders",
+     "source_type": "table",
+     "owner": "alice@x.com",
+     "comment": "new"
+    }
+   ],
+   "grants": [
+    {
+     "principal": "usr_alice",
+     "full_name": "main.sales.orders",
+     "privilege": "manage",
+     "previous": "browse"
+    }
+   ],
+   "labels": []
+  }
+ },
+ "also": [
+  {
+   "request": {
+    "v": 2,
+    "op": "mirror_diff",
+    "current": {
+     "nodes": [],
+     "grants": [
+      {
+       "principal": "usr_alice",
+       "full_name": "main",
+       "privilege": "manage"
+      }
+     ],
+     "labels": []
+    },
+    "desired": {
+     "nodes": [],
+     "grants": [
+      {
+       "principal": "usr_alice",
+       "full_name": "main",
+       "privilege": "read"
+      }
+     ],
+     "labels": []
+    }
+   },
+   "expect": {
+    "ok": true,
+    "withdraw": true,
+    "add": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "remove": {
+     "nodes": [],
+     "grants": [],
+     "labels": []
+    },
+    "change": {
+     "nodes": [],
+     "labels": [],
+     "grants": [
+      {
+       "principal": "usr_alice",
+       "full_name": "main",
+       "privilege": "read",
+       "previous": "manage"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

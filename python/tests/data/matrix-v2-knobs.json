@@ -1,0 +1,242 @@
+{
+ "J1": {
+  "sizes": {
+   "needle": [
+    2000,
+    8000
+   ],
+   "structure": [
+    4000,
+    16000
+   ]
+  },
+  "distractors": {
+   "needle": 19,
+   "structure": 3
+  },
+  "position": {
+   "needle": "middle",
+   "structure": "spread"
+  }
+ },
+ "J2": {
+  "sizes": {
+   "needle": [
+    1000,
+    4000
+   ],
+   "aggregate": [
+    8000,
+    21400
+   ]
+  },
+  "distractors": {
+   "needle": 3,
+   "aggregate": 19
+  },
+  "position": {
+   "needle": "spread",
+   "aggregate": "middle"
+  }
+ },
+ "H1": {
+  "sizes": {
+   "needle": [
+    2000,
+    8000
+   ],
+   "attribute": [
+    8000,
+    29800
+   ]
+  },
+  "distractors": {
+   "needle": 19,
+   "attribute": 19
+  },
+  "position": {
+   "needle": "middle",
+   "attribute": "middle"
+  }
+ },
+ "L1": {
+  "sizes": {
+   "exact_token": [
+    2000,
+    8000
+   ],
+   "order": [
+    4000,
+    16000
+   ]
+  },
+  "distractors": {
+   "exact_token": 19,
+   "order": 3
+  },
+  "position": {
+   "exact_token": "middle",
+   "order": "spread"
+  }
+ },
+ "L2": {
+  "sizes": {
+   "exact_token": [
+    2000,
+    8000
+   ],
+   "order": [
+    4000,
+    16000
+   ]
+  },
+  "distractors": {
+   "exact_token": 19,
+   "order": 3
+  },
+  "position": {
+   "exact_token": "middle",
+   "order": "spread"
+  }
+ },
+ "T1": {
+  "sizes": {
+   "exact_token": [
+    2000,
+    8000
+   ],
+   "order": [
+    8000,
+    22500
+   ]
+  },
+  "distractors": {
+   "exact_token": 19,
+   "order": 19
+  },
+  "position": {
+   "exact_token": "middle",
+   "order": "middle"
+  }
+ },
+ "C1": {
+  "sizes": {
+   "code_understanding": [
+    2000,
+    8000
+   ],
+   "exact_token": [
+    8000,
+    23900
+   ]
+  },
+  "distractors": {
+   "code_understanding": 19,
+   "exact_token": 19
+  },
+  "position": {
+   "code_understanding": "middle",
+   "exact_token": "middle"
+  }
+ },
+ "G1": {
+  "sizes": {
+   "needle": [
+    1000,
+    4000
+   ],
+   "aggregate": [
+    4000,
+    16000
+   ]
+  },
+  "distractors": {
+   "needle": 3,
+   "aggregate": 3
+  },
+  "position": {
+   "needle": "spread",
+   "aggregate": "spread"
+  }
+ },
+ "D1": {
+  "sizes": {
+   "diff_understanding": [
+    1000,
+    4000
+   ],
+   "aggregate": [
+    4000,
+    16000
+   ]
+  },
+  "distractors": {
+   "diff_understanding": 3,
+   "aggregate": 3
+  },
+  "position": {
+   "diff_understanding": "spread",
+   "aggregate": "spread"
+  }
+ },
+ "B1": {
+  "sizes": {
+   "structure": [
+    2000,
+    8000
+   ],
+   "aggregate": [
+    8000,
+    16700
+   ]
+  },
+  "distractors": {
+   "structure": 19,
+   "aggregate": 19
+  },
+  "position": {
+   "structure": "middle",
+   "aggregate": "middle"
+  }
+ },
+ "P1": {
+  "sizes": {
+   "needle": [
+    2000,
+    8000
+   ],
+   "position": [
+    8000,
+    32000
+   ]
+  },
+  "distractors": {
+   "needle": 19,
+   "position": 19
+  },
+  "position": {
+   "needle": "middle",
+   "position": "middle"
+  }
+ },
+ "P2": {
+  "sizes": {
+   "needle": [
+    2000,
+    8000
+   ],
+   "position": [
+    8000,
+    32000
+   ]
+  },
+  "distractors": {
+   "needle": 19,
+   "position": 19
+  },
+  "position": {
+   "needle": "middle",
+   "position": "middle"
+  }
+ }
+}

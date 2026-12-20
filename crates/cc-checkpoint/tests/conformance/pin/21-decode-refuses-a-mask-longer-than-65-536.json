@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses a mask longer than 65,536",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a818004"
+ },
+ "out": {
+  "error": "mask_too_long"
+ }
+}

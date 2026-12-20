@@ -1,0 +1,33 @@
+{
+ "name": "tool arguments that do not parse stay the raw string",
+ "op": "tool_events",
+ "in": {
+  "family": "cohere_chat",
+  "body": {
+   "messages": [
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "a",
+       "type": "function",
+       "function": {
+        "name": "f",
+        "arguments": "{oops"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "kind": "start",
+   "message": 0,
+   "id": "a",
+   "name": "f",
+   "input": "{oops"
+  }
+ ]
+}

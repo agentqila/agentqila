@@ -1,0 +1,16 @@
+# The same policy as eval-gate-policy.json. A YAML policy needs PyYAML (pip install pyyaml); the JSON one needs nothing.
+# Unknown keys are refused, so a typo cannot quietly weaken the gate.
+version: 1
+min_items: 20            # fewer paired items than this is "not enough data", never a verdict
+effect_size: 0.05        # the smallest change that matters (scores are 0 to 1)
+alpha: 0.05              # family-wise significance level, corrected across the metrics compared
+floors:                  # absolute floors on the candidate mean
+  tool_call_correctness: 0.8
+  trajectory_match: 0.7
+max_regression:          # largest significant drop tolerated per metric ("*" is the default for the rest)
+  "*": 0.05
+  step_efficiency: 0.1
+required_metrics:        # must reach a verdict ("*" means every metric seen); too few items exits 4
+  - tool_call_correctness
+  - trajectory_match
+fail_on_not_comparable: true   # a changed judge, rubric or dataset exits 2

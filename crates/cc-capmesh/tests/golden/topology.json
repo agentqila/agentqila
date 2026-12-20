@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "name": "workspace_to_department",
+      "reply": {
+        "ok": true,
+        "peer": {
+          "peer": {
+            "id": "dept_sec",
+            "level": "department",
+            "org": "acme",
+            "url": "https://dept_sec.registry.example"
+          },
+          "pull_through": true,
+          "token": "env:CAPMESH_DEPT_SEC_TOKEN",
+          "transport": "sse"
+        }
+      },
+      "request": {
+        "contract": 1,
+        "local_kind": "application",
+        "op": "peer",
+        "upper": {
+          "id": "dept_sec",
+          "node_kind": "department",
+          "org": "acme",
+          "token": "env:CAPMESH_DEPT_SEC_TOKEN",
+          "url": "https://dept_sec.registry.example"
+        }
+      }
+    },
+    {
+      "name": "department_to_org_signed",
+      "reply": {
+        "ok": true,
+        "peer": {
+          "peer": {
+            "id": "acme_org",
+            "level": "organization",
+            "org": "acme",
+            "trust": {
+              "ed25519": {
+                "acme-2026": "Ki0yOFlkZGQ5dG5pV2Z2aE9xYjN0c1d4R2l0bWJ0ZUE="
+              },
+              "require_signature": true
+            },
+            "url": "https://acme_org.registry.example"
+          },
+          "pull_through": true,
+          "token": "env:CAPMESH_ACME_ORG_TOKEN",
+          "transport": "sse"
+        }
+      },
+      "request": {
+        "contract": 1,
+        "local_kind": "department",
+        "op": "peer",
+        "upper": {
+          "ed25519": {
+            "acme-2026": "Ki0yOFlkZGQ5dG5pV2Z2aE9xYjN0c1d4R2l0bWJ0ZUE="
+          },
+          "id": "acme_org",
+          "node_kind": "organization",
+          "org": "acme",
+          "token": "env:CAPMESH_ACME_ORG_TOKEN",
+          "url": "https://acme_org.registry.example"
+        }
+      }
+    },
+    {
+      "name": "org_to_partner",
+      "reply": {
+        "ok": true,
+        "peer": {
+          "peer": {
+            "id": "beta_corp",
+            "level": "partner",
+            "org": "beta",
+            "url": "https://beta_corp.registry.example"
+          },
+          "pull_through": true,
+          "token": "env:CAPMESH_BETA_CORP_TOKEN",
+          "transport": "sse"
+        }
+      },
+      "request": {
+        "contract": 1,
+        "local_kind": "organization",
+        "op": "peer",
+        "upper": {
+          "id": "beta_corp",
+          "node_kind": "partner",
+          "org": "beta",
+          "token": "env:CAPMESH_BETA_CORP_TOKEN",
+          "url": "https://beta_corp.registry.example"
+        }
+      }
+    },
+    {
+      "name": "not_upper_refused",
+      "reply": {
+        "error": "peer_not_upper",
+        "ok": false
+      },
+      "request": {
+        "contract": 1,
+        "local_kind": "organization",
+        "op": "peer",
+        "upper": {
+          "id": "dept_sec",
+          "node_kind": "department",
+          "org": "acme",
+          "token": "env:CAPMESH_DEPT_SEC_TOKEN",
+          "url": "https://dept_sec.registry.example"
+        }
+      }
+    },
+    {
+      "name": "inline_token_refused",
+      "reply": {
+        "error": "secret_must_be_reference",
+        "ok": false
+      },
+      "request": {
+        "contract": 1,
+        "local_kind": "department",
+        "op": "peer",
+        "upper": {
+          "id": "acme_org",
+          "node_kind": "organization",
+          "org": "acme",
+          "token": "cmk_0123456789ab_secret",
+          "url": "https://acme_org.registry.example"
+        }
+      }
+    }
+  ],
+  "description": "request/reply pairs for capmesh_cc_adapter::handle (contract 1)"
+}

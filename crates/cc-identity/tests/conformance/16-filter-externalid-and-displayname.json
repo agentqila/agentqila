@@ -1,0 +1,39 @@
+{
+ "name": "clauses joined by and",
+ "request": {
+  "v": 1,
+  "op": "scim_filter",
+  "filter": "externalId eq \"oid-alice\" and displayName eq \"Alice Example\""
+ },
+ "expect": {
+  "ok": true,
+  "clauses": [
+   {
+    "attr": "externalId",
+    "value": "oid-alice"
+   },
+   {
+    "attr": "displayName",
+    "value": "Alice Example"
+   }
+  ]
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_filter",
+    "filter": "id eq \"u_1\""
+   },
+   "expect": {
+    "ok": true,
+    "clauses": [
+     {
+      "attr": "id",
+      "value": "u_1"
+     }
+    ]
+   }
+  }
+ ]
+}

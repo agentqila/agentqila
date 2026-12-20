@@ -1,0 +1,25 @@
+{
+ "name": "empty strings and media have no slots",
+ "op": "slots",
+ "in": {
+  "family": "gemini",
+  "body": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": ""
+      },
+      {
+       "inlineData": {
+        "data": "AAAA"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "out": []
+}

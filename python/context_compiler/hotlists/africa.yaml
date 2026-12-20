@@ -1,0 +1,11 @@
+pii:
+  - name: south_african_id
+    pattern: "\\b\\d{6}\\d{4}[01]\\d{2}\\b"
+  - name: nigerian_nin
+    pattern: "\\b\\d{11}\\b"
+  - name: nigerian_bvn
+    pattern: "\\b\\d{11}\\b"
+  - name: south_african_phone
+    pattern: "\\b(?:\\+27[-\\s]?)?0?[6-8]\\d{8}\\b"
+  - name: kenyan_id
+    pattern: "\\b\\d{7,8}\\b"

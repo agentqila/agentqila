@@ -1,0 +1,53 @@
+{
+ "name": "a path with a multi-byte character across the enterprise-prefix length is a normal answer, never a panic",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "User",
+  "current": {
+   "userName": "a@x",
+   "externalId": "oid-a",
+   "displayName": "Alice",
+   "email": "a@x",
+   "active": true
+  },
+  "operations": [
+   {
+    "op": "replace",
+    "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaéb",
+    "value": "x"
+   }
+  ]
+ },
+ "expect": {
+  "ok": false,
+  "error": "unsupported_path"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "scim_patch",
+    "resource": "User",
+    "current": {
+     "userName": "a@x",
+     "externalId": "oid-a",
+     "displayName": "Alice",
+     "email": "a@x",
+     "active": true
+    },
+    "operations": [
+     {
+      "op": "replace",
+      "path": "éééééééééééééééééééééééééééééééééééééééé",
+      "value": "x"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "unsupported_path"
+   }
+  }
+ ]
+}

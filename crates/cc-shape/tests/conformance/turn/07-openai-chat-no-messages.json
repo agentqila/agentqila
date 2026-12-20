@@ -1,0 +1,9 @@
+{
+ "name": "openai chat: no messages",
+ "op": "starts_turn",
+ "in": {
+  "family": "openai_chat",
+  "body": {}
+ },
+ "out": false
+}

@@ -1,0 +1,23 @@
+# Scales the proxy on CPU (needs metrics-server). The numbers are starting points, not measured: see docs/sizing.md,
+# which says why CPU is a weak signal for this proxy, and hpa-custom-metrics.example.yaml for a signal from /__cc_metrics.
+# maxReplicas also bounds the database connections (see CC_PROXY_POOL_MAX in configmap.yaml).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: proxy
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: proxy}
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 60}   # of the 500m request
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies: [{type: Pods, value: 2, periodSeconds: 60}]
+    scaleDown:
+      stabilizationWindowSeconds: 300   # a scale-down ends streams after CC_DRAIN_INFLIGHT_S: do it slowly
+      policies: [{type: Pods, value: 1, periodSeconds: 120}]

@@ -1,0 +1,18 @@
+[package]
+name = "cc-middleend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Middle-end optimization passes for AgentQila"
+
+[dependencies]
+cc-types = { path = "../cc-types" }
+cc-mir = { path = "../cc-mir" }
+cc-hir = { path = "../cc-hir" }
+cc-manifest = { path = "../cc-manifest" }
+cc-frontend = { path = "../cc-frontend" }
+rustc-hash = "2"
+regex = "1"
+serde_json = "1"
+aho-corasick = "1"

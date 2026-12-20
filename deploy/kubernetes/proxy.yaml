@@ -1,0 +1,96 @@
+# The request-path proxy. Image: build Dockerfile.proxy and push it to your registry (no image is published yet).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proxy
+  labels: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: proxy}
+spec:
+  replicas: 2   # the HPA (hpa.yaml) takes over; remove this line if you apply with a tool that would reset it
+  selector:
+    matchLabels: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: proxy}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: proxy}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false   # the Secret is mounted read-only at /run/secrets: a token mount inside it fails (StartError)
+      # CC_DRAIN_S (10) + CC_DRAIN_INFLIGHT_S (30) + about 15 s for the final flushes (docs/proxy-shutdown.md).
+      terminationGracePeriodSeconds: 55
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001      # the image's `cc` user
+        fsGroup: 10001
+      containers:
+        - name: proxy
+          image: REGISTRY/agentqila-proxy:TAG   # EDIT
+          ports:
+            - {name: http, containerPort: 8760}
+          envFrom:
+            - configMapRef: {name: cc-config}
+          env:
+            - {name: CC_PROXY_NO_DB, value: "0"}
+            - {name: CC_PROXY_DSN_FILE, value: /run/secrets/cc_dsn}
+            - {name: CC_SECRET_KEY_FILE, value: /run/secrets/cc_secret_key}
+            - {name: CC_VAULT_KEY_FILE, value: /run/secrets/cc_vault_key}
+            - {name: CC_SINGLE_USE_KEY_FILE, value: /run/secrets/cc_single_use_key}
+            - {name: CC_CHECKPOINT_KEY_FILE, value: /run/secrets/cc_checkpoint_key}
+            - {name: CC_ENCRYPTION_KEY_FILE, value: /run/secrets/cc_encryption_key}
+            - {name: CC_DASHBOARD_PUSH_TOKEN_FILE, value: /run/secrets/cc_push_token}
+            - {name: ANTHROPIC_API_KEY_FILE, value: /run/secrets/anthropic_api_key}
+            - {name: OPENAI_API_KEY_FILE, value: /run/secrets/openai_api_key}
+            # Live events go to the one dashboard replica that serves the live stream (Service dashboard-live).
+            - {name: CC_DASHBOARD_URL, value: "http://dashboard-live:8741"}
+            # Optional: lets a Prometheus on another pod read /__cc_metrics (README.md). Without it only loopback may.
+            - name: CC_PROXY_METRICS_TOKEN
+              valueFrom:
+                secretKeyRef: {name: cc-metrics, key: token, optional: true}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: state, mountPath: /var/lib/cc}
+          # The pod IP is an address literal, so the Host check passes for a kubelet probe.
+          startupProbe:    # up to 90 s for the first start (the image's own health check allows 40 s)
+            httpGet: {path: /__cc_live, port: http}
+            periodSeconds: 5
+            failureThreshold: 18
+          livenessProbe:   # the process answers; never depends on the database
+            httpGet: {path: /__cc_live, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:  # 503 while draining, before the first shared tick, on a key mismatch
+            httpGet: {path: /__cc_ready, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          resources:
+            requests: {cpu: 500m, memory: 256Mi}   # memory from docker-compose.prod.yml; CPU request is what the HPA divides by
+            limits: {memory: 1Gi}                  # same as the compose file; no CPU limit, so the HPA sees real use
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+      volumes:
+        - name: secrets
+          secret:
+            secretName: cc-secrets
+            defaultMode: 0440
+            items:
+              - {key: cc_dsn, path: cc_dsn}
+              - {key: cc_secret_key, path: cc_secret_key}
+              - {key: cc_vault_key, path: cc_vault_key}
+              - {key: cc_single_use_key, path: cc_single_use_key}
+              - {key: cc_checkpoint_key, path: cc_checkpoint_key}
+              - {key: cc_encryption_key, path: cc_encryption_key}
+              - {key: cc_push_token, path: cc_push_token}
+              - {key: anthropic_api_key, path: anthropic_api_key}
+              - {key: openai_api_key, path: openai_api_key}
+        - name: state
+          persistentVolumeClaim: {claimName: cc-proxy-state}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app.kubernetes.io/name: agentqila, app.kubernetes.io/component: proxy}

@@ -1,0 +1,52 @@
+{
+ "name": "custom tool calls: the input is one plain-text slot; the output is compressed",
+ "op": "slots",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "input": [
+    {
+     "type": "custom_tool_call",
+     "call_id": "k1",
+     "name": "apply",
+     "input": "*** Begin Patch\n+x\n*** End Patch"
+    },
+    {
+     "type": "custom_tool_call_output",
+     "call_id": "k1",
+     "output": "patched"
+    }
+   ]
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "input",
+    0,
+    "input"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "*** Begin Patch\n+x\n*** End Patch"
+  },
+  {
+   "path": [
+    "input",
+    1,
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "compress",
+   "text": "patched"
+  }
+ ]
+}

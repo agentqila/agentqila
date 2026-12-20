@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses a truncated digest",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabb"
+ },
+ "out": {
+  "error": "truncated"
+ }
+}

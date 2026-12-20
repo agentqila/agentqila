@@ -1,0 +1,147 @@
+{
+ "name": "reply slots: every candidate's parts, all scan only; a result is never restored",
+ "op": "reply_slots",
+ "in": {
+  "family": "gemini",
+  "reply": {
+   "candidates": [
+    {
+     "content": {
+      "role": "model",
+      "parts": [
+       {
+        "text": "Here you go."
+       },
+       {
+        "text": "hmm",
+        "thought": true
+       },
+       {
+        "functionCall": {
+         "id": "c9",
+         "name": "lookup",
+         "args": {
+          "q": "weather",
+          "n": 2
+         }
+        }
+       },
+       {
+        "codeExecutionResult": {
+         "outcome": "OUTCOME_OK",
+         "output": "42"
+        }
+       }
+      ]
+     },
+     "finishReason": "STOP",
+     "index": 0
+    },
+    {
+     "content": {
+      "role": "model",
+      "parts": [
+       {
+        "text": "Second."
+       }
+      ]
+     },
+     "index": 1
+    }
+   ],
+   "usageMetadata": {
+    "promptTokenCount": 3
+   }
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "candidates",
+    0,
+    "content",
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Here you go."
+  },
+  {
+   "path": [
+    "candidates",
+    0,
+    "content",
+    "parts",
+    1,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "hmm"
+  },
+  {
+   "path": [
+    "candidates",
+    0,
+    "content",
+    "parts",
+    2,
+    "functionCall",
+    "args",
+    "q"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "weather"
+  },
+  {
+   "path": [
+    "candidates",
+    0,
+    "content",
+    "parts",
+    3,
+    "codeExecutionResult",
+    "output"
+   ],
+   "inner": null,
+   "role": "tool",
+   "source": "tool",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_no_restore",
+   "text": "42"
+  },
+  {
+   "path": [
+    "candidates",
+    1,
+    "content",
+    "parts",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "Second."
+  }
+ ]
+}

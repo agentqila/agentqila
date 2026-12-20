@@ -1,0 +1,11 @@
+{
+ "name": "local hit, shared conflict: replay",
+ "op": "single_use",
+ "in": {
+  "local_hit": true,
+  "shared": "conflict"
+ },
+ "out": {
+  "outcome": "replay"
+ }
+}

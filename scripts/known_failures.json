@@ -1,0 +1,16 @@
+{
+  "_comment": "Failures that already exist on client-profiles (d70ce13d). scripts/full_suite_sharded.py fails the run only on failures NOT listed here. Remove an entry when its cause is fixed; the summary tells you when a listed failure started passing. Ids: pytest = repo-relative path::test, ia-ledger = the checker's own line, cargo = crate::test path, node = test file::test name.",
+  "known": {
+    "python/tests/test_dashboard_scope.py::test_mutating_routes_with_only_read_are_the_reviewed_ones": "POST /api/usage/page is a mutating route holding only the read permission",
+    "ia-ledger::element-missing: /runs/:runId [titles] \"Per-agent provenance is not recorded\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: /runs/:runId [texts] \"No data available\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: /runs/:runId [texts] \"No data available: no model recorded\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: /runs/:runId [texts] \"Provenance →: No data available (not recorded per agent)\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: /topology [titles] \"Per-agent provenance is not recorded\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: /topology [texts] \"No data available\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: /topology [texts] \"No data available: no model recorded\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: /topology [texts] \"Provenance →: No data available (not recorded per agent)\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: (shared) [testids] \"no-data-source\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)",
+    "ia-ledger::element-missing: (shared) [texts] \"No data available:\"": "pre-existing IA-ledger problem (provenance / no-data wording not found at its route)"
+  }
+}

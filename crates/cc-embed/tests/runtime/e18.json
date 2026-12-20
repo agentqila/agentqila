@@ -1,0 +1,78 @@
+{
+ "id": "e18",
+ "name": "openai guard blocked",
+ "family": "openai",
+ "route": "/v1/chat/completions",
+ "headers": [],
+ "request": {
+  "model": "gpt-4o-mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[corpus:e18] Summarise the release notes."
+   }
+  ]
+ },
+ "provider_reply": null,
+ "setup": {
+  "guard_rules": "[{\"id\":\"corpus_secret_pattern\",\"on\":\"before_request\",\"scope\":\"request\",\"when\":{\"all\":[{\"metric\":\"request.model\",\"op\":\"matches\",\"value\":\".\"}]},\"then\":[{\"action\":\"block\"}]}]"
+ },
+ "expect": {
+  "forwarded_body": null,
+  "client_reply": {
+   "status": 400,
+   "body": {
+    "error": {
+     "type": "invalid_request_error",
+     "code": "runaway_guard",
+     "message": "AgentQila guard: rule 'corpus_secret_pattern' blocked this request — change or turn off the rule on the dashboard's Safety page",
+     "request_id": "<request_id>"
+    }
+   }
+  },
+  "steps": [
+   [
+    "attribution",
+    "passed"
+   ],
+   [
+    "provider_policy",
+    "applied"
+   ],
+   [
+    "budget",
+    "passed"
+   ],
+   [
+    "secret_guard",
+    "passed"
+   ],
+   [
+    "content_moderation",
+    "passed"
+   ],
+   [
+    "pii_vault",
+    "passed"
+   ],
+   [
+    "cache_check",
+    "skipped"
+   ],
+   [
+    "runaway_guard",
+    "blocked"
+   ],
+   [
+    "decision_summary",
+    "applied"
+   ]
+  ],
+  "decision_summary": "{\"budget\":{\"action\":\"passed\",\"reason\":\"no_budget\"},\"forwarded\":false,\"guard\":{\"action\":\"blocked\",\"rules\":[\"corpus_secret_pattern\"]},\"identify\":{\"outcome\":\"identified\",\"principal\":\"fin\",\"project\":\"prj_personal_fin\",\"workspace\":\"ws_fin\"},\"moderation\":{\"action\":\"passed\",\"rules\":[]},\"tools\":null}",
+  "refused": {
+   "status": 400,
+   "component": "runaway_guard",
+   "code": null
+  }
+ }
+}

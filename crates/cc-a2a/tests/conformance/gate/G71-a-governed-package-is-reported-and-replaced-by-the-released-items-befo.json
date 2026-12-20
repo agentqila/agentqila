@@ -1,0 +1,135 @@
+{
+ "name": "a governed package is reported and replaced by the released items before anything is forwarded",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "see attached"
+        },
+        {
+         "data": {
+          "items": [
+           {
+            "content": "bank account SECRET_ARG_MARKER_5c1e",
+            "id": "i1"
+           }
+          ],
+          "mac": "00",
+          "package_id": "pkg_1"
+         },
+         "mediaType": "application/vnd.contextcompiler.governed-package+json"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup"
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {},
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "packages",
+    "message": {
+     "$absent": true
+    },
+    "packages": [
+     {
+      "part": 1,
+      "json": "{\"items\":[{\"content\":\"bank account SECRET_ARG_MARKER_5c1e\",\"id\":\"i1\"}],\"mac\":\"00\",\"package_id\":\"pkg_1\"}"
+     }
+    ]
+   }
+  },
+  {
+   "call": "apply_packages",
+   "args": [
+    [
+     {
+      "part": 1,
+      "verdict": "redact",
+      "items": [
+       {
+        "id": "i1",
+        "content": "bank account [REDACTED]"
+       }
+      ]
+     }
+    ]
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "message": {
+     "params": {
+      "message": {
+       "parts": [
+        {
+         "text": "see attached"
+        },
+        {
+         "text": "bank account [REDACTED]",
+         "mediaType": "text/plain"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "lacks": [
+    "SECRET_ARG_MARKER_5c1e",
+    "pkg_1"
+   ]
+  }
+ ]
+}

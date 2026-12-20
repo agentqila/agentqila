@@ -1,0 +1,39 @@
+# cargo-deny configuration (run by .github/workflows/supply-chain.yml).
+# Allow-list built from the licences of the packages in Cargo.lock (cargo metadata, 2026-12-06); a new dependency under
+# any other licence fails the check until someone reviews it and adds it here with a reason.
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[licenses]
+version = 2
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-1-Clause",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unlicense",
+    "CC0-1.0",
+    "BSL-1.0",
+    "Unicode-3.0",
+    "MPL-2.0", # cssparser, cssparser-macros, selectors, dtoa-short: unmodified, see THIRD-PARTY-LICENSES.md
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

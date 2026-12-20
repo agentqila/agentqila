@@ -1,0 +1,11 @@
+pii:
+  - name: australian_tfn
+    pattern: "\\b\\d{3}\\s?\\d{3}\\s?\\d{3}\\b"
+  - name: australian_medicare
+    pattern: "\\b\\d{4}\\s?\\d{5}\\s?\\d{1}\\b"
+  - name: australian_phone
+    pattern: "\\b(?:\\+61[-\\s]?)?0?4\\d{2}[-\\s]?\\d{3}[-\\s]?\\d{3}\\b"
+  - name: australian_abn
+    pattern: "\\b\\d{2}\\s?\\d{3}\\s?\\d{3}\\s?\\d{3}\\b"
+  - name: australian_postcode
+    pattern: "\\b[0-9]{4}\\b"

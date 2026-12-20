@@ -1,0 +1,103 @@
+{{- $v := .Values -}}
+{{- if and (not $v.persistence.enabled) (or $v.autoscaling.enabled (gt (int $v.proxy.replicas) 1)) }}
+{{- fail "persistence.enabled=false gives each proxy pod its own key files: use proxy.replicas=1 and autoscaling.enabled=false, or enable persistence (ReadWriteMany)" }}
+{{- end }}
+{{- $multi := or (gt (int $v.proxy.replicas) 1) (and $v.autoscaling.enabled (gt (int $v.autoscaling.maxReplicas) 1)) }}
+{{- if and $v.persistence.enabled $multi (not (has "ReadWriteMany" $v.persistence.accessModes)) (not $v.persistence.allowSingleNodeRWO) }}
+{{- fail "more than one proxy replica (proxy.replicas or the HPA) needs persistence.accessModes to include ReadWriteMany: with ReadWriteOnce, pods on other nodes cannot mount the key files" }}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "aq.fullname" . }}-proxy
+  labels: {{- include "aq.labels" . | nindent 4 }}
+    app.kubernetes.io/component: proxy
+spec:
+  {{- if not $v.autoscaling.enabled }}
+  replicas: {{ $v.proxy.replicas }}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "aq.selector" (dict "ctx" . "component" "proxy") | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {{- include "aq.selector" (dict "ctx" . "component" "proxy") | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- with $v.proxy.podAnnotations }}{{ toYaml . | nindent 8 }}{{- end }}
+    spec:
+      serviceAccountName: {{ include "aq.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- with $v.image.pullSecrets }}
+      imagePullSecrets: {{- range . }}
+        - name: {{ . }}{{- end }}
+      {{- end }}
+      # SIGTERM: not ready at once, serve CC_DRAIN_S more, then wait up to CC_DRAIN_INFLIGHT_S for in-flight requests,
+      # then the final flushes (docs/proxy-shutdown.md).
+      terminationGracePeriodSeconds: {{ add $v.config.drainSeconds $v.config.drainInflightSeconds $v.proxy.shutdownMarginSeconds }}
+      securityContext: {{- toYaml $v.podSecurityContext | nindent 8 }}
+      {{- include "aq.affinity" (dict "ctx" . "svc" $v.proxy "component" "proxy") | nindent 6 }}
+      containers:
+        - name: proxy
+          image: {{ include "aq.image" (dict "ctx" . "repo" $v.image.proxyRepository) }}
+          imagePullPolicy: {{ $v.image.pullPolicy }}
+          ports:
+            - {name: http, containerPort: {{ $v.proxy.port }}}
+          envFrom:
+            - configMapRef: {name: {{ include "aq.fullname" . }}-config}
+          env:
+            # Never loopback in a pod: the Service and the kubelet reach the pod IP. Shared mode refuses nothing here.
+            - {name: CC_PROXY_HOST, value: "0.0.0.0"}
+            - {name: CC_PROXY_PORT, value: "{{ $v.proxy.port }}"}
+            - {name: CC_PROXY_NO_DB, value: "0"}
+            - {name: CC_PROXY_DSN_FILE, value: /run/secrets/{{ $v.secrets.keys.dsn }}}
+            - {name: CC_SECRET_KEY_FILE, value: /run/secrets/{{ $v.secrets.keys.secretKey }}}
+            - {name: CC_VAULT_KEY_FILE, value: /run/secrets/{{ $v.secrets.keys.vaultKey }}}
+            - {name: CC_SINGLE_USE_KEY_FILE, value: /run/secrets/{{ $v.secrets.keys.singleUseKey }}}
+            - {name: CC_CHECKPOINT_KEY_FILE, value: /run/secrets/{{ $v.secrets.keys.checkpointKey }}}
+            - {name: CC_ENCRYPTION_KEY_FILE, value: /run/secrets/{{ $v.secrets.keys.encryptionKey }}}
+            - {name: CC_DASHBOARD_PUSH_TOKEN_FILE, value: /run/secrets/{{ $v.secrets.keys.pushToken }}}
+            - {name: ANTHROPIC_API_KEY_FILE, value: /run/secrets/{{ $v.secrets.keys.anthropicApiKey }}}
+            - {name: OPENAI_API_KEY_FILE, value: /run/secrets/{{ $v.secrets.keys.openaiApiKey }}}
+            {{- if $v.dashboardLive.enabled }}
+            - {name: CC_DASHBOARD_URL, value: {{ include "aq.dashboardLiveUrl" . | quote }}}
+            {{- end }}
+            {{- if $v.secrets.metricsTokenSecret }}
+            - name: CC_PROXY_METRICS_TOKEN
+              valueFrom:
+                secretKeyRef: {name: {{ $v.secrets.metricsTokenSecret }}, key: token}
+            {{- end }}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: state, mountPath: /var/lib/cc}
+            - {name: tmp, mountPath: /tmp}
+            {{- with $v.proxy.extraVolumeMounts }}{{ toYaml . | nindent 12 }}{{- end }}
+          startupProbe:     # the first shared tick (key agreement, policy snapshot) happens before listening
+            httpGet: {path: /__cc_live, port: http}
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:    # process answers; never depends on the database
+            httpGet: {path: /__cc_live, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:   # 503 while draining, before the first shared tick, on a key mismatch, core unavailable
+            httpGet: {path: /__cc_ready, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          resources: {{- toYaml $v.proxy.resources | nindent 12 }}
+          securityContext: {{- toYaml $v.containerSecurityContext | nindent 12 }}
+      volumes:
+        {{- include "aq.secretVolume" (dict "ctx" . "names" (list "dsn" "secretKey" "vaultKey" "singleUseKey" "checkpointKey" "encryptionKey" "pushToken" "anthropicApiKey" "openaiApiKey")) | nindent 8 }}
+        {{- include "aq.writableVolumes" . | nindent 8 }}
+        {{- with $v.proxy.extraVolumes }}{{ toYaml . | nindent 8 }}{{- end }}
+        - name: state
+          {{- if $v.persistence.enabled }}
+          persistentVolumeClaim: {claimName: {{ include "aq.fullname" . }}-proxy-state}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}

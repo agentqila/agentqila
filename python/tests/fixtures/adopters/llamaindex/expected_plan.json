@@ -1,0 +1,42 @@
+{
+  "code_line": "from context_compiler.autowire import autowire; cc = autowire(framework=\"llamaindex\")",
+  "edits": [
+    {
+      "key": "CC_URL",
+      "target": "dotenv",
+      "value": "http://127.0.0.1:8741"
+    },
+    {
+      "key": "CC_WORKSPACE",
+      "secret": false,
+      "source": "workspace",
+      "target": "dotenv"
+    },
+    {
+      "key": "CC_CLIENT_ID",
+      "secret": false,
+      "source": "client_id",
+      "target": "dotenv"
+    },
+    {
+      "key": "CC_CLIENT_SECRET",
+      "secret": true,
+      "source": "client_secret",
+      "target": "dotenv"
+    },
+    {
+      "key": "CC_APPLICATION",
+      "secret": false,
+      "source": "application",
+      "target": "dotenv"
+    },
+    {
+      "key": "CC_RUNTIME_ALLOW_LOOPBACK_HTTP",
+      "target": "dotenv",
+      "value": "1"
+    }
+  ],
+  "id": "llamaindex",
+  "mode": "embedded",
+  "notes": []
+}

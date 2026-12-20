@@ -1,0 +1,85 @@
+{
+ "name": "the clock and actor are not request fields",
+ "request": {
+  "mode": "shared",
+  "nodes": [
+   {
+    "id": "org_default",
+    "name": "Acme"
+   },
+   {
+    "id": "cat_finance",
+    "parent": "org_default",
+    "name": "Finance"
+   },
+   {
+    "id": "ns_payroll",
+    "parent": "cat_finance",
+    "name": "Payroll"
+   },
+   {
+    "id": "cat_support",
+    "parent": "org_default",
+    "name": "Support"
+   },
+   {
+    "id": "ns_tier1",
+    "parent": "cat_support",
+    "name": "Tier 1"
+   }
+  ],
+  "workspaces": [
+   {
+    "id": "ws_fin",
+    "name": "Finance"
+   }
+  ],
+  "bindings": [
+   {
+    "workspace": "ws_fin",
+    "catalog": "cat_finance"
+   }
+  ],
+  "assets": [
+   {
+    "id": "asset_p1",
+    "namespace": "ns_payroll"
+   },
+   {
+    "id": "asset_p2",
+    "namespace": "ns_tier1"
+   }
+  ],
+  "workspace": "ws_fin",
+  "asset": "asset_p1",
+  "v": 8,
+  "op": "prompt_version",
+  "chain": [
+   {
+    "sub": "ann",
+    "role": "admin",
+    "grants": [],
+    "memberships": [
+     {
+      "workspace": "ws_fin"
+     }
+    ]
+   }
+  ],
+  "state": {
+   "kind": "prompt",
+   "name": "greeter",
+   "asset": {
+    "id": "asset_p1",
+    "namespace": "ns_payroll"
+   }
+  },
+  "template": "x",
+  "base": 0,
+  "at_ms": 5
+ },
+ "expect": {
+  "ok": false,
+  "error": "invalid_request"
+ }
+}

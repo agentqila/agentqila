@@ -1,0 +1,132 @@
+{
+ "name": "reply slots: content blocks, plan, call arguments and citation text",
+ "op": "reply_slots",
+ "in": {
+  "family": "cohere_chat",
+  "reply": {
+   "id": "c-1",
+   "finish_reason": "TOOL_CALL",
+   "message": {
+    "role": "assistant",
+    "tool_plan": "I will look it up.",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "hmm"
+     },
+     {
+      "type": "text",
+      "text": "One moment."
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "call_9",
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "arguments": "{\"city\": \"Bergen\"}"
+      }
+     }
+    ],
+    "citations": [
+     {
+      "start": 0,
+      "end": 3,
+      "text": "One",
+      "type": "TEXT_CONTENT",
+      "sources": []
+     }
+    ]
+   },
+   "usage": {
+    "billed_units": {
+     "input_tokens": 12,
+     "output_tokens": 7
+    },
+    "tokens": {
+     "input_tokens": 80,
+     "output_tokens": 9
+    }
+   }
+  }
+ },
+ "out": [
+  {
+   "path": [
+    "message",
+    "content",
+    0,
+    "thinking"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "hmm"
+  },
+  {
+   "path": [
+    "message",
+    "content",
+    1,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "One moment."
+  },
+  {
+   "path": [
+    "message",
+    "tool_plan"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "I will look it up."
+  },
+  {
+   "path": [
+    "message",
+    "tool_calls",
+    0,
+    "function",
+    "arguments"
+   ],
+   "inner": [
+    "city"
+   ],
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": true,
+   "mode": "scan_only",
+   "text": "Bergen"
+  },
+  {
+   "path": [
+    "message",
+    "citations",
+    0,
+    "text"
+   ],
+   "inner": null,
+   "role": "assistant",
+   "source": "llm_call",
+   "typed": false,
+   "tool_input": false,
+   "mode": "scan_only",
+   "text": "One"
+  }
+ ]
+}

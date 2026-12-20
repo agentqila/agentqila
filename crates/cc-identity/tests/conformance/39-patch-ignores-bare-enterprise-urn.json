@@ -1,0 +1,39 @@
+{
+ "name": "the bare enterprise extension URN as an object key is ignored",
+ "request": {
+  "v": 1,
+  "op": "scim_patch",
+  "resource": "User",
+  "current": {
+   "userName": "a@x",
+   "externalId": "oid-a",
+   "displayName": "Alice",
+   "email": "a@x",
+   "active": true
+  },
+  "operations": [
+   {
+    "op": "Replace",
+    "value": {
+     "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+      "department": "d",
+      "manager": {
+       "value": "m"
+      }
+     },
+     "displayName": "Alice B"
+    }
+   }
+  ]
+ },
+ "expect": {
+  "ok": true,
+  "next": {
+   "userName": "a@x",
+   "externalId": "oid-a",
+   "displayName": "Alice B",
+   "email": "a@x",
+   "active": true
+  }
+ }
+}

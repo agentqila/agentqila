@@ -1,0 +1,125 @@
+[
+  {
+    "answer": "{\"allowed\":true,\"effective\":{\"capped\":false,\"privilege\":\"content\",\"source\":{\"granted\":\"content\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+    "file": "01-finance-reads-its-namespace.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_payroll\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":true,\"effective\":{\"capped\":false,\"privilege\":\"content\",\"source\":{\"granted\":\"content\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"grant\"}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_payroll\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"no_grant\"}",
+    "file": "02-finance-cannot-read-support.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_tier1\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"no_grant\"}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"ns_tier1\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"all\":false,\"namespaces\":[\"ns_payroll\"],\"ok\":true}",
+    "file": "03-legacy-rows-are-admin-only.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"visible\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"org_default\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"all\":false,\"namespaces\":[\"ns_payroll\"],\"ok\":true}",
+      "request": "{\"need\":\"read\",\"op\":\"visible\",\"principal\":{\"grants\":[{\"privilege\":\"content\",\"scope\":\"cat_finance\"}],\"role\":\"operator\",\"sub\":\"fin-analyst\"},\"scope\":\"org_default\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":\"browse\",\"source\":{\"granted\":\"browse\",\"kind\":\"grant\",\"on\":\"org_default\"}},\"ok\":true,\"reason\":\"browse_only\"}",
+    "file": "04-browse-is-not-read.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"browse\",\"scope\":\"org_default\"}],\"role\":\"viewer\",\"sub\":\"aud\"},\"scope\":\"ns_tier1\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":\"browse\",\"source\":{\"granted\":\"browse\",\"kind\":\"grant\",\"on\":\"org_default\"}},\"ok\":true,\"reason\":\"browse_only\"}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"browse\",\"scope\":\"org_default\"}],\"role\":\"viewer\",\"sub\":\"aud\"},\"scope\":\"ns_tier1\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"effective\":{\"capped\":true,\"privilege\":\"read\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"insufficient\"}",
+    "file": "05-grant-capped-by-role.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"content\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"manage\",\"scope\":\"cat_finance\"}],\"role\":\"viewer\",\"sub\":\"v\"},\"scope\":\"ns_payroll\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"effective\":{\"capped\":true,\"privilege\":\"read\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_finance\"}},\"ok\":true,\"reason\":\"insufficient\"}",
+      "request": "{\"need\":\"content\",\"op\":\"decide\",\"principal\":{\"grants\":[{\"privilege\":\"manage\",\"scope\":\"cat_finance\"}],\"role\":\"viewer\",\"sub\":\"v\"},\"scope\":\"ns_payroll\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"all\":true,\"namespaces\":[],\"ok\":true}",
+    "file": "06-local-mode-allows.json",
+    "request": "{\"mode\":\"local\",\"need\":\"read\",\"nodes\":[],\"op\":\"visible\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"org_default\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"all\":true,\"namespaces\":[],\"ok\":true}",
+      "request": "{\"need\":\"read\",\"op\":\"visible\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"org_default\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"unknown_scope\"}",
+    "file": "07-unknown-scope-denied.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_legacy\",\"name\":\"Legacy\",\"parent\":\"org_default\"},{\"id\":\"ns_unassigned\",\"name\":\"Unassigned\",\"parent\":\"cat_legacy\"},{\"id\":\"cat_finance\",\"name\":\"Finance\",\"parent\":\"org_default\"},{\"id\":\"ns_payroll\",\"name\":\"Payroll\",\"parent\":\"cat_finance\"},{\"id\":\"cat_support\",\"name\":\"Support\",\"parent\":\"org_default\"},{\"id\":\"ns_tier1\",\"name\":\"Tier 1\",\"parent\":\"cat_support\"}],\"op\":\"decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"ns_deleted\",\"v\":1}",
+    "snapshot": {
+      "answer": "{\"allowed\":false,\"effective\":{\"capped\":false,\"privilege\":null,\"source\":null},\"ok\":true,\"reason\":\"unknown_scope\"}",
+      "request": "{\"need\":\"read\",\"op\":\"decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"ns_deleted\",\"v\":1}"
+    }
+  },
+  {
+    "answer": "{\"error\":\"unsupported_version\",\"ok\":false}",
+    "file": "08-unsupported-version.json",
+    "request": "{\"mode\":\"shared\",\"need\":\"read\",\"nodes\":[],\"op\":\"decide\",\"principal\":{\"role\":\"admin\",\"sub\":\"admin\"},\"scope\":\"ns_x\",\"v\":9}",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"error\":\"invalid_request\",\"ok\":false}",
+    "file": null,
+    "request": "{\"v\":1,\"op\":\"decide\",\"secret\":\"hunter2\"}",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"error\":\"unknown_op\",\"ok\":false}",
+    "file": null,
+    "request": "{\"v\":1,\"op\":\"nope\",\"mode\":\"local\",\"principal\":{\"sub\":\"a\",\"role\":\"admin\"}}",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"mode\":\"local\",\"ok\":true,\"warning\":null}",
+    "file": null,
+    "request": "{\"v\":1,\"op\":\"mode\",\"value\":null,\"loopback\":true}",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"error\":\"local_mode_off_loopback\",\"ok\":false}",
+    "file": null,
+    "request": "{\"v\":1,\"op\":\"mode\",\"value\":\"local\",\"loopback\":false}",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"nodes\":[{\"id\":\"org_default\",\"kind\":\"org\",\"name\":\"Acme\",\"parent\":null,\"privilege\":null},{\"id\":\"cat_a\",\"kind\":\"catalog\",\"name\":\"A\",\"parent\":\"org_default\",\"privilege\":null},{\"id\":\"ns_x\",\"kind\":\"namespace\",\"name\":\"X\",\"parent\":\"cat_a\",\"privilege\":\"read\"}],\"ok\":true}",
+    "file": null,
+    "request": "{\"v\":1,\"op\":\"tree\",\"mode\":\"shared\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_a\",\"parent\":\"org_default\",\"name\":\"A\"},{\"id\":\"ns_x\",\"parent\":\"cat_a\",\"name\":\"X\"}],\"principal\":{\"sub\":\"u\",\"role\":\"viewer\",\"grants\":[{\"scope\":\"ns_x\",\"privilege\":\"read\"}]}}",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"capped\":true,\"ok\":true,\"privilege\":\"read\",\"source\":{\"granted\":\"manage\",\"kind\":\"grant\",\"on\":\"cat_a\"}}",
+    "file": null,
+    "request": "{\"v\":1,\"op\":\"effective\",\"mode\":\"shared\",\"nodes\":[{\"id\":\"org_default\",\"name\":\"Acme\"},{\"id\":\"cat_a\",\"parent\":\"org_default\",\"name\":\"A\"},{\"id\":\"ns_x\",\"parent\":\"cat_a\",\"name\":\"X\"}],\"principal\":{\"sub\":\"u\",\"role\":\"viewer\",\"grants\":[{\"scope\":\"cat_a\",\"privilege\":\"manage\"}]},\"scope\":\"ns_x\"}",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"error\":\"invalid_request\",\"ok\":false}",
+    "file": null,
+    "request": "{\"v\":1,\"v\":1,\"op\":\"tree\"}",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"error\":\"invalid_request\",\"ok\":false}",
+    "file": null,
+    "request": "[1]",
+    "snapshot": null
+  },
+  {
+    "answer": "{\"error\":\"invalid_request\",\"ok\":false}",
+    "file": null,
+    "request": "{\"op\":\"tree\"}",
+    "snapshot": null
+  }
+]

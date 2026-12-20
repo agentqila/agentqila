@@ -1,0 +1,44 @@
+{
+ "name": "touch alone flushes the header (last use) with no pins",
+ "op": "book",
+ "in": {
+  "config": {},
+  "steps": [
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "",
+    "now": 1000060
+   },
+   {
+    "op": "drain",
+    "max": 0
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "new": true
+   },
+   {
+    "new": false
+   },
+   [
+    {
+     "scope": "01",
+     "ws": "",
+     "last_used": 1000060,
+     "expires": 1007260,
+     "pins": []
+    }
+   ]
+  ]
+ }
+}

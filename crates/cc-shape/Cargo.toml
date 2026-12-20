@@ -1,0 +1,19 @@
+[package]
+name = "cc-shape"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Where text sits in LLM requests and replies (Anthropic Messages and OpenAI Chat Completions): one description of every text slot, with the per-purpose views the controls walk (guard, moderation, vault, compression), reply slots, tool events and the conversation key input. No I/O."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[features]
+# Test-only (C3 R3 Task 16, honesty gate M10): with this feature and `CC_CT_OFF=1` in the environment the slot lists
+# are the pre-slice lists. Never enabled in a shipped build.
+ct-off = []
+# Test-only (C3 R4 Task 14, honesty gate RM10): with this feature and `CC_RA_OFF=1` in the environment Responses is
+# ungoverned as before the track. Never enabled in a shipped build.
+ra-off = []

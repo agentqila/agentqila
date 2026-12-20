@@ -1,0 +1,19 @@
+{
+ "name": "an unknown quota field is refused",
+ "op": "quota_check",
+ "in": {
+  "facts": {
+   "workspace_requests_per_min": 0,
+   "workspace_active_streams": 0
+  },
+  "limits": {
+   "rpm": 1,
+   "tokens": 5
+  },
+  "streaming": true,
+  "now": 125.5
+ },
+ "out": {
+  "error": "bad_input"
+ }
+}

@@ -1,0 +1,980 @@
+{
+ "name": "Dashboard permissions by role: the historic table, now answered by the registry",
+ "cases": [
+  {
+   "name": "admin / read",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / content",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "content"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / write",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "write"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / delete",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "delete"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / export",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "export"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / config",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "config"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / users",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "users"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / audit",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "audit"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / restore",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "restore"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / push",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "push"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "admin / token",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "admin"
+    },
+    "action": "token"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "operator / read",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "operator / content",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "content"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "operator / write",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "write"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "operator / delete",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "delete"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "operator / export",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "export"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "operator / config",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "config"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "operator / users",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "users"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "operator / audit",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "audit"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "operator / restore",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "restore"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "operator / push",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "push"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "operator / token",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "operator"
+    },
+    "action": "token"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "viewer / read",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "viewer / content",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "content"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / write",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "write"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / delete",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "delete"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / export",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "export"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / config",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "config"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / users",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "users"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / audit",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "audit"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / restore",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "restore"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / push",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "push"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "viewer / token",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "viewer"
+    },
+    "action": "token"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "pusher / read",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / content",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "content"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / write",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "write"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / delete",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "delete"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / export",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "export"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / config",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "config"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / users",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "users"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / audit",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "audit"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / restore",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "restore"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "pusher / push",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "push"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": true
+   }
+  },
+  {
+   "name": "pusher / token",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "pusher"
+    },
+    "action": "token"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / read",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "read"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / content",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "content"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / write",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "write"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / delete",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "delete"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / export",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "export"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / config",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "config"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / users",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "users"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / audit",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "audit"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / restore",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "restore"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / push",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "push"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "nobody / token",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "sub": "u",
+     "role": "nobody"
+    },
+    "action": "token"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false
+   }
+  },
+  {
+   "name": "admin / public is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "admin"
+    },
+    "action": "public"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "admin / runtime is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "admin"
+    },
+    "action": "runtime"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "operator / public is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "operator"
+    },
+    "action": "public"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "operator / runtime is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "operator"
+    },
+    "action": "runtime"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "viewer / public is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "viewer"
+    },
+    "action": "public"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "viewer / runtime is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "viewer"
+    },
+    "action": "runtime"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "pusher / public is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "pusher"
+    },
+    "action": "public"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "pusher / runtime is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "pusher"
+    },
+    "action": "runtime"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "nobody / public is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "nobody"
+    },
+    "action": "public"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  },
+  {
+   "name": "nobody / runtime is not held through a role",
+   "request": {
+    "op": "decide",
+    "subject": {
+     "role": "nobody"
+    },
+    "action": "runtime"
+   },
+   "expect": {
+    "ok": true,
+    "allowed": false,
+    "reason": "open_action"
+   }
+  }
+ ]
+}

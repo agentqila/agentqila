@@ -1,0 +1,11 @@
+pii:
+  - name: cpf_brazil
+    pattern: "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b"
+  - name: cnpj_brazil
+    pattern: "\\b\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}\\b"
+  - name: brazilian_phone
+    pattern: "\\b(?:\\+55[-\\s]?)?\\(?\\d{2}\\)?[-\\s]?9?\\d{4}[-\\s]?\\d{4}\\b"
+  - name: brazilian_rg
+    pattern: "\\b\\d{2}\\.\\d{3}\\.\\d{3}-[0-9X]\\b"
+  - name: brazilian_cep
+    pattern: "\\b\\d{5}-\\d{3}\\b"

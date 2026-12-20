@@ -1,0 +1,81 @@
+{
+ "name": "the gateway answers task lists the extended card and push configs itself",
+ "request": {
+  "v": 1,
+  "op": "method_check",
+  "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"ListTasks\", \"params\": {}}",
+  "version": "1.0"
+ },
+ "expect": {
+  "ok": true,
+  "action": "answer",
+  "method": "ListTasks"
+ },
+ "also": [
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"GetExtendedAgentCard\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "method": "GetExtendedAgentCard"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"CreateTaskPushNotificationConfig\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "method": "CreateTaskPushNotificationConfig"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"GetTaskPushNotificationConfig\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "method": "GetTaskPushNotificationConfig"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"ListTaskPushNotificationConfigs\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "method": "ListTaskPushNotificationConfigs"
+   }
+  },
+  {
+   "request": {
+    "v": 1,
+    "op": "method_check",
+    "message": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"DeleteTaskPushNotificationConfig\", \"params\": {}}",
+    "version": "1.0"
+   },
+   "expect": {
+    "ok": true,
+    "action": "answer",
+    "method": "DeleteTaskPushNotificationConfig"
+   }
+  }
+ ]
+}

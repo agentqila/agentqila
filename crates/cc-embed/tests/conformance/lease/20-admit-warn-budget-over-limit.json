@@ -1,0 +1,37 @@
+{
+ "name": "admit-warn-budget-over-limit",
+ "why": "a warn-only budget past its limit warns budget_exceeded, as the proxy does",
+ "op": "lease_admit",
+ "in": {
+  "lease": {
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "micros": 1000000,
+   "spent_snapshot_micros": 13000000,
+   "limit_micros": 10000000,
+   "warn_pct": 75,
+   "enforce": "warn",
+   "exhausted": false
+  },
+  "now": 1792756800.0
+ },
+ "out": {
+  "ok": true,
+  "verdict": {
+   "action": "warn",
+   "reason": "budget_exceeded",
+   "workspace": "ws_a",
+   "period": "2026-10",
+   "spent_micros": 13000000,
+   "limit_micros": 10000000,
+   "pct": 130.0,
+   "resets_at_s": 1793491200.0,
+   "stale_s": 0.0,
+   "first": true
+  },
+  "debited_micros": 0,
+  "remaining_micros": 1000000,
+  "refresh": false
+ },
+ "exact": true
+}

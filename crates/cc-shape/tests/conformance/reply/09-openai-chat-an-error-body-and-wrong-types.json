@@ -1,0 +1,26 @@
+{
+ "name": "openai chat: an error body and wrong types",
+ "op": "reply_slots",
+ "in": {
+  "family": "openai_chat",
+  "reply": {
+   "error": {
+    "message": "Rate limit",
+    "type": "requests",
+    "code": "rate_limit_exceeded"
+   },
+   "choices": [
+    null,
+    {
+     "message": "str"
+    },
+    {
+     "message": {
+      "content": 5
+     }
+    }
+   ]
+  }
+ },
+ "out": []
+}

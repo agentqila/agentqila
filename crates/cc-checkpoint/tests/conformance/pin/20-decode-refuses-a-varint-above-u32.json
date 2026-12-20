@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses a varint above u32",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a01ffffffff1f"
+ },
+ "out": {
+  "error": "bad_varint"
+ }
+}

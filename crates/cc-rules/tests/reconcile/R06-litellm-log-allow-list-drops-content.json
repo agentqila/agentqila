@@ -1,0 +1,102 @@
+{
+ "name": "litellm log allow list drops content",
+ "steps": [
+  {
+   "call": "parse_logs",
+   "args": {
+    "kind": "litellm",
+    "page": {
+     "data": [
+      {
+       "request_id": "chatcmpl-1",
+       "litellm_call_id": "9b3c0e2a-call-1",
+       "call_type": "acompletion",
+       "api_key": "88dc28d0f030c55ed4ab77ed8faf098196cb1c05df778539800c9f1243fe6b4b",
+       "spend": 0.000123456,
+       "total_tokens": 1300,
+       "prompt_tokens": 1200,
+       "completion_tokens": 100,
+       "startTime": "2026-10-12T04:30:00.000Z",
+       "endTime": "2026-10-12T04:30:02.000Z",
+       "model": "claude-opus-5-5",
+       "model_group": "opus-group",
+       "user": "user-42",
+       "team_id": "team-x",
+       "end_user": "bob-end-user",
+       "metadata": {
+        "user_api_key_alias": "alice-key-alias",
+        "user_api_key": "hashed-key-value",
+        "spend_logs_metadata": {
+         "cc_request_id": "req_abc",
+         "client_key": "client-value"
+        },
+        "requester_ip_address": "10.0.0.1"
+       },
+       "cache_hit": "False",
+       "cache_key": "ck",
+       "request_tags": [
+        "tag-x"
+       ],
+       "messages": [
+        {
+         "role": "user",
+         "content": "SECRET PROMPT TEXT"
+        }
+       ],
+       "response": {
+        "choices": [
+         {
+          "message": {
+           "content": "SECRET ANSWER TEXT"
+          }
+         }
+        ]
+       },
+       "proxy_server_request": {
+        "body": "SECRET BODY"
+       }
+      }
+     ],
+     "total": 1,
+     "page": 1,
+     "page_size": 1000,
+     "total_pages": 1
+    }
+   },
+   "expect": {
+    "rows": [
+     {
+      "gw_id": "chatcmpl-1",
+      "call_id": "9b3c0e2a-call-1",
+      "cc_request_id": "req_abc",
+      "model": "claude-opus-5-5",
+      "input_tokens": 1200,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 100,
+      "cost_micros": 123,
+      "cache_hit": false,
+      "at_ms": 1791779400000
+     }
+    ],
+    "rejected": {},
+    "page": 1,
+    "total_pages": 1
+   },
+   "forbidden": [
+    "SECRET",
+    "alice-key-alias",
+    "hashed-key-value",
+    "88dc28d0",
+    "user-42",
+    "bob-end-user",
+    "client-value",
+    "10.0.0.1",
+    "team-x",
+    "tag-x",
+    "opus-group",
+    "acompletion"
+   ]
+  }
+ ]
+}

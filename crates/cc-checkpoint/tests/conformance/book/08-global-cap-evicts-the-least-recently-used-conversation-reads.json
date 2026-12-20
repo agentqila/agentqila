@@ -1,0 +1,92 @@
+{
+ "name": "global cap evicts the least recently used conversation (reads count as use)",
+ "op": "book",
+ "in": {
+  "config": {
+   "max_conversations": 3
+  },
+  "steps": [
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "02",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "03",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "get",
+    "scope": "01",
+    "item": "a1",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "04",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "01",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "03",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "touch",
+    "scope": "02",
+    "ws": "",
+    "now": 1000000
+   },
+   {
+    "op": "stats"
+   }
+  ]
+ },
+ "out": {
+  "results": [
+   {
+    "new": true
+   },
+   {
+    "new": true
+   },
+   {
+    "new": true
+   },
+   null,
+   {
+    "new": true
+   },
+   {
+    "new": false
+   },
+   {
+    "new": false
+   },
+   {
+    "new": true
+   },
+   {
+    "conversations": 3,
+    "conversations_evicted": 2
+   }
+  ]
+ }
+}

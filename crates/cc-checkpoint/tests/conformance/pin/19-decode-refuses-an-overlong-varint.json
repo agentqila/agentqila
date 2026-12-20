@@ -1,0 +1,10 @@
+{
+ "name": "decode refuses an overlong varint",
+ "op": "pin_decode",
+ "in": {
+  "hex": "010102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb803bb16a810001"
+ },
+ "out": {
+  "error": "bad_varint"
+ }
+}

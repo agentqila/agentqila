@@ -1,0 +1,30 @@
+{
+ "name": "a string input becomes a one-message list with the notice",
+ "op": "add_moderation_notice",
+ "in": {
+  "family": "openai_responses",
+  "body": {
+   "model": "m",
+   "input": "hello"
+  },
+  "text": "[notice]"
+ },
+ "out": {
+  "input": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "input_text",
+      "text": "hello"
+     },
+     {
+      "type": "input_text",
+      "text": "[notice]"
+     }
+    ]
+   }
+  ],
+  "model": "m"
+ }
+}

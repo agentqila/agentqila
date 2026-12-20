@@ -1,0 +1,546 @@
+{
+ "cases": [
+  {
+   "expect": {
+    "payload": {
+     "text": "AgentQila: Session over $5 — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $5.43)"
+    },
+    "text": "AgentQila: Session over $5 — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $5.43)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "slack",
+    "matched": {
+     "request.model": "claude-opus-5-5",
+     "session.cost_usd": 5.4321,
+     "session.turns": 12.0
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": null
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "@context": "http://schema.org/extensions",
+     "@type": "MessageCard",
+     "summary": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+     "text": "AgentQila: RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $5.43)",
+     "themeColor": "D9534F",
+     "title": "AgentQila"
+    },
+    "text": "AgentQila: RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $5.43)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "teams",
+    "matched": {
+     "request.model": "claude-opus-5-5",
+     "session.cost_usd": 5.4321,
+     "session.turns": 12.0
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": null
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "5.43",
+     "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "metric_values": "request.model=claude-opus-5-5, session.cost_usd=5.4321, session.turns=12.0",
+     "rule": "Session over $5",
+     "rule_id": "spend",
+     "run_url": "http://localhost:8741/runs/root-1",
+     "session": "root-1",
+     "text": "AgentQila: Session over $5 — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $5.43)",
+     "turns": 12
+    },
+    "text": "AgentQila: Session over $5 — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $5.43)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "json",
+    "matched": {
+     "request.model": "claude-opus-5-5",
+     "session.cost_usd": 5.4321,
+     "session.turns": 12.0
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": null
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "5.43",
+     "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "metric_values": "request.model=claude-opus-5-5, session.cost_usd=5.4321, session.turns=12.0",
+     "rule": "Session over $5",
+     "rule_id": "spend",
+     "run_url": "http://localhost:8741/runs/root-1",
+     "session": "root-1",
+     "text": "Session over $5 hit 5.43 after 12 turns; see http://localhost:8741/runs/root-1 {unknown}",
+     "turns": 12
+    },
+    "text": "Session over $5 hit 5.43 after 12 turns; see http://localhost:8741/runs/root-1 {unknown}"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "json",
+    "matched": {
+     "request.model": "claude-opus-5-5",
+     "session.cost_usd": 5.4321,
+     "session.turns": 12.0
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{rule} hit {cost_usd} after {turns} turns; see {run_url} {unknown}"
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "text": "AgentQila: spend — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session child-1, $0.00)"
+    },
+    "text": "AgentQila: spend — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session child-1, $0.00)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "slack",
+    "matched": {},
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "",
+    "rule_id": "spend",
+    "rule_name": "",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": null
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "text": "AgentQila: Session over $5 — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $0.00)"
+    },
+    "text": "AgentQila: Session over $5 — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $0.00)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "slack",
+    "matched": {
+     "request.is_subagent": true,
+     "subagent.cost_usd": 0.004,
+     "tool.loop_repeats": 3
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": null
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "5.43",
+     "message": "token [REDACTED:anthropic] leaked",
+     "metric_values": "request.model=claude-opus-5-5, session.cost_usd=5.4321, session.turns=12.0",
+     "rule": "Session over $5",
+     "rule_id": "spend",
+     "run_url": "http://localhost:8741/runs/root-1",
+     "session": "root-1",
+     "text": "AgentQila: Session over $5 — token [REDACTED:anthropic] leaked (session root-1, $5.43)",
+     "turns": 12
+    },
+    "text": "AgentQila: Session over $5 — token [REDACTED:anthropic] leaked (session root-1, $5.43)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "json",
+    "matched": {
+     "request.model": "claude-opus-5-5",
+     "session.cost_usd": 5.4321,
+     "session.turns": 12.0
+    },
+    "message": "token sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA leaked",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": null
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "slack",
+    "matched": {
+     "request.model": "claude-opus-5-5",
+     "session.cost_usd": 5.4321,
+     "session.turns": 12.0
+    },
+    "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{message}{message}"
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "text": "AgentQila: Ünïcode ✓ rule — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $100.00)"
+    },
+    "text": "AgentQila: Ünïcode ✓ rule — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $100.00)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "slack",
+    "matched": {
+     "day.cost_usd": 100.0,
+     "global.turns": 7
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Ünïcode ✓ rule",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": null
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "text": "AgentQila: Session over $5 — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $12345678.12)"
+    },
+    "text": "AgentQila: Session over $5 — AgentQila guard: session spend $5.43 — raise the limit on the Safety page (session root-1, $12345678.12)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "slack",
+    "matched": {
+     "request.cache_loss_cause": "model changed (a → b)",
+     "session.cost_usd": 12345678.125
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": null
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "2.67",
+     "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "metric_values": "a.big=1e+16, b.below_big=9999999999999998.0, c.tiny=1e-05, d.small=0.0001, e.sum=0.30000000000000004, f.huge=1.7976931348623157e+308, g.denormal=5e-324, h.neg_zero=-0.0, i.exp=1.5e-07, j.int_float=100.0",
+     "rule": "Session over $5",
+     "rule_id": "spend",
+     "run_url": "http://localhost:8741/runs/root-1",
+     "session": "root-1",
+     "text": "Session over $5|root-1|2.67|7|a.big=1e+16, b.below_big=9999999999999998.0, c.tiny=1e-05, d.small=0.0001, e.sum=0.30000000000000004, f.huge=1.7976931348623157e+308, g.denormal=5e-324, h.neg_zero=-0.0, i.exp=1.5e-07, j.int_float=100.0|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "turns": 7
+    },
+    "text": "Session over $5|root-1|2.67|7|a.big=1e+16, b.below_big=9999999999999998.0, c.tiny=1e-05, d.small=0.0001, e.sum=0.30000000000000004, f.huge=1.7976931348623157e+308, g.denormal=5e-324, h.neg_zero=-0.0, i.exp=1.5e-07, j.int_float=100.0|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "json",
+    "matched": {
+     "a.big": 1e+16,
+     "b.below_big": 9999999999999998.0,
+     "c.tiny": 1e-05,
+     "d.small": 0.0001,
+     "e.sum": 0.30000000000000004,
+     "f.huge": 1.7976931348623157e+308,
+     "g.denormal": 5e-324,
+     "h.neg_zero": -0.0,
+     "i.exp": 1.5e-07,
+     "j.int_float": 100.0,
+     "session.cost_usd": 2.675,
+     "session.turns": 7.9
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{rule}|{session}|{cost_usd}|{turns}|{metric_values}|{run_url}|{message}"
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "0.12",
+     "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "metric_values": "a.e20=1e+20, b.e22=1.2345e+22, c.neg=-3e-10, d.null=None, e.false=False, f.str=has {rule} braces, global.cost_usd=0.125, global.turns=-2.5",
+     "rule": "Session over $5",
+     "rule_id": "spend",
+     "run_url": "http://localhost:8741/runs/root-1",
+     "session": "root-1",
+     "text": "Session over $5|root-1|0.12|-2|a.e20=1e+20, b.e22=1.2345e+22, c.neg=-3e-10, d.null=None, e.false=False, f.str=has {rule} braces, global.cost_usd=0.125, global.turns=-2.5|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "turns": -2
+    },
+    "text": "Session over $5|root-1|0.12|-2|a.e20=1e+20, b.e22=1.2345e+22, c.neg=-3e-10, d.null=None, e.false=False, f.str=has {rule} braces, global.cost_usd=0.125, global.turns=-2.5|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "json",
+    "matched": {
+     "a.e20": 1e+20,
+     "b.e22": 1.2345e+22,
+     "c.neg": -3e-10,
+     "d.null": null,
+     "e.false": false,
+     "f.str": "has {rule} braces",
+     "global.cost_usd": 0.125,
+     "global.turns": -2.5
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{rule}|{session}|{cost_usd}|{turns}|{metric_values}|{run_url}|{message}"
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "1.00",
+     "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "metric_values": "x.cost_usd=True, x.turns=True, y.big_int=9007199254740993, z.neg_int=-42",
+     "rule": "Session over $5",
+     "rule_id": "spend",
+     "run_url": "http://localhost:8741/runs/root-1",
+     "session": "root-1",
+     "text": "Session over $5|root-1|1.00|1|x.cost_usd=True, x.turns=True, y.big_int=9007199254740993, z.neg_int=-42|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "turns": 1
+    },
+    "text": "Session over $5|root-1|1.00|1|x.cost_usd=True, x.turns=True, y.big_int=9007199254740993, z.neg_int=-42|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "json",
+    "matched": {
+     "x.cost_usd": true,
+     "x.turns": true,
+     "y.big_int": 9007199254740993,
+     "z.neg_int": -42
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{rule}|{session}|{cost_usd}|{turns}|{metric_values}|{run_url}|{message}"
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "9007199254740992.00",
+     "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "metric_values": "session.cost_usd=9007199254740993, session.turns=1099511627776.5, w.secret=k=[REDACTED:anthropic]",
+     "rule": "Session over $5",
+     "rule_id": "spend",
+     "run_url": "http://localhost:8741/runs/root-1",
+     "session": "root-1",
+     "text": "Session over $5|root-1|9007199254740992.00|1099511627776|session.cost_usd=9007199254740993, session.turns=1099511627776.5, w.secret=k=[REDACTED:anthropic]|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "turns": 1099511627776
+    },
+    "text": "Session over $5|root-1|9007199254740992.00|1099511627776|session.cost_usd=9007199254740993, session.turns=1099511627776.5, w.secret=k=[REDACTED:anthropic]|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "json",
+    "matched": {
+     "session.cost_usd": 9007199254740993,
+     "session.turns": 1099511627776.5,
+     "w.secret": "k=sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{rule}|{session}|{cost_usd}|{turns}|{metric_values}|{run_url}|{message}"
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "@context": "http://schema.org/extensions",
+     "@type": "MessageCard",
+     "summary": "Session over $5",
+     "text": "Session over $5|root-1|-0.00|0|a=0.375, b=1.2345678, session.cost_usd=-0.001, session.turns=0.999|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "themeColor": "D9534F",
+     "title": "AgentQila"
+    },
+    "text": "Session over $5|root-1|-0.00|0|a=0.375, b=1.2345678, session.cost_usd=-0.001, session.turns=0.999|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "teams",
+    "matched": {
+     "a": 0.375,
+     "b": 1.2345678,
+     "session.cost_usd": -0.001,
+     "session.turns": 0.999
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{rule}|{session}|{cost_usd}|{turns}|{metric_values}|{run_url}|{message}"
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "text": "Session over $5|root-1|0.00|0|k00.v=0.0, k01.v=1.1, k02.v=2.2, k03.v=3.3000000000000003, k04.v=4.4, k05.v=5.5, k06.v=6.6000000000000005, k07.v=7.700000000000001, k08.v=8.8, k09.v=9.9|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page"
+    },
+    "text": "Session over $5|root-1|0.00|0|k00.v=0.0, k01.v=1.1, k02.v=2.2, k03.v=3.3000000000000003, k04.v=4.4, k05.v=5.5, k06.v=6.6000000000000005, k07.v=7.700000000000001, k08.v=8.8, k09.v=9.9|http://localhost:8741/runs/root-1|AgentQila guard: session spend $5.43 — raise the limit on the Safety page"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "slack",
+    "matched": {
+     "k00.v": 0.0,
+     "k01.v": 1.1,
+     "k02.v": 2.2,
+     "k03.v": 3.3000000000000003,
+     "k04.v": 4.4,
+     "k05.v": 5.5,
+     "k06.v": 6.6000000000000005,
+     "k07.v": 7.700000000000001,
+     "k08.v": 8.8,
+     "k09.v": 9.9,
+     "k10.v": 11.0,
+     "k11.v": 12.100000000000001,
+     "k12.v": 13.200000000000001,
+     "k13.v": 14.3
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "child-1",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{rule}|{session}|{cost_usd}|{turns}|{metric_values}|{run_url}|{message}"
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "5.43",
+     "message": "Authorization: [REDACTED:auth]",
+     "metric_values": "request.model=claude-opus-5-5, session.cost_usd=5.4321, session.turns=12.0",
+     "rule": "ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää",
+     "rule_id": "spend",
+     "run_url": "https://dash.example/root-1/x?r=root-1",
+     "session": "root-1",
+     "text": "AgentQila: ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää — Authorization: [REDACTED:auth] (session root-1, $5.43)",
+     "turns": 12
+    },
+    "text": "AgentQila: ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää — Authorization: [REDACTED:auth] (session root-1, $5.43)"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "weird",
+    "matched": {
+     "request.model": "claude-opus-5-5",
+     "session.cost_usd": 5.4321,
+     "session.turns": 12.0
+    },
+    "message": "Authorization: Bearer abc.def-ghi",
+    "root_run_id": "root-1",
+    "rule_id": "spend",
+    "rule_name": "ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää",
+    "run_id": "child-1",
+    "run_url": "https://dash.example/{run_id}/x?r={run_id}",
+    "template": ""
+   }
+  },
+  {
+   "expect": {
+    "payload": {
+     "at": 1791779400.5,
+     "cost_usd": "0.00",
+     "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+     "metric_values": "request.turns=0.0",
+     "rule": "Session over $5",
+     "rule_id": "spend",
+     "run_url": "http://localhost:8741/runs/",
+     "session": "",
+     "text": "{} {1} {rule.x} {Ü} 00 {Session over $5}",
+     "turns": 0
+    },
+    "text": "{} {1} {rule.x} {Ü} 00 {Session over $5}"
+   },
+   "input": {
+    "at": 1791779400.5,
+    "format": "json",
+    "matched": {
+     "request.turns": 0.0
+    },
+    "message": "AgentQila guard: session spend $5.43 — raise the limit on the Safety page",
+    "root_run_id": "",
+    "rule_id": "spend",
+    "rule_name": "Session over $5",
+    "run_id": "",
+    "run_url": "http://localhost:8741/runs/{run_id}",
+    "template": "{} {1} {rule.x} {Ü} {turns}{turns} {{rule}}"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "an empty namespace is refused",
+ "op": "scope",
+ "in": {
+  "ns": "",
+  "ws": "w",
+  "conv": "c"
+ },
+ "out": {
+  "error": "bad_scope"
+ }
+}

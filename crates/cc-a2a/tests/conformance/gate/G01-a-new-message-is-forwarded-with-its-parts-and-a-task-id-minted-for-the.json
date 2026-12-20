@@ -1,0 +1,190 @@
+{
+ "name": "a new message is forwarded with its parts and a task id minted for the task it may create",
+ "state": {
+  "agent": "a2a_0123456789abcdef",
+  "workspace": "ws_acme",
+  "chain": [
+   "p_alice"
+  ],
+  "access": {
+   "allowed": true,
+   "reason": "grant",
+   "chain_failed": null,
+   "depth": 1,
+   "effective": null
+  },
+  "status": "approved",
+  "approved": {
+   "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "extensions": [
+    "https://ext.example.com/geo/v1"
+   ]
+  },
+  "settings": {
+   "on_secrets": null,
+   "moderation": null,
+   "allow_binary_parts": false,
+   "file_url_hosts": []
+  },
+  "push_enabled": false
+ },
+ "seed": 1,
+ "steps": [
+  {
+   "call": "prepare",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "hello"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "A2A-Version": "1.0"
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "action": "lookup",
+    "method": "SendMessage",
+    "id": 1,
+    "need": {
+     "tasks": [],
+     "contexts": [],
+     "refs": []
+    },
+    "new_task": {
+     "$var": "NEW"
+    },
+    "records": []
+   }
+  },
+  {
+   "call": "decide",
+   "args": [
+    {},
+    null
+   ],
+   "expect": {
+    "ok": true,
+    "action": "forward",
+    "method": "SendMessage",
+    "task": {
+     "$var": "NEW"
+    },
+    "upstream_task": {
+     "$absent": true
+    },
+    "message": {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "method": "SendMessage",
+     "params": {
+      "message": {
+       "messageId": "m-1",
+       "role": "ROLE_USER",
+       "parts": [
+        {
+         "text": "hello"
+        }
+       ],
+       "taskId": {
+        "$absent": true
+       }
+      }
+     }
+    },
+    "headers": {
+     "A2A-Version": "1.0",
+     "A2A-Extensions": {
+      "$absent": true
+     }
+    },
+    "packages": [],
+    "push": {
+     "$absent": true
+    },
+    "records": [],
+    "allowed": [
+     "a2a__a2a_0123456789abcdef"
+    ]
+   }
+  },
+  {
+   "call": "server",
+   "args": [
+    {
+     "jsonrpc": "2.0",
+     "id": "cc-a2a-1",
+     "result": {
+      "task": {
+       "id": "up-task-9",
+       "status": {
+        "state": "TASK_STATE_WORKING"
+       },
+       "contextId": "up-ctx-9"
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ok": true,
+    "message": {
+     "id": 1,
+     "result": {
+      "task": {
+       "id": {
+        "$var": "NEW"
+       },
+       "contextId": {
+        "$var": "CTX"
+       },
+       "status": {
+        "state": "TASK_STATE_WORKING"
+       }
+      }
+     }
+    },
+    "created": [
+     {
+      "gateway_id": {
+       "$var": "NEW"
+      },
+      "upstream_id": "up-task-9",
+      "kind": "task"
+     },
+     {
+      "gateway_id": {
+       "$var": "CTX"
+      },
+      "upstream_id": "up-ctx-9",
+      "kind": "context"
+     }
+    ],
+    "states": [
+     {
+      "task": {
+       "$var": "NEW"
+      },
+      "state": "TASK_STATE_WORKING"
+     }
+    ],
+    "records": []
+   },
+   "lacks": [
+    "\"id\":\"up-task-9\"",
+    "\"contextId\":\"up-ctx-9\""
+   ]
+  }
+ ]
+}
